@@ -24,6 +24,7 @@ from .store import StoreConflict
 
 _COLUMNS = """
     p.code,p.revision,p.label,p.kind,p.title,p.scope,p.reason,p.actor_sid,p.actor_name,p.recorded_at,
+    p.definition #> '{organization,document_type}' AS document_type,
     w.actor_sid AS withdrawn_sid,w.actor_name AS withdrawn_name,w.recorded_at AS withdrawn_at,
     w.reason AS withdrawal_reason,latest.revision AS latest_revision,latest.label AS latest_label
 """
@@ -69,6 +70,7 @@ def _item(row, value=None):
         label=row["label"],
         title=row["title"],
         kind=row["kind"],
+        document_type=row.get("document_type"),
         scope=row["scope"],
         reason=row["reason"],
         approved=_actor(row),

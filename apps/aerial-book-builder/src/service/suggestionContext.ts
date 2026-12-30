@@ -19,6 +19,7 @@ const settingsAreas = {
   suggestions: 'Suggestions',
   systems: 'Systems',
   tags: 'Tags',
+  'document-types': 'Document types',
   integrations: 'Integrations',
 } as const;
 

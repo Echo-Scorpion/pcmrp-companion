@@ -1,33 +1,47 @@
 import { SharedTagField } from '../sharedTags/SharedTagField';
 import { useState } from 'react';
 import { ScopeInputs } from '../ControlledFacts';
-import { documentKinds, needsSourceVersion, scopeText } from '../controlledModel';
+import { typeForApproval } from '../documentFiling/filing';
+import { FolderField } from '../documentFiling/FolderField';
+import { useDocumentTypes } from '../documentFiling/useDocumentTypes';
+import type { ControlledClient } from '../controlledClient';
+import type { LibrarySummary } from '../controlledLibrary';
+import { needsSourceVersion, scopeText } from '../controlledModel';
 import { type Draft, type Shared } from './draft';
 
+type Filing = { client: ControlledClient; library?: LibrarySummary | null };
+
 function FilingFields({
+  filing,
   value,
   change,
   fixedKind = false,
   shared = false,
 }: {
+  filing: Filing;
   value: Shared;
   change: (next: Shared) => void;
   fixedKind?: boolean;
   shared?: boolean;
 }) {
+  const types = useDocumentTypes();
+  const needsReason = !shared && !filing.library?.allow_blank_reason;
   return (
     <>
       <label>
         {shared ? 'Shared document type' : 'Document type'}
         <select
           disabled={fixedKind}
-          value={value.kind ?? ''}
-          onChange={(e) => change({ kind: (e.target.value || undefined) as Shared['kind'] })}
+          value={value.documentType?.id ?? value.kind ?? ''}
+          onChange={(e) => {
+            const choice = types.find((item) => item.id === e.target.value);
+            change({ kind: choice?.kind, documentType: choice && typeForApproval(choice) });
+          }}
         >
           {shared && <option value="">Keep each type</option>}
-          {(['drawing', 'sop', 'checklist'] as const).map((kind) => (
-            <option key={kind} value={kind}>
-              {documentKinds[kind]}
+          {types.map((item) => (
+            <option key={item.id} value={item.id}>
+              {item.name}
             </option>
           ))}
         </select>
@@ -44,14 +58,12 @@ function FilingFields({
           ))}
         </select>
       </label>
-      <label>
-        {shared ? 'Shared folder' : 'Folder'}
-        <input
-          maxLength={60}
-          value={value.folder ?? ''}
-          onChange={(e) => change({ folder: e.target.value })}
-        />
-      </label>
+      <FolderField
+        {...filing}
+        label={shared ? 'Shared folder' : 'Folder'}
+        value={value.folder ?? ''}
+        change={(folder) => change({ folder })}
+      />
       <SharedTagField
         label={(shared ? 'Shared tags' : 'Tags') + ' (comma-separated)'}
         limit={12}
@@ -67,10 +79,14 @@ function FilingFields({
         />
       </label>
       <label className="cd-span">
-        {shared ? 'Shared reason for approval' : 'Reason for approval *'}
+        {shared
+          ? 'Shared reason for approval'
+          : needsReason
+            ? 'Reason for approval *'
+            : 'Reason for approval (optional)'}
         <textarea
           maxLength={1000}
-          required={!shared}
+          required={needsReason}
           rows={2}
           placeholder="What changed and why is it ready to use?"
           value={value.reason ?? ''}
@@ -82,10 +98,12 @@ function FilingFields({
 }
 
 export function SharedFields({
+  filing,
   count,
   disabled,
   apply,
 }: {
+  filing: Filing;
   count: number;
   disabled: boolean;
   apply: (value: Shared) => void;
@@ -99,12 +117,20 @@ export function SharedFields({
         numbers keep their type. Changing the source clears its reference and version.
       </p>
       <fieldset disabled={disabled} className="cd-grid">
-        <FilingFields shared value={fields} change={(next) => setFields({ ...fields, ...next })} />
+        <FilingFields
+          filing={filing}
+          shared
+          value={fields}
+          change={(next) => setFields({ ...fields, ...next })}
+        />
         <div className="cd-actions cd-span">
           <button
             type="button"
             className="workspace-button"
-            disabled={!count || !Object.values(fields).some((value) => value?.trim())}
+            disabled={
+              !count ||
+              !Object.values(fields).some((value) => typeof value === 'string' && value.trim())
+            }
             onClick={() => {
               apply(fields);
               setFields({});
@@ -119,10 +145,12 @@ export function SharedFields({
 }
 
 export function RevisionFields({
+  filing,
   draft,
   change,
   replacing,
 }: {
+  filing: Filing;
   draft: Draft;
   change: (next: Partial<Draft>) => void;
   replacing: boolean;
@@ -158,6 +186,7 @@ export function RevisionFields({
         />
       </label>
       <FilingFields
+        filing={filing}
         value={draft}
         fixedKind={replacing}
         change={(next) =>

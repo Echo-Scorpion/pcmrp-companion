@@ -1,12 +1,17 @@
 import { categoryProblem, organizationFor } from '../controlledLibrary';
 import { cleanScope, scopeProblem, sourceProblem, unsafeDocumentText } from '../controlledModel';
-import type { ControlledDocumentApproval, ControlledScope } from '../generated/types.gen';
+import type {
+  ControlledDocumentApproval,
+  ControlledScope,
+  DocumentType,
+} from '../generated/types.gen';
 
 export type Draft = {
   code: string;
   label: string;
   title: string;
   kind: ControlledDocumentApproval['kind'];
+  documentType?: DocumentType;
   source: ControlledDocumentApproval['source'];
   reference: string;
   sourceVersion: string;
@@ -63,20 +68,28 @@ export function draftFor(name: string): Draft {
 }
 
 export type Shared = Partial<
-  Pick<Draft, 'kind' | 'source' | 'folder' | 'tags' | 'reviewOn' | 'reason'>
+  Pick<Draft, 'kind' | 'documentType' | 'source' | 'folder' | 'tags' | 'reviewOn' | 'reason'>
 >;
 
 export function applyShared(draft: Draft, shared: Shared): Draft {
-  const changes = Object.fromEntries(Object.entries(shared).filter(([, value]) => value?.trim()));
+  const changes = Object.fromEntries(
+    Object.entries(shared).filter(([, value]) => typeof value === 'string' && value.trim()),
+  );
   return {
     ...draft,
     ...changes,
+    ...(shared.kind && { documentType: shared.documentType }),
     ...(shared.source && shared.source !== draft.source && { reference: '', sourceVersion: '' }),
   };
 }
 
 export function publication(draft: Draft) {
-  const organization = organizationFor(draft.folder, draft.tags, draft.reviewOn);
+  const organization = organizationFor(
+    draft.folder,
+    draft.tags,
+    draft.reviewOn,
+    draft.documentType,
+  );
   return {
     code: draft.code.trim().toUpperCase(),
     label: draft.label.trim().toUpperCase(),
@@ -117,7 +130,7 @@ export function draftProblem(draft: Draft, editBom: boolean) {
       Object.values(scope).some((value) => value && unsafeDocumentText(value))) &&
       'Use plain text without paths, links or credentials.') ||
     (instructions.length > 4000 && 'Keep instructions under 4,001 characters.') ||
-    ((!/[\p{L}\p{N}]/u.test(reason) || reason.length > 1000) &&
+    (((reason && !/[\p{L}\p{N}]/u.test(reason)) || reason.length > 1000) &&
       'Give a reason for approval in up to 1,000 characters.') ||
     undefined
   );

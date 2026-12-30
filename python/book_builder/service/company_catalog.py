@@ -5,11 +5,11 @@ from unicodedata import normalize
 from uuid import UUID
 
 from psycopg.types.json import Jsonb
-from pydantic import AfterValidator, Field, TypeAdapter, model_validator
+from pydantic import AfterValidator, Field, RootModel, TypeAdapter, model_validator
 
 from .api_contract import ContextChanged, Cursor, Revision, ServiceContext, parse_body
 from .company_catalog_schema import has_company_catalog
-from .controlled_values import Tag
+from .controlled_values import ControlledConflict, DocumentType, Tag
 from .lean_values import LeanConflict, LeanLabel
 from .policy_values import Model
 from .store import authorize
@@ -40,14 +40,41 @@ class TagSettings(TagList):
     revision: Cursor
 
 
+class DocumentTypeList(Model):
+    choices: tuple[DocumentType, ...] = Field(min_length=3, max_length=100)
+
+    @model_validator(mode="after")
+    def unique(self):
+        if len({key(choice.name) for choice in self.choices}) != len(self.choices) or len(
+            {choice.id for choice in self.choices}
+        ) != len(self.choices):
+            raise ValueError("Choose distinct document types")
+        return self
+
+
+class DocumentTypeSettings(DocumentTypeList):
+    revision: Cursor
+
+
 class CompanyCatalog(Model):
     tags: TagSettings
+    document_types: DocumentTypeSettings | None = Field(default=None, exclude_if=lambda value: value is None)
 
 
-class CatalogChange(TagList):
+class TagChange(TagList):
     catalog: Literal["tags"]
     expected_context: ServiceContext
     expected_revision: Cursor
+
+
+class DocumentTypeChange(DocumentTypeList):
+    catalog: Literal["document_types"]
+    expected_context: ServiceContext
+    expected_revision: Cursor
+
+
+class CatalogChange(RootModel[Annotated[TagChange | DocumentTypeChange, Field(discriminator="catalog")]]):
+    pass
 
 
 class CatalogReceipt(Model):
@@ -80,14 +107,38 @@ def shared_tag_settings(db):
     return _tags(db) if has_company_catalog(db) else None
 
 
+def document_types(db):
+    row = latest(db, "document_types")
+    if row:
+        return DocumentTypeSettings(revision=str(row["revision"]), choices=tuple(row["settings"]["choices"]))
+    return DocumentTypeSettings(
+        revision="0",
+        choices=tuple(
+            DocumentType(id=kind, name=name, kind=kind)
+            for kind, name in (("drawing", "Drawing"), ("sop", "SOP"), ("checklist", "Checklist"))
+        ),
+    )
+
+
+def require_document_type(db, change, current):
+    selected = change.organization.document_type if change.organization else None
+    chosen = selected.id if selected else change.kind
+    if current and chosen != (current["type_id"] or current["kind"]):
+        raise ControlledConflict("stale_document_type")
+    if selected and (
+        selected.kind != change.kind or not has_company_catalog(db) or selected not in document_types(db).choices
+    ):
+        raise ControlledConflict("stale_document_type")
+
+
 def company_catalog(db):
     if not has_company_catalog(db):
         return None
-    return CompanyCatalog(tags=_tags(db))
+    return CompanyCatalog(tags=_tags(db), document_types=document_types(db))
 
 
 def configure_catalog(store, actor, context, request):
-    change = parse_body(request.body, CatalogChange)
+    change = parse_body(request.body, CatalogChange).root
     if change.expected_context != context:
         raise ContextChanged
     command = UUID(request.command_id)
@@ -110,6 +161,11 @@ def configure_catalog(store, actor, context, request):
             prior = latest(db, change.catalog)
             if (prior["revision"] if prior else 0) != expected:
                 return 409, {"error": "stale_catalog"}
+            if isinstance(change, DocumentTypeChange):
+                # Renaming is safe. Never orphan a previous ID or change its file policy.
+                proposed = {item.id: item.kind for item in change.choices}
+                if any(proposed.get(item.id) != item.kind for item in document_types(db).choices):
+                    return 409, {"error": "stale_catalog"}
             db.execute(
                 "INSERT INTO companion_service.company_catalog_changes(catalog,revision,settings,actor_sid,command_id) VALUES (%s,%s,%s,%s,%s)",
                 (change.catalog, expected + 1, Jsonb(settings), actor.sid, command),

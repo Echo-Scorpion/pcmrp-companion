@@ -32,6 +32,7 @@ _RECORD_TEXT = """
     (SELECT string_agg(value,' ') FROM jsonb_each_text(p.scope)),
     p.definition->>'source',p.definition->>'reference',p.definition->>'source_version',
     p.definition->>'instructions',p.definition #>> '{organization,folder}',
+    p.definition #>> '{organization,document_type,name}',
     (SELECT string_agg(tag,' ') FROM jsonb_array_elements_text(p.definition #> '{organization,tags}') tag),
     (SELECT string_agg(concat_ws(' ',field->>'label',field->>'hint',field->>'unit',
         field->>'minimum',field->>'maximum',field->>'choices'),' ')
@@ -71,6 +72,7 @@ def conditions(system, query):
     for column, value in (
         ("p.code", query.code),
         ("p.kind", query.kind),
+        ("coalesce(p.definition #>> '{organization,document_type,id}',p.kind)", query.type_id),
         ("p.revision", int(query.revision) if query.revision else None),
         ("p.definition->>'source'", query.source),
         (f"coalesce({_FOLDER},'')", query.folder),
@@ -119,21 +121,32 @@ def ordering(query):
     return first + ",p.code,p.revision DESC" + (",l.link_id" if linked else "")
 
 
-def _categories(connection, system):
-    # Show previously used labels for the enabled system, including old
-    # revisions. A user can always type an exact name beyond the short list.
+def _categories(connection, system, folder_search):
+    # Search every historical folder in this system before limiting the suggestions.
     return connection.execute(
         f"""
         WITH names AS (
             SELECT {_FOLDER} AS folder, {_TAGS} AS tags
             FROM companion_service.controlled_publications p WHERE p.system_id=%s
         )
-        SELECT ARRAY(SELECT DISTINCT folder FROM names WHERE folder IS NOT NULL ORDER BY folder LIMIT %s) AS folders,
+        SELECT ARRAY(SELECT DISTINCT folder FROM names WHERE folder IS NOT NULL
+                     AND strpos(lower(folder),lower(%s))>0 ORDER BY folder LIMIT %s) AS folders,
                ARRAY(SELECT DISTINCT tag FROM names, jsonb_array_elements_text(tags) tag
                      ORDER BY tag LIMIT %s) AS tags
         """,
-        (system, _FACET_LIMIT + 1, _FACET_LIMIT + 1),
+        (system, folder_search, _FACET_LIMIT + 1, _FACET_LIMIT + 1),
     ).fetchone()
+
+
+def next_document_number(connection):
+    # A read-only suggestion never consumes numbers on cancellation. The locked
+    # expected_revision=0 check at approval prevents collisions with other authors.
+    row = connection.execute(
+        "SELECT max(substring(code FROM 5)::numeric) AS last FROM companion_service.controlled_publications "
+        "WHERE system_id='documents' AND code ~ '^DOC-([0-9]{6}|[1-9][0-9]{6,35})$'"
+    ).fetchone()
+    number = int(row["last"] or 0) + 1
+    return f"DOC-{number:06d}" if number < 10**36 else None
 
 
 def _snapshot(connection, system):
@@ -160,8 +173,10 @@ def summary(connection, system, query, source, params):
     statuses = _STATUS | _WORK if query.view == "links" else _STATUS
     columns = [f'count(*) FILTER (WHERE {expression}) AS "{name}"' for name, expression in statuses.items()]
     counts = connection.execute("SELECT " + ",".join(columns) + source, params).fetchone()
-    names = _categories(connection, system)
+    names = _categories(connection, system, query.folder_search)
     return ControlledSummary(
+        next_code=next_document_number(connection) if system == "documents" else None,
+        allow_blank_reason=system == "documents",
         total=counts[query.state or query.status],
         counts=counts,
         folders=tuple(names["folders"][:_FACET_LIMIT]),

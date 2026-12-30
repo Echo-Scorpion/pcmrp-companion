@@ -2,6 +2,21 @@
   "pending": [],
   "releases": [
     {
+      "version": "0.1.67",
+      "date": "2026-12-30",
+      "title": "Document filing and form navigation",
+      "changes": [
+        {
+          "area": "Documents",
+          "text": "Start with a suggested number, choose a type managed in Settings and leave the approval reason blank when appropriate."
+        },
+        {
+          "area": "Documents and forms",
+          "text": "Browse, search and create folders, and use Back to return to the previous page in the same workspace."
+        }
+      ]
+    },
+    {
       "version": "0.1.66",
       "date": "2026-12-30",
       "title": "Shared tags and Kanban labels",

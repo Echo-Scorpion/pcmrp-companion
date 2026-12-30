@@ -48,7 +48,7 @@ export const documentsLessons = [
       ],
       [
         'Identify the original',
-        'Enter DW-26 as the document number, A as the revision label and Four-hole mounting plate as the title. Check that Document type is Drawing and Source is Engineering. For a procedure or checklist, select SOP or Checklist instead.',
+        'Keep the suggested number or enter your own. In this example use DW-26, revision A, and Four-hole mounting plate. Choose Drawing and Engineering. Administrators can add or rename choices in Settings → Document types.',
       ],
       [
         'Choose an authorized file',
@@ -56,7 +56,7 @@ export const documentsLessons = [
       ],
       [
         'Review the revision',
-        'Enter the reason for approval. Choose Review revision to send a private copy for validation. Compare the preview with the authorized original. Here the plate has four holes. Check the number, revision and any work restrictions. Use Back to editing if anything differs.',
+        'Use Browse to find a folder or create one for this approval. Add a reason if helpful. Choose Review revision to send a private copy for validation. Compare the preview with the authorized original. Here the plate has four holes. Check the number, revision and any work restrictions. Use Back to editing if anything differs.',
       ],
       [
         'Approve and check the library',
@@ -234,7 +234,7 @@ export const documentsCaptions = {
     'Enter A as the first revision label.',
     'Name the drawing Four-hole mounting plate. Check that Drawing and Engineering are selected.',
     'Choose the authorized PDF in Approved file. Only upload a file you have permission to keep here.',
-    'Record the reason for approval so the next reviewer knows what to check.',
+    'An optional reason helps the next reviewer understand the change.',
     'Review revision uploads a private copy for validation before approval.',
     'Compare the preview with the approved source. Check that the plate has four holes.',
     'Confirm the review only if you can authorize retention and use of this revision.',

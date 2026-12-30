@@ -1,3 +1,7 @@
+import { FolderField } from './documentFiling/FolderField';
+import { nextDocumentNumber, typeForApproval } from './documentFiling/filing';
+import { useDocumentTypes } from './documentFiling/useDocumentTypes';
+import { usePageBack } from './documentFiling/workspaceBack';
 import { SharedTagField } from './sharedTags/SharedTagField';
 import { useTagSettings } from './sharedTags/useTagSettings';
 import { lazy, Suspense, useMemo, useRef, useState, useLayoutEffect, type FormEvent } from 'react';
@@ -13,7 +17,6 @@ import {
 import {
   cleanScope,
   designProblem,
-  documentKinds,
   needsSourceVersion,
   normalizeField,
   reference,
@@ -38,6 +41,7 @@ import {
 import type { ControlledRights } from './ControlledAccess';
 import type {
   ControlledDocumentApproval,
+  DocumentType,
   ControlledField,
   ControlledReceipt,
   ControlledScope,
@@ -77,17 +81,22 @@ export function ControlledEditor({
   const forms = client.system === 'forms';
   const prior = basis?.publication;
   const [suggested] = useState(() => linkedCopy && draftFor(linkedCopy.name));
-  const [code, setCode] = useState(prior?.code ?? suggested?.code ?? '');
-  const [kind, setKind] = useState<ControlledDocumentApproval['kind']>(
-    prior && prior.kind !== 'form' ? prior.kind : (suggested?.kind ?? 'drawing'),
+  const [enteredCode, setCode] = useState(prior?.code || suggested?.code || undefined);
+  const choices = useDocumentTypes();
+  const [typeId, setTypeId] = useState(
+    prior?.document_type?.id ?? prior?.kind ?? suggested?.kind ?? 'drawing',
   );
+  const [reviewedType, freeze] = useState<DocumentType>();
   const [label, setLabel] = useState(suggested?.label ?? nextLabel(prior?.latest_label));
   const priorGroup = basis?.definition.organization;
   const [folder, setFolder] = useState(priorGroup?.folder ?? '');
   const [tags, setTags] = useState(priorGroup?.tags?.join(', ') ?? '');
   const [reviewOn, setReviewOn] = useState(priorGroup?.review_on ?? '');
-  const organization = organizationFor(folder, tags, reviewOn);
-  const { data: library } = useControlledLoad((signal) =>
+  const {
+    data: library,
+    retry: refreshNumber,
+    error: numberError,
+  } = useControlledLoad((signal) =>
     client.list({ view: 'catalog', include_summary: true }, signal),
   );
   const [trying, setTrying] = useState(false);
@@ -123,6 +132,22 @@ export function ControlledEditor({
   };
   const [review, setReview] = useState(false);
   const [progress, setProgress] = useState<number>();
+  const suggestion =
+    !forms && !prior ? nextDocumentNumber(library?.summary?.next_code, []) : undefined;
+  const code = enteredCode ?? suggestion ?? '';
+  const chosenType =
+    (review && reviewedType) ||
+    choices.find((item) => item.id === typeId) ||
+    prior?.document_type ||
+    choices[0];
+  const kind = chosenType.kind;
+  const organization = organizationFor(
+    folder,
+    tags,
+    reviewOn,
+    forms ? undefined : typeForApproval(chosenType),
+  );
+  const needReason = forms || !library?.summary?.allow_blank_reason;
   useLayoutEffect(() => {
     if (heading.current) {
       heading.current.focus({ preventScroll: true });
@@ -134,6 +159,17 @@ export function ControlledEditor({
   const file = reuse ? basis?.definition.file : (linkedCopy?.file ?? intake?.file);
   const [wordEditing, setWordEditing] = useState(startWordEdit);
   const [wordChanges, setWordChanges] = useState(0);
+  function returnToEditing() {
+    setConfirmed(false);
+    seenWord(false);
+    setError('');
+    setReview(false);
+  }
+  usePageBack(client.system, true, () => {
+    if (busy || wordEditing || trying) return;
+    if (review) returnToEditing();
+    else onClose();
+  });
   const canEditWord =
     !linkedCopy &&
     !forms &&
@@ -201,10 +237,13 @@ export function ControlledEditor({
       (word && kind !== 'sop' && 'Choose SOP as the document type for a Word manual.') ||
       ((prior?.latest_label === record.label || prior?.label === record.label) &&
         'Choose a new revision label.') ||
-      ((!record.title || !record.reason) && 'Enter a title and reason.');
+      (!record.title && 'Enter a title.') ||
+      (needReason && !record.reason && 'Enter a reason for approval.');
     if (problem) return setError(problem);
     setError('');
     if (!review) {
+      setCode(record.code);
+      freeze(chosenType);
       setConfirmed(false);
       seenWord(false);
       if (reuse && basis) {
@@ -250,6 +289,16 @@ export function ControlledEditor({
               signal,
             )
             .catch((problem) => {
+              if (
+                !prior &&
+                problem instanceof ControlledProblem &&
+                problem.code === 'stale_publication'
+              ) {
+                returnToEditing();
+                throw new ControlledProblem(
+                  'This number is already in use. Choose Use next number or enter another one, then review again.',
+                );
+              }
               if (problem instanceof ControlledProblem && problem.code === 'upload_changed') {
                 setUploadId(undefined);
                 setConfirmed(false);
@@ -318,7 +367,7 @@ export function ControlledEditor({
               {forms
                 ? 'Name the template and add the checks an employee will complete.'
                 : linkedCopy
-                  ? 'Check the details suggested from the filename and enter a reason.'
+                  ? 'Check the details suggested from the filename.'
                   : 'Name the document and choose an original you have permission to keep.'}{' '}
               Review before approval.{' '}
               {forms
@@ -326,19 +375,35 @@ export function ControlledEditor({
                 : 'Pin the approved revision to work in a separate step.'}
             </p>
             <div className="cd-grid">
-              <label>
-                {forms ? 'Form' : 'Document'} number *
-                <input
-                  value={code}
-                  placeholder={forms ? 'FI-26' : 'DW-26'}
-                  readOnly={Boolean(prior)}
-                  required
-                  maxLength={40}
-                  pattern="[A-Za-z0-9][A-Za-z0-9_.\-]*"
-                  title="Use letters, numbers, dashes, underscores or periods"
-                  onChange={(e) => setCode(e.target.value)}
-                />
-              </label>
+              <div className="cd-number">
+                <label>
+                  {forms ? 'Form' : 'Document'} number *
+                  <input
+                    value={code}
+                    placeholder={forms ? 'FI-26' : 'DW-26'}
+                    readOnly={Boolean(prior)}
+                    required
+                    maxLength={40}
+                    pattern="[A-Za-z0-9][A-Za-z0-9_.\-]*"
+                    title="Use letters, numbers, dashes, underscores or periods"
+                    onChange={(e) => setCode(e.target.value)}
+                  />
+                </label>
+                {!forms && !prior && (suggestion || numberError) && (
+                  <button
+                    type="button"
+                    className="workspace-button"
+                    onClick={() => {
+                      setCode(undefined);
+                      refreshNumber();
+                      setError('');
+                      onDirty?.();
+                    }}
+                  >
+                    {numberError ? 'Retry number' : 'Use next number'}
+                  </button>
+                )}
+              </div>
               <label>
                 Revision label *
                 <input
@@ -366,13 +431,15 @@ export function ControlledEditor({
                   <label>
                     Document type
                     <select
-                      value={kind}
+                      value={chosenType.id}
                       disabled={Boolean(prior)}
-                      onChange={(e) => setKind(e.target.value as typeof kind)}
+                      onChange={(e) => setTypeId(e.target.value)}
                     >
-                      <option value="drawing">Drawing</option>
-                      <option value="sop">SOP</option>
-                      <option value="checklist">Checklist</option>
+                      {choices.map((item) => (
+                        <option key={item.id} value={item.id}>
+                          {item.name}
+                        </option>
+                      ))}
                     </select>
                   </label>
                   <label>
@@ -497,7 +564,12 @@ export function ControlledEditor({
                             void run(async (signal) => {
                               const candidate = await prepareIntake(selected);
                               signal.throwIfAborted();
-                              if (!prior && candidate.file.media_type === wordMime) setKind('sop');
+                              if (
+                                !prior &&
+                                candidate.file.media_type === wordMime &&
+                                kind !== 'sop'
+                              )
+                                setTypeId('sop');
                               setIntake(candidate);
                             });
                         }}
@@ -532,21 +604,15 @@ export function ControlledEditor({
             <section className="cd-stack cd-organize" aria-label="Organize this revision">
               <h3>Organize this revision</h3>
               <div className="cd-grid">
-                <label>
-                  Folder
-                  <input
-                    value={folder}
-                    maxLength={60}
-                    list="cd-editor-folders"
-                    placeholder="Final inspection"
-                    onChange={(e) => setFolder(e.target.value)}
-                  />
-                  <datalist id="cd-editor-folders">
-                    {library?.summary?.folders.map((name) => (
-                      <option key={name} value={name} />
-                    ))}
-                  </datalist>
-                </label>
+                <FolderField
+                  client={client}
+                  library={library?.summary}
+                  value={folder}
+                  change={(name) => {
+                    setFolder(name);
+                    onDirty?.();
+                  }}
+                />
                 <SharedTagField
                   label="Tags, separated by commas"
                   value={tags}
@@ -622,9 +688,9 @@ export function ControlledEditor({
               />
             )}
             <label>
-              Reason for approval *
+              {needReason ? 'Reason for approval *' : 'Reason for approval (optional)'}
               <textarea
-                required
+                required={needReason}
                 value={reason}
                 placeholder="What changed and why is it ready to use?"
                 maxLength={1000}
@@ -672,8 +738,8 @@ export function ControlledEditor({
             ) : (
               <>
                 <p>
-                  {documentKinds[kind]} · {sourceText(origin)} ·{' '}
-                  {file?.byte_length.toLocaleString()} bytes
+                  {chosenType.name} · {sourceText(origin)} · {file?.byte_length.toLocaleString()}{' '}
+                  bytes
                 </p>
                 <p className="cd-subtle">SHA-256 {file?.sha256}</p>
                 {linkedCopy && !localCopy && <p>Linked file · {linkedCopy.name}</p>}
@@ -708,7 +774,7 @@ export function ControlledEditor({
               </>
             )}
             <p className="cd-preserve">
-              <strong>Reason</strong> {reason}
+              <strong>Reason</strong> {reason.trim() || 'None provided'}
             </p>
             <label className="cd-check">
               <input
@@ -739,10 +805,7 @@ export function ControlledEditor({
               type="button"
               className="workspace-button"
               disabled={busy}
-              onClick={() => {
-                setError('');
-                setReview(false);
-              }}
+              onClick={returnToEditing}
             >
               Back to editing
             </button>

@@ -5,8 +5,6 @@ import type {
   StructuralLine,
 } from '../../src/service/generated/types.gen';
 
-type TreeQuery = BomAnalysisQuery & { structure_levels?: number | 'all' };
-
 function line(
   id: string,
   part: string,
@@ -42,7 +40,7 @@ export function practiceCart() {
   ];
   const axle = [line('1', 'WHEEL', 'Wheel assembly', 2, 'One on each end', true)];
   const wheel = [line('1', 'BOLT', 'Hub bolt', 3, 'Fasten hub')];
-  const requests: TreeQuery[] = [];
+  const requests: BomAnalysisQuery[] = [];
 
   function load(doc: (part: string) => EngineeringBom) {
     function set(part: string, description: string, source_lines: EngineeringBomDisplayLine[]) {
@@ -60,7 +58,7 @@ export function practiceCart() {
 
   // Use the actual working usage sent by the editor so reverting to the saved
   // one-axle cart fails the film. The fixture never supplies completed totals.
-  function analysis(query: TreeQuery) {
+  function analysis(query: BomAnalysisQuery) {
     requests.push(query);
     const { parent_part_number, build_quantity = 1, as_of, structure_levels } = query;
     if (

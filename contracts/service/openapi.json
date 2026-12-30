@@ -7991,45 +7991,22 @@
         "type": "object"
       },
       "CatalogChange": {
-        "additionalProperties": false,
-        "properties": {
-          "allow_new": {
-            "title": "Allow New",
-            "type": "boolean"
+        "discriminator": {
+          "mapping": {
+            "document_types": "#/components/schemas/DocumentTypeChange",
+            "tags": "#/components/schemas/TagChange"
           },
-          "catalog": {
-            "const": "tags",
-            "title": "Catalog",
-            "type": "string"
-          },
-          "choices": {
-            "items": {
-              "maxLength": 28,
-              "minLength": 1,
-              "type": "string"
-            },
-            "maxItems": 500,
-            "title": "Choices",
-            "type": "array"
-          },
-          "expected_context": {
-            "$ref": "#/components/schemas/ServiceContext"
-          },
-          "expected_revision": {
-            "pattern": "^(0|[1-9][0-9]{0,18})$",
-            "title": "Expected Revision",
-            "type": "string"
-          }
+          "propertyName": "catalog"
         },
-        "required": [
-          "choices",
-          "allow_new",
-          "catalog",
-          "expected_context",
-          "expected_revision"
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/TagChange"
+          },
+          {
+            "$ref": "#/components/schemas/DocumentTypeChange"
+          }
         ],
-        "title": "CatalogChange",
-        "type": "object"
+        "title": "CatalogChange"
       },
       "CatalogReceipt": {
         "additionalProperties": false,
@@ -8894,6 +8871,17 @@
       "CompanyCatalog": {
         "additionalProperties": false,
         "properties": {
+          "document_types": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DocumentTypeSettings"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
           "tags": {
             "$ref": "#/components/schemas/TagSettings"
           }
@@ -9963,8 +9951,8 @@
             "default": null
           },
           "reason": {
+            "default": "",
             "maxLength": 1000,
-            "minLength": 1,
             "title": "Reason",
             "type": "string"
           },
@@ -10057,7 +10045,6 @@
           "label",
           "title",
           "scope",
-          "reason",
           "confirmed",
           "kind",
           "source",
@@ -10464,6 +10451,17 @@
         "additionalProperties": false,
         "description": "Revision metadata only. A folder or tag cannot grant or remove system access.",
         "properties": {
+          "document_type": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DocumentType"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
           "folder": {
             "anyOf": [
               {
@@ -10601,6 +10599,17 @@
             "title": "Code",
             "type": "string"
           },
+          "document_type": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DocumentType"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
           "kind": {
             "enum": [
               "drawing",
@@ -10630,7 +10639,6 @@
           },
           "reason": {
             "maxLength": 1000,
-            "minLength": 1,
             "title": "Reason",
             "type": "string"
           },
@@ -10767,6 +10775,12 @@
             "default": null,
             "description": "An empty string selects unfiled records.",
             "title": "Folder"
+          },
+          "folder_search": {
+            "default": "",
+            "maxLength": 60,
+            "title": "Folder Search",
+            "type": "string"
           },
           "for_export": {
             "default": false,
@@ -10927,6 +10941,27 @@
             ],
             "default": null,
             "title": "Tag"
+          },
+          "type_id": {
+            "anyOf": [
+              {
+                "enum": [
+                  "drawing",
+                  "sop",
+                  "checklist"
+                ],
+                "type": "string"
+              },
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Type Id"
           },
           "view": {
             "default": "catalog",
@@ -11255,12 +11290,22 @@
       "ControlledSummary": {
         "additionalProperties": false,
         "properties": {
+          "allow_blank_reason": {
+            "default": false,
+            "title": "Allow Blank Reason",
+            "type": "boolean"
+          },
           "counts": {
             "additionalProperties": {
               "type": "integer"
             },
             "title": "Counts",
             "type": "object"
+          },
+          "folder_browse": {
+            "default": true,
+            "title": "Folder Browse",
+            "type": "boolean"
           },
           "folders": {
             "items": {
@@ -11278,6 +11323,19 @@
           "more_tags": {
             "title": "More Tags",
             "type": "boolean"
+          },
+          "next_code": {
+            "anyOf": [
+              {
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,39}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Next Code"
           },
           "snapshot": {
             "title": "Snapshot",
@@ -15767,6 +15825,111 @@
         "title": "DispatchTiming",
         "type": "object"
       },
+      "DocumentType": {
+        "additionalProperties": false,
+        "description": "An immutable ID and file policy with the label as it was at approval.",
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "enum": [
+                  "drawing",
+                  "sop",
+                  "checklist"
+                ],
+                "type": "string"
+              },
+              {
+                "format": "uuid",
+                "type": "string"
+              }
+            ],
+            "title": "Id"
+          },
+          "kind": {
+            "enum": [
+              "drawing",
+              "sop",
+              "checklist"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 60,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "kind"
+        ],
+        "title": "DocumentType",
+        "type": "object"
+      },
+      "DocumentTypeChange": {
+        "additionalProperties": false,
+        "properties": {
+          "catalog": {
+            "const": "document_types",
+            "title": "Catalog",
+            "type": "string"
+          },
+          "choices": {
+            "items": {
+              "$ref": "#/components/schemas/DocumentType"
+            },
+            "maxItems": 100,
+            "minItems": 3,
+            "title": "Choices",
+            "type": "array"
+          },
+          "expected_context": {
+            "$ref": "#/components/schemas/ServiceContext"
+          },
+          "expected_revision": {
+            "pattern": "^(0|[1-9][0-9]{0,18})$",
+            "title": "Expected Revision",
+            "type": "string"
+          }
+        },
+        "required": [
+          "choices",
+          "catalog",
+          "expected_context",
+          "expected_revision"
+        ],
+        "title": "DocumentTypeChange",
+        "type": "object"
+      },
+      "DocumentTypeSettings": {
+        "additionalProperties": false,
+        "properties": {
+          "choices": {
+            "items": {
+              "$ref": "#/components/schemas/DocumentType"
+            },
+            "maxItems": 100,
+            "minItems": 3,
+            "title": "Choices",
+            "type": "array"
+          },
+          "revision": {
+            "pattern": "^(0|[1-9][0-9]{0,18})$",
+            "title": "Revision",
+            "type": "string"
+          }
+        },
+        "required": [
+          "choices",
+          "revision"
+        ],
+        "title": "DocumentTypeSettings",
+        "type": "object"
+      },
       "DrawingBasis": {
         "additionalProperties": false,
         "properties": {
@@ -17383,6 +17546,7 @@
               "sales_no_change",
               "sales_report_changed",
               "stale_publication",
+              "stale_document_type",
               "duplicate_label",
               "invalid_original",
               "upload_limit",
@@ -68105,6 +68269,47 @@
           "settings"
         ],
         "title": "SystemsResponse",
+        "type": "object"
+      },
+      "TagChange": {
+        "additionalProperties": false,
+        "properties": {
+          "allow_new": {
+            "title": "Allow New",
+            "type": "boolean"
+          },
+          "catalog": {
+            "const": "tags",
+            "title": "Catalog",
+            "type": "string"
+          },
+          "choices": {
+            "items": {
+              "maxLength": 28,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 500,
+            "title": "Choices",
+            "type": "array"
+          },
+          "expected_context": {
+            "$ref": "#/components/schemas/ServiceContext"
+          },
+          "expected_revision": {
+            "pattern": "^(0|[1-9][0-9]{0,18})$",
+            "title": "Expected Revision",
+            "type": "string"
+          }
+        },
+        "required": [
+          "choices",
+          "allow_new",
+          "catalog",
+          "expected_context",
+          "expected_revision"
+        ],
+        "title": "TagChange",
         "type": "object"
       },
       "TagSettings": {

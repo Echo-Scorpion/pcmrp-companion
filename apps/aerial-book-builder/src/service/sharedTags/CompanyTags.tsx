@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { sameContext } from '../../lib/remoteProtocol';
-import { configureCompanyCatalog } from '../client';
+import { useState } from 'react';
+import { useCatalogSave } from './useCatalogSave';
 import { useUiText } from '../interfaceLanguage';
 import type { ServiceContext, TagSettings } from '../generated/types.gen';
 import { useSessionWork } from '../sessionWork';
@@ -20,13 +19,8 @@ export function CompanyTags({
   const [draft, setDraft] = useState<TagSettings>();
   const [proposed, setProposed] = useState('');
   const [filter, setFilter] = useState('');
-  const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
-  const [error, setError] = useState('');
-  const [conflict, setConflict] = useState(false);
-  const pending = useRef<{ id: string; key: string } | null>(null);
-  const active = useRef<AbortController | null>(null);
-  useEffect(() => () => active.current?.abort(), []);
+  const { busy, error, setError, conflict, setConflict, save: persist } = useCatalogSave(refresh);
   const value = draft ?? current;
   const stale = conflict || value.revision !== current.revision;
   const candidate = proposed.trim().normalize('NFC');
@@ -55,54 +49,19 @@ export function CompanyTags({
     setFilter('');
   }
   async function save() {
-    if (!draft || stale || busy || candidate || active.current) return;
-    const controller = new AbortController();
-    active.current = controller;
-    setBusy(true);
-    setError('');
+    if (!draft || stale || busy || candidate) return;
     setMessage('');
-    const body = {
-      catalog: 'tags' as const,
-      expected_context: context,
-      expected_revision: draft.revision,
-      choices: draft.choices,
-      allow_new: draft.allow_new,
-    };
-    const key = JSON.stringify(body);
-    const id = key === pending.current?.key ? pending.current.id : crypto.randomUUID();
-    pending.current = { id, key };
-    try {
-      const result = await configureCompanyCatalog({
-        body,
-        headers: { 'X-PCMRP-Contract': 'companion-v1', 'X-PCMRP-Command-Id': id },
-        signal: controller.signal,
-      });
-      controller.signal.throwIfAborted();
-      if (result.response?.status === 409) {
-        setConflict(true);
-        return;
-      }
-      const data = result.data;
-      if (
-        !data ||
-        data.contract !== 'companion-v1' ||
-        !sameContext(data.context, context) ||
-        BigInt(data.revision) !== BigInt(draft.revision) + 1n
-      )
-        throw new Error();
-      pending.current = null;
-      await refresh();
-      controller.signal.throwIfAborted();
+    if (
+      await persist({
+        catalog: 'tags',
+        expected_context: context,
+        expected_revision: draft.revision,
+        choices: draft.choices,
+        allow_new: draft.allow_new,
+      })
+    ) {
       setDraft(undefined);
       setMessage(t('Tag settings saved.'));
-    } catch {
-      if (!controller.signal.aborted)
-        setError(t('Could not confirm the saved list. Refresh or retry this change.'));
-    } finally {
-      if (!controller.signal.aborted) {
-        active.current = null;
-        setBusy(false);
-      }
     }
   }
   const visible = value.choices.filter((c) => tagKey(c).includes(tagKey(filter)));

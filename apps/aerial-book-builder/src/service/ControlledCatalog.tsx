@@ -1,3 +1,4 @@
+import { useDocumentTypes } from './documentFiling/useDocumentTypes';
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import {
   ArrowLeft,
@@ -159,6 +160,7 @@ export function ControlledCatalog(props: CatalogProps) {
     goBack,
   } = props;
   const forms = client.system === 'forms';
+  const types = useDocumentTypes();
   const linked = query.view === 'links';
   const history = query.view === 'history';
   const catalogLabel = forms ? 'Templates' : 'Library';
@@ -180,7 +182,7 @@ export function ControlledCatalog(props: CatalogProps) {
   const offset = query.offset ?? 0;
   const count = data?.items.length ?? 0;
   const page = (offset: number) => browse({ ...query, offset });
-  const filterText = filterDescription(query);
+  const filterText = filterDescription(query, types);
   const selectedGroup = query.state ?? query.status ?? 'all';
   const filtered = !!(query.search || filterText || selectedGroup !== 'all');
   const clear = () => browse({ view: query.view, code: query.code, revision: query.revision });
@@ -390,19 +392,25 @@ export function ControlledCatalog(props: CatalogProps) {
             {!forms && (
               <select
                 aria-label="Document type filter"
-                value={query.kind ?? ''}
+                value={query.type_id ?? query.kind ?? ''}
                 onChange={(e) =>
                   browse({
                     ...query,
-                    kind: (e.target.value as LibraryQuery['kind']) || undefined,
+                    kind:
+                      types.length === 3
+                        ? (e.target.value as LibraryQuery['kind']) || undefined
+                        : undefined,
+                    type_id: types.length > 3 ? e.target.value || undefined : undefined,
                     offset: 0,
                   })
                 }
               >
                 <option value="">All types</option>
-                <option value="drawing">Drawings</option>
-                <option value="sop">SOPs</option>
-                <option value="checklist">Checklists</option>
+                {types.map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {item.name}
+                  </option>
+                ))}
               </select>
             )}
             <select

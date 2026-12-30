@@ -63,6 +63,7 @@ import './procedureRoutingCases';
 import './skillsReplacementCases';
 import './skillsProgressCases';
 import './controlledBatchCases';
+import './documentFilingCases';
 import './wordRevisionCases';
 import './procedureFormattingCases';
 import { procedureInsightsCases } from './procedureInsightsCases';
@@ -1039,6 +1040,7 @@ declare global {
       params: Record<string, unknown>,
       scenario: ReportScenario,
     ) => Promise<unknown>;
+    __documentTypes?: import('../../src/service/generated/types.gen').DocumentTypeSettings;
     __tagSettings?: { revision: string; choices: string[]; allow_new: boolean };
     __inventoryRequests: { method: string; params: Record<string, string> }[];
     __personalSettings?: import('../../src/service/generated/types.gen').PersonalSettings;
@@ -1953,6 +1955,18 @@ test.beforeEach(async ({ context }, info) => {
             }
             if (
               params.path === '/users/configure-catalog' &&
+              window.__documentTypes &&
+              body.catalog === 'document_types'
+            ) {
+              if (scenario.role !== 'Administrator') return reply({ error: 'forbidden' }, 403);
+              if (window.__documentTypes.revision !== body.expected_revision)
+                return reply({ error: 'stale_catalog' }, 409);
+              const revision = String(Number(body.expected_revision) + 1);
+              window.__documentTypes = { revision, choices: body.choices };
+              return reply({ contract: 'companion-v1', context, revision });
+            }
+            if (
+              params.path === '/users/configure-catalog' &&
               window.__tagSettings &&
               body.catalog === 'tags'
             ) {
@@ -2007,7 +2021,12 @@ test.beforeEach(async ({ context }, info) => {
                         .map((row) => row.system),
                     },
                   }),
-                ...(window.__tagSettings && { company_catalog: { tags: window.__tagSettings } }),
+                ...(window.__tagSettings && {
+                  company_catalog: {
+                    tags: window.__tagSettings,
+                    document_types: window.__documentTypes,
+                  },
+                }),
                 ...(window.__personalSettings && { personal_settings: window.__personalSettings }),
                 ...('approve_purchases' in permissions && { supports_purchase_limits: true }),
                 ...(limitedApprover && { purchase_limit: { currency: 'USD', amount: '40.00' } }),

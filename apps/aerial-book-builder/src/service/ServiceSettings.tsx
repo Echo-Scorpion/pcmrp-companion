@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import {
+  Files,
   Inbox,
   Braces,
   PanelLeft,
@@ -21,6 +22,7 @@ import { AccountProfile } from './accountProfile/AccountProfile';
 import { InterfaceLanguageChoice } from './interfaceLanguage/InterfaceLanguageFrame';
 import { useUiText } from './interfaceLanguage';
 import { UserSettings } from './UserSettings';
+import { CompanyDocumentTypes } from './documentFiling/CompanyDocumentTypes';
 import { CompanyTags } from './sharedTags/CompanyTags';
 import { CompanySystems } from './CompanySystemsPanel';
 import { SuggestionsInbox } from './SuggestionsInbox';
@@ -35,6 +37,7 @@ import './settings.css';
 export type SettingsSection =
   | 'types'
   | 'tags'
+  | 'document-types'
   | 'printing'
   | 'navigation'
   | 'integrations'
@@ -83,7 +86,12 @@ export function ServiceSettings({
     verified && online && !!access.systems && access.role === 'Administrator';
   const tagSettings =
     verified && online && access.role === 'Administrator' ? access.company_catalog?.tags : null;
+  const documentTypes =
+    verified && online && access.role === 'Administrator'
+      ? access.company_catalog?.document_types
+      : null;
   const shown =
+    (section === 'document-types' && !documentTypes) ||
     (section === 'tags' && !tagSettings) ||
     (section === 'systems' && !canConfigureSystems) ||
     (section === 'users' && !canManageUsers) ||
@@ -145,6 +153,15 @@ export function ServiceSettings({
         >
           <Braces size={16} aria-hidden="true" /> {t('Integration API')}
         </button>
+        {documentTypes && (
+          <button
+            aria-current={shown === 'document-types' ? 'page' : undefined}
+            onClick={() => onSection('document-types')}
+          >
+            <Files size={16} aria-hidden />
+            {t('Document types')}
+          </button>
+        )}
         {tagSettings && (
           <button
             aria-current={shown === 'tags' ? 'page' : undefined}
@@ -224,6 +241,16 @@ export function ServiceSettings({
               onRemoved={onAccountRemoved}
             />
           )}
+        </div>
+      )}
+      {(shown === 'document-types' || retained('document-types')) && documentTypes && access && (
+        <div className="settings-scroll" hidden={shown !== 'document-types'}>
+          <CompanyDocumentTypes
+            key={access.context.instance_id + '/' + access.context.actor_sid}
+            context={access.context}
+            current={documentTypes}
+            refresh={session.refreshAccess}
+          />
         </div>
       )}
       {(shown === 'tags' || retained('tags')) && tagSettings && access && (

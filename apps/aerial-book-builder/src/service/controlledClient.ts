@@ -62,6 +62,7 @@ const maxOriginal = 8 * 1024 * 1024;
 const problems: Record<string, string> = {
   unlisted_tag:
     'This tag is unavailable. Choose an existing tag from Settings or ask an administrator to add it.',
+  stale_document_type: 'Document types changed. Refresh and confirm the current type before approval.',
   stale_publication:
     'The revision changed. Refresh and review the latest approval before continuing.',
   duplicate_label: 'That revision label already exists. Choose a new one.',

@@ -6,7 +6,9 @@ import {
   type ControlledClient,
   type WorkSelection,
 } from '../controlledClient';
-import { useControlledTask } from '../useControlledTask';
+import { useDocumentTypes } from '../documentFiling/useDocumentTypes';
+import { nextDocumentNumber, typeForApproval } from '../documentFiling/filing';
+import { useControlledLoad, useControlledTask } from '../useControlledTask';
 import { approveFiles, checkFiles, recover, prepareRevision } from './approval';
 import { RevisionFields, SharedFields } from './BatchFields';
 import {
@@ -52,6 +54,11 @@ function status(row: Row, rows: Row[]) {
 }
 
 export function ControlledBatch({ client, editBom, setDirty, setLocked, close, manuals }: Props) {
+  const types = useDocumentTypes();
+  const { data: library } = useControlledLoad((signal) =>
+    client.list({ view: 'catalog', include_summary: true }, signal),
+  );
+  const filing = { client, library: library?.summary };
   const [rows, setRows] = useState<Row[]>(manuals?.files ?? []);
   const [active, setActive] = useState('');
   const [review, setReview] = useState(false);
@@ -110,13 +117,27 @@ export function ControlledBatch({ client, editBom, setDirty, setLocked, close, m
     }
     setProgress('Reading selected files…');
     void run(async (signal) => {
-      for (const file of files) {
+      const drafts = files.map((file) => draftFor(file.name));
+      const used = [...rows.map((row) => row.draft.code), ...drafts.map((draft) => draft.code)];
+      let start = library?.summary?.next_code;
+      if (!library && drafts.some((draft) => !draft.code)) {
+        const current = await client.list({ view: 'catalog', include_summary: true }, signal);
+        start = current.summary?.next_code;
+      }
+      for (const [i, file] of files.entries()) {
         signal.throwIfAborted();
+        const draft = drafts[i];
+        if (!draft.code) {
+          draft.code = nextDocumentNumber(start, used) ?? '';
+          used.push(draft.code);
+        }
+        const choice = types.find((item) => item.id === draft.kind);
+        if (choice) draft.documentType = typeForApproval(choice);
         const item: Row = {
           id: crypto.randomUUID(),
           name: file.name,
           selected: true,
-          draft: draftFor(file.name),
+          draft,
         };
         try {
           item.intake = await prepareIntake(file);
@@ -159,7 +180,13 @@ export function ControlledBatch({ client, editBom, setDirty, setLocked, close, m
 
   const next = chosen.find((item) => item.id !== row?.id && !item.approval);
   const issue =
-    row && (row.error || (row.selected && fileConflict(row, rows)) || reviewProblem(row, editBom));
+    row &&
+    (row.error ||
+      (row.selected && fileConflict(row, rows)) ||
+      reviewProblem(row, editBom) ||
+      (!library?.summary?.allow_blank_reason &&
+        !row.draft.reason.trim() &&
+        'This service requires a reason for approval.'));
   const controls = (
     <div className="cd-actions">
       <button
@@ -280,6 +307,7 @@ export function ControlledBatch({ client, editBom, setDirty, setLocked, close, m
             <>
               {!manuals && (
                 <SharedFields
+                  filing={filing}
                   count={chosen.length}
                   disabled={locked}
                   apply={(fields) => {
@@ -374,7 +402,7 @@ export function ControlledBatch({ client, editBom, setDirty, setLocked, close, m
                         replace={() => {
                           setProgress('Reading the current approval…');
                           void run(async (signal) => {
-                            const revised = await prepareRevision(client, row, signal);
+                            const revised = await prepareRevision(client, row, signal, types);
                             if (!signal.aborted) update(revised);
                           });
                         }}
@@ -382,6 +410,7 @@ export function ControlledBatch({ client, editBom, setDirty, setLocked, close, m
                       <div className="cd-batch-file">
                         <fieldset disabled={locked || !!manuals}>
                           <RevisionFields
+                            filing={filing}
                             draft={row.draft}
                             replacing={!!row.replacing}
                             change={(values) => {

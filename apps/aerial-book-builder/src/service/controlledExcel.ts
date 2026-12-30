@@ -1,8 +1,8 @@
+import { publicationType } from './documentFiling/filing';
 import { sameControlledRecord, verifyOutput, type ControlledClient } from './controlledClient';
 import { ExcelExportProblem, type ExcelWorkbook, type ExcelCell } from './excelWorkbook';
 import {
   choices,
-  documentKinds,
   fieldKinds,
   reference,
   scopeKeys,
@@ -46,7 +46,7 @@ function catalogRow({ publication: p, link, card }: LibraryItem): ExcelCell[] {
     p.label,
     p.revision,
     p.title,
-    documentKinds[p.kind],
+    publicationType(p),
     statusNames[p.status],
     p.latest_label,
     by(p.approved),

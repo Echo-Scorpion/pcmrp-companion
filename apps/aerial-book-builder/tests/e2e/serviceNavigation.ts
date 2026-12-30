@@ -9,6 +9,7 @@ const groups = {
   MRP: 'Purchasing',
   Quotes: 'Purchasing',
   'Purchase orders': 'Purchasing',
+  'Lead Times': 'Purchasing',
   Drawings: 'Engineering',
   'BOM Editor': 'Engineering',
   Parts: 'Engineering',

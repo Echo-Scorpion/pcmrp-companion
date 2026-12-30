@@ -16,6 +16,7 @@ CHUNK_BYTES = 180 * 1024
 PAGE_SIZE = 30
 ControlledError = Literal[
     "stale_publication",
+    "stale_document_type",
     "duplicate_label",
     "invalid_original",
     "upload_limit",
@@ -207,9 +208,21 @@ Tag = Annotated[Short, Field(max_length=36), AfterValidator(_category)]
 ReviewDate = Annotated[str, AfterValidator(_date)]
 
 
+DocumentTypeId = Literal["drawing", "sop", "checklist"] | Identifier
+
+
+class DocumentType(Model):
+    """An immutable ID and file policy with the label as it was at approval."""
+
+    id: DocumentTypeId
+    name: Annotated[Short, Field(max_length=60)]
+    kind: Literal["drawing", "sop", "checklist"]
+
+
 class ControlledOrganization(Model):
     """Revision metadata only. A folder or tag cannot grant or remove system access."""
 
+    document_type: DocumentType | None = Field(default=None, exclude_if=lambda value: value is None)
     folder: Folder | None = None
     tags: Annotated[tuple[Tag, ...], Field(max_length=12)] = ()
     review_on: ReviewDate | None = None
@@ -227,6 +240,10 @@ class ControlledQuery(ControlledRequest):
     search: Annotated[str, StringConstraints(strip_whitespace=True, max_length=120), AfterValidator(_single_line)] = ""
     scope: ControlledScope = ControlledScope()
     kind: Kind | None = None
+    type_id: DocumentTypeId | None = None
+    folder_search: Annotated[
+        str, StringConstraints(strip_whitespace=True, max_length=60), AfterValidator(_single_line)
+    ] = ""
     status: Literal["all", "review", "open", "finished", "exception"] = "all"
     offset: Annotated[int, Field(ge=0, le=2147483647)] = 0
     include_summary: bool = False
@@ -320,6 +337,7 @@ VERSIONED_SOURCES = ("SharePoint", "Vault")
 
 
 class ControlledDocumentApproval(ControlledApproval):
+    reason: Note = ""
     kind: Literal["drawing", "sop", "checklist"]
     source: Origin
     reference: Short | None = Field(default=None, description="Internal source ID, required for SharePoint and Vault.")
@@ -344,6 +362,8 @@ class ControlledFormApproval(ControlledApproval):
 
     @model_validator(mode="after")
     def unique_fields(self):
+        if self.organization and self.organization.document_type:
+            raise ValueError("Only documents have configurable types")
         for items in ([field.key for field in self.fields], [field.label for field in self.fields]):
             if len({item.casefold() for item in items}) != len(items):
                 raise ValueError("Each field needs a distinct name")
@@ -428,8 +448,9 @@ class ControlledPublication(Model):
     label: Label
     title: Short
     kind: Kind
+    document_type: DocumentType | None = Field(default=None, exclude_if=lambda value: value is None)
     scope: ControlledScope
-    reason: Reason
+    reason: Note
     approved: ControlledActor
     withdrawn: ControlledActor | None
     withdrawal_reason: Reason | None
@@ -486,6 +507,9 @@ class ControlledCard(Model):
 
 
 class ControlledSummary(Model):
+    next_code: Code | None = Field(default=None, exclude_if=lambda value: value is None)
+    folder_browse: bool = True
+    allow_blank_reason: bool = False
     total: int
     counts: dict[str, int]
     folders: tuple[Folder, ...]

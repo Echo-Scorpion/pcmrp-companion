@@ -6,6 +6,7 @@ export const workLabels = {
   ...systemLabels,
   systems: 'Systems',
   tags: 'Tags',
+  'document-types': 'Document types',
   types: 'Part types',
   printing: 'Printing',
   navigation: 'Navigation',
