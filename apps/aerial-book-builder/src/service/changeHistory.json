@@ -2,6 +2,17 @@
   "pending": [],
   "releases": [
     {
+      "version": "0.1.72",
+      "date": "2026-12-30",
+      "title": "Production planning proposal",
+      "changes": [
+        {
+          "area": "Planning",
+          "text": "The planning proposal shows how a late delivery affects a customer date using a sample order."
+        }
+      ]
+    },
+    {
       "version": "0.1.71",
       "date": "2026-12-30",
       "title": "Decline an engineering change",
