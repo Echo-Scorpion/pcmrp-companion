@@ -13,7 +13,7 @@ uv run --locked --project scripts/docs python scripts/docs/handbook.py
 python -m http.server 4177 --bind 127.0.0.1 --directory tmp/handbook
 ```
 
-Open [the local handbook](http://127.0.0.1:4177/). Search for `previewProductionSchedule`, follow the request model to `SchedulePreview` and expand its schema. For the manufacturing example, search for `seals`. Serve only the generated folder. Stop the server with Ctrl+C.
+Open [the local handbook](http://127.0.0.1:4177/). Search for `previewProductionSchedule`, follow the request model to `SchedulePreview` and expand its schema. You can also browse **Interfaces → Service models → Schedule**. Large groups of related models have their own page. Other models appear under their initial. For the manufacturing example, search for `seals`. Serve only the generated folder. Stop the server with Ctrl+C.
 
 The [builder](../../scripts/docs/handbook.py) copies tracked Markdown and selected assets to a temporary directory. It reads current working files, so edits to an existing page show up on the next build. **Stage a new page or image with Git** before rebuilding. Links to code use the checkout's current commit on GitHub. Newly added source links become available there after the commit is pushed.
 

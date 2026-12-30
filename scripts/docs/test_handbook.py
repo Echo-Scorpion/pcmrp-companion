@@ -7,7 +7,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import yaml
-from api_reference import build_reference, model_link, operations
+from api_reference import build_reference, model_sections, operations
 from handbook import REPOSITORY, ROOT, checkout, include, source_url
 
 
@@ -73,11 +73,20 @@ class ApiReference(unittest.TestCase):
 
     def test_preview_and_command_show_different_requirements(self):
         doc = json.loads((ROOT / "contracts/service/openapi.json").read_bytes())
-        text = "\n".join(operations(doc, "Service"))
+        text = "\n".join(operations(doc, "Service", model_sections(doc["components"]["schemas"])))
         self.assertIn("`POST /schedule/command` · **Command**", text)
         self.assertNotIn("`POST /schedule/preview` · **Command**", text)
-        self.assertIn(model_link("SchedulePreview", "models/"), text)
-        self.assertIn("`409` · " + model_link("ScheduleProblem", "models/"), text)
+        self.assertIn("[SchedulePreview](models/schedule.md#schedulepreview)", text)
+        self.assertIn("`409` · [ScheduleProblem](models/schedule.md#scheduleproblem)", text)
+
+    def test_large_model_families_share_a_page_independent_of_input_order(self):
+        names = ["Column", "Context"] + [f"CourseItem{n}" for n in range(24)]
+        sections = model_sections(names)
+        self.assertEqual(sections, model_sections(reversed(names)))
+        self.assertEqual(sections["CourseItem1"], "Course")
+        self.assertEqual(sections["Context"], "C")
+        with self.assertRaisesRegex(ValueError, "Unsupported model name"):
+            model_sections(["../outside"])
 
     def test_missing_model_fails_the_build(self):
         with TemporaryDirectory() as temp:

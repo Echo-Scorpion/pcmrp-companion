@@ -1,6 +1,8 @@
 """Render local, read-only reference pages from the two checked-in OpenAPI documents."""
 
 import json
+import re
+from collections import Counter, defaultdict
 from html import escape
 from itertools import groupby
 
@@ -17,14 +19,25 @@ def references(value):
             yield from references(item)
 
 
-def model_link(name, prefix=""):
-    return f"[{name}]({prefix}{name[0].lower()}.md#{name.lower()})"
+def model_sections(schemas):
+    """Give large families like Schedule or Skills their own page, and file the rest by initial."""
+    families = {}
+    for name in schemas:
+        if not re.fullmatch(r"[A-Z][A-Za-z0-9_]*", name):
+            raise ValueError(f"Unsupported model name: {name}")
+        families[name] = re.match(r"[A-Z][a-z0-9]*", name)[0]
+    counts = Counter(families.values())
+    return {name: family if counts[family] >= 16 else name[0] for name, family in families.items()}
 
 
-def content(value):
+def model_link(name, sections, prefix=""):
+    return f"[{name}]({prefix}{sections[name].lower()}.md#{name.lower()})"
+
+
+def content(value, sections):
     parts = []
     for media, definition in value.get("content", {}).items():
-        linked = " or ".join(model_link(name, "models/") for name in references(definition["schema"]))
+        linked = " or ".join(model_link(name, sections, "models/") for name in references(definition["schema"]))
         if media != "application/json" or not linked:
             parts.append(f"`{media}` {linked}".strip())
         else:
@@ -32,7 +45,7 @@ def content(value):
     return ", ".join(parts) or "No body"
 
 
-def operations(doc, label):
+def operations(doc, label, sections):
     routes = [(path, method, op) for path, methods in doc["paths"].items() for method, op in methods.items()]
     yield f"# {label} operations"
     yield (
@@ -55,15 +68,18 @@ def operations(doc, label):
                 required = "Required" if item["required"] else "Optional"
                 rows.append(f"- {required} {item['in']} `{name}`")
             if "requestBody" in op:
-                rows.append(f"- Request body · {content(op['requestBody'])}")
+                rows.append(f"- Request body · {content(op['requestBody'], sections)}")
             for status, response in op["responses"].items():
-                rows.append(f"- `{status}` · {content(response)}")
+                rows.append(f"- `{status}` · {content(response, sections)}")
             yield "\n".join(rows)
 
 
-def models(label, initial, group):
-    yield f"# {label} models · {initial}"
+def models(label, section, group, sections):
+    yield f"# {label} models · {section}"
     yield "[Operations](../reference.md) · [OpenAPI source](../openapi.json)"
+    siblings = sorted({key for key in sections.values() if key != section and key[0] == section[0]})
+    if siblings:
+        yield f"**Also under {section[0]}** · " + " · ".join(f"[{key}]({key.lower()}.md)" for key in siblings)
     for name, schema in group:
         yield f"## {name}"
         required = set(schema.get("required", []))
@@ -73,7 +89,7 @@ def models(label, initial, group):
                 yield f"**{kind}** · " + ", ".join(f"`{k}`" for k in sorted(fields))
         links = sorted(set(references(schema)) - {name})
         if links:
-            yield "**Related** · " + ", ".join(map(model_link, links))
+            yield "**Related** · " + ", ".join(model_link(link, sections) for link in links)
         # Keep complete constraints nearby without expanding thousands of fields by default.
         raw = escape(json.dumps(schema, indent=2, ensure_ascii=False))
         yield f"<details><summary>View {name} schema</summary><pre><code>{raw}</code></pre></details>"
@@ -88,10 +104,14 @@ def build_reference(source, staging, surface, label):
         raise ValueError(f"Unresolved {surface} models: {sorted(missing)}")
     directory = staging / base
     (directory / "models").mkdir(parents=True)
-    (directory / "reference.md").write_text("\n\n".join(operations(doc, label)), encoding="utf-8")
+    sections = model_sections(schemas)
+    (directory / "reference.md").write_text("\n\n".join(operations(doc, label, sections)), encoding="utf-8")
+    groups = defaultdict(list)
+    for name, schema in sorted(schemas.items()):
+        groups[sections[name]].append((name, schema))
     pages = []
-    for initial, group in groupby(sorted(schemas.items()), lambda item: item[0][0]):
-        file = f"{base}/models/{initial.lower()}.md"
-        (staging / file).write_text("\n\n".join(models(label, initial, group)), encoding="utf-8")
-        pages.append({initial: file})
+    for section, group in sorted(groups.items()):
+        file = f"{base}/models/{section.lower()}.md"
+        (staging / file).write_text("\n\n".join(models(label, section, group, sections)), encoding="utf-8")
+        pages.append({f"{section} ({len(group)})": file})
     return [{f"{label} operations": f"{base}/reference.md"}, {f"{label} models": pages}]
