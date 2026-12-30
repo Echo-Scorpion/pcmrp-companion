@@ -16914,6 +16914,7 @@
               "stale_menu",
               "stale_language",
               "invalid_suggestion_link",
+              "outcome_unavailable",
               "approval_route_changed",
               "approval_route_expired",
               "approval_separation",
@@ -46671,6 +46672,9 @@
               "received",
               "reviewing",
               "resolved",
+              "in_progress",
+              "complete",
+              "not_doing",
               "linked"
             ],
             "title": "State",
@@ -66661,7 +66665,10 @@
             "enum": [
               "received",
               "reviewing",
-              "resolved"
+              "resolved",
+              "in_progress",
+              "complete",
+              "not_doing"
             ],
             "title": "State",
             "type": "string"
@@ -66711,7 +66718,10 @@
             "enum": [
               "received",
               "reviewing",
-              "resolved"
+              "resolved",
+              "in_progress",
+              "complete",
+              "not_doing"
             ],
             "title": "State",
             "type": "string"
@@ -66760,6 +66770,11 @@
             "maxItems": 50,
             "title": "Suggestions",
             "type": "array"
+          },
+          "supports_outcomes": {
+            "default": false,
+            "title": "Supports Outcomes",
+            "type": "boolean"
           }
         },
         "required": [

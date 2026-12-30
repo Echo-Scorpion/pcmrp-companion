@@ -145,6 +145,7 @@ it.each([
   ['switch back to the top menus', 'navigation'],
   ['search pages with Ctrl K', 'navigation'],
   ['get a new user a temporary password', 'invite'],
+  ['create employee button disabled', 'invite'],
   ['search multiple terms', 'find-part'],
   ['classify several items at once', 'assign-type'],
   ['vendor prices', 'supplier-prices'],

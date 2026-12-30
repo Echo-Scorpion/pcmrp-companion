@@ -6,7 +6,7 @@ from psycopg import sql
 
 from .database import EnrollmentMismatch
 
-PERSONAL_SQL = """
+PREVIOUS_PERSONAL_SQL = """
 CREATE TABLE companion_service.personal_settings_schema (
     singleton boolean PRIMARY KEY CHECK (singleton),
     sql_sha256 text NOT NULL CHECK (sql_sha256 ~ '^[a-f0-9]{64}$')
@@ -46,7 +46,35 @@ CREATE TABLE companion_service.personal_menus (
 );
 CREATE INDEX personal_menus_by_actor ON companion_service.personal_menus(actor_sid,revision DESC);
 """
+PREVIOUS_PERSONAL_DIGEST = sha256(PREVIOUS_PERSONAL_SQL.encode()).hexdigest()
+OUTCOME_SQL = """
+ALTER TABLE companion_service.suggestion_reviews
+    DROP CONSTRAINT suggestion_reviews_state_check,
+    ADD CONSTRAINT suggestion_reviews_state_check
+    CHECK (state IN ('received','reviewing','resolved','in_progress','complete','not_doing'));
+"""
+PERSONAL_SQL = PREVIOUS_PERSONAL_SQL + OUTCOME_SQL
 PERSONAL_DIGEST = sha256(PERSONAL_SQL.encode()).hexdigest()
+
+
+def supports_outcomes(connection):
+    row = connection.execute(
+        "SELECT sql_sha256 FROM companion_service.personal_settings_schema WHERE singleton"
+    ).fetchone()
+    if not row or row["sql_sha256"] not in (PERSONAL_DIGEST, PREVIOUS_PERSONAL_DIGEST):
+        raise EnrollmentMismatch("Personal settings schema differs")
+    return row["sql_sha256"] == PERSONAL_DIGEST
+
+
+def install_suggestion_outcomes(connection):
+    """Only the enrolled owner can extend the existing constraint. Keep every earlier review intact."""
+    if supports_outcomes(connection):
+        return False
+    connection.execute(OUTCOME_SQL)
+    connection.execute(
+        "UPDATE companion_service.personal_settings_schema SET sql_sha256=%s WHERE singleton", (PERSONAL_DIGEST,)
+    )
+    return True
 
 
 def has_personal_settings(connection):
@@ -66,11 +94,7 @@ def create_personal_settings(connection, runtime_role):
 
 
 def verify_personal_settings(connection):
-    row = connection.execute(
-        "SELECT sql_sha256 FROM companion_service.personal_settings_schema WHERE singleton"
-    ).fetchone()
-    if not row or row["sql_sha256"] != PERSONAL_DIGEST:
-        raise EnrollmentMismatch("Personal settings schema differs")
+    supports_outcomes(connection)  # Both the previous and current owner receipts can still serve existing states.
     for table in ("companion_service.suggestion_reviews", "companion_service.personal_menus"):
         rights = connection.execute(
             "SELECT has_table_privilege(%s,'SELECT') AND has_table_privilege(%s,'INSERT') "

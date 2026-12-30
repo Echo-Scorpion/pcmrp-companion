@@ -37,6 +37,20 @@
 }
 .suggestion-context label { display: flex; align-items: center; gap: .45rem; }
 .suggestion-context p { margin-top: .25rem; color: var(--workspace-muted); font-size: 13px; }
+.suggestion-context .suggestion-task {
+  flex-wrap: wrap;
+  margin-block: .5rem;
+  font-size: 13px;
+}
+.suggestion-task select {
+  padding: .35rem .5rem;
+  background: var(--workspace-canvas);
+  border: 1px solid var(--workspace-edge);
+  border-radius: 4px;
+  color: var(--workspace-text);
+  min-width: 0;
+  max-width: 100%;
+}
 .suggestion-confirmation {
   position: fixed;
   z-index: 32;

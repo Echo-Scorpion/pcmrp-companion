@@ -453,9 +453,12 @@ test(
     const include = dialog.getByLabel('Include screen details');
     const message = dialog.getByLabel('What would you like to improve?');
     const send = dialog.getByRole('button', { name: 'Send suggestion' });
-    await expect(include).not.toBeChecked();
-    await expect(dialog).toContainText('Book Builder · Companion 2.7.4');
-    await include.check();
+    await expect(include).toBeChecked();
+    await expect(dialog).toContainText(
+      'Book Builder · Companion 2.7.4 · Operator · From Inventory',
+    );
+    await expect(dialog).toContainText('signed-in account');
+    await dialog.getByLabel('What were you doing?').selectOption('edit');
     await expect(send).toBeDisabled();
     await message.fill('x'.repeat(4000));
     await expect(send).toBeDisabled();
@@ -466,8 +469,10 @@ test(
     await expect(dialog).not.toBeVisible();
     expect((await submitted(page))[0].message).toBe('A shorter suggestion');
     await open.click();
-    await include.check();
+    await expect(include).toBeChecked();
+    await dialog.getByLabel('What were you doing?').selectOption('print');
     await message.fill('Keep my place.');
+    await page.screenshot({ path: test.info().outputPath('suggestion-preview.png') });
     await page.keyboard.press('Escape');
     await openServiceWorkflow(page, 'Settings');
     await open.click();
@@ -483,12 +488,48 @@ test(
     await expect(dialog).not.toBeVisible();
     const calls = await submitted(page);
     expect(calls).toHaveLength(3);
-    expect(calls[1].message).toBe('Book Builder · Companion 2.7.4\n\nKeep my place.');
+    expect(calls[1].message).toBe(
+      'Book Builder · Companion 2.7.4 · Operator · From Inventory · Printing or exporting\n\nKeep my place.',
+    );
     expect(calls[1]).toEqual(calls[2]);
     await open.click();
-    await expect(include).not.toBeChecked();
-    await expect(dialog).toContainText('Settings · Companion 2.7.4');
+    await expect(include).toBeChecked();
+    await expect(dialog).toContainText(
+      'Settings, Part types · Companion 2.7.4 · Operator · From Book Builder',
+    );
     await expect(dialog.getByRole('button', { name: 'My suggestions' })).toHaveCount(0);
+  },
+);
+
+test(
+  'private settings show only allowlisted work details from an employee draft @unattended',
+  {
+    annotation: [
+      { type: 'submit-suggestions' },
+      { type: 'managed-employees' },
+      { type: 'manage-users' },
+    ],
+  },
+  async ({ page }) => {
+    await page.goto('/');
+    await openServiceWorkflow(page, 'Settings');
+    await page.getByRole('button', { name: 'Users', exact: true }).click();
+    await page.getByRole('button', { name: 'Add employee' }).click();
+    await page.getByLabel('Employee name', { exact: true }).fill('Do not include this example');
+    await page.getByLabel('Companion username', { exact: true }).fill('example.private');
+    await page.getByRole('button', { name: 'Suggest an improvement' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Suggest an improvement' });
+    await expect(dialog).toContainText('Settings, Users');
+    await expect(dialog).toContainText('Draft open');
+    await expect(dialog).not.toContainText('example.private');
+    await dialog.getByLabel('What would you like to improve?').fill('Clarify this step.');
+    await dialog.getByRole('button', { name: 'Send suggestion' }).click();
+    await expect(dialog).not.toBeVisible();
+    const calls = await submitted(page);
+    expect(calls).toHaveLength(1);
+    expect(calls[0].message).toBe(
+      'Settings, Users · Companion 2.7.4 · Operator · From Inventory · Draft open\n\nClarify this step.',
+    );
   },
 );
 
@@ -555,6 +596,63 @@ test(
 );
 
 test(
+  'private settings track separate review outcomes and preserve legacy resolved history @unattended',
+  administrator,
+  async ({ page }) => {
+    await page.addInitScript(() => {
+      window.__personalSettings = { default_menu: null, menu_revision: null };
+      window.__employeeAccountFixture = () => ({ status: 'windows' });
+      let state = 'resolved';
+      let revision = 1;
+      window.__personalReply = (params) => {
+        if (params.path === '/suggestions/review') {
+          const body = JSON.parse(params.body);
+          if (body.expected_revision !== String(revision))
+            return { status: 409, data: { error: 'stale_suggestion' } };
+          state = body.state;
+          return { data: { revision: String(++revision) } };
+        }
+        if (params.path === '/suggestions/list')
+          return {
+            data: {
+              supports_outcomes: true,
+              next_before_id: null,
+              suggestions: [
+                {
+                  suggestion_id: '15',
+                  submitted_at: '2026-12-10T18:00:00Z',
+                  submitted_by: 'Fixture',
+                  message: 'More room in the preview',
+                  review: {
+                    state,
+                    revision: String(revision),
+                    updated_at: '2026-12-11T18:00:00Z',
+                    linked_to: null,
+                    linked_count: 0,
+                    internal_note: null,
+                    reply: null,
+                  },
+                },
+              ],
+            },
+          };
+      };
+    });
+    await page.goto('/');
+    await openServiceWorkflow(page, 'Settings');
+    await page.getByRole('button', { name: 'Suggestions', exact: true }).click();
+    const list = page.getByRole('list', { name: 'Employee suggestions' });
+    await expect(list.getByText('Resolved', { exact: true })).toBeVisible();
+    for (const label of ['In progress', 'Complete', 'Not doing']) {
+      await list.getByRole('button', { name: 'Review suggestion #15' }).click();
+      await list.getByLabel('Review status').selectOption({ label });
+      await list.getByRole('button', { name: 'Save review' }).click();
+      await expect(list.getByText(label, { exact: true })).toBeVisible();
+    }
+  },
+);
+
+test(
   'private settings review separates the private note and retries one linked status @unattended',
   administrator,
   async ({ page }) => {
@@ -600,6 +698,9 @@ test(
     await openServiceWorkflow(page, 'Settings');
     await page.getByRole('button', { name: 'Suggestions', exact: true }).click();
     await page.getByRole('button', { name: 'Review suggestion #12' }).click();
+    await expect(page.getByLabel('Review status').locator('option[value="not_doing"]')).toHaveCount(
+      0,
+    );
     await page.getByLabel('Review status').selectOption('linked');
     const save = page.getByRole('button', { name: 'Save review' });
     await page.getByLabel('Follow suggestion number').fill('12');

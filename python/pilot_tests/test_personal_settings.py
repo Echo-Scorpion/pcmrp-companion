@@ -78,6 +78,52 @@ def suggestions(users, operations):  # noqa: F811
     return submit, mine, review
 
 
+def test_suggestion_outcomes_remain_distinct_and_propagate_only_the_state(suggestions, users):  # noqa: F811
+    submit, mine, review = suggestions
+    send, _, _ = users
+    first = submit(OTHER, "A wider preview")
+    second = submit(MANAGER, "More space")
+    assert review(second, "linked", linked_to=first)[0] == 200
+    revision = None
+    for state in ("in_progress", "complete", "not_doing"):
+        key = str(uuid4())
+        fields = {"key": key, "revision": revision, "internal_note": "For administrators only"}
+        saved = review(first, state, **fields)
+        assert saved[0] == 200
+        assert review(first, state, **fields) == saved
+        assert review(first, "received", revision=revision) == (409, {"error": "stale_suggestion"})
+        revision = saved[1]["revision"]
+        inbox = send("/suggestions/list")[1]
+        assert inbox["supports_outcomes"] is True
+        assert [item["review"]["state"] for item in inbox["suggestions"]] == [state, state]
+        for sender in (OTHER, MANAGER):
+            event = mine(sender)["suggestions"][0]["history"][0]
+            assert event["state"] == state and event["reply"] is None
+            assert set(event) == {"state", "updated_at", "reply"}
+    assert [event["state"] for event in mine(OTHER)["suggestions"][0]["history"]] == [
+        "not_doing",
+        "complete",
+        "in_progress",
+    ]
+
+
+def test_earlier_inbox_keeps_original_reviews_until_the_owner_upgrades(suggestions, users, monkeypatch):  # noqa: F811
+    from book_builder.service import suggestion_reviews
+    from book_builder.service import suggestions as inbox
+    from book_builder.service.api import ErrorResponse
+
+    monkeypatch.setattr(suggestion_reviews, "supports_outcomes", lambda _: False)
+    monkeypatch.setattr(inbox, "supports_outcomes", lambda _: False)
+    submit, mine, review = suggestions
+    send, _, _ = users
+    identity = submit(OTHER, "Draft")
+    assert send("/suggestions/list")[1]["supports_outcomes"] is False
+    status, error = review(identity, "not_doing")
+    assert status == 409 and ErrorResponse(**error).error == "outcome_unavailable"
+    assert mine(OTHER)["suggestions"][0]["history"] == []
+    assert review(identity, "reviewing")[0] == 200
+
+
 def test_own_status_excludes_internal_notes_and_other_senders(suggestions, users, operations):  # noqa: F811
     submit, mine, review = suggestions
     send, save, _ = users

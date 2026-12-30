@@ -200,6 +200,7 @@ test(
     await site.selectOption('Day shift');
     await expect(page.getByLabel('Packing', { exact: true })).toHaveCount(0);
     await expect(button(page, 'Review invitation')).toBeDisabled();
+    await expect(button(page, 'Review invitation')).toHaveAccessibleDescription(/procedure tag/);
     await page.getByLabel('Welding', { exact: true }).check();
     await button(page, 'Review invitation').click();
     await expect(page.getByText('Tagged instructions only', { exact: true })).toBeVisible();

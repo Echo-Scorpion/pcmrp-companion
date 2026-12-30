@@ -107,11 +107,11 @@ export const settingsTasks = [
     summary:
       'Check what goes with your message, see how an administrator links matching reports and read your own status updates.',
     terms:
-      'suggest an improvement feedback include screen details page version optional preview comparison my suggestions status history reply private administrator note inbox duplicate link follow suggestion number reviewing received resolved',
+      'suggest an improvement feedback include screen details page version optional preview comparison my suggestions status history reply private administrator note inbox duplicate link follow suggestion number reviewing received resolved complete in progress not doing',
     steps: [
       [
         'Show where it happened',
-        'From the affected page, open **Suggest an improvement**. Describe the problem and what would help. Read **Optional preview**. Choose **Include screen details** to add the page label and version. In Supplier Quotes you can also select **This concerns the comparison**. Clear **Include screen details** to send the message alone.',
+        'From the affected page, open **Suggest an improvement**. Describe the problem and what would help. Review **Include screen details**, which starts checked. The preview can include the current and previous page, version, role and whether a draft or pending save is open here. Choose a task if helpful. In Supplier Quotes you can also select **This concerns the comparison**. Clear **Include screen details** to leave those details out. Administrators still see your signed-in account and submission time.',
       ],
       [
         'Send and check back',
@@ -119,7 +119,7 @@ export const settingsTasks = [
       ],
       [
         'For administrators, check for a match',
-        'In **Settings → Suggestions**, compare the reports. Open the newer report’s review. If it describes the same problem, choose **Follow another suggestion** under **Review status** and enter the original suggestion number without the #. For a separate issue, choose its own status.',
+        'In **Settings → Suggestions**, compare the reports. Open the newer report’s review. If it describes the same problem, choose **Follow another suggestion** under **Review status** and enter the original suggestion number without the #. For a separate issue, choose its own status. Updated services offer **In progress**, **Complete** and **Not doing**. Older **Resolved** entries keep their original label.',
       ],
       [
         'Keep the note and reply separate',
@@ -191,7 +191,7 @@ export const settingsTasksCaptions = {
     'Suppose the last heading gets cut off when you narrow this supplier comparison.',
     'Stay on Supplier Quotes and open Suggest an improvement.',
     'Describe what you see and what would help. Leave private details out of the message.',
-    'Read the optional preview before choosing Include screen details.',
+    'Check the preview. Include screen details starts selected.',
     'Select “This concerns the comparison” to narrow down where the issue appears.',
     'Check the label and version. Clear Include screen details to send just your message.',
     'Send the suggestion and wait for confirmation.',

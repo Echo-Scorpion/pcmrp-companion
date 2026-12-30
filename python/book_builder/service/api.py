@@ -680,6 +680,7 @@ class ErrorResponse(Model):
         "stale_menu",
         "stale_language",
         "invalid_suggestion_link",
+        "outcome_unavailable",
         PurchaseErrorCode,
         DispatchErrorCode,
         SalesErrorCode,

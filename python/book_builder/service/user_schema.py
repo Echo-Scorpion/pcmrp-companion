@@ -33,7 +33,12 @@ from .managed_account_schema import create_managed_schema, verify_managed_schema
 from .observed_lead_schema import create_observed_leads, verify_observed_leads
 from .order_schema import create_orders_extension, verify_orders_extension
 from .personal_language import install_language, verify_language
-from .personal_schema import create_personal_settings, has_personal_settings, verify_personal_settings
+from .personal_schema import (
+    create_personal_settings,
+    has_personal_settings,
+    install_suggestion_outcomes,
+    verify_personal_settings,
+)
 from .picking_schema import create_picking_extension, verify_picking_extension
 from .plan_review_schema import create_review_extension, verify_review_extension
 from .private_mail_schema import install_private_mail, verify_private_mail
@@ -336,6 +341,7 @@ def install_users_schema(
             personal = has_personal_settings(connection)
             if not personal:
                 create_personal_settings(connection, runtime_role)
+            added_outcomes = install_suggestion_outcomes(connection)
             workflows = connection.execute(
                 "SELECT to_regclass('companion_service.part_type_workflow_schema') AS name"
             ).fetchone()["name"]
@@ -481,6 +487,7 @@ def install_users_schema(
                 not added_agent_tools,
                 suggestions,
                 personal,
+                not added_outcomes,
                 workflows,
                 quotes,
                 bom,

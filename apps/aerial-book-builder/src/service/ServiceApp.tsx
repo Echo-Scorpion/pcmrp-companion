@@ -722,6 +722,7 @@ function EnrolledService({
                 trigger={suggestionButton}
                 access={access}
                 screen={tab}
+                section={tab === 'settings' ? settingsSection : undefined}
                 desktopVersion={desktopVersion}
                 onAccessChanged={inventory.refreshAccess}
                 onSent={() => setSuggestionRevision((n) => n + 1)}

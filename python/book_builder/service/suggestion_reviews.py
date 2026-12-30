@@ -8,7 +8,7 @@ from psycopg.types.json import Jsonb
 from pydantic import AfterValidator, Field, StringConstraints, model_validator
 
 from .api_contract import ContextChanged, Revision, ServiceContext, parse_body
-from .personal_schema import has_personal_settings
+from .personal_schema import has_personal_settings, supports_outcomes
 from .policy_values import Model
 from .store import authorize
 from .users import authorize_permission
@@ -26,7 +26,7 @@ SuggestionMessage = Annotated[
 ReviewText = Annotated[
     str, StringConstraints(strip_whitespace=True, min_length=1, max_length=800), AfterValidator(_plain_text)
 ]
-ReviewState = Literal["received", "reviewing", "resolved"]
+ReviewState = Literal["received", "reviewing", "resolved", "in_progress", "complete", "not_doing"]
 
 
 class SuggestionReview(Model):
@@ -43,7 +43,7 @@ class ReviewSuggestionBody(Model):
     expected_context: ServiceContext
     suggestion_id: Revision
     expected_revision: Revision | None
-    state: Literal["received", "reviewing", "resolved", "linked"]
+    state: Literal[ReviewState, "linked"]
     linked_to: Revision | None = None
     internal_note: ReviewText | None = None
     reply: ReviewText | None = None
@@ -135,9 +135,7 @@ def list_mine(store, actor, context, request):
         if not has_personal_settings(connection):
             return 503, {"error": "unavailable"}
         items, before = _mine(connection, actor, query)
-    result = MySuggestionsResponse(
-        contract="companion-v1", context=context, suggestions=items, next_before_id=before
-    )
+    result = MySuggestionsResponse(contract="companion-v1", context=context, suggestions=items, next_before_id=before)
     return 200, result.model_dump(mode="json")
 
 
@@ -223,6 +221,8 @@ def review_suggestion(store, actor, context, request):
         authorize(connection, actor, write=True)
         if not has_personal_settings(connection):
             return 503, {"error": "unavailable"}
+        if command.state in ("in_progress", "complete", "not_doing") and not supports_outcomes(connection):
+            return 409, {"error": "outcome_unavailable"}
         revision, error = _record(connection, actor, UUID(request.command_id), command)
     if error:
         return 409, {"error": error}

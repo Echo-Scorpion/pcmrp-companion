@@ -2,6 +2,25 @@
   "pending": [],
   "releases": [
     {
+      "version": "0.1.64",
+      "date": "2026-12-30",
+      "title": "Review suggestions and finish employee setup",
+      "changes": [
+        {
+          "area": "Suggestions",
+          "text": "Screen details start checked. Review the preview, add a task if helpful or clear the checkbox to leave the details out."
+        },
+        {
+          "area": "Settings",
+          "text": "Administrators can mark suggestions In progress, Complete or Not doing on updated services. Senders see the status under My suggestions."
+        },
+        {
+          "area": "Users",
+          "text": "See what is missing beside Create employee, Save access, Reset password and Review invitation."
+        }
+      ]
+    },
+    {
       "version": "0.1.63",
       "date": "2026-12-30",
       "title": "Find older purchase orders and explain shortages",
