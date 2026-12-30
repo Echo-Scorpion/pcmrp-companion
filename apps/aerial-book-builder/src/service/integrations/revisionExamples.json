@@ -1,0 +1,40 @@
+{
+  "procedure": {
+    "action": "revise_step",
+    "fields": {
+      "procedure_id": "DEMO-CHECK",
+      "expected_revision": "4",
+      "step": 1,
+      "instruction": "Compare both blue marks with the fixture resting flat.",
+      "expected": "Both blue marks align.",
+      "revision_note": "Clarify how to position the sample."
+    }
+  },
+  "profile": {
+    "action": "update_profile",
+    "fields": {
+      "employee_id": "DEMO-E7",
+      "expected_version": "1",
+      "employee": "Practice operator",
+      "station": "Training bench",
+      "shift": "Night",
+      "archived": false
+    }
+  },
+  "kanban": {
+    "action": "update_card",
+    "fields": {
+      "card_id": "DEMO-BIN",
+      "part_number": "DEMO-CLIP",
+      "stock_unit": "EA",
+      "expected_version": "2",
+      "expected_policy": "3",
+      "area": "Training bench",
+      "bin": "Rack A",
+      "trigger": "3",
+      "refill": "12",
+      "retired": false,
+      "note": "Review the increased practice quantity."
+    }
+  }
+}

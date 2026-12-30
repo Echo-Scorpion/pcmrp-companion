@@ -1,0 +1,80 @@
+.lean-area .skills-import-panel,
+.lean-area .skills-import-photos,
+.lean-area .skills-import-photos label {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.skills-import-photos input[type='file'] {
+  inline-size: min(100%, 22rem);
+  max-inline-size: 100%;
+}
+
+.skills-import-scroll {
+  max-block-size: min(62vh, 38rem);
+  scroll-padding-block-start: 3.5rem;
+  scroll-padding-inline-start: 9rem;
+}
+
+.skills-import-table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+}
+
+.skills-import-table th:first-child {
+  position: sticky;
+  inset-inline-start: 0;
+  min-inline-size: 7rem;
+  max-inline-size: 9rem;
+}
+
+.skills-import-table thead th:first-child {
+  z-index: 3;
+}
+
+.skills-import-table tbody th {
+  z-index: 1;
+  background: var(--workspace-row);
+}
+
+.skills-import-table :is(th[scope='row'], td) {
+  overflow-wrap: anywhere;
+}
+
+.skills-import-picture {
+  display: grid;
+  grid-template-columns: 5rem minmax(10rem, 1fr);
+  gap: 0.5rem 0.75rem;
+  min-inline-size: 16rem;
+  max-inline-size: 22rem;
+  align-items: center;
+}
+
+.skills-import-picture > div {
+  grid-row: span 2;
+}
+
+.skills-import-picture img {
+  display: block;
+  inline-size: 5rem;
+  block-size: 5rem;
+  object-fit: contain;
+  border-radius: 0.35rem;
+  border: 1px solid var(--workspace-line);
+}
+
+.lean-area .skills-import-picture :is(label, input, button) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.skills-import-picture input {
+  inline-size: 100%;
+}
+
+.skills-import-picture button {
+  justify-self: start;
+}

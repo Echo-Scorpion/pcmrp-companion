@@ -1,0 +1,33 @@
+.instruction-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  align-items: start;
+  gap: 0.8rem;
+}
+.instruction-swatches > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.instruction-swatches > div > :nth-child(n + 3) {
+  grid-column: 1 / -1;
+}
+.instruction-swatches input[type='color'] {
+  width: 100%;
+  min-height: 2.25rem;
+  padding: 2px;
+  cursor: pointer;
+}
+.instruction-swatches b {
+  border: 2px solid;
+  padding: 0.45rem 0.65rem;
+  overflow-wrap: anywhere;
+}
+.instruction-review img {
+  max-width: 8rem;
+  max-height: 3rem;
+  object-fit: contain;
+}
+.instruction-review {
+  overflow-wrap: anywhere;
+}

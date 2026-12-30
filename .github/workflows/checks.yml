@@ -1,0 +1,85 @@
+name: Source checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: source-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  examples:
+    name: Assembly example and source boundaries
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: python -B scripts/quality/public_source.py
+      - run: python -B scripts/bom_analysis.py --compare A01 A02
+      - run: python -B scripts/quality/check_gemba_coverage.py
+      - name: Exercise the workflow register without a production system
+        working-directory: scripts/quality
+        run: python -B -m unittest -v test_gemba_coverage test_workflow_mobile
+
+  interface:
+    name: Planning interface and frontend build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: apps/aerial-book-builder
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: apps/aerial-book-builder/.nvmrc
+          package-manager-cache: false
+      - run: npm ci --no-audit --no-fund
+      - run: npm run changelog:test
+      - name: Check the desktop change history
+        env:
+          BASE_COMMIT: ${{ github.event.pull_request.base.sha }}
+        run: node scripts/companion-changelog.mjs validate ${BASE_COMMIT:+"$BASE_COMMIT"}
+      - run: npm run test:unit -- src/service/planningCapacity.test.ts src/service/productionPlanning.test.ts src/service/scheduleClient.test.ts src/service/guides/courseCatalog.property.test.ts --maxWorkers=2
+      - run: npm run lint
+      - run: npm run build
+
+  materials:
+    name: Planning engine on Python 3.13
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: python
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+          enable-cache: false
+      - name: Run isolated materials and capacity examples
+        env:
+          UV_PYTHON_DOWNLOADS: never
+        run: >-
+          uv run --locked --extra pilot --extra dev --group dev python -m pytest -q
+          pilot_tests/test_schedule_materials.py pilot_tests/test_schedule_capacity.py

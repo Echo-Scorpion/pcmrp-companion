@@ -1,0 +1,710 @@
+import { expect, test, type Page } from '@playwright/test';
+import type {
+  EcnQueueItem,
+  PartEcn,
+  ReadEcnQueue,
+  ReviewQueueEntry,
+  WorkspaceCommand,
+  WorkspaceQuery,
+} from '../../src/service/generated/types.gen';
+import { fixture, openEditor } from './engineeringBomCases';
+import { openServiceWorkflow } from './serviceNavigation';
+import './engineeringCorrectionCases';
+
+const context = {
+  instance_id: '11111111-1111-4111-8111-111111111111',
+  actor_sid: 'S-1-5-21-1-2-3-1001',
+};
+const reply = (result: unknown) => ({
+  status: 200,
+  data: { contract: 'companion-v1', context, result },
+});
+const lost = { status: 503, data: { error: 'unavailable' } };
+const partId = 'eeeeeeee-1111-4111-8111-111111111111';
+const bomId = 'eeeeeeee-2222-4222-8222-222222222222';
+const operation = 'eeeeeeee-3333-4333-8333-333333333333';
+const anotherId = 'eeeeeeee-4444-4444-8444-444444444444';
+const when = '2026-12-09T18:10:00Z';
+const digest = 'c'.repeat(64);
+
+async function correction(page: Page, scenario: 'overlap' | 'occupied' | 'uncertain') {
+  const taken = scenario === 'occupied';
+  const number = taken ? 'FAB-001' : '00045';
+  const commands: WorkspaceCommand['command'][] = [];
+  const oldFields = {
+    description: 'Plate',
+    location: 'S1',
+    part_kind: 'P' as const,
+    unit: 'EA',
+    part_type: 'FAB',
+  };
+  const official = { ...oldFields, location: 'E4' };
+  const warning = 'Review location. The new preliminary keeps the current value.';
+  let draft: PartEcn = {
+    part_number: number,
+    mode: taken ? 'create' : 'edit',
+    source_fingerprint: digest,
+    status: 'approved',
+    proposal_id: partId,
+    revision: 3,
+    reason: 'Shop change',
+    actor_name: 'Designer',
+    submitted_by: 'Engineer',
+    submitted_at: when,
+    saved_at: when,
+    approved_by: 'Reviewer',
+    before: taken ? null : oldFields,
+    proposed: { ...oldFields, description: 'Plate for the new mount', location: 'W3' },
+    operation_id: operation,
+    release_outcome: scenario === 'uncertain' ? 'not_confirmed' : 'conflict',
+  };
+  const original = draft;
+  await fixture(page, 3, undefined, (path, body) => {
+    if (path.endsWith('/workspace')) {
+      const { query: q } = JSON.parse(body) as WorkspaceQuery;
+      if (q.action === 'ecn_queue') {
+        const row: EcnQueueItem = {
+          part_number: number,
+          kind: 'part',
+          source_revision: '',
+          proposal_id: partId,
+          revision: 3,
+          revision_label: '3',
+          description: draft.proposed.description,
+          reason: 'Shop change',
+          submitted_by: 'Engineer',
+          submitted_at: when,
+          status: 'approved',
+        };
+        const rows = q.stage === 'approved' && draft.status === 'approved' ? [row] : [];
+        return reply({
+          action: q.action,
+          rows,
+          total: rows.length,
+          submitted_count: 0,
+          approved_count: draft.status === 'approved' ? 1 : 0,
+          verified_count: 0,
+        });
+      }
+      if (q.action === 'part_detail') {
+        if (taken && q.part_number === number && draft.part_number !== number) {
+          return reply({
+            action: q.action,
+            part_number: number,
+            current: official,
+            source_fingerprint: digest,
+            draft: { ...original, status: 'returned' },
+          });
+        }
+        expect(q.part_number).toBe(draft.part_number);
+        if (draft.status === 'approved') expect(q.proposal_id).toBe(partId);
+        return reply({
+          action: q.action,
+          part_number: draft.part_number,
+          draft,
+          current: taken && draft.status === 'preliminary' ? null : official,
+          source_fingerprint: digest,
+          release_available: true,
+          release_target: 'UTEM-Practice',
+        });
+      }
+    }
+    if (!path.endsWith('/command')) return;
+    const { command } = JSON.parse(body) as WorkspaceCommand;
+    commands.push(command);
+    if (command.action !== 'return_part') return;
+    expect(command).toEqual({
+      action: 'return_part',
+      part_number: number,
+      proposal_id: partId,
+      expected_revision: 3,
+      reason: 'Recheck the drawing',
+      source_fingerprint: digest,
+      ...(taken ? { replacement_part_number: '00049' } : {}),
+    });
+    draft = {
+      ...draft,
+      part_number: command.replacement_part_number ?? number,
+      status: 'preliminary',
+      proposal_id: anotherId,
+      revision: taken ? 1 : 4,
+      operation_id: null,
+      release_outcome: null,
+      reason: command.reason,
+      proposed: { ...draft.proposed, location: taken ? 'W3' : official.location },
+    };
+    return reply({
+      action: command.action,
+      parents: [draft.part_number],
+      revision: draft.revision,
+      proposal_id: draft.proposal_id,
+      status: 'preliminary',
+      warnings: taken ? [] : [warning],
+    });
+  });
+  await openEditor(page);
+  await openServiceWorkflow(page, 'ECNs');
+  await page.getByRole('button', { name: /^Awaiting pc\/MRP/ }).click();
+  return { commands, warning };
+}
+
+for (const scenario of ['overlap', 'occupied', 'uncertain'] as const) {
+  test(`Returning a part ECN for correction (${scenario}) respects the release outcome @unattended`, async ({
+    page,
+  }) => {
+    const { commands, warning } = await correction(page, scenario);
+    const detail = page.getByRole('article', { name: 'Selected proposal' });
+    if (scenario === 'uncertain') {
+      await expect(detail.getByRole('button', { name: 'Return for correction' })).toBeDisabled();
+      await expect(detail.getByText(/pc\/MRP may already have applied/)).toBeVisible();
+      await expect(detail.getByLabel('Reason for returning')).toHaveCount(0);
+      expect(commands).toHaveLength(0);
+      return;
+    }
+    await detail.getByText('Return for correction', { exact: true }).click();
+    const submit = detail.getByRole('button', { name: 'Return to preliminary' });
+    await expect(submit).toBeDisabled();
+    await detail.getByLabel('Reason for returning').fill('Recheck the drawing');
+    const taken = scenario === 'occupied';
+    if (taken) {
+      const newNumber = detail.getByLabel(/Enter a new part number/);
+      await newNumber.fill('FAB-001');
+      await expect(submit).toBeDisabled();
+      await newNumber.fill('00049');
+    }
+    await submit.click();
+    const form = page.getByRole('dialog', { name: taken ? '00049' : '00045' });
+    await expect(form.getByText('Returned for correction')).toBeVisible();
+    await expect(form.getByLabel('Description')).toHaveValue('Plate for the new mount');
+    await expect(form.getByLabel('Location')).toHaveValue(taken ? 'W3' : 'E4');
+    if (!taken) await expect(form.getByText(warning)).toBeVisible();
+    await expect(form.getByLabel('Reason for change', { exact: false })).toHaveValue(
+      'Recheck the drawing',
+    );
+    if (taken) {
+      await form.getByRole('button', { name: 'Close part', exact: true }).click();
+      await page.getByRole('searchbox', { name: 'Search inventory' }).fill('FAB-001');
+      await page
+        .getByRole('option', { name: /FAB-001/ })
+        .first()
+        .click();
+      const occupied = page.getByRole('dialog', { name: 'FAB-001' });
+      await expect(occupied.getByLabel('Description')).toHaveValue('Plate');
+      await expect(occupied.getByLabel('Stock unit')).toHaveValue('EA');
+      await expect(occupied.getByLabel('Reason for change', { exact: false })).toHaveValue('');
+    }
+    expect(commands).toHaveLength(1);
+  });
+}
+type Scenario = 'verified' | 'other_operation' | 'other_proposal';
+
+async function ecnService(page: Page, scenario: Scenario) {
+  const commands: WorkspaceCommand['command'][] = [];
+  const queries: ReadEcnQueue[] = [];
+  let writes = 0,
+    confirmationReads = 0;
+  const fields = {
+    description: 'Heavy plate',
+    unit: 'EA',
+    part_kind: 'P' as const,
+    location: 'S1',
+    part_type: 'FAB',
+  };
+  let draft: PartEcn = {
+    part_number: '00045',
+    mode: 'edit',
+    source_part_number: '00045',
+    source_fingerprint: digest,
+    status: 'submitted',
+    proposal_id: partId,
+    reason: 'Move plates to welding',
+    revision: 3,
+    actor_name: 'Engineer',
+    saved_at: when,
+    submitted_at: when,
+    submitted_by: 'Engineer',
+    proposed: { ...fields, location: 'W3', unit: 'FT', part_kind: 'A' },
+    before: fields,
+  };
+  const bom: EcnQueueItem = {
+    kind: 'bom',
+    part_number: 'FAB-001',
+    source_revision: 'B',
+    revision: 4,
+    revision_label: '1.4',
+    status: 'submitted',
+    proposal_id: bomId,
+    description: 'Fixture mount BOM',
+    reason: 'Shop instruction',
+    submitted_at: when,
+    submitted_by: 'Shop engineer',
+  };
+  const historic: EcnQueueItem = {
+    ...bom,
+    revision: 2,
+    proposal_id: 'eeeeeeee-5555-4555-8555-555555555555',
+    revision_label: '1',
+    status: 'verified',
+    reason: 'Earlier mount release',
+    verified_at: when,
+  };
+  await fixture(page, 3, undefined, (path, body) => {
+    if (path.endsWith('/workspace')) {
+      const { query: q } = JSON.parse(body) as WorkspaceQuery;
+      if (q.action === 'ecn_queue') {
+        queries.push(q);
+        const part: EcnQueueItem = {
+          kind: 'part',
+          part_number: draft.part_number,
+          source_revision: '',
+          revision: draft.revision,
+          revision_label: String(draft.revision),
+          proposal_id: partId,
+          status:
+            draft.status === 'approved' || draft.status === 'verified' ? draft.status : 'submitted',
+          description: fields.description,
+          reason: draft.reason,
+          submitted_at: when,
+          submitted_by: 'Engineer',
+          verified_at: draft.verified_at,
+        };
+        const all = [part, bom, historic].filter(
+          (r) => q.kind === 'all' || !q.kind || r.kind === q.kind,
+        );
+        const matches = all.filter((r) => r.status === q.stage);
+        return reply({
+          action: q.action,
+          total: matches.length,
+          rows: matches,
+          submitted_count: all.filter((r) => r.status === 'submitted').length,
+          approved_count: all.filter((r) => r.status === 'approved').length,
+          verified_count: all.filter((r) => r.status === 'verified').length,
+        });
+      }
+      if (q.action === 'review_detail') {
+        const entry: ReviewQueueEntry = {
+          parent_part_number: bom.part_number,
+          source_revision: bom.source_revision,
+          revision: bom.revision,
+          revision_label: bom.revision_label,
+          description: bom.description,
+          source_fingerprint: digest,
+          status: 'submitted',
+          submission_id: bomId,
+          reason: bom.reason,
+          submitted_by: bom.submitted_by,
+          submitted_at: when,
+          effective_date: '2026-12-09',
+          serial_scope: '',
+          release_due: true,
+        };
+        return reply({
+          action: q.action,
+          entry,
+          baseline_label: 'Released BOM',
+          line_count: 1,
+          before_description: bom.description,
+          before_part_kind: 'P',
+          after_part_kind: 'A',
+          before_part_type: 'FAB',
+          after_part_type: 'CNC Plasma',
+          after_description: bom.description,
+          source_changed: false,
+          direct_release_available: true,
+          comparison: { action: 'compare', rows: [], before_comment: '', after_comment: '' },
+        });
+      }
+      if (q.action === 'part_detail') {
+        expect(q.part_number).toBe(draft.part_number);
+        expect(q.proposal_id).toBe(partId);
+        let found = draft;
+        if (writes && draft.status !== 'verified') {
+          confirmationReads++;
+          if (confirmationReads === 1) return lost;
+          if (confirmationReads === 2)
+            found = { ...draft, operation_id: operation, release_outcome: 'queued' };
+          if (confirmationReads >= 3) {
+            found = {
+              ...draft,
+              operation_id: scenario === 'other_operation' ? anotherId : operation,
+              proposal_id: scenario === 'other_proposal' ? anotherId : partId,
+              status: 'verified',
+              release_outcome: 'verified',
+              verified_at: when,
+            };
+            if (scenario === 'verified') draft = found;
+          }
+        }
+        return reply({
+          action: q.action,
+          part_number: '00045',
+          source_fingerprint: digest,
+          draft: found,
+          current: fields,
+          release_available: true,
+          release_target: 'UTEM-Practice',
+        });
+      }
+    }
+    if (!path.endsWith('/command')) return;
+    const { command: c } = JSON.parse(body) as WorkspaceCommand;
+    commands.push(c);
+    expect(c).toMatchObject({
+      part_number: draft.part_number,
+      proposal_id: partId,
+      expected_revision: 3,
+      reason: draft.reason,
+    });
+    if (c.action === 'approve_part') {
+      draft = { ...draft, status: 'approved', approved_by: 'Release operator' };
+      return reply({
+        action: c.action,
+        parents: [draft.part_number],
+        revision: 3,
+        proposal_id: partId,
+        status: 'approved',
+      });
+    }
+    if (c.action === 'release_part') {
+      writes++;
+      return lost;
+    }
+  });
+  await openEditor(page);
+  await openServiceWorkflow(page, 'ECNs');
+  return { commands, queries, reads: () => confirmationReads };
+}
+
+test('ECN waiting shows role and age then opens the blocking proposal without submitting the parent @unattended', async ({
+  page,
+}) => {
+  const commands: string[] = [];
+  const orders: string[] = [];
+  const part: EcnQueueItem = {
+    kind: 'part',
+    status: 'submitted',
+    part_number: 'PUMP-SEAL',
+    description: 'Rubber seal',
+    proposal_id: partId,
+    revision: 1,
+    revision_label: '1',
+    source_revision: '',
+    submitted_at: when,
+    submitted_by: 'Designer',
+    reason: 'Create seal',
+    waiting_since: when,
+    next_role: 'Engineering approver',
+  };
+  const bom: EcnQueueItem = {
+    ...part,
+    part_number: 'PUMP',
+    kind: 'bom',
+    status: 'preliminary',
+    proposal_id: '',
+    description: 'Pump group',
+    submitted_at: '',
+    submitted_by: '',
+    waiting_since: '2026-12-08T18:10:00Z',
+    dependencies: [
+      {
+        kind: 'part',
+        part_number: part.part_number,
+        proposal_id: partId,
+        requirement: 'approval',
+        status: 'submitted',
+      },
+    ],
+  };
+  await fixture(page, 3, undefined, (path, body) => {
+    if (path.endsWith('/command')) commands.push(body);
+    if (!path.endsWith('/workspace')) return;
+    const { query: q } = JSON.parse(body) as WorkspaceQuery;
+    if (q.action === 'ecn_queue') {
+      orders.push(q.order ?? '');
+      expect(q.include_dependencies).toBe(true);
+      const rows = q.kind === 'part' ? [part] : q.order === 'oldest' ? [bom, part] : [part, bom];
+      return reply({
+        action: q.action,
+        rows,
+        total: rows.length,
+        observed_at: '2026-12-12T18:10:00Z',
+        waiting_count: rows.length - 1,
+        submitted_count: 1,
+        approved_count: 0,
+        verified_count: 0,
+      });
+    }
+    if (q.action === 'part_detail') {
+      expect(q.proposal_id).toBe(partId);
+      return reply({
+        action: q.action,
+        part_number: q.part_number,
+        draft: { ...part, mode: 'create', proposed: { description: 'Rubber seal', unit: 'EA' } },
+      });
+    }
+  });
+  await openEditor(page);
+  await openServiceWorkflow(page, 'ECNs');
+  const list = page.getByLabel('Proposals', { exact: true });
+  await expect(list.getByRole('button').first()).toContainText(
+    '3 days · Next · Engineering approver',
+  );
+  await page.getByRole('combobox', { name: 'ECN queue order' }).selectOption('oldest');
+  await expect(list.getByRole('button').first()).toContainText('Waiting on PUMP-SEAL');
+  const selection = page.getByRole('article', { name: 'Selected proposal' });
+  await expect(selection.getByRole('button', { name: /Approve|Send to/ })).toHaveCount(0);
+  await selection.getByRole('button', { name: 'Open part PUMP-SEAL' }).click();
+  await expect(selection.getByRole('heading', { name: 'PUMP-SEAL' })).toBeVisible();
+  await expect(selection.getByText('Create seal')).toBeVisible();
+  expect(orders).toContain('actionable');
+  expect(orders).toContain('oldest');
+  expect(commands).toEqual([]);
+});
+
+test('ECN waiting opens the approved child BOM for release without touching its blocked parent @unattended', async ({
+  page,
+}) => {
+  const commands: string[] = [];
+  const target = { parent_part_number: 'JOINT', source_revision: '', revision: 2 };
+  const child: EcnQueueItem = {
+    kind: 'bom',
+    part_number: 'JOINT',
+    status: 'approved',
+    source_revision: '',
+    revision: 2,
+    revision_label: '0.2',
+    description: 'Mounting joint',
+    proposal_id: bomId,
+    reason: 'Fit the new joint',
+    submitted_at: when,
+    submitted_by: 'Designer',
+    waiting_since: when,
+    next_role: 'Release operator',
+  };
+  const parent: EcnQueueItem = {
+    ...child,
+    part_number: 'PUMP',
+    description: 'Pump group',
+    status: 'preliminary',
+    proposal_id: '',
+    reason: '',
+    submitted_by: '',
+    submitted_at: '',
+    dependencies: [
+      {
+        part_number: child.part_number,
+        kind: 'bom',
+        status: 'approved',
+        proposal_id: bomId,
+        requirement: 'approval',
+        bom_target: target,
+      },
+    ],
+  };
+  await fixture(page, 3, undefined, (path, body) => {
+    if (path.endsWith('/command')) commands.push(body);
+    if (!path.endsWith('/workspace')) return;
+    const { query: q } = JSON.parse(body) as WorkspaceQuery;
+    if (q.action === 'ecn_queue') {
+      const waiting = q.stage !== 'approved';
+      const rows = waiting
+        ? [parent]
+        : [
+            {
+              ...child,
+              source_revision: 'OLD',
+              proposal_id: anotherId,
+              description: 'Other revision',
+            },
+            child,
+          ];
+      return reply({
+        action: q.action,
+        rows,
+        total: rows.length,
+        observed_at: '2026-12-12T18:10:00Z',
+        waiting_count: waiting ? 1 : 0,
+        submitted_count: 0,
+        approved_count: 2,
+        verified_count: 0,
+      });
+    }
+    if (q.action === 'review_detail') {
+      expect(q).toMatchObject(target);
+      return reply({
+        action: q.action,
+        entry: {
+          ...child,
+          ...target,
+          source_fingerprint: digest,
+          submission_id: bomId,
+          effective_date: '2026-12-09',
+          release_due: true,
+          serial_scope: '',
+        },
+        baseline_label: 'Original',
+        line_count: 1,
+        before_description: child.description,
+        after_description: child.description,
+        source_changed: false,
+        direct_release_available: false,
+        comparison: { action: 'compare', rows: [], before_comment: '', after_comment: '' },
+      });
+    }
+  });
+  await openEditor(page);
+  await openServiceWorkflow(page, 'ECNs');
+  const list = page.getByLabel('Proposals', { exact: true });
+  const selection = page.getByRole('article', { name: 'Selected proposal' });
+  await expect(list).toContainText('3 days · Next · Release operator');
+  await expect(selection).toContainText('Approved · awaiting release');
+  await selection.getByRole('button', { name: 'Open BOM JOINT' }).click();
+  await expect(page.getByRole('button', { name: /Awaiting pc\/MRP/ })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await expect(page.getByRole('combobox', { name: 'ECN record type' })).toHaveValue('bom');
+  await expect(list.getByRole('button', { name: /Mounting joint/ })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await expect(selection.getByRole('heading', { name: 'JOINT', exact: true })).toBeVisible();
+  await expect(selection).toContainText('Fit the new joint');
+  expect(commands).toEqual([]);
+});
+
+test('Released ECN keeps verification separate from the first matching plan and never offers another send @unattended', async ({
+  page,
+}) => {
+  let captured = false;
+  const commands: string[] = [];
+  const item: EcnQueueItem = {
+    kind: 'bom',
+    part_number: 'FRAME',
+    revision: 3,
+    revision_label: '2',
+    source_revision: 'A',
+    proposal_id: bomId,
+    status: 'verified',
+    description: 'Frame assembly',
+    reason: 'Adjust braces',
+    submitted_by: 'Engineer',
+    submitted_at: '2026-12-08T09:00:00Z',
+    verified_at: '2026-12-09T10:00:00Z',
+  };
+  const plan = {
+    generation_id: 'b'.repeat(64),
+    capture_id: 'a'.repeat(32),
+    captured_at: '2026-12-09T10:30:00Z',
+    observed_at: '2026-12-09T10:34:00Z',
+    policy_revision: '14',
+    cursor: '202',
+    planning_as_of: '2026-12-09',
+    current_selection: true,
+  };
+  await fixture(page, 3, undefined, (path, body) => {
+    if (path.endsWith('/command')) commands.push(body);
+    if (!path.endsWith('/workspace')) return;
+    const { query } = JSON.parse(body) as WorkspaceQuery;
+    if (query.action === 'ecn_queue') {
+      const rows =
+        query.stage === 'verified' ? [{ ...item, planning_capture: captured ? plan : null }] : [];
+      return reply({
+        action: query.action,
+        rows,
+        total: rows.length,
+        submitted_count: 0,
+        approved_count: 0,
+        verified_count: 1,
+      });
+    }
+  });
+  await openEditor(page);
+  await openServiceWorkflow(page, 'ECNs');
+  await page.getByRole('button', { name: /^Released/ }).click();
+  const detail = page.getByRole('article', { name: 'Selected proposal' });
+  await expect(detail.getByText('Verified in pc/MRP', { exact: true })).toBeVisible();
+  await expect(detail.getByText(/No matching planning capture/)).toBeVisible();
+  await expect(detail.getByRole('button', { name: /send|approve/i })).toHaveCount(0);
+  captured = true;
+  await page.getByRole('button', { name: 'Refresh queue' }).click();
+  const proof = detail.getByRole('region', { name: 'Planning visibility' });
+  await expect(proof.locator('time')).toHaveAttribute('datetime', plan.captured_at);
+  await proof.getByText('First plan · 2026-12-09 · policy 14').click();
+  await expect(proof.getByText(plan.generation_id)).toBeVisible();
+  await expect(proof.getByText(plan.capture_id)).toBeVisible();
+  await expect(detail.getByRole('button', { name: /send|approve/i })).toHaveCount(0);
+  expect(commands).toEqual([]);
+});
+
+test('Shared ECNs filter parts and BOMs and show released revisions @unattended', async ({
+  page,
+}) => {
+  const { queries, commands } = await ecnService(page, 'verified');
+  const type = page.getByRole('combobox', { name: 'ECN record type' });
+  const queue = page.getByLabel('Proposals', { exact: true });
+  await expect(queue.getByRole('button')).toHaveCount(2);
+  const detail = page.getByRole('article', { name: 'Selected proposal' });
+  await expect(detail.getByRole('row', { name: 'Location S1 W3' })).toBeVisible();
+  await expect(detail.getByRole('row', { name: 'pc/MRP class Part Assembly' })).toBeVisible();
+  await expect(detail.getByRole('row', { name: 'Stock unit EA FT' })).toBeVisible();
+  await expect(
+    detail
+      .getByRole('note')
+      .filter({ hasText: /Existing stock balances and transaction quantities/ }),
+  ).toBeVisible();
+  await expect(detail.getByText('Copied from')).toHaveCount(0);
+  await type.selectOption('bom');
+  await expect(queue.getByRole('button')).toHaveCount(1);
+  await expect(detail.getByRole('button', { name: 'Open BOM' })).toBeVisible();
+  await expect(detail.getByText('Shop instruction')).toBeVisible();
+  await expect(detail.getByRole('row', { name: 'pc/MRP class Part Assembly' })).toBeVisible();
+  await expect(detail.getByRole('row', { name: 'Part type FAB CNC Plasma' })).toBeVisible();
+  await expect(detail.getByRole('note').filter({ hasText: /Material planning/ })).toBeVisible();
+  await page.getByRole('button', { name: /^Released/ }).click();
+  await expect(detail.getByText('Earlier mount release')).toBeVisible();
+  await expect(detail.getByRole('button', { name: /approve|send/i })).toHaveCount(0);
+  await type.selectOption('part');
+  await expect(page.getByText('No released ECNs.')).toBeVisible();
+  expect(queries.map((q) => [q.kind, q.stage])).toEqual(
+    expect.arrayContaining([
+      ['all', 'submitted'],
+      ['bom', 'submitted'],
+      ['bom', 'verified'],
+      ['part', 'verified'],
+    ]),
+  );
+  expect(commands).toEqual([]);
+});
+
+for (const scenario of ['verified', 'other_operation', 'other_proposal'] as const) {
+  test(`Part ECN reconciles a dropped release reply (${scenario}) with one native send @unattended`, async ({
+    page,
+  }) => {
+    const { commands, reads } = await ecnService(page, scenario);
+    const type = page.getByRole('combobox', { name: 'ECN record type' });
+    await type.selectOption('part');
+    await page.getByRole('button', { name: 'Approve and send to pc/MRP' }).click();
+    await expect(page.getByText('Checking pc/MRP release confirmation…')).toBeVisible();
+    await expect(type).toBeDisabled();
+    if (scenario === 'verified') {
+      await expect(page.getByText('Part ECN released and verified in pc/MRP.')).toBeVisible();
+      await page.getByRole('button', { name: /^Released/ }).click();
+      await expect(page.getByRole('article').getByText('Verified in pc/MRP', { exact: true })).toBeVisible();
+      await expect(page.getByRole('article').getByRole('status')).toContainText(
+        'No matching planning capture has been confirmed yet',
+      );
+      await expect(
+        page.getByRole('article').getByRole('button', { name: /approve|send/i }),
+      ).toHaveCount(0);
+    } else {
+      await expect(
+        page.getByText('The confirmation did not match this ECN. Refresh the queue.'),
+      ).toBeVisible();
+      await expect(page.getByText('Part ECN released and verified in pc/MRP.')).toHaveCount(0);
+      await expect(page.getByRole('button', { name: 'Approve and send to pc/MRP' })).toHaveCount(0);
+    }
+    expect(reads()).toBe(3);
+    expect(commands.map((c) => c.action)).toEqual(['approve_part', 'release_part']);
+  });
+}

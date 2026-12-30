@@ -1,0 +1,26 @@
+.matrix-week-counts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+  gap: 0.5rem;
+  margin: 0;
+}
+.matrix-week-counts > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--workspace-edge);
+  border-radius: 0.5rem;
+  background: var(--workspace-field);
+  overflow-wrap: anywhere;
+}
+.matrix-week-counts dt {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.matrix-week-counts dd {
+  margin: 0.25rem 0 0;
+  font-size: 1.4rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}

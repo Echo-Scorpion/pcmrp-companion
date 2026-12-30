@@ -1,0 +1,46 @@
+.quote-origin-link {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 0.3rem;
+  color: var(--color-sky);
+  font-weight: 550;
+  font-size: 13px;
+}
+.quote-origin-link:hover {
+  text-decoration: underline;
+}
+.lookup-dialog:has(.quote-origin) {
+  width: min(36rem, 94vw);
+}
+.quote-origin {
+  font-weight: 450;
+  line-height: 1.4;
+}
+.quote-origin p,
+.quote-origin small {
+  margin: 0.85rem 0;
+  color: var(--workspace-muted);
+}
+.quote-origin dl {
+  border-block: 1px solid var(--workspace-edge);
+}
+.quote-origin dl > div,
+.quote-origin > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+}
+.quote-origin dd {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.quote-origin dl > div:nth-last-child(2) {
+  border-top: 1px solid var(--workspace-edge);
+}
+.quote-origin > div {
+  flex-wrap: wrap;
+  padding-bottom: 0;
+}

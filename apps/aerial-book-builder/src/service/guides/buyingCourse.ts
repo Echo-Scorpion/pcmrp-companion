@@ -1,0 +1,157 @@
+import { prepareCourse } from './course';
+
+export const buyingCourse = prepareCourse({
+  id: 'course-buying',
+  page: 'purchase-orders',
+  title: 'Buy seven missing brackets and check the first delivery',
+  summary:
+    'Trace a shortage, compare two supplier prices, catch a pack mistake and follow the approved order to a short delivery. Keep the Receiver for the next shift.',
+  terms:
+    'full course worked example from MRP shortage to RFQ price approval issue receiving brackets COMP 004159 counting a partial shipment',
+  needs: ['purchasing', 'prepare_purchases', 'approve_purchases', 'receive_purchases'],
+  chapters: [
+    {
+      title: 'Prove the shortage before asking for prices',
+      detail:
+        'In **Purchasing MRP**, check the planning date and source. Find **COMP** and open its quantity. Orders need 9 brackets and the shelf needs 3. Two pieces in stock and 3 on an existing purchase order cover 5. That leaves 7. Check the line on the existing order so you do not count it twice.',
+      cues: [
+        'Use a separate practice example for this job. Check the window before trying any purchase or receipt.',
+        'Open Purchasing MRP. We need zinc-plated brackets and want to avoid ordering them twice.',
+        'Check the planning date and last successful check. If the check failed or is overdue, stop here.',
+        'Search for COMP. Check the part number and description together.',
+        'Open the Make or buy figure to see how Companion got seven.',
+        'Orders need nine. The shelf needs three more. Twelve in all, with five already covered.',
+        'Look at the two sales orders. Six go into a boom and three go straight to another order.',
+        'The three for the shelf cover a shortage on WELD-BASE. They are separate from those nine.',
+        'Find PO 009701, line 003. Its three pieces go to order 005201.',
+        'Expand How supply was applied to see where those pieces went.',
+        'Two from stock plus three incoming cover five. Twelve minus five leaves seven pieces to buy.',
+        'Close the breakdown. Ask for a price on the seven missing pieces, even if a supplier sells packs.',
+      ],
+    },
+    {
+      title: 'Ask two suppliers about the same seven pieces',
+      detail:
+        'Choose **View** under **Suppliers** on the COMP row. Review each supplier’s item and price breaks. Choose **Request quote**. Keep 7 EA as the requested stock quantity. Add the other supplier, check both names and save one request for quote (RFQ). Saving the request does not contact either company.',
+      cues: [
+        'In the Suppliers column, choose View on COMP. This keeps the part and quantity together.',
+        'Check the supplier item and the price breaks. An old catalog price is a starting point.',
+        'Select Central Tool for a second option. We will compare loose brackets with a pack offer.',
+        'Choose Request quote. This opens Supplier Quotes with the bracket already listed.',
+        'Check Requested quantity. EA means each. We want seven individual brackets.',
+        'Add North Supply under Listed suppliers. Both suppliers will price the same seven pieces.',
+        'Read back the two names before saving. Never send one supplier the other company’s price.',
+        'Save quote request once. This keeps the request in Companion. It sends no email.',
+        'Write down RFQ 103. Match each supplier reply to this number before entering a price.',
+      ],
+    },
+    {
+      title: 'Compare loose pieces with packs of five',
+      detail:
+        'Record North Supply’s reply **N-422** at $18.25 per pack of 5. Record Central Tool’s **C-841** at $7 per piece. Both confirm zero extra charges here. Two packs cost $36.50. Seven loose cost $49. Check delivery times and room for the extra pieces. Under **Choose**, select **North Supply** for **COMP**. Check the $36.50 total, then choose **Create draft PO**.',
+      cues: [
+        'Start with Record reply for North Supply. Check the name beside the part.',
+        'North quoted 18.25 US dollars. The next field tells us what that amount buys.',
+        'Choose Per pack. Leaving Per EA would charge the pack price for every single bracket.',
+        'Enter five EA per pack. Seven pieces take two whole packs.',
+        'Enter N-422 from the reply. This is the supplier’s reference, separate from our RFQ.',
+        'North says two days. A lead time helps compare suppliers, but does not confirm a delivery date.',
+        'Open Payment terms, minimum order and charges before comparing totals.',
+        'Enter Net 30 from this quote. Check the minimum in packs if the supplier gives one.',
+        'North confirmed zero freight, setup, tax and discount. Only then set the blank charges to zero.',
+        'Save the reply. If a price changes, edit this reply so its history stays together.',
+        'Read back two packs, ten pieces and three extra. Two times $18.25 is $36.50.',
+        'Now record Central Tool’s answer on its own row.',
+        'Enter 7 dollars. This supplier prices each bracket separately.',
+        'Keep Per EA. Seven times $7 is $49, with no extra pieces.',
+        'Enter C-841 so another buyer can check this offer later.',
+        'Central needs four days. Check both offers against the first date the shop needs parts.',
+        'Open the terms for this supplier too. North’s terms do not carry over.',
+        'Central also confirms no extra charges. Leave unknown amounts blank when a supplier has not answered.',
+        'Save the second reply. Now compare the same request in the same currency.',
+        'North costs $12.50 less for the order. Its lead time is shorter and we get three extra pieces.',
+        'Check that there is room for the extras. Choose North for COMP in this example.',
+        'Check the selected supplier and amount, then create one draft purchase order.',
+      ],
+    },
+    {
+      title: 'Catch an order for 35 pieces',
+      detail:
+        'In **Draft 44**, compare Order quantity with Stock quantity. A buyer who types 7 in the pack field orders 35 pieces. Correct it to 2 packs before saving. Check the ten pieces, $36.50 total, Net 30 terms, East dock and December 11 delivery. Submit the saved draft for approval.',
+      cues: [
+        'Draft 44 is a proposal. It does not give us an issued purchase order number.',
+        'Look at Order quantity. It starts at two because North sells packs of five.',
+        'Here is a common mistake. Someone copies seven from the shortage into the pack field. Do not save this.',
+        'Seven packs would order 35 pieces. That is 28 more than requested.',
+        'Change Order quantity back to two packs.',
+        'Check Stock quantity. Ten pieces cover the seven we need and leave three extra.',
+        'Check the quoted amount of $36.50. The catalog price beside it is a separate reference.',
+        'The payment terms are blank. Enter Net 30 from North’s saved reply before submitting this draft.',
+        'Enter East dock as the delivery point so Receiving knows where to look.',
+        'Request December 11. Check the expected date on the line as well.',
+        'Choose Save draft. This keeps the corrected two packs for the next review.',
+        'Submit for approval. The buyer’s work is ready for someone with approval rights.',
+      ],
+    },
+    {
+      title: 'Verify approval and issue',
+      detail:
+        'Open **Awaiting approval** and match the supplier, quote reference, pack count, destination and dates. Open **Posting readiness** and verify where the order will go. Only an authorized approver within their limit can approve and issue. Here the simulated practice destination returns PO **004159**. If the result is unclear, check the original order before taking another action.',
+      cues: [
+        'Open Awaiting approval. If you cannot approve this amount, leave it here for an authorized approver.',
+        'Match the supplier’s N-422 reply to RFQ 103. Two packs, ten stock pieces and $36.50 must agree.',
+        'Read the terms, shipping point and date. Return a wrong draft to the buyer before issue.',
+        'Open Posting readiness before you approve. Check where the purchase order will go.',
+        'This example uses an isolated practice copy. Stop if you see the wrong destination.',
+        'Check PO issue. Practice only means a training order will never reach live pc/MRP.',
+        'Close the check. It did not issue a purchase order or change the draft.',
+        'Check the practice note on the same order. Always get approval before making a real purchase.',
+        'The approver can approve and issue together here. Approval alone would leave the order waiting for release.',
+        'Look for PO 004159. If the reply is lost, check this order before trying again.',
+        'Check the open balance of ten pieces. Issuing the PO does not put any brackets on the shelf.',
+      ],
+    },
+    {
+      title: 'Count the first box and keep the Receiver',
+      detail:
+        'Match **PO 004159** and choose **Receive** on COMP. Slip **PS-206** says 6, but a recount finds only 5 usable brackets. Enter both counts in EA. Verify the shortage of 1 against the slip and the balance of 5 against the order. After recording, check **Receiver 000113**, export its workbook and reopen the order.',
+      cues: [
+        'Two days later the first box arrives. Open Receiving to find issued purchase orders.',
+        'Match North Supply and PO 004159 with the packing slip before opening the order.',
+        'Choose Receive for COMP. Make sure the part in the box matches the line.',
+        'The form offers all ten still due. Count what is actually in the box before accepting that number.',
+        'Enter packing slip PS-206. Check the received date against the delivery.',
+        'The slip says six, but a second count finds five. Enter five under Quantity received.',
+        'Enter six under Slip quantity. Keep the supplier’s number separate from the physical count.',
+        'One short compares five to the slip. Five left compares five to the ten ordered.',
+        'All five passed the required checks here. Use Hold for inspection if the pieces still need a decision.',
+        'Choose Receive into stock once for the five usable brackets.',
+        'Read the balances. Five usable, none on hold, none returned and five still due on this line.',
+        'Expand Receipt history. Check the delivery before the next shift enters another box.',
+        'Match Receiver 000113, slip PS-206 and the five pieces that went to Stores.',
+        'Choose the saved Receiver under Receiver documents to keep the evidence for just this delivery.',
+        'Export Excel for that Receiver. The workbook also includes the balance of the whole order line.',
+        'Check the save message. An export makes a copy of the evidence without receiving anything again.',
+        'Refresh the order list and check the same PO. Keep the original number for follow-up with the buyer.',
+        'Find Partly received. One piece was missing from the slip count. Is just one still due?',
+        'No. Ten ordered minus five received leaves five due. Follow up on the slip difference separately.',
+      ],
+    },
+  ],
+  practice:
+    'Pause on Draft 44. Work out how many pieces seven packs would buy. Then count a second practice box of four against the five still open. How many will remain?',
+  check:
+    'Seven packs would buy 35 pieces. Two packs buy ten. After deliveries of five and four, nine are received and one remains due. A slip count never replaces the physical count.',
+  outcome:
+    'The saved order shows five usable brackets and five still due. Receiver 000113 ties the first count to slip PS-206.',
+  warning:
+    'This demonstration uses synthetic records. Prepare, approve and receive only with the right permissions and destination. If a posting is unclear, check the original before repeating it.',
+  related: [
+    'net-demand',
+    'quote-cost',
+    'po-draft',
+    'po-approve',
+    'po-receive',
+    'receiver-documents',
+  ],
+});

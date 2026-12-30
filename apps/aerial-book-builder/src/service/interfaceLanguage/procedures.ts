@@ -1,0 +1,1883 @@
+export const procedures = {
+  'Staff manual link': 'Enlace del manual para el personal',
+  'Scan on a staff phone or copy this link. Each reader needs access to Procedures and Documents. The code opens the latest approved manual.':
+    'Escanee con un teléfono del personal o copie el enlace. Cada lector necesita acceso a Procedimientos y Documentos. El código abre el último manual aprobado.',
+  'Current approved manual for staff': 'Manual vigente aprobado para el personal',
+  'Copy staff link': 'Copiar enlace para el personal',
+  'Link copied.': 'Enlace copiado.',
+  'Select the link and copy it from this field.':
+    'Seleccione el enlace y cópielo desde este campo.',
+  'Edit copy': 'Editar copia',
+  'Replace with image': 'Reemplazar con imagen',
+  'Replace with frame': 'Reemplazar con fotograma',
+  'Replace with silent clip': 'Reemplazar con video sin sonido',
+  'Only this draft file changes. Other uses keep the original. Check the captions in each language after editing.':
+    'Solo cambia este archivo del borrador. Los demás usos conservan el original. Revise las descripciones en cada idioma después de editar.',
+  'Existing visitor PDF links': 'Enlaces de PDF existentes para visitantes',
+  'Only currently shared, printable revisions can have links. A link can give a visitor access. Passwords are never included. Leave this off for a general index.':
+    'Solo hay enlaces para revisiones ya compartidas que se pueden imprimir. Un enlace puede dar acceso a un visitante. Nunca se incluyen contraseñas. Deje esta opción desactivada para un índice general.',
+  'I can keep this CSV and its visitor links private.':
+    'Puedo mantener privados este CSV y sus enlaces para visitantes.',
+  'Download CSV with live PDFs': 'Descargar CSV con enlaces a PDF vigentes',
+  'A visitor link or print permission changed. Refresh the library and check sharing before exporting again.':
+    'Cambió un enlace para visitantes o un permiso de impresión. Actualice la biblioteca y compruebe el acceso antes de volver a exportar.',
+  'Checking existing PDF links…': 'Comprobando los enlaces de PDF existentes…',
+  'No eligible visitor PDF links. Use the standard CSV index.':
+    'No hay enlaces de PDF válidos para visitantes. Use el índice CSV estándar.',
+  'Private CSV requested. Keep the visitor links in an approved location.':
+    'Se solicitó el CSV privado. Guarde los enlaces para visitantes en una ubicación aprobada.',
+  'Company mark for new procedures': 'Marca de empresa para procedimientos nuevos',
+  'Company mark updated': 'Marca de empresa actualizada',
+  'Company mark': 'Marca de empresa',
+  'Check the company mark with an administrator before continuing.':
+    'Compruebe la marca de empresa con un administrador antes de continuar.',
+  'Changing the default affects new drafts and manual imports. Approved revisions and work already in progress keep their own mark.':
+    'Cambiar el valor predeterminado afecta a los borradores nuevos y los manuales importados. Las revisiones aprobadas y el trabajo en curso conservan su propia marca.',
+  'Use this company mark for new drafts': 'Usar esta marca de empresa en borradores nuevos',
+  'Save company mark': 'Guardar marca de empresa',
+  'Review company mark': 'Revisar marca de empresa',
+  'Apply to this draft': 'Aplicar a este borrador',
+  'Check the current company mark': 'Comprobar la marca de empresa vigente',
+  'The company mark has changed. Refresh before saving.':
+    'La marca de empresa cambió. Actualice antes de guardar.',
+  'Company mark saved for new drafts.': 'Se guardó la marca de empresa para los borradores nuevos.',
+  'This service has no shared company mark.':
+    'Este servicio no tiene una marca de empresa compartida.',
+  'Continue with the installed badge': 'Continuar con la insignia instalada',
+  'Choose the company default': 'Elegir la marca predeterminada de la empresa',
+  'New draft': 'Borrador nuevo',
+  'Reason for change': 'Motivo del cambio',
+  'Discard edits and refresh': 'Descartar cambios y actualizar',
+  'This draft already uses the current company mark.':
+    'Este borrador ya utiliza la marca de empresa vigente.',
+  'Use the displayed mark for new drafts only.':
+    'Usar la marca mostrada solo en los borradores nuevos.',
+  'Refresh company mark': 'Actualizar marca de empresa',
+  'Apply this mark to each new manual draft': 'Aplicar esta marca a cada nuevo borrador de manual',
+  'Draft steps from screen changes': 'Redactar pasos a partir de cambios de pantalla',
+  'Draft from narration': 'Redactar a partir de la narración',
+  'Draft from captions': 'Redactar a partir de subtítulos',
+  'Choose a matching VTT or SRT file. Each caption becomes one editable step.':
+    'Elija un archivo VTT o SRT correspondiente. Se propone un paso editable por subtítulo.',
+  'Reading captions on this device…': 'Leyendo subtítulos en este dispositivo…',
+  'Use plain UTF-8 VTT or numbered SRT captions, up to 128 KiB. Check the times and remove formatting.':
+    'Use subtítulos sin formato en VTT o SRT numerado, en UTF-8 y de hasta 128 KiB. Compruebe los tiempos y quite el formato.',
+  'This recording could not be transcribed on this device. Use captions or choose frames.':
+    'No se pudo transcribir la grabación en este dispositivo. Use subtítulos o elija fotogramas.',
+  'Draft from recording audio': 'Redactar a partir del audio del video',
+  'Use the built-in AI on this device to transcribe this recording. Check all words and times. The audio stays here.':
+    'Use la IA integrada en este dispositivo para transcribir esta grabación. Verifique el texto y los tiempos. El audio se queda aquí.',
+  'Review suggested steps': 'Revisar los pasos sugeridos',
+  'Check every proposed instruction before preparing pictures. Existing captured steps stay in the original recording.':
+    'Compruebe cada instrucción propuesta antes de preparar las imágenes. Los pasos capturados se conservan en la grabación original.',
+  'Use these steps for preview': 'Usar estos pasos para la vista previa',
+  'Keep existing previews': 'Conservar vistas previas existentes',
+  'Check the narration and time ranges. Review the pictures before adding anything to your draft.':
+    'Compruebe la narración y los intervalos de tiempo. Revise las imágenes antes de agregar elementos al borrador.',
+  'Screen changes give comparison prompts only. Replace them with the actual actions after watching the video.':
+    'Los cambios de pantalla solo sugieren comparaciones. Sustitúyalas por las acciones reales después de ver el video.',
+  'Checking screen changes on this device…': 'Comprobando cambios de pantalla en este dispositivo…',
+  'Preparing local narration…': 'Preparando narración local…',
+  'Preparing pictures…': 'Preparando imágenes…',
+  'No clear scene changes found. Choose frames by hand with the slider or Frame seconds.':
+    'No se encontraron cambios de escena claros. Elija los fotogramas con el control deslizante o los segundos de fotograma.',
+  'Check the recording and try again. No steps were added.':
+    'Compruebe la grabación y vuelva a intentarlo. No se agregó ningún paso.',
+  'Guided Companion captures can include suggested English actions. Check every action and the visible details. Only reviewed pictures and optional silent clips are attached.':
+    'Las capturas guiadas de Companion pueden incluir acciones sugeridas en inglés. Compruebe cada acción y los detalles visibles. Solo se adjuntan las imágenes revisadas y los fragmentos silenciosos opcionales.',
+  'Stop preparation': 'Detener la preparación',
+  'Remove private details': 'Ocultar datos privados',
+  'Black out area': 'Cubrir área en negro',
+  'Undo last redaction': 'Deshacer la última ocultación',
+  'Left edge (%)': 'Borde izquierdo (%)',
+  'Top edge (%)': 'Borde superior (%)',
+  'Right edge (%)': 'Borde derecho (%)',
+  'Bottom edge (%)': 'Borde inferior (%)',
+  'Choose the four edges of a box. It stays fixed on this step’s picture and every frame of its silent clip. Check moving details. The original video is unchanged.':
+    'Elija los cuatro bordes de un recuadro. Permanece fijo en la imagen de este paso y en cada fotograma de su fragmento silencioso. Compruebe los detalles en movimiento. El video original no cambia.',
+  'Areas hidden': 'Áreas ocultas',
+  'Enter edges between 0 and 100. Right must follow left, and bottom must follow top.':
+    'Escriba bordes entre 0 y 100. El derecho debe seguir al izquierdo y el inferior al superior.',
+  'This capture has guided steps. Review the proposed actions before adding them to the draft.':
+    'La captura tiene pasos guiados. Revise las acciones propuestas antes de agregarlas al borrador.',
+  Arrow: 'Flecha',
+  Highlight: 'Resaltar',
+  Redact: 'Ocultar datos',
+  Crop: 'Recortar',
+  'Drag a box around the area to highlight.':
+    'Arrastre un recuadro alrededor del área que desea resaltar.',
+  'Start across': 'Inicio horizontal',
+  'Start down': 'Inicio vertical',
+  'End across': 'Fin horizontal',
+  'End down': 'Fin vertical',
+  'Draft revision {revision} saved. Review before approval.':
+    'Se guardó la revisión {revision} como borrador. Revísela antes de aprobarla.',
+  'Approved revision {revision} is now current.':
+    'Ya está vigente la revisión aprobada {revision}.',
+  'Waiting for {reviewer} to review this revision.':
+    'Se espera que {reviewer} revise esta versión.',
+  'Draft withdrawn. Earlier approvals are unchanged.':
+    'Se retiró el borrador. Se conservan las aprobaciones anteriores.',
+  'Returned for revision. Save a new draft to resubmit.':
+    'Se devolvió para hacer cambios. Guarde un borrador nuevo para volver a enviarlo.',
+  'Unassigned reviewer': 'Revisor sin asignar',
+  'Stopped at a failed check': 'Se detuvo en una comprobación fallida',
+  'Use dark colors in Procedures': 'Usar colores oscuros en Procedimientos',
+  'Use light colors in Procedures': 'Usar colores claros en Procedimientos',
+  'Unavailable supervisor': 'Supervisor no disponible',
+  'Activity updated. The results below are refreshed.':
+    'Se actualizaron la actividad y los resultados que se muestran abajo.',
+  'Choose both dates, starting with the earlier day.':
+    'Elija ambas fechas, empezando por el día anterior.',
+  'Queue up to 20 files at once. Choose fewer files or finish some from the queue.':
+    'Agregue hasta 20 archivos a la vez. Elija menos archivos o termine algunos de la cola.',
+  'Could not read this file. Choose another copy.': 'No se pudo leer el archivo. Elija otra copia.',
+  'Reading stopped. Completed files stay in the queue. Choose the unfinished files again to resume.':
+    'La lectura se detuvo. Los archivos completados siguen en la cola. Vuelva a seleccionar los pendientes para continuar.',
+  'Checking reviewers ·': 'Comprobando revisores ·',
+  'Sending draft for review ·': 'Enviando el borrador a revisión ·',
+  'Word preview ·': 'Vista previa de Word ·',
+  'The step changed. Reopen dictation.': 'El paso cambió. Vuelva a abrir el dictado.',
+  'Drag from the tail to the tip of the arrow.':
+    'Arrastre desde la base de la flecha hasta la punta.',
+  'Enter the text, then click where the label should start.':
+    'Escriba el texto y haga clic donde deba empezar la etiqueta.',
+  'Drag over private details to permanently black them out in the attached copy.':
+    'Arrastre sobre los datos privados para ocultarlos de forma permanente en la copia adjunta.',
+  'Drag around the area to keep.': 'Arrastre para delimitar el área que desea conservar.',
+  'Waiting for camera permission…': 'Esperando permiso para usar la cámara…',
+  'Choose the window to share…': 'Elija la ventana que desea compartir…',
+  'Screen selected. Allow microphone access to begin, or cancel to stop sharing.':
+    'Se seleccionó la pantalla. Permita el acceso al micrófono para comenzar o cancele para dejar de compartir.',
+  'Checking the recording and steps…': 'Comprobando la grabación y los pasos…',
+  'Opening video…': 'Abriendo el video…',
+  'Checking the sequence…': 'Comprobando la secuencia…',
+  'Preparing the frame…': 'Preparando el fotograma…',
+  'Attaching copy…': 'Adjuntando la copia…',
+  'Preparing copy…': 'Preparando la copia…',
+  'Opening file…': 'Abriendo el archivo…',
+  'Ask both the trainer and operator to sign.': 'Pida las firmas del instructor y del operador.',
+  'Finish drawing the signature or clear the drawing and use the typed name.':
+    'Termine de dibujar la firma o borre el dibujo y use el nombre escrito.',
+  'Ask each signer to provide their own mark.': 'Pida a cada firmante que haga su propia marca.',
+  'existing steps': 'pasos existentes',
+  'step needs': 'paso necesita',
+  'steps need': 'pasos necesitan',
+  'more steps': 'pasos más',
+  'all {count} translations': 'las {count} traducciones',
+  'Only {count} more steps fit. Select fewer or start a new procedure.':
+    'Solo caben {count} pasos más. Seleccione menos o empiece otro procedimiento.',
+  'This keeps {count} existing step and adds to the same procedure. For a different procedure, close this window and open the queue from a new draft.':
+    'Se conserva {count} paso existente y se agregan los nuevos al mismo procedimiento. Para otro procedimiento, cierre esta ventana y abra la cola desde un borrador nuevo.',
+  'This keeps {count} existing steps and adds to the same procedure. For a different procedure, close this window and open the queue from a new draft.':
+    'Se conservan {count} pasos existentes y se agregan los nuevos al mismo procedimiento. Para otro procedimiento, cierre esta ventana y abra la cola desde un borrador nuevo.',
+  'Could not check the catalog picture. Reopen the draft and try again.':
+    'No se pudo verificar la imagen del catálogo. Vuelva a abrir el borrador e inténtelo de nuevo.',
+  'Catalog picture': 'Imagen del catálogo',
+  'Automatic ·': 'Automática ·',
+  'Hide picture': 'Ocultar imagen',
+  'Preview picture': 'Vista previa de imagen',
+  'Pictures view uses the first eligible photo unless you choose one. Videos and bad examples are excluded.':
+    'La vista Imágenes usa la primera foto apta salvo que elija otra. Se excluyen videos y ejemplos incorrectos.',
+  'Dictate instruction': 'Dictar instrucción',
+  'Dictation stopped when the window was hidden. Try again.':
+    'El dictado se detuvo al ocultarse la ventana. Vuelva a intentarlo.',
+  'On-device speech ·': 'Reconocimiento de voz local ·',
+  '. Speak after the microphone starts. It stops after 59 seconds.':
+    '. Hable cuando se inicie el micrófono. Se detendrá a los 59 segundos.',
+  'Checking local speech and microphone access…':
+    'Verificando el reconocimiento de voz local y el acceso al micrófono…',
+  'Listening…': 'Escuchando…',
+  'Finishing dictation…': 'Terminando el dictado…',
+  'Stop dictation': 'Detener dictado',
+  'Start microphone': 'Iniciar micrófono',
+  'This device has no built-in dictation available here. Use an approved on-device input method below.':
+    'El dictado integrado no está disponible en este dispositivo. Use uno de los métodos locales aprobados que se indican a continuación.',
+  'On Windows 11, turn on Voice access under Settings → Accessibility → Speech. With its language installed, select the box below and dictate using Voice access. You can also type corrections here.':
+    'En Windows 11, active Acceso por voz en Configuración → Accesibilidad → Voz. Con el idioma instalado, seleccione el cuadro siguiente y dicte mediante Acceso por voz. También puede escribir correcciones aquí.',
+  'Words to add': 'Palabras que se agregarán',
+  'Polish dictated words with on-device AI': 'Mejorar el texto dictado con IA local',
+  'Choose wording': 'Elegir redacción',
+  'Check part codes, quantities and units. Your words will go at the end of this instruction.':
+    'Verifique los códigos de piezas, las cantidades y las unidades. Sus palabras irán al final de esta instrucción.',
+  'Focus for voice access': 'Activar campo para acceso por voz',
+  'Say the action and amount. Check what you said in the box below. You can also type here.':
+    'Diga la acción y la cantidad. Compruebe sus palabras en el recuadro. También puede escribir aquí.',
+  'Clear words': 'Borrar palabras',
+  'Add to instruction': 'Agregar a la instrucción',
+  'Place by coordinates': 'Ubicar por coordenadas',
+  'Measure from the left and top edges of the current preview.':
+    'Mida desde los bordes izquierdo y superior de la vista previa.',
+  'Position in preview': 'Posición en la vista previa',
+  Apply: 'Aplicar',
+  'Enter label text first.': 'Escriba primero el texto de la etiqueta.',
+  'Select a larger area.': 'Seleccione un área mayor.',
+  'Editing tools': 'Herramientas de edición',
+  Undo: 'Deshacer',
+  Redo: 'Rehacer',
+  'Label text': 'Texto de etiqueta',
+  'Editing area': 'Área de edición',
+  'Media preview': 'Vista previa multimedia',
+  'Frame time ·': 'Tiempo del fotograma ·',
+  seconds: 'segundos',
+  'px ·': 'px ·',
+  edit: 'edición',
+  edits: 'ediciones',
+  'Fit preview': 'Ajustar vista previa',
+  'Could not show this frame. Try another position.':
+    'No se pudo mostrar este fotograma. Pruebe con otra posición.',
+  'Start (seconds)': 'Inicio (segundos)',
+  'Start here': 'Iniciar aquí',
+  'End (seconds)': 'Fin (segundos)',
+  'End here': 'Terminar aquí',
+  'Pause preview': 'Pausar vista previa',
+  'Play selection': 'Reproducir selección',
+  'Choose an end after the start and keep the clip under one minute.':
+    'Elija un fin posterior al inicio y mantenga el clip por debajo de un minuto.',
+  'Attach frame': 'Adjuntar fotograma',
+  'Attach image': 'Adjuntar imagen',
+  'Attach silent clip': 'Adjuntar clip sin sonido',
+  'Review the screen and microphone recording': 'Revisar la grabación de pantalla y micrófono',
+  'Play the whole recording and listen for private details or other voices. Anyone who can view this step can hear the narration. Nothing is attached yet.':
+    'Reproduzca la grabación completa y escuche si hay datos privados u otras voces. Cualquiera que pueda ver este paso oirá la narración. Aún no se ha adjuntado nada.',
+  'Review recording with narration': 'Revisar grabación con narración',
+  'The full recording could not be played. Discard it and try another take.':
+    'No se pudo reproducir la grabación completa. Descártela y vuelva a grabar.',
+  'Attach with narration': 'Adjuntar con narración',
+  'keeps the entire recording. Trimming or marking the video removes the narration. A still frame is also silent.':
+    'conserva la grabación completa. Recortar o marcar el video elimina la narración. Los fotogramas también se guardan sin sonido.',
+  'Edit a silent copy': 'Editar una copia sin sonido',
+  'Discard recording': 'Descartar grabación',
+  'Close frame': 'Cerrar fotograma',
+  'Enlarge frame': 'Ampliar fotograma',
+  'Step previews': 'Vistas previas de pasos',
+  Frame: 'Fotograma',
+  'Move later': 'Mover después',
+  'Hide clip': 'Ocultar clip',
+  'Watch clip': 'Ver clip',
+  'Frame the work. Keep private details out of view.':
+    'Encuadre el trabajo. Mantenga los datos privados fuera de la vista.',
+  'Opening camera…': 'Abriendo cámara…',
+  'Capture photo': 'Tomar foto',
+  'Review and mark up the photo before attaching it. The camera closes after two minutes.':
+    'Revise y marque la foto antes de adjuntarla. La cámara se cierra después de dos minutos.',
+  'Recording screen and microphone': 'Grabando pantalla y micrófono',
+  '/ 59 seconds': '/ 59 segundos',
+  'Stop recording': 'Detener grabación',
+  'Stop to review the recording. Cancel discards it.':
+    'Detenga la grabación para revisarla. Cancelar la descarta.',
+  'Recording did not finish. Try again.': 'La grabación no terminó. Vuelva a intentarlo.',
+  'Only the copy you attach goes to the procedure. Your original stays unchanged.':
+    'Solo la copia adjunta pasa al procedimiento. El original no cambia.',
+  'Local demonstration': 'Demostración local',
+  'Local file': 'Archivo local',
+  'Import Companion capture': 'Importar captura de Companion',
+  'In Chrome or Edge, open the optional Companion Capture extension. Record a tab or window, mark each step and choose Save for Companion. Open the .pcmrpcap file here to review pictures and instructions.':
+    'En Chrome o Edge, abra la extensión opcional Companion Capture. Grabe una pestaña o ventana, marque cada paso y elija Save for Companion. Abra aquí el archivo .pcmrpcap para revisar imágenes e instrucciones.',
+  'Choose a JPEG, PNG, MP4 or WebM. You can mark a photo, take a frame or trim a silent clip.':
+    'Elija un JPEG, PNG, MP4 o WebM. Puede marcar una foto, extraer un fotograma o recortar un clip sin sonido.',
+  'Take a photo': 'Tomar una foto',
+  'Record camera': 'Grabar con cámara',
+  'Record screen': 'Grabar pantalla',
+  'These buttons record without sound. All recordings stop after 59 seconds.':
+    'Estos botones graban sin sonido. Todas las grabaciones se detienen a los 59 segundos.',
+  'This device cannot record a video here.': 'Este dispositivo no puede grabar video aquí.',
+  'Direct camera access is unavailable.': 'El acceso directo a la cámara no está disponible.',
+  'Choose a file from your device instead.': 'Elija un archivo del dispositivo.',
+  'Narrate my screen': 'Narrar mi pantalla',
+  'Uses your microphone for this recording only. Choose one window and speak after recording starts. Computer audio stays off. Keep others’ voices and private details out of the recording.':
+    'Se usa el micrófono solo en esta grabación. Elija una ventana y hable después de iniciar la grabación. El audio de la computadora permanece apagado. Evite grabar otras voces o datos privados.',
+  'This device cannot record narration. Screen recording is silent.':
+    'Este dispositivo no puede grabar narración. La grabación de pantalla será sin sonido.',
+  'Steps from video': 'Pasos desde un video',
+  'The draft changed. Cancel and reopen the video before adding steps.':
+    'El borrador cambió. Cancele y vuelva a abrir el video antes de agregar pasos.',
+  'Choose a playable local video.': 'Elija un video local que pueda reproducirse.',
+  'All 40 steps are in use. Make room or start a new procedure.':
+    'Ya se usan los 40 pasos. Libere espacio o cree otro procedimiento.',
+  'Choose frames by hand or use Find stills to look for scene changes. Add short silent clips where motion matters. Review the sequence before adding it to this draft.':
+    'Elija fotogramas a mano o use Buscar imágenes fijas para detectar cambios de escena. Agregue clips breves sin sonido cuando importe el movimiento. Revise la secuencia antes de agregarla al borrador.',
+  'MP4 or WebM up to 256 MiB. The original stays on this device. Only selected copies go into the draft. Cancel discards this review.':
+    'MP4 o WebM de hasta 256 MiB. El original permanece en este dispositivo. Solo las copias seleccionadas pasan al borrador. Cancelar descarta la revisión.',
+  'Stop search': 'Detener búsqueda',
+  'Find stills': 'Buscar imágenes fijas',
+  'Look for steady pictures around scene changes on this device. You choose the frames and write each step.':
+    'Busque imágenes estables cerca de cambios de escena en este dispositivo. Usted elige los fotogramas y escribe cada paso.',
+  'Pick a picture to preview it. Adjust Frame seconds, enter the approved step name and choose Review step. You can reorder reviewed steps below.':
+    'Elija una imagen para verla. Ajuste los segundos del fotograma, ingrese el nombre aprobado del paso y elija Revisar paso. Puede reordenar los pasos revisados a continuación.',
+  'Clear suggestions': 'Borrar sugerencias',
+  'Suggested stills': 'Imágenes fijas sugeridas',
+  'Remove suggestion': 'Quitar sugerencia',
+  'Could not prepare this step. Try another frame or a shorter clip.':
+    'No se pudo preparar este paso. Pruebe con otro fotograma o un clip más corto.',
+  'seconds · Silent preview': 'segundos · Vista previa sin sonido',
+  See: 'Ver',
+  preview: 'vista previa',
+  previews: 'vistas previas',
+  'Each marked step starts with a picture from the middle of its range. Use Edit to adjust the frame, times or instruction. Check all previews before adding steps.':
+    'Cada paso marcado empieza con una imagen del centro de su intervalo. Use Editar para ajustar el fotograma, los tiempos o la instrucción. Verifique todas las vistas previas antes de agregar pasos.',
+  'Selected video frame': 'Fotograma seleccionado',
+  'Video position': 'Posición del video',
+  Pause: 'Pausa',
+  Play: 'Reproducir',
+  'Frame seconds': 'Segundos del fotograma',
+  'Choose another frame. This one could not be read.':
+    'Elija otro fotograma. No se pudo leer este.',
+  'Step name': 'Nombre del paso',
+  'Align the two marks': 'Alinee las dos marcas',
+  'Instruction (optional)': 'Instrucción (opcional)',
+  'Include a silent clip': 'Incluir un clip sin sonido',
+  'Start seconds': 'Segundo inicial',
+  'End seconds': 'Segundo final',
+  'End after frame': 'Terminar después del fotograma',
+  'Choose a still within the clip. Keep it under 60 seconds and up to 8 MiB.':
+    'Elija una imagen fija dentro del clip. Debe durar menos de 60 segundos y ocupar hasta 8 MiB.',
+  'Keep the frame within this step. Only the still picture will be attached.':
+    'Mantenga el fotograma dentro de este paso. Solo se adjuntará la imagen fija.',
+  'Update preview': 'Actualizar vista previa',
+  'All available steps are in the preview.':
+    'Todos los pasos disponibles están en la vista previa.',
+  'Review sequence': 'Revisar secuencia',
+  available: 'disponibles',
+  'Back to frames': 'Volver a los fotogramas',
+  'Starts in the last step, empty in every language.':
+    'Empieza en el último paso, vacío en todos los idiomas.',
+  'Cancel leaves your draft unchanged.': 'Cancelar deja el borrador sin cambios.',
+  'Choose a frame and give the step a name, then select Review step. Repeat for each action.':
+    'Elija un fotograma y dé un nombre al paso. Luego seleccione Revisar paso. Repita para cada acción.',
+  'of 24 MiB of procedure media': 'de 24 MiB de archivos multimedia del procedimiento',
+  'Check every image and clip for private details. Step names become editable captions. Complete instructions, expected results and any translations in the draft.':
+    'Revise cada imagen y clip para evitar datos privados. Los nombres de los pasos se convierten en leyendas editables. Complete las instrucciones, los resultados esperados y las traducciones en el borrador.',
+  'Review this step or discard its edits first.':
+    'Revise este paso o descarte primero sus cambios.',
+  'Edit photo or video': 'Editar foto o video',
+  'Could not prepare the copy. Try another file.':
+    'No se pudo preparar la copia. Pruebe con otro archivo.',
+  'Start over': 'Volver a empezar',
+  'Check the selected sections.': 'Verifique las secciones seleccionadas.',
+  'Prepare cover notes from steps or Word': 'Preparar notas de portada desde pasos o Word',
+  'Start with matching step details, warnings and results. Check the source of each note. Edit the wording after adding it.':
+    'Empiece con detalles, advertencias y resultados coincidentes de los pasos. Verifique el origen de cada nota. Edite la redacción después de agregarla.',
+  'Suggest cover notes': 'Sugerir notas de portada',
+  'Import Word cover text': 'Importar texto de portada de Word',
+  'Use one to seven heading and note pairs in two table columns or alternating paragraphs. Only text is imported. The original layout and pictures stay in Word.':
+    'Use de uno a siete pares de encabezados y notas en dos columnas de tabla o en párrafos alternos. Solo se importa texto. La distribución original y las imágenes se conservan en Word.',
+  'Reading Word cover…': 'Leyendo portada de Word…',
+  'The draft changed. Prepare the notes again.': 'El borrador cambió. Vuelva a preparar las notas.',
+  'No matching excerpts yet. Complete the steps or write your own notes.':
+    'Aún no hay extractos coincidentes. Complete los pasos o escriba sus propias notas.',
+  'Word text': 'Texto de Word',
+  Replaces: 'Reemplaza',
+  'Use selected notes': 'Usar notas seleccionadas',
+  'After approval, choose Print preview and Save editable Word in the source language to include these notes.':
+    'Tras la aprobación, elija Vista previa de impresión y Guardar Word editable en el idioma de origen para incluir estas notas.',
+  'Review procedure drafts': 'Revisar borradores de procedimientos',
+  'After approval, the current instruction will show its manual to readers with Documents access. Training requires reassessment. Each new ID starts at revision 1. Existing procedures are never overwritten.':
+    'Tras la aprobación, la instrucción vigente mostrará el manual a los lectores con acceso a Documentos. Se requiere una nueva evaluación de la capacitación. Cada ID nuevo comienza en la revisión 1. Nunca se sobrescriben procedimientos existentes.',
+  'files excluded or without a matching current approval. Check those files in Documents before trying them again.':
+    'archivos excluidos o sin aprobación vigente coincidente. Revise esos archivos en Documentos antes de volver a intentarlo.',
+  'Already approved': 'Ya aprobado',
+  'Original approved and verified': 'Original aprobado y verificado',
+  '· Documents revision': '· Revisión en Documentos',
+  'Draft saved ·': 'Borrador guardado ·',
+  'revision 1': 'revisión 1',
+  'Close original': 'Cerrar original',
+  'Review original': 'Revisar original',
+  'I checked the original and wording for': 'Verifiqué el original y la redacción de',
+  '. Send this draft for review.': '. Enviar este borrador a revisión.',
+  'Check approval rules': 'Verificar reglas de aprobación',
+  drafts: 'borradores',
+  'Finish this group': 'Terminar este grupo',
+  'Checking the complete approved library…': 'Verificando toda la biblioteca aprobada…',
+  'Export all approved procedures': 'Exportar todos los procedimientos aprobados',
+  'approved procedures across all folders': 'procedimientos aprobados en todas las carpetas',
+  'This includes the current approved revision of each instruction you can access. Search and folder filters do not apply. Drafts and earlier revisions stay in Companion.':
+    'Se incluye la revisión aprobada vigente de cada instrucción a la que tiene acceso. No se aplican filtros de búsqueda ni de carpeta. Los borradores y las revisiones anteriores se mantienen en Companion.',
+  'The ZIP includes the index, revision data, media, Word copies in each language and published manuals. Manuals require Documents supervisor access and a current original. A held or unavailable manual or a change in holds stops the ZIP. Other held instructions carry a stop-work warning.':
+    'El ZIP incluye el índice, datos de revisión, archivos multimedia, copias de Word en cada idioma y manuales publicados. Los manuales requieren acceso de supervisor de Documentos y un original vigente. Si un manual está retenido o no está disponible, o cambian las retenciones, se detiene el ZIP. Las demás instrucciones retenidas incluyen un aviso de detener el trabajo.',
+  'The CSV lists the current and revision codes you can enter in Procedures. It contains no original files.':
+    'El CSV enumera los códigos vigentes y de revisión que puede ingresar en Procedimientos. No contiene archivos originales.',
+  'Keep exports in an approved location. Check the live revision and holds before use.':
+    'Guarde las exportaciones en una ubicación aprobada. Verifique la revisión vigente y las retenciones antes de usar el material.',
+  'Save complete ZIP': 'Guardar ZIP completo',
+  'Download CSV index': 'Descargar índice CSV',
+  'Approved manual': 'Manual aprobado',
+  'Approved manual ·': 'Manual aprobado ·',
+  'Close manual': 'Cerrar manual',
+  'Open approved manual': 'Abrir manual aprobado',
+  'Leave this import? The local queue will clear. Approved originals and saved drafts remain on file. Check revision history before resuming any interrupted approval.':
+    '¿Salir de la importación? Se borrará la cola local. Los originales aprobados y los borradores guardados se conservarán. Revise el historial de revisiones antes de reanudar una aprobación interrumpida.',
+  'Stay here': 'Permanecer aquí',
+  'Leave and clear queue': 'Salir y borrar la cola',
+  'files processed ·': 'archivos procesados ·',
+  'drafts sent for review': 'borradores enviados a revisión',
+  'Review saved and skipped IDs': 'Revisar ID guardados y omitidos',
+  'Draft revision 1 sent for review': 'Borrador de revisión 1 enviado a revisión',
+  'No draft sent in this import': 'No se envió ningún borrador en esta importación',
+  'Check submitted drafts in Procedures. Your reviewers must approve them before readers can open the manuals from the current station code.':
+    'Revise los borradores enviados en Procedimientos. Los revisores deben aprobarlos antes de que los lectores puedan abrir los manuales desde el código vigente de la estación.',
+  'Back to library': 'Volver a la biblioteca',
+  'Unreadable originals are excluded. Correct these files and import them separately.':
+    'Se excluyen los originales ilegibles. Corrija estos archivos e impórtelos por separado.',
+  'Check every page, then review and approve the originals in Documents. To skip a file, clear its checkbox. A matching current approval can be reused. Continue to the separate draft review when this group is complete.':
+    'Verifique cada página y luego revise y apruebe los originales en Documentos. Para omitir un archivo, desmarque su casilla. Se puede reutilizar una aprobación vigente coincidente. Continúe con la revisión separada de borradores cuando termine este grupo.',
+  'File matches ·': 'Archivos coincidentes ·',
+  'Review up to eight files at a time. Each document and procedure uses the same ID. To fix the matches, update the spreadsheet and start a new import.':
+    'Revise hasta ocho archivos a la vez. Cada documento y su procedimiento usan el mismo ID. Para corregir las coincidencias, actualice la hoja de cálculo e inicie otra importación.',
+  'Reading originals…': 'Leyendo originales…',
+  'Prepare this group': 'Preparar este grupo',
+  'Skip this group': 'Omitir este grupo',
+  'Choose the matching CSV or TSV for these manuals.':
+    'Elija el archivo CSV o TSV correspondiente a estos manuales.',
+  'Choose PDF or Word originals': 'Elegir originales PDF o Word',
+  'Use a new procedure ID for each file. First approve the original in Documents. Then review and send the separate procedure draft for signatures.':
+    'Use un ID de procedimiento nuevo por archivo. Apruebe primero el original en Documentos. Luego revise el borrador del procedimiento por separado y envíelo a firma.',
+  'Manual files': 'Archivos de manuales',
+  'Up to 500 files, 8 MiB each. Use a flat PDF up to 64 pages where images or layout are important. Choose plain Word documents up to 300 paragraphs with 4,096 characters each. Remove macros, fields and external links.':
+    'Hasta 500 archivos de 8 MiB cada uno. Use un PDF plano de hasta 64 páginas cuando importen las imágenes o la distribución. Elija documentos de Word de texto simple con hasta 300 párrafos de 4096 caracteres. Quite macros, campos y enlaces externos.',
+  'Matching spreadsheet (required for multiple files)':
+    'Hoja de cálculo de correspondencias (obligatoria para varios archivos)',
+  'Enter file names without folders. Use a comma between tags and YYYY-MM-DD for dates. Save as UTF-8 CSV or TSV. Folder, tags and review date are optional.':
+    'Indique nombres de archivo sin carpetas. Separe las etiquetas con comas y use AAAA-MM-DD para fechas. Guarde como CSV o TSV UTF-8. Carpeta, etiquetas y fecha de revisión son opcionales.',
+  'Review file matches': 'Revisar archivos coincidentes',
+  'Reviewing matches does not upload any files.': 'Revisar las coincidencias no carga archivos.',
+  'Preparing Word text…': 'Preparando texto de Word…',
+  'Word text preview': 'Vista previa del texto de Word',
+  'Check the original DOCX for images, formatting and page layout. Use a PDF when a picture or layout is essential to the work.':
+    'Revise las imágenes, formato y distribución en el DOCX original. Use un PDF si una imagen o la distribución resulta indispensable para el trabajo.',
+  'Source preview': 'Vista previa del original',
+  'Fit page': 'Ajustar página',
+  'Actual size': 'Tamaño real',
+  'Word text only. Check tables and any omitted images against the document.':
+    'Solo texto de Word. Verifique las tablas y cualquier imagen omitida con el documento.',
+  'Page photo': 'Foto de página',
+  'Original text': 'Texto original',
+  'No readable text. Type the instruction and expected result from this page.':
+    'No hay texto legible. Escriba la instrucción y el resultado esperado de esta página.',
+  'Check the order, numbers and warnings against the original. The photo is a reduced copy.':
+    'Verifique el orden, los números y las advertencias con el original. La foto es una copia reducida.',
+  'Steps in file': 'Pasos del archivo',
+  Untitled: 'Sin título',
+  'Needs editing': 'Requiere edición',
+  'Select none': 'Deseleccionar todo',
+  'Only this step': 'Solo este paso',
+  First: 'Primero',
+  'Split long instructions': 'Dividir instrucciones largas',
+  'Omit selected photos': 'Omitir fotos seleccionadas',
+  'Attach selected photos': 'Adjuntar fotos seleccionadas',
+  'Step in source': 'Paso en el original',
+  '· skipped': '· omitido',
+  'Include this step': 'Incluir este paso',
+  'Editable step': 'Paso editable',
+  'Describe what to do.': 'Describa lo que se debe hacer.',
+  'Split at cursor': 'Dividir en el cursor',
+  'Join with next step': 'Unir al paso siguiente',
+  'Splitting keeps the warning, expected result and photo on the first step. Review every new step.':
+    'Al dividir, la advertencia, el resultado esperado y la foto quedan en el primer paso. Revise cada paso nuevo.',
+  'Warning (optional)': 'Advertencia (opcional)',
+  'Add any safety warning from the original.':
+    'Agregue las advertencias de seguridad del original.',
+  'Enter what the operator should see.': 'Indique lo que debe ver el operario.',
+  'Attach this page as a photo': 'Adjuntar esta página como foto',
+  'Photo description': 'Descripción de la foto',
+  Placement: 'Ubicación',
+  'Fill blank step': 'Completar paso vacío',
+  'Append after step': 'Agregar después del paso',
+  'Fix step': 'Corregir el paso',
+  'before review': 'antes de revisar',
+  'more steps fit. Select fewer or start a new procedure.':
+    'pasos más. Seleccione menos o empiece otro procedimiento.',
+  'Room for': 'Espacio para',
+  'more step': 'paso más',
+  'Back to mapping': 'Volver a la asignación',
+  'Add to': 'Agregar a',
+  From: 'De',
+  'selected ·': 'seleccionados ·',
+  'left in this file after adding': 'quedan en este archivo después de agregar',
+  'This keeps': 'Se conservan',
+  'existing step': 'paso existente',
+  'and adds to the same procedure. For a different procedure, close this window and open the queue from a new draft.':
+    'y se añaden al mismo procedimiento. Para otro procedimiento, cierre esta ventana y abra la cola desde un borrador nuevo.',
+  'The first selected step fills the empty step in this draft.':
+    'El primer paso seleccionado completa el paso vacío del borrador.',
+  needs: 'necesita',
+  's need': 's necesitan',
+  'an instruction, expected result or photo description before you can save. Complete missing details in the editor.':
+    'una instrucción, resultado esperado o descripción de foto antes de guardar. Complete los datos que faltan en el editor.',
+  'Complete the new steps in': 'Complete los pasos nuevos en',
+  'the translation': 'la traducción',
+  'before saving. Existing translations stay with their steps.':
+    'antes de guardar. Las traducciones existentes permanecen con sus pasos.',
+  'Edit step': 'Editar paso',
+  'Instruction needed': 'Se requiere una instrucción',
+  'Imported page': 'Página importada',
+  'Photo description needed': 'Se requiere la descripción de la foto',
+  'Adding steps updates this draft only. Check every warning, measurement and result before submitting for approval.':
+    'Agregar pasos solo actualiza este borrador. Verifique cada advertencia, medida y resultado antes de solicitar la aprobación.',
+  'I checked these steps against the original and they belong in this procedure.':
+    'Verifiqué estos pasos con el original y pertenecen a este procedimiento.',
+  'The draft could not accept these steps. The queue is unchanged.':
+    'El borrador no pudo aceptar estos pasos. La cola no cambió.',
+  'to draft': 'al borrador',
+  'Import files': 'Importar archivos',
+  'The queue holds 128 PDF pages. Finish some files and choose this one again.':
+    'La cola admite 128 páginas PDF. Termine algunos archivos y vuelva a elegir este.',
+  'Review imported steps': 'Revisar pasos importados',
+  'Import procedures': 'Importar procedimientos',
+  'Add files': 'Agregar archivos',
+  'Choose procedure files': 'Elegir archivos de procedimientos',
+  'Stop reading': 'Dejar de leer',
+  Dismiss: 'Cerrar aviso',
+  'Turn existing instructions into draft steps':
+    'Convertir instrucciones existentes en pasos de borrador',
+  'Choose one or more local files. Review one file at a time to keep procedures separate.':
+    'Elija uno o más archivos locales. Revise un archivo a la vez para mantener separados los procedimientos.',
+  'Choose files': 'Elegir archivos',
+  'PDF · 32 MB': 'PDF · 32 MB',
+  'Review up to 64 pages with text and optional page photos. Type the instructions for scanned pages.':
+    'Revise hasta 64 páginas con texto y fotos de página opcionales. Escriba las instrucciones de las páginas escaneadas.',
+  'Word · 16 MB': 'Word · 16 MB',
+  'Import paragraphs and table rows from DOCX files. Export as PDF to include illustrations.':
+    'Importe párrafos y filas de tablas de archivos DOCX. Exporte a PDF para incluir ilustraciones.',
+  'Text · 1 MB': 'Texto · 1 MB',
+  'Start with one step per nonempty line in a UTF-8 TXT file. Join lines or split instructions as needed.':
+    'Empiece con un paso por línea no vacía de un archivo TXT en UTF-8. Una líneas o divida instrucciones según sea necesario.',
+  'Queue up to 20 files and 128 PDF pages in this session. Originals stay on your device.':
+    'Agregue hasta 20 archivos y 128 páginas PDF a la cola en esta sesión. Los originales permanecen en su dispositivo.',
+  'To keep the whole PDF or DOCX with an instruction, a supervisor for both Documents and Procedures can use Import manuals in the approved library.':
+    'Para conservar el PDF o DOCX completo con una instrucción, un supervisor de Documentos y Procedimientos puede usar Importar manuales en la biblioteca aprobada.',
+  'Source file ·': 'Archivo original ·',
+  'Source file': 'Archivo original',
+  'Remove file': 'Quitar archivo',
+  'Clear queue': 'Vaciar cola',
+  Discard: 'Descartar',
+  'all queued files and edits': 'todos los archivos y ediciones de la cola',
+  '? Your draft and originals stay unchanged.':
+    '? El borrador y los originales se mantienen intactos.',
+  queue: 'cola',
+  file: 'archivo',
+  'The queue stays here while you work. You can close this window and return from another draft. Only the steps you add will go to the service when you save.':
+    'La cola se mantiene aquí mientras trabaja. Puede cerrar esta ventana y volver desde otro borrador. Al guardar se enviarán al servicio solo los pasos que agregue.',
+  'Step order': 'Orden de pasos',
+  'Steps ·': 'Pasos ·',
+  'Insert after': 'Insertar después',
+  'for one part': 'por pieza',
+  'Name this step': 'Dé un nombre a este paso',
+  '· Critical': '· Crítico',
+  'Copy step': 'Copiar paso',
+  'Drag a step or press Alt + ↑ or ↓ to move it. All languages move with it.':
+    'Arrastre un paso o pulse Alt + ↑ o ↓ para moverlo. Todos los idiomas se mueven juntos.',
+  'What matters here?': '¿Qué es importante aquí?',
+  'of 4 details': 'de 4 detalles',
+  Heading: 'Encabezado',
+  'Tool to use': 'Herramienta que debe usarse',
+  'Keep the blue mark in view.': 'Mantenga visible la marca azul.',
+  'It points to the edge to measure.': 'Indica el borde que se debe medir.',
+  'Describe the detail here.': 'Describa el detalle aquí.',
+  'Custom field': 'Campo personalizado',
+  'Time per step (seconds)': 'Tiempo por paso (segundos)',
+  'Plus seconds per part': 'Más segundos por pieza',
+  'Change link': 'Cambiar vínculo',
+  'Link the exact approved revision. A later revision will be flagged for review.':
+    'Vincule la revisión aprobada exacta. Si aparece otra revisión, se marcará para revisión.',
+  'No other approved procedures on this page.':
+    'No hay otros procedimientos aprobados en esta página.',
+  'No other supervisor is available. Ask an administrator to check Procedures access.':
+    'No hay otro supervisor disponible. Pida al administrador que verifique el acceso a Procedimientos.',
+  'Cancel generation': 'Cancelar generación',
+  'Preparing a draft on this device…': 'Preparando un borrador en este dispositivo…',
+  'Draft five questions with on-device AI': 'Crear borrador de cinco preguntas con IA local',
+  'Review model questions ·': 'Revisar preguntas del modelo ·',
+  'Check the meaning and all choices against the cited step. You can edit or remove questions in the course draft.':
+    'Verifique el sentido y todas las opciones con el paso citado. Puede editar o eliminar preguntas en el borrador del curso.',
+  '· Suggested answer': '· Respuesta sugerida',
+  'Add selected questions to draft': 'Agregar preguntas seleccionadas al borrador',
+  'Discard suggestions': 'Descartar sugerencias',
+  'selected · Room for': 'seleccionadas · Espacio para',
+  'Check emphasis. Only uniquely matched phrases keep their styling.':
+    'Verifique el énfasis. Solo se conserva el estilo de frases con una coincidencia única.',
+  'The draft or your access changed. Discard these suggestions and reopen the translation.':
+    'Cambió el borrador o su acceso. Descarte estas sugerencias y vuelva a abrir la traducción.',
+  'Review on-device translation ·': 'Revisar traducción local ·',
+  '· Check meaning and emphasis with a fluent reviewer. Select warnings individually.':
+    '· Verifique el sentido y el énfasis con un revisor que domine el idioma. Seleccione cada advertencia por separado.',
+  'Select checked fields except warnings': 'Seleccionar campos verificados sin advertencias',
+  'Clear selections': 'Borrar selecciones',
+  'proposed fields selected': 'campos propuestos seleccionados',
+  'Add reviewed translations to draft': 'Agregar traducciones revisadas al borrador',
+  'Discard translations': 'Descartar traducciones',
+  Format: 'Formato',
+  'Emphasis cleared on edited text. Select it again to reapply.':
+    'Se quitó el énfasis del texto editado. Vuelva a seleccionarlo para aplicarlo.',
+  'Bold (Ctrl+B)': 'Negrita (Ctrl+B)',
+  Bold: 'Negrita',
+  'Italic (Ctrl+I)': 'Cursiva (Ctrl+I)',
+  Italic: 'Cursiva',
+  Bullets: 'Viñetas',
+  Number: 'Numeración',
+  'The wording changed. Clear outdated formatting.':
+    'La redacción cambió. Borre el formato obsoleto.',
+  'Select words for Ctrl+B or Ctrl+I. Lists add text to each selected line. Clear removes emphasis.':
+    'Seleccione palabras para Ctrl+B o Ctrl+I. Las listas agregan texto a cada línea seleccionada. Borrar quita el énfasis.',
+  'Check draft': 'Verificar borrador',
+  'Draft check': 'Verificación del borrador',
+  'Select an item to edit it in the draft.': 'Seleccione un elemento para editarlo en el borrador.',
+  'No items found in these checks.': 'No se encontraron elementos en estas verificaciones.',
+  'Links reflect the revisions available when you opened this instruction.':
+    'Los vínculos reflejan las revisiones disponibles cuando abrió la instrucción.',
+  'Save draft checks the full procedure. Supervisor review is still required.':
+    'Guardar borrador verifica el procedimiento completo. Aún se requiere revisión del supervisor.',
+  'Show language': 'Mostrar idioma',
+  'All languages': 'Todos los idiomas',
+  'Complete before saving': 'Completar antes de guardar',
+  'Review before approval': 'Revisar antes de aprobar',
+  'Use a layout': 'Usar una distribución',
+  'Step layout': 'Distribución del paso',
+  Layout: 'Distribución',
+  'Edit the titles and detail headings here. Add the instructions, values and any warnings in the draft.':
+    'Edite aquí los títulos y encabezados de detalle. Agregue las instrucciones, valores y advertencias en el borrador.',
+  'Detail heading': 'Encabezado de detalle',
+  'Add heading': 'Agregar encabezado',
+  'The label changed. Open the preview again.':
+    'La etiqueta cambió. Abra la vista previa de nuevo.',
+  'Request label': 'Etiqueta de solicitud',
+  'Folder label': 'Etiqueta de carpeta',
+  'Opens a form to ask for a missing instruction. Check it before sending.':
+    'Abre un formulario para pedir una instrucción que falta. Revíselo antes de enviarlo.',
+  'Scan in Companion under Procedures.': 'Escanee en Procedimientos en Companion.',
+  'Request an instruction': 'Solicitar una instrucción',
+  'Opens all approved instructions in this folder and its subfolders. Search and tag filters do not apply.':
+    'Abre todas las instrucciones aprobadas de esta carpeta y sus subcarpetas. No se aplican los filtros de búsqueda ni etiquetas.',
+  'The code needs a Companion sign-in and access to Procedures.':
+    'El código requiere iniciar sesión en Companion y tener acceso a Procedimientos.',
+  'Replace the label if the folder moves or changes its name.':
+    'Reemplace la etiqueta si la carpeta se mueve o cambia de nombre.',
+  '· Up to': '· Hasta',
+  'steps per page': 'pasos por página',
+  '· Cover sheet': '· Portada',
+  '· Full-width images': '· Imágenes de ancho completo',
+  '· Watermark “': '· Marca de agua “',
+  'UTEM badge': 'Insignia de UTEM',
+  'No company mark': 'Sin logotipo de empresa',
+  'Header ·': 'Encabezado ·',
+  'Footer ·': 'Pie de página ·',
+  'Border ·': 'Borde ·',
+  'Header and border ·': 'Encabezado y borde ·',
+  navy: 'azul marino',
+  'QR cards in print order': 'Tarjetas QR en orden de impresión',
+  'Custom PDF colors': 'Colores personalizados del PDF',
+  text: 'texto',
+  Automatic: 'Automático',
+  White: 'Blanco',
+  Using: 'Se usa',
+  'for readability. Change the background to use':
+    'para facilitar la lectura. Cambie el fondo para usar',
+  'Use the UTEM badge': 'Usar la insignia de UTEM',
+  'Leave both fields empty to omit the mark. Logos must be PNG or JPEG up to 120 KB.':
+    'Deje ambos campos en blanco para omitir el logotipo. Use PNG o JPEG de hasta 120 KB.',
+  'Company name (optional)': 'Nombre de la empresa (opcional)',
+  'Customize two-sided QR cards': 'Personalizar tarjetas QR a doble cara',
+  'Station and task cards use the same approved labels. Scanning opens the work. Only a saved result records a pass.':
+    'Las tarjetas de estación y de tareas usan las mismas etiquetas aprobadas. Escanear abre el trabajo. Solo guardar un resultado registra que pasó.',
+  label: 'etiqueta',
+  black: 'negro',
+  white: 'blanco',
+  'for readability. Pick a stronger contrast.':
+    'para facilitar la lectura. Elija un contraste mayor.',
+  'Pending or failed side message (optional)': 'Mensaje del lado pendiente o fallido (opcional)',
+  'Who should the operator contact?': '¿A quién debe contactar el operario?',
+  'Print the passed side first': 'Imprimir primero el lado aprobado',
+  'Back to print preview': 'Volver a la vista previa de impresión',
+  'Use Letter paper at 100% in color, print both sides and flip on the long edge. Start with the pending side out. A scan opens the latest approval. It does not record work. For an assigned check, print its card in Track tasks.':
+    'Use papel Carta al 100 % en color, imprima ambas caras y voltee por el borde largo. Comience con el lado pendiente hacia fuera. El escaneo abre la última aprobación y no registra trabajo. Para una comprobación asignada, imprima la tarjeta en Seguimiento de tareas.',
+  'Unavailable ·': 'No disponible ·',
+  'Unnamed site': 'Planta sin nombre',
+  'Current instruction': 'Instrucción actual',
+  'Original note': 'Nota original',
+  'Replacement wording clears emphasis in this instruction.':
+    'Reemplazar el texto quita el énfasis de esta instrucción.',
+  'Required measurement': 'Medición obligatoria',
+  'Complete the measurement limits and unit in the draft.':
+    'Complete los límites y la unidad de medida en el borrador.',
+  'Things to check': 'Puntos que verificar',
+  'Instruction for step': 'Instrucción del paso',
+  'No wording change suggested': 'Sin sugerencias de redacción',
+  'Keep original wording': 'Conservar texto original',
+  'Use title': 'Usar título',
+  'Copy to Reasons why ·': 'Copiar a Motivos ·',
+  'The draft changed. Close this review and check the latest draft.':
+    'El borrador cambió. Cierre esta revisión y verifique el último borrador.',
+  'Compare the wording with the current instruction.':
+    'Compare la redacción con la instrucción actual.',
+  'Check every part number, limit and warning.':
+    'Verifique cada número de pieza, límite y advertencia.',
+  'Wording and clarity checks are available for English only. You can still organize notes into steps.':
+    'Las comprobaciones de redacción y claridad solo están disponibles en inglés. Aún puede organizar las notas en pasos.',
+  'Three on-device suggestions are ready. Check every action and limit before choosing.':
+    'Hay tres sugerencias locales disponibles. Verifique cada acción y límite antes de elegir.',
+  'Polish with on-device AI': 'Mejorar con IA local',
+  'Compare the proposed reason below with the photo and key points. Check that it is true.':
+    'Compare el motivo propuesto con la foto y los puntos clave. Compruebe su veracidad.',
+  'Explain the photo': 'Explicar la foto',
+  'Changes go to the draft only.': 'Los cambios solo afectan al borrador.',
+  'Review each translation before saving.': 'Revise cada traducción antes de guardar.',
+  'Start from notes': 'Empezar con notas',
+  'Back to notes': 'Volver a las notas',
+  'Check the notes and try again.': 'Revise las notas e inténtelo de nuevo.',
+  'Writing assistant': 'Asistente de redacción',
+  'Discard these notes? They have not been added to the draft.':
+    '¿Descartar estas notas? No se han agregado al borrador.',
+  'Keep editing': 'Seguir editando',
+  'Discard notes': 'Descartar notas',
+  'Rough notes': 'Notas preliminares',
+  'Use one line per action. Put': 'Use una línea por acción. Escriba',
+  or: 'o',
+  'on separate lines with the action. Leave a blank line between steps with details.':
+    'en líneas separadas con la acción. Deje una línea en blanco entre pasos con detalles.',
+  'The assistant works offline. Type, paste or use approved Windows voice typing. Windows handles dictation separately.':
+    'El asistente funciona sin conexión. Escriba, pegue o use el dictado aprobado de Windows. Windows gestiona el dictado por separado.',
+  'Review steps': 'Revisar pasos',
+  'Review step': 'Revisar paso',
+  'Back to steps': 'Volver a los pasos',
+  'Back to procedures': 'Volver a los procedimientos',
+  'Copies to print': 'Copias para imprimir',
+  'Original language of each procedure': 'Idioma original de cada procedimiento',
+  'All approved languages': 'Todos los idiomas aprobados',
+  'Preparing Word…': 'Preparando Word…',
+  'Save editable Word': 'Guardar Word editable',
+  'Two-sided station QR card': 'Tarjeta QR de estación a doble cara',
+  'copies together. Choose one procedure and language for an editable Word file.':
+    'copias juntas. Elija un procedimiento y un idioma para obtener un archivo de Word editable.',
+  'Page setup': 'Configurar página',
+  'Using these settings for the whole batch.': 'Se usarán estos ajustes para todo el lote.',
+  'Each procedure uses its saved settings. Change a setting below to give all copies the same layout.':
+    'Cada procedimiento usa su configuración guardada. Cambie un ajuste abajo para aplicar la misma distribución a todas las copias.',
+  'Use saved settings': 'Usar configuración guardada',
+  'Cover notes ·': 'Notas de portada ·',
+  'Author text': 'Texto del autor',
+  'Remove this text from the draft?': '¿Quitar este texto del borrador?',
+  Keep: 'Conservar',
+  'Turn the cover back on or remove its notes before saving.':
+    'Vuelva a activar la portada o quite sus notas antes de guardar.',
+  'Remove cover notes': 'Quitar notas de portada',
+  'Cover notes': 'Notas de portada',
+  'of 7 sections used': 'de 7 secciones usadas',
+  'Choose a section and write a short note or use wording from a step. Rename any heading. Only the original language includes these notes. Keep all instructions in the steps.':
+    'Elija una sección y escriba una nota breve o use texto de un paso. Puede cambiar cualquier encabezado. Solo el original incluye estas notas. Mantenga todas las instrucciones en los pasos.',
+  'Cover sections': 'Secciones de portada',
+  'Needs review': 'Requiere revisión',
+  Included: 'Incluido',
+  heading: 'encabezado',
+  notes: 'notas',
+  'Reset section': 'Restablecer sección',
+  'In use': 'En uso',
+  'Replace with excerpt': 'Reemplazar con extracto',
+  'Use excerpt': 'Usar extracto',
+  'Letter paper': 'Papel Carta',
+  'Steps per page, up to': 'Pasos por página, hasta',
+  'Header and border': 'Encabezado y borde',
+  'Watermark (optional)': 'Marca de agua (opcional)',
+  'Training copy': 'Copia de capacitación',
+  'Add cover sheet': 'Agregar portada',
+  'Larger photos': 'Fotos más grandes',
+  'Show one full-width photo at a time on paper':
+    'Mostrar una foto de ancho completo por vez en papel',
+  'and in desktop instructions and checks': 'y en las instrucciones y comprobaciones de escritorio',
+  'Each copy uses the cover notes approved for that revision. Edit the procedure to change its notes.':
+    'Cada copia usa las notas de portada aprobadas para esa revisión. Edite el procedimiento para cambiarlas.',
+  'Long instructions and large photos can take extra pages. Videos print as descriptions with the procedure code.':
+    'Las instrucciones largas y las fotos grandes pueden ocupar más páginas. Los videos se imprimen como descripciones con el código de procedimiento.',
+  'Changing the language keeps your text. Check each translation against the source. All languages share the same images and checks. Each revision needs approval.':
+    'Cambiar el idioma conserva el texto. Verifique cada traducción contra el original. Todos los idiomas comparten las mismas imágenes y comprobaciones. Debe aprobarse cada revisión.',
+  'Translate in Excel': 'Traducir en Excel',
+  'Save a workbook and fill in the Translation column on the Translate sheet. Keep the row order and the Reference sheet. Bring back the completed file to review it here.':
+    'Guarde un libro y complete la columna Translation de la hoja Translate. Conserve el orden de filas y la hoja Reference. Vuelva a cargar el archivo completo para revisarlo aquí.',
+  'Enter a procedure ID and choose a different language for each translation.':
+    'Indique un ID de procedimiento y elija un idioma diferente para cada traducción.',
+  'Export this language and source text': 'Exportar este idioma y el texto original',
+  'Read completed workbook': 'Leer libro completado',
+  'Checking translations…': 'Verificando traducciones…',
+  'The draft changed. Read the file again before applying it.':
+    'El borrador cambió. Vuelva a leer el archivo antes de aplicarlo.',
+  'This replaces the text for this language only. Read every step below before saving.':
+    'Esto reemplaza el texto solo en este idioma. Lea cada paso a continuación antes de guardar.',
+  'Apply translation': 'Aplicar traducción',
+  'Keep current text': 'Conservar texto actual',
+  'Create steps from files': 'Crear pasos a partir de archivos',
+  'Add photos or videos': 'Agregar fotos o videos',
+  'One step per file, in selection order. Add the instructions after import.':
+    'Un paso por archivo, en el orden seleccionado. Agregue las instrucciones después de importar.',
+  'Add several photos and videos together to this step.':
+    'Agregue varias fotos y videos juntos a este paso.',
+  'All 40 steps are in use.': 'Ya se usan los 40 pasos.',
+  'JPEG or PNG up to 10 MB. MP4 or WebM under 60 s, up to 8 MiB. Videos keep their sound.':
+    'JPEG o PNG de hasta 10 MB. MP4 o WebM de menos de 60 s, hasta 8 MiB. Los videos conservan el sonido.',
+  'Checking files…': 'Verificando archivos…',
+  'Example label': 'Etiqueta de ejemplo',
+  'How to do it': 'Cómo hacerlo',
+  'Good example': 'Buen ejemplo',
+  'Bad example': 'Mal ejemplo',
+  'Show the result': 'Mostrar el resultado',
+  'Up to six files': 'Hasta seis archivos',
+  'Text only until you add a file': 'Solo texto hasta que agregue un archivo',
+  Video: 'Video',
+  description: 'descripción',
+  'Move earlier': 'Mover antes',
+  'Open the editor to take a photo, record a clip or hide private details.':
+    'Abra el editor para tomar una foto, grabar un clip u ocultar datos privados.',
+  'To issue one, open the approved steps, choose Print and select Track a paper copy. Ordinary printouts are not tracked. Check each location before withdrawing a sheet.':
+    'Para emitir una copia, abra los pasos aprobados, elija Imprimir y seleccione Rastrear una copia en papel. Las impresiones normales no se rastrean. Compruebe cada ubicación antes de retirar una hoja.',
+  'Tracked paper copies': 'Copias en papel rastreadas',
+  'Find a paper copy': 'Buscar una copia en papel',
+  'Location, title, procedure or copy number': 'Ubicación, título, procedimiento o número de copia',
+  'Active copies': 'Copias activas',
+  'Needs replacement': 'Necesita reemplazo',
+  'Include withdrawn': 'Incluir retiradas',
+  'Checking this copy…': 'Verificando esta copia…',
+  'Nothing else on this page. Go to the previous page.':
+    'No hay más resultados en esta página. Vaya a la anterior.',
+  'No copies match. Check the number or include withdrawn copies.':
+    'Ninguna copia coincide. Revise el número o incluya las copias retiradas.',
+  'No active copies need a replacement.': 'Ninguna copia activa necesita reemplazo.',
+  'No copies here yet. Open an approved procedure, choose Print, then Track a paper copy.':
+    'Aún no hay copias. Abra un procedimiento aprobado, elija Imprimir y luego Rastrear una copia en papel.',
+  '1 page': '1 página',
+  'Work is on hold. Check with the supervisor before using paper.':
+    'El trabajo está retenido. Consulte al supervisor antes de usar la copia en papel.',
+  'A linked instruction changed.': 'Una instrucción vinculada cambió.',
+  'Take down this copy and review the current steps.':
+    'Retire esta copia y revise los pasos actuales.',
+  'Reference PDF': 'PDF de referencia',
+  'Save issued PDF': 'Guardar PDF emitido',
+  'Confirm placement': 'Confirmar colocación',
+  'Withdraw copy': 'Retirar copia',
+  'Current steps': 'Pasos actuales',
+  'This copy is for reference only. The PDF is the unchanged original. Keep it away from the station.':
+    'Esta copia es solo de referencia. El PDF es el original sin cambios. Manténgalo alejado de la estación.',
+  'Placement note (optional)': 'Nota de colocación (opcional)',
+  'What happened to this copy?': '¿Qué ocurrió con esta copia?',
+  'Save for reference': 'Guardar como referencia',
+  'I posted this sheet': 'Coloqué esta hoja',
+  'Record withdrawal': 'Registrar retirada',
+  'Copy history and print settings': 'Historial de copias y configuración de impresión',
+  'Letter ·': 'Carta ·',
+  portrait: 'vertical',
+  'steps per page ·': 'pasos por página ·',
+  '· cover sheet': '· portada',
+  '· large images': '· imágenes grandes',
+  'New paper copy': 'Nueva copia en papel',
+  'Print settings': 'Configuración de impresión',
+  'Copy issued. Save the PDF and print one copy.':
+    'Copia emitida. Guarde el PDF e imprima una copia.',
+  'Track a paper copy': 'Rastrear una copia en papel',
+  'Give this sheet its own number so you can find and replace it when the steps change.':
+    'Asigne un número propio a esta hoja para encontrarla y reemplazarla cuando cambien los pasos.',
+  'Where will you put it?': '¿Dónde la colocará?',
+  'For example, Bay 4 board': 'Por ejemplo, tablero del puesto 4',
+  'Preparing PDF…': 'Preparando PDF…',
+  'Review PDF': 'Revisar PDF',
+  'Check the PDF, issue it, then confirm placement after you post the sheet.':
+    'Revise el PDF, emítalo y confirme la colocación después de publicar la hoja.',
+  'Review station PDF': 'Revisar PDF de estación',
+  'Change location': 'Cambiar ubicación',
+  'Opening PDF…': 'Abriendo PDF…',
+  'Issuing…': 'Emitiendo…',
+  'Issue this copy': 'Emitir esta copia',
+  'Checking current approval…': 'Verificando aprobación vigente…',
+  'Over 64 pages. Change the layout or reduce the number of pages.':
+    'Más de 64 páginas. Cambie la distribución o reduzca la cantidad de páginas.',
+  'Check the steps and location. Issuing keeps this PDF on file.':
+    'Revise los pasos y la ubicación. Al emitir, este PDF queda guardado.',
+  'Check each page before issuing.': 'Revise cada página antes de emitir.',
+  Find: 'Busque',
+  'in Task history for this attempt’s results and any attached photo.':
+    'en Historial de tareas para ver los resultados de este intento y cualquier foto adjunta.',
+  'Choose Next in Task history to see earlier attempts.':
+    'Elija Siguiente en Historial de tareas para ver intentos anteriores.',
+  'Activity record': 'Registro de actividad',
+  'Scheduled check': 'Comprobación programada',
+  'Back to results': 'Volver a los resultados',
+  'Back to signed record': 'Volver al registro firmado',
+  'Open linked check and photos': 'Abrir comprobación vinculada y fotos',
+  'Start with open holds or overdue checks. Choose any count to find the signed activity or scheduled date behind it. A resolved hold still counts as a failed run.':
+    'Empiece por retenciones abiertas o comprobaciones vencidas. Elija un recuento para ver la actividad firmada o la fecha programada correspondiente. Una retención resuelta aún cuenta como una ejecución fallida.',
+  'First day': 'Primer día',
+  'Last day': 'Último día',
+  'Instruction ID': 'ID de instrucción',
+  'All instructions': 'Todas las instrucciones',
+  'Reset all filters and show the last 30 days':
+    'Restablecer todos los filtros y mostrar los últimos 30 días',
+  'Last 30 days': 'Últimos 30 días',
+  'Apply filters to update the report.': 'Aplique los filtros para actualizar el informe.',
+  'Undo changes': 'Deshacer cambios',
+  'Activity uses UTC. Each scheduled check uses its station’s due date. Updated':
+    'La actividad usa UTC. Cada comprobación programada usa la fecha de vencimiento de su estación. Actualización',
+  'local time.': 'hora local.',
+  'Back to Procedures': 'Volver a Procedimientos',
+  'Review activity': 'Revisar actividad',
+  'Compare activity': 'Comparar actividad',
+  'Runs and feedback': 'Ejecuciones y comentarios',
+  'Scheduled checks': 'Comprobaciones programadas',
+  'Missed deadlines include late finishes and checks still overdue. Never started counts only overdue checks.':
+    'Los plazos incumplidos incluyen trabajos terminados tarde y comprobaciones aún vencidas. Sin iniciar solo cuenta las comprobaciones vencidas.',
+  'A failed run stays in the count after the hold is resolved. Critical failures count runs with at least one critical step failed.':
+    'Una ejecución fallida sigue en el recuento tras resolver la retención. Los fallos críticos cuentan ejecuciones con al menos un paso crítico fallido.',
+  'Scheduled dates use the assigned account.': 'Las fechas programadas usan la cuenta asignada.',
+  'An entered operator is shown with the signer. Other entries use the signed account.':
+    'El operario indicado aparece junto al firmante. Las demás entradas usan la cuenta firmante.',
+  'Activity uses the account that signed the record.':
+    'La actividad usa la cuenta que firmó el registro.',
+  'No scheduled dates match. Open Runs and feedback to see the recorded activity.':
+    'No hay fechas programadas coincidentes. Abra Ejecuciones y comentarios para ver la actividad registrada.',
+  'No recorded activity matches. Open Scheduled checks to see the planned dates.':
+    'No hay actividad registrada coincidente. Abra Comprobaciones programadas para ver las fechas previstas.',
+  'Choose a count to see its evidence. Totals include every page.':
+    'Elija un recuento para ver la evidencia. Los totales incluyen todas las páginas.',
+  'Activity totals': 'Totales de actividad',
+  Total: 'Total',
+  'Matching evidence': 'Evidencia coincidente',
+  Result: 'Resultado',
+  'Station and work': 'Estación y trabajo',
+  'Signed by': 'Firmado por',
+  'Failed attempts ·': 'Intentos fallidos ·',
+  'Critical steps ·': 'Pasos críticos ·',
+  'Follow-up ·': 'Seguimiento ·',
+  'Open record': 'Abrir registro',
+  'Find in these results': 'Buscar en estos resultados',
+  'Title, operator, job, serial or ID': 'Título, operario, trabajo, serie o ID',
+  'Signed or assigned account': 'Cuenta firmante o asignada',
+  'All accounts': 'Todas las cuentas',
+  'No longer in results': 'Ya no aparece en los resultados',
+  'Save every matching entry across all pages':
+    'Guardar todas las entradas coincidentes de todas las páginas',
+  'Save all filtered activity and scheduled checks':
+    'Guardar toda la actividad filtrada y las comprobaciones programadas',
+  'Oldest outstanding work first': 'Trabajo pendiente más antiguo primero',
+  'Back to summary': 'Volver al resumen',
+  'No activity or scheduled dates for this range. Try more days or clear the station and instruction ID.':
+    'No hay actividad ni fechas programadas en este intervalo. Pruebe más días o borre la estación y el ID de instrucción.',
+  'No matching entries. Clear the search or choose another group.':
+    'No hay entradas coincidentes. Borre la búsqueda o elija otro grupo.',
+  'Clear search and account': 'Borrar búsqueda y cuenta',
+  'Compare revisions': 'Comparar revisiones',
+  'Changes only': 'Solo cambios',
+  'Compare language': 'Comparar idioma',
+  changes: 'cambios',
+  'Some steps repeat or have conflicting matches. Check both copies before deciding which steps moved.':
+    'Algunos pasos se repiten o tienen coincidencias contradictorias. Revise ambas copias antes de decidir qué pasos se movieron.',
+  'When both the title and wording change completely, a rewrite can appear as a removal and an addition.':
+    'Cuando cambian por completo tanto el título como la redacción, una reescritura puede aparecer como eliminación y adición.',
+  'Changed procedure settings': 'Ajustes modificados del procedimiento',
+  'Changed setting': 'Ajuste modificado',
+  'step changes': 'cambios en los pasos',
+  'No step changes in': 'Sin cambios en los pasos en',
+  'No step or translation changes.': 'Sin cambios en los pasos ni en la traducción.',
+  No: 'Sin',
+  'copy on this revision.': 'en esta revisión.',
+  'No reliable match.': 'Sin coincidencia fiable.',
+  'Added in the later revision.': 'Agregado en la revisión posterior.',
+  'Removed in the later revision.': 'Eliminado en la revisión posterior.',
+  'Translation language': 'Idioma de traducción',
+  'Source language code': 'Código del idioma de origen',
+  'Translation code': 'Código de traducción',
+  'existing procedure': 'procedimiento existente',
+  'existing procedures': 'procedimientos existentes',
+  'all revisions of': 'todas las revisiones de',
+  'and all future procedures': 'y todos los procedimientos futuros',
+  'future procedures only': 'solo procedimientos futuros',
+  'Turn feedback on for': 'Activar comentarios para',
+  'Turn feedback off for': 'Desactivar comentarios para',
+  'Feedback turned on for': 'Comentarios activados para',
+  'Feedback turned off for': 'Comentarios desactivados para',
+  'The instruction changed. Refresh before recording this work.':
+    'La instrucción cambió. Actualice antes de registrar este trabajo.',
+  'Checking approval rules…': 'Verificando reglas de aprobación…',
+  'Could not preview approval rules. The service checks again when you save.':
+    'No se pudo mostrar una vista previa de las reglas de aprobación. El servicio volverá a verificarlas al guardar.',
+  'Retry approval check': 'Volver a verificar la aprobación',
+  'Company approval rules': 'Reglas de aprobación de la empresa',
+  'Required reviewers ·': 'Revisores obligatorios ·',
+  '· One of': '· Uno de',
+  'Two different reviewers must sign.': 'Deben firmar dos revisores distintos.',
+  'One signature is needed.': 'Se necesita una firma.',
+  'Saving sends this draft for review to': 'Al guardar, se enviará este borrador para revisión a',
+  'Choose who must sign below to limit the review to specific people.':
+    'Elija abajo quién debe firmar para limitar la revisión a personas concretas.',
+  'Use alternate reviewers': 'Usar revisores alternativos',
+  'Saving without reviewers puts this draft on hold. Choose who must sign below to send it for review.':
+    'Guardar sin revisores deja el borrador en espera. Elija abajo quién debe firmar para enviarlo a revisión.',
+  'The author cannot approve this draft.': 'El autor no puede aprobar este borrador.',
+  'Use required reviewers': 'Usar revisores obligatorios',
+  'Remove a conflicting reviewer or ask an administrator to adjust the rule.':
+    'Quite al revisor en conflicto o pida a un administrador que ajuste la regla.',
+  'Recheck rules': 'Verificar reglas de nuevo',
+  'Titles, station and paper settings': 'Títulos, estación y configuración del papel',
+  'Keep settings you do not want to change. Changes to titles and stations require a training reassessment. Review translated titles separately.':
+    'Conserve los ajustes que no quiera cambiar. Cambiar los títulos o las estaciones requiere volver a evaluar la capacitación. Revise por separado los títulos traducidos.',
+  'Procedure titles': 'Títulos de procedimientos',
+  'Keep each title': 'Conservar cada título',
+  'Find and replace text': 'Buscar y reemplazar texto',
+  'Edit individual titles': 'Editar títulos individuales',
+  'Keep each station': 'Conservar cada estación',
+  'Find in titles': 'Buscar en los títulos',
+  'Replace with': 'Reemplazar por',
+  'Matches exact text and case. An empty replacement removes the matching words.':
+    'La coincidencia debe ser exacta y distingue mayúsculas de minúsculas. Un reemplazo vacío elimina las palabras coincidentes.',
+  'Title ·': 'Título ·',
+  'Previous titles': 'Títulos anteriores',
+  'Next titles': 'Títulos siguientes',
+  Orientation: 'Orientación',
+  'Keep each orientation': 'Conservar cada orientación',
+  Portrait: 'Vertical',
+  Landscape: 'Horizontal',
+  'Steps per page': 'Pasos por página',
+  'Keep each layout': 'Conservar cada distribución',
+  'Photo size': 'Tamaño de foto',
+  'Keep each photo size': 'Conservar cada tamaño de foto',
+  'Full width': 'Ancho completo',
+  'Cover sheet': 'Portada',
+  'Keep each cover': 'Conservar cada portada',
+  'Show cover': 'Mostrar portada',
+  'Remove cover without notes': 'Quitar portada sin notas',
+  'Header, footer and border': 'Encabezado, pie de página y borde',
+  'Keep each color scheme': 'Conservar cada combinación de colores',
+  Navy: 'Azul marino',
+  Teal: 'Verde azulado',
+  Graphite: 'Grafito',
+  Burgundy: 'Borgoña',
+  'The new scheme replaces custom header, footer, text and border colors. Logos, watermarks and cover notes stay in place.':
+    'La combinación nueva reemplaza los colores personalizados del encabezado, pie de página, texto y borde. Se mantienen los logotipos, marcas de agua y notas de portada.',
+  'Choose restricted tags': 'Elegir etiquetas restringidas',
+  'No restricted tags are available.': 'No hay etiquetas restringidas disponibles.',
+  'Find by name': 'Buscar por nombre',
+  Code: 'Código',
+  'In use ·': 'En uso ·',
+  'No match. Try another name or enter the code.':
+    'No hay coincidencias. Pruebe con otro nombre o escriba el código.',
+  '· Source': '· Original',
+  'is unavailable for this revision. Showing the':
+    'no está disponible para esta revisión. Se muestra la versión',
+  source: 'original',
+  translation: 'traducida',
+  'Preferred on this computer ·': 'Preferencia en esta computadora ·',
+  'For approved instructions on this computer': 'Para instrucciones aprobadas en esta computadora',
+  'Remember this language': 'Recordar este idioma',
+  'Forget preference': 'Olvidar preferencia',
+  'Could not change the preference on this computer. You can still choose a language here.':
+    'No se pudo cambiar la preferencia en esta computadora. Aún puede elegir un idioma aquí.',
+  'Find a translated procedure': 'Buscar un procedimiento traducido',
+  'No approved': 'No hay traducción aprobada al',
+  'translation on this page. Try another search or enter text below.':
+    'en esta página. Pruebe otra búsqueda o escriba el texto a continuación.',
+  'Enter this one by hand.': 'Escriba este texto a mano.',
+  'Select all': 'Seleccionar todo',
+  suggestions: 'sugerencias',
+  'Close suggestions': 'Cerrar sugerencias',
+  'Reuse approved translations': 'Reutilizar traducciones aprobadas',
+  'Translation memory · Choose an approved procedure in':
+    'Memoria de traducción · Elija un procedimiento aprobado en',
+  '. Only exact matches for blank fields appear. This reuses reviewed text without running a model.':
+    '. Solo aparecen coincidencias exactas de campos vacíos. Se reutiliza texto revisado sin ejecutar un modelo.',
+  'Choose another procedure': 'Elegir otro procedimiento',
+  'The draft changed. Check for matches again.':
+    'El borrador cambió. Busque coincidencias de nuevo.',
+  'Refresh suggestions': 'Actualizar sugerencias',
+  'No exact matches for the remaining blanks. Try another procedure or translate below.':
+    'No hay coincidencias exactas para los campos que quedan vacíos. Pruebe con otro procedimiento o traduzca a continuación.',
+  'Add selected text to draft': 'Agregar el texto seleccionado al borrador',
+  'Your existing text stays in place. Approval is separate.':
+    'El texto existente se conserva. La aprobación es independiente.',
+  'Checking the approved revision…': 'Verificando la revisión aprobada…',
+  'The source emphasis changed. Check this translation.':
+    'Cambió el énfasis del original. Revise esta traducción.',
+  'The source changed. Check this translation.': 'Cambió el original. Revise esta traducción.',
+  'Earlier text ·': 'Texto anterior ·',
+  'Check the numbers, units or codes. Source ·':
+    'Verifique números, unidades o códigos. Original ·',
+  none: 'ninguno',
+  '/ Translation ·': '/ Traducción ·',
+  'fields filled': 'campos completos',
+  'Next blank': 'Siguiente campo vacío',
+  'Check wording (': 'Revisar redacción (',
+  'Ctrl + Enter moves to the next blank. Ctrl + Shift + Enter jumps to a field to check.':
+    'Ctrl + Enter pasa al siguiente campo vacío. Ctrl + Mayús + Enter salta a un campo pendiente de revisión.',
+  'Finish this field in the source first.': 'Complete primero este campo en el original.',
+  'No source warning.': 'Sin advertencias del original.',
+  '· Course rev': '· Rev. del curso',
+  'Who needs to know?': '¿A quién se debe informar?',
+  'Close follow-up': 'Cerrar seguimiento',
+  'Finding earlier revisions and assigned work…':
+    'Buscando revisiones anteriores y trabajo asignado…',
+  'The instruction changed during review. Close this panel and reopen the instruction.':
+    'La instrucción cambió durante la revisión. Cierre este panel y vuelva a abrirla.',
+  'Approved revision': 'Revisión aprobada',
+  'First approval': 'Primera aprobación',
+  '· This revision requires a new check of earlier training.':
+    '· Esta revisión requiere volver a verificar la capacitación anterior.',
+  '· This revision adds no new training requirement.':
+    '· Esta revisión no añade requisitos de capacitación.',
+  'The original checks, posted sheets and course records stay where they are.':
+    'Las comprobaciones originales, las hojas publicadas y los registros de cursos se mantienen en su lugar.',
+  'Follow-up lists': 'Listas de seguimiento',
+  'This page has changed. Go back to see earlier results.':
+    'Esta página cambió. Vuelva para ver resultados anteriores.',
+  More: 'Más',
+  '· Only records you can access are shown.':
+    '· Se muestran solo los registros a los que tiene acceso.',
+  'Ask a Skills supervisor to check training.':
+    'Pida a un supervisor de Competencias que verifique la capacitación.',
+  'Check who is affected': 'Verificar quién está afectado',
+  'Add a restricted tag': 'Agregar etiqueta restringida',
+  'Eight tags selected': 'Ocho etiquetas seleccionadas',
+  'Choose a tag': 'Elija una etiqueta',
+  'All available tags selected': 'Se seleccionaron todas las etiquetas disponibles',
+  'Readers must belong to every matching group. Earlier releases stay protected.':
+    'Los lectores deben pertenecer a todos los grupos coincidentes. Las publicaciones anteriores siguen protegidas.',
+  'instructions ·': 'instrucciones ·',
+  'with a release ·': 'con una versión publicada ·',
+  'latest versions awaiting release': 'últimas versiones pendientes de publicación',
+  'Examples ·': 'Ejemplos ·',
+  'instructions have no matching site or have been moved between top-level folders. Only administrators can open them. Examples ·':
+    'instrucciones no coinciden con ninguna planta o se movieron entre carpetas principales. Solo los administradores pueden abrirlas. Ejemplos ·',
+  'Saving will retire': 'Al guardar se anularán',
+  'visitor links and': 'enlaces para visitantes y',
+  'training station tickets for linked instructions. They stay retired if you remove sites later.':
+    'pases de la estación de capacitación para las instrucciones vinculadas. Seguirán anulados si después elimina las plantas.',
+  'Use one top-level folder per site. For example, North includes North / Inspection. Choose the people who work there. Add them to Procedures in Settings first.':
+    'Use una carpeta principal por planta. Por ejemplo, Norte incluye Norte / Inspección. Elija a quienes trabajan allí. Primero agréguelos a Procedimientos en Configuración.',
+  'Administrators can see every site. Local supervisors can manage only their sites. Reading groups can narrow access further. Visitor links and station passes cannot open site instructions.':
+    'Los administradores pueden ver todas las plantas. Los supervisores locales solo pueden gestionar sus plantas. Los grupos de lectura pueden restringir más el acceso. Los enlaces para visitantes y los pases de estación no abren instrucciones de la planta.',
+  'New site': 'Nueva planta',
+  'readers ·': 'lectores ·',
+  supervisors: 'supervisores',
+  'One shared library': 'Una biblioteca compartida',
+  'Choose Add site to separate locations. Add all the sites you need before saving. Unmatched and unfiled instructions will stay with administrators.':
+    'Elija Agregar planta para separar ubicaciones. Agregue todas las plantas necesarias antes de guardar. Las instrucciones sin archivar o sin coincidencias quedarán a cargo de los administradores.',
+  'Edit site': 'Editar planta',
+  North: 'Norte',
+  'Use the exact folder name. Renaming a site changes access. It leaves the original folders and history in place.':
+    'Use el nombre exacto de la carpeta. Cambiar el nombre de una planta altera el acceso. Las carpetas originales y el historial permanecen intactos.',
+  'Site tags are suggestions when writing a procedure. To limit who can read one, choose Reading groups and select this site.':
+    'Las etiquetas de la planta se sugieren al redactar un procedimiento. Para limitar quién puede leerlo, elija Grupos de lectura y seleccione esta planta.',
+  'Only administrators can manage this site until you select a supervisor.':
+    'Solo los administradores podrán gestionar esta planta hasta que seleccione un supervisor.',
+  'Removing the final site returns every folder to the shared library. Check your reading groups before saving.':
+    'Quitar la última planta devuelve todas las carpetas a la biblioteca compartida. Revise los grupos de lectura antes de guardar.',
+  'Saved sites': 'Plantas guardadas',
+  'The original stays in place. The receiving site gets a separate draft and must review it before use. Training records, signatures and job history stay with the original.':
+    'El original queda en su lugar. La planta de destino recibe un borrador aparte que debe revisar antes del uso. Los registros de capacitación, las firmas y el historial de trabajo quedan con el original.',
+  'Inspection / Line 1': 'Inspección / Línea 1',
+  'One independent signature': 'Una firma independiente',
+  'Two independent signatures': 'Dos firmas independientes',
+  'Choose a new ID and keep the full folder name within 96 characters.':
+    'Elija un ID nuevo y limite el nombre completo de la carpeta a 96 caracteres.',
+  'eligible readers after approval ·': 'lectores autorizados tras la aprobación ·',
+  'supervisors ·': 'supervisores ·',
+  'photos or files ·': 'fotos o archivos ·',
+  'One signature': 'Una firma',
+  'Two signatures': 'Dos firmas',
+  'required from': 'de',
+  'no available group': 'no hay grupos disponibles',
+  Reviewer: 'Revisor',
+  'Ask an administrator to add another supervisor to the destination site.':
+    'Pida a un administrador que agregue otro supervisor a la planta de destino.',
+  'Reason for this copy': 'Motivo de esta copia',
+  'Start the same inspection at the South bench': 'Comenzar la misma inspección en el banco Sur',
+  'Back to destination': 'Volver al destino',
+  'Check the new ID in Procedures and resolve any pending save before trying again.':
+    'Verifique el ID nuevo en Procedimientos y resuelva los cambios pendientes de guardar antes de volver a intentarlo.',
+  'Private {state} revision. Production use and printing require approval.':
+    'Revisión privada ({state}). El uso en producción y la impresión requieren aprobación.',
+  'Source language': 'Idioma de origen',
+  draft: 'borrador',
+  reviewing: 'en revisión',
+  returned: 'devuelto',
+  requested: 'solicitada',
+  assigned: 'asignada',
+  completed: 'completada',
+  declined: 'rechazada',
+  'Any one ·': 'Cualquiera ·',
+  'Readers ·': 'Lectores ·',
+  'Unavailable reviewer': 'Revisor no disponible',
+  'Unavailable reader': 'Lector no disponible',
+  '(unavailable)': '(no disponible)',
+  you: 'usted',
+  'a supervisor': 'un supervisor',
+  '. This procedure has its own approval and history.':
+    '. Este procedimiento tiene su propia aprobación e historial.',
+  Revise: 'Revisar',
+  Translation: 'Traducción',
+  'Check language': 'Verificar idioma',
+  'Wait for the current approval rules.':
+    'Espere a que se carguen las reglas de aprobación vigentes.',
+  'Choose a different supervisor for each signature.':
+    'Elija un supervisor diferente para cada firma.',
+  'The instruction or its review status changed. Go back and review the latest revision before saving.':
+    'La instrucción o el estado de revisión cambió. Vuelva y revise la última revisión antes de guardar.',
+  'Open a procedure by ID or scan its station label for the current approved revision. Check the job revision before working. To report a problem with a printed sheet, scan its feedback code. Check My feedback for a supervisor’s answer.':
+    'Abra un procedimiento por ID o escanee su etiqueta de estación para ver la revisión aprobada vigente. Verifique la revisión del trabajo antes de comenzar. Para informar de un problema con una hoja impresa, escanee su código de comentarios. Revise Mis comentarios para ver la respuesta del supervisor.',
+  'No sites are assigned to you. Ask an administrator to check Procedures access.':
+    'No tiene plantas asignadas. Pida a un administrador que verifique su acceso a Procedimientos.',
+  'Folder including site': 'Carpeta con la planta incluida',
+  'Keep the site name first. Add a slash and a subfolder for a team or station.':
+    'Mantenga primero el nombre de la planta. Agregue una barra y una subcarpeta para un equipo o una estación.',
+  'Site membership is required. Reading groups further limit what a reader can see. Local supervisors keep access within their sites.':
+    'Se requiere ser miembro de la planta. Los grupos de lectura limitan aún más lo que puede ver cada lector. Los supervisores locales mantienen el acceso en sus plantas.',
+  'Shared Kanban tags apply across all sites.':
+    'Las etiquetas compartidas de Kanban se aplican a todas las plantas.',
+  'Administrators only': 'Solo administradores',
+  'Reading follows site membership.': 'La lectura depende de la pertenencia a la planta.',
+  'Removing the final site returns all instructions and requests to shared access. Only reading groups will continue to restrict readers.':
+    'Quitar la última planta devuelve todas las instrucciones y solicitudes al acceso compartido. Solo los grupos de lectura seguirán limitando a los lectores.',
+  IDs: 'ID',
+  'Sort and filter': 'Ordenar y filtrar',
+  'Last changed': 'Último cambio',
+  Contains: 'Contiene',
+  'Any steps': 'Cualquier paso',
+  Checks: 'Verificaciones',
+  'Critical steps': 'Pasos críticos',
+  Videos: 'Videos',
+  Translations: 'Traducciones',
+  'Exact folder name': 'Nombre exacto de carpeta',
+  'Reset filters': 'Restablecer filtros',
+  List: 'Lista',
+  Pictures: 'Imágenes',
+  'Ask for a procedure': 'Solicitar un procedimiento',
+  'What do you need to do?': '¿Qué necesita hacer?',
+  'Assembly 2': 'Ensamble 2',
+  'Why is this needed?': '¿Por qué se necesita?',
+  'We need a photo of the gauge and the limits for the new clip.':
+    'Necesitamos una foto del medidor y los límites para el nuevo clip.',
+  'Supervisors can read and assign this request here. Check Closed for the result.':
+    'Los supervisores pueden leer y asignar esta solicitud aquí. Revise Cerradas para ver el resultado.',
+  'Save request': 'Guardar solicitud',
+  'Discard request': 'Descartar solicitud',
+  'Start a draft': 'Iniciar un borrador',
+  'After approval, return here and link the approved procedure.':
+    'Tras la aprobación, vuelva aquí y vincule el procedimiento aprobado.',
+  'Next action': 'Siguiente acción',
+  'Change author': 'Cambiar autor',
+  'Assign an author': 'Asignar un autor',
+  'Complete with an approved procedure': 'Completar con un procedimiento aprobado',
+  'Decline this request': 'Rechazar esta solicitud',
+  Author: 'Autor',
+  'Reply to the requester': 'Responder al solicitante',
+  'Assign author': 'Asignar autor',
+  'Complete request': 'Completar solicitud',
+  'Decline request': 'Rechazar solicitud',
+  'Hide actions': 'Ocultar acciones',
+  'Review request': 'Revisar solicitud',
+  'Procedure requests': 'Solicitudes de procedimientos',
+  'My procedure requests': 'Mis solicitudes de procedimientos',
+  'Request procedure': 'Solicitar procedimiento',
+  'Ask an administrator to add you to a site before requesting an instruction.':
+    'Pida a un administrador que lo agregue a una planta antes de solicitar una instrucción.',
+  'No closed requests.': 'No hay solicitudes cerradas.',
+  'No open requests. Choose Request procedure to describe a missing instruction.':
+    'No hay solicitudes abiertas. Elija Solicitar procedimiento para describir una instrucción que falta.',
+  'Refresh sheet': 'Actualizar hoja',
+  'Feedback only': 'Solo comentarios',
+  'Add site': 'Agregar planta',
+  'Site name': 'Nombre de la planta',
+  'Site readers': 'Lectores de la planta',
+  'Site supervisors': 'Supervisores de la planta',
+  'Site tags': 'Etiquetas de la planta',
+  'Remove site': 'Eliminar planta',
+  'All sites': 'Todas las plantas',
+  'Site folders and access': 'Carpetas y acceso de la planta',
+  'Central only': 'Solo central',
+  'Destination site': 'Planta de destino',
+  'New procedure ID': 'Nuevo ID del procedimiento',
+  'Subfolder (optional)': 'Subcarpeta (opcional)',
+  'Review copy': 'Revisar copia',
+  'Create destination draft': 'Crear borrador de destino',
+  'Choose a site': 'Elegir una planta',
+  'Approval required': 'Aprobación obligatoria',
+  'Current site': 'Planta actual',
+  'Copy from': 'Copiar de',
+  'Reviewers at the destination': 'Revisores de destino',
+  'Ready for review': 'Listo para revisar',
+  'I checked both sites and the destination reviewers.':
+    'Verifiqué ambas plantas y los revisores de destino.',
+  'I checked the site memberships and which instructions and codes will be affected.':
+    'Verifiqué los miembros de la planta y las instrucciones y códigos que se verán afectados.',
+  'Review a group of changes': 'Revisar un grupo de cambios',
+  'Preparing manual import…': 'Preparando importación de manuales…',
+  'Approved procedures': 'Procedimientos aprobados',
+  'Import manuals': 'Importar manuales',
+  'Export all': 'Exportar todo',
+  'Preview a QR label employees scan to request a new instruction':
+    'Vista previa de la etiqueta QR para solicitar una instrucción nueva',
+  'Request QR label': 'Etiqueta QR de solicitudes',
+  'Search approved instructions': 'Buscar instrucciones aprobadas',
+  'Example: bracket & weld': 'Ejemplo de búsqueda con soporte & soldadura',
+  Folder: 'Carpeta',
+  'All folders (': 'Todas las carpetas (',
+  'Unfiled (': 'Sin carpeta (',
+  Tag: 'Etiqueta',
+  'All tags': 'Todas las etiquetas',
+  'Sort by': 'Ordenar por',
+  'Recently changed': 'Cambios recientes',
+  'Review date': 'Fecha de revisión',
+  'Cancel export': 'Cancelar exportación',
+  'Folder list': 'Lista de carpetas',
+  'All folders': 'Todas las carpetas',
+  Unfiled: 'Sin carpeta',
+  instruction: 'instrucción',
+  instructions: 'instrucciones',
+  'Preview a QR label for this folder and its subfolders':
+    'Vista previa de la etiqueta QR para esta carpeta y sus subcarpetas',
+  'Folder QR label': 'Etiqueta QR de carpeta',
+  'Select all shown': 'Seleccionar todos los visibles',
+  'Select first': 'Seleccionar los primeros',
+  'Revise selected': 'Revisar selección',
+  'Choose up to': 'Elija hasta',
+  'procedures per review. You can still export the full selection.':
+    'procedimientos por revisión. Puede exportar la selección completa.',
+  'Includes Word copies, media, translations and revision data':
+    'Incluye copias de Word, archivos multimedia, traducciones y datos de revisión',
+  'Export ZIP': 'Exportar ZIP',
+  'Select instructions to revise titles, station, layout, folders, tags or review dates. You can also export the selection.':
+    'Seleccione instrucciones para modificar títulos, estación, diseño, carpetas, etiquetas o fechas de revisión. También puede exportar la selección.',
+  'Drag onto a folder to review a move.': 'Arrastre a una carpeta para revisar el traslado.',
+  'Loading instructions…': 'Cargando instrucciones…',
+  'No approved instructions match. Try a different folder or clear the filters.':
+    'No hay coincidencias aprobadas. Pruebe otra carpeta o borre los filtros.',
+  'Approved instructions': 'Instrucciones aprobadas',
+  'Choose this instruction or drag it onto a folder':
+    'Elija esta instrucción o arrástrela a una carpeta',
+  issue: 'problema',
+  issues: 'problemas',
+  'Check each revision': 'Comprobar cada revisión',
+  Done: 'Listo',
+  'Check who will review each change. Approval rules can follow earlier folders and tags. The shop keeps using the current revision until the new one is approved.':
+    'Verifique quién revisará cada cambio. Las reglas de aprobación pueden depender de carpetas y etiquetas anteriores. El taller seguirá usando la revisión vigente hasta aprobar la nueva.',
+  'Keep each folder': 'Conservar cada carpeta',
+  'Move to folder': 'Mover a carpeta',
+  'Move to Unfiled': 'Mover a Sin carpeta',
+  'New folder': 'Nueva carpeta',
+  'Production / Weld': 'Producción / Soldadura',
+  'Keep each date': 'Conservar cada fecha',
+  'Set a date': 'Definir fecha',
+  'Remove the date': 'Quitar fecha',
+  'Add tags': 'Agregar etiquetas',
+  'Setup, Night shift': 'Preparación, Turno nocturno',
+  'Remove tags': 'Quitar etiquetas',
+  'Old line': 'Línea anterior',
+  'Separate tags with commas. Each procedure can have eight. Use / to put a folder inside another one.':
+    'Separe las etiquetas con comas. Cada procedimiento admite ocho. Use / para anidar carpetas.',
+  'Preview changes': 'Vista previa de cambios',
+  'sent for review': 'enviados a revisión',
+  'ready ·': 'listos ·',
+  skipped: 'omitidos',
+  'Title and station changes require training reassessment. Other edits keep existing training qualifications.':
+    'Los cambios de título y estación requieren reevaluar la capacitación. Los demás cambios conservan las cualificaciones vigentes.',
+  'These edits keep existing training qualifications.':
+    'Estos cambios conservan las cualificaciones vigentes.',
+  'Changing folders or tags can change who can read a procedure.':
+    'Cambiar carpetas o etiquetas puede cambiar quién tiene acceso de lectura.',
+  'Only ready revisions will be sent.': 'Solo se enviarán las revisiones listas.',
+  'Reason for these revisions': 'Motivo de estas revisiones',
+  'Move fixture checks to the new weld cell.':
+    'Trasladar las comprobaciones de soportes a la nueva celda de soldadura.',
+  'Edit changes': 'Editar cambios',
+  Send: 'Enviar',
+  'for review': 'a revisión',
+  'Stopping…': 'Deteniendo…',
+  'Stop after this draft': 'Detener después de este borrador',
+  'Checking the approved revisions…': 'Comprobando revisiones aprobadas…',
+  'Current revision': 'Revisión vigente',
+  'Reviewers ·': 'Revisores ·',
+  'Approval rules ·': 'Reglas de aprobación ·',
+  'Training reassessment required': 'Debe reevaluarse la capacitación',
+  'changes to': 'cambia a',
+  'Skipped ·': 'Omitido ·',
+  'Step title': 'Título del paso',
+  'Inspect the clip': 'Inspeccione el clip',
+  Warning: 'Advertencia',
+  Instruction: 'Instrucción',
+  'Turn the clip until the blue line faces you.':
+    'Gire el clip hasta que la línea azul quede hacia usted.',
+  'Expected result': 'Resultado esperado',
+  'The line meets the edge of the slot.': 'La línea llega al borde de la ranura.',
+  'Required check': 'Comprobación obligatoria',
+  'No entry': 'Sin respuesta',
+  'Pass or fail': 'Aprobado o fallido',
+  Measurement: 'Medición',
+  'Written result': 'Resultado escrito',
+  'Choose from a list': 'Elegir de una lista',
+  'Tick to confirm': 'Marcar para confirmar',
+  'Choices · one per line': 'Opciones · una por línea',
+  'Add 2 to 12 options. Use a pass or fail check when a result can stop work.':
+    'Agregue de 2 a 12 opciones. Use aprobado o fallido si el resultado puede detener el trabajo.',
+  Minimum: 'Mínimo',
+  Maximum: 'Máximo',
+  Unit: 'Unidad',
+  'Go to approval': 'Ir a aprobación',
+  'Unsaved instruction restored. Review it before saving. Cancel discards these changes.':
+    'Se recuperó la instrucción sin guardar. Revísela antes de guardar. Cancelar descarta los cambios.',
+  'Instruction and use': 'Instrucción y uso',
+  'Procedure ID': 'ID del procedimiento',
+  Title: 'Título',
+  'Check clip spacing': 'Compruebe la separación del clip',
+  'Inspection bench': 'Banco de inspección',
+  'Part number (optional)': 'Número de pieza (opcional)',
+  'Operation (optional)': 'Operación (opcional)',
+  'BOM occurrence (optional)': 'Posición en la lista de materiales (opcional)',
+  'Folder (optional)': 'Carpeta (opcional)',
+  Inspection: 'Inspección',
+  'Tags (required)': 'Etiquetas (obligatorias)',
+  'Tags (separate with commas)': 'Etiquetas (separadas por comas)',
+  'Tags (optional)': 'Etiquetas (opcionales)',
+  'Clips, Bay 4': 'Clips, Estación 4',
+  'These references help identify the intended operation. Saving leaves the BOM, routing and production packets unchanged.':
+    'Estas referencias permiten identificar la operación. Guardar no cambia la lista de materiales, la ruta ni los paquetes de producción.',
+  'Source ·': 'Origen ·',
+  'Add language': 'Agregar idioma',
+  'Remove this translation': 'Quitar esta traducción',
+  'Remove step and translations': 'Quitar paso y traducciones',
+  'Remove step': 'Quitar paso',
+  'Keep step': 'Conservar paso',
+  'References are protected. Keep the original steps intact or ask a reviewer with Documents access to edit them.':
+    'Las referencias están protegidas. Mantenga los pasos originales o pida a un revisor con acceso a Documentos que los edite.',
+  'Critical step · require a pass or measurement': 'Paso crítico · exigir aprobación o medición',
+  'Require a photo of the result': 'Exigir una foto del resultado',
+  'Add step': 'Agregar paso',
+  'Edit next step': 'Editar paso siguiente',
+  'Create steps from photos or videos': 'Crear pasos a partir de fotos o videos',
+  'Print settings for this revision': 'Configuración de impresión de esta revisión',
+  'Revision and approval': 'Revisión y aprobación',
+  'What changed?': '¿Qué cambió?',
+  'First issue for Bench 6, with pictures of a good and a bad fit.':
+    'Primera versión para el banco 6, con fotos de un ajuste correcto y otro incorrecto.',
+  'Required supervisor reviews': 'Revisiones de supervisores requeridas',
+  'One supervisor': 'Un supervisor',
+  'Two different supervisors': 'Dos supervisores distintos',
+  'Review by (optional)': 'Revisar antes del (opcional)',
+  'Reassess linked skills after approval':
+    'Volver a evaluar las competencias vinculadas después de aprobar',
+  'Choose who must sign': 'Elegir quién debe firmar',
+  'Each save starts a fresh review. The current approved version stays available until all reviews are complete.':
+    'Cada vez que guarda se inicia una revisión nueva. La versión aprobada vigente sigue disponible hasta completar todas las revisiones.',
+  'Save draft': 'Guardar borrador',
+  'Rule type': 'Tipo de regla',
+  'Reading groups': 'Grupos de lectura',
+  'Who can read these instructions?': '¿Quién puede leer estas instrucciones?',
+  'Everyone with Procedures can read an approved instruction unless a group protects it. Supervisors and administrators keep access. Add people to Procedures in Settings first.':
+    'Todos los usuarios de Procedimientos pueden leer una instrucción aprobada salvo que la proteja un grupo. Supervisores y administradores conservan el acceso. Primero agregue las personas a Procedimientos en Configuración.',
+  'Older revisions stay protected. If a procedure links to a protected one, both use the rule. A reader must belong to every group that matches.':
+    'Se siguen protegiendo las revisiones anteriores. Si un procedimiento enlaza a otro protegido, la regla se aplica a ambos. El lector debe pertenecer a todos los grupos correspondientes.',
+  'New group': 'Nuevo grupo',
+  reader: 'lector',
+  readers: 'lectores',
+  'Add group': 'Agregar grupo',
+  'No restricted folders or tags': 'Sin carpetas ni etiquetas restringidas',
+  'For example, add a Cutting group, choose the Setup folder and select the people who should read those sheets.':
+    'Por ejemplo, agregue un grupo de Corte, elija la carpeta Preparación y seleccione las personas que deban leer esas hojas.',
+  'Allow readers to print and save Word copies':
+    'Permitir que los lectores impriman y guarden copias de Word',
+  'Applies to all procedures. Turning this off keeps on-screen instructions and job checks available.':
+    'Se aplica a todos los procedimientos. Al desactivarlo siguen disponibles las instrucciones en pantalla y las comprobaciones de trabajo.',
+  'Last change ·': 'Último cambio ·',
+  Administrator: 'Administrador',
+  'I checked who can approve and which drafts may need a new revision.':
+    'Verifiqué quién puede aprobar y qué borradores podrían requerir una revisión nueva.',
+  'I checked which cards and open refills these Kanban readers can see.':
+    'Verifiqué qué tarjetas y reposiciones pendientes pueden ver estos lectores de Kanban.',
+  'Back to rules': 'Volver a las reglas',
+  'Save rules': 'Guardar reglas',
+  'Discard edits': 'Descartar cambios',
+  'Review changes': 'Revisar cambios',
+  'Reload saved rules': 'Recargar reglas guardadas',
+  'Procedure rules saved.': 'Reglas de procedimientos guardadas.',
+  '· Unavailable': '· No disponible',
+  'No matches': 'Sin coincidencias',
+  'No Kanban readers are available.': 'No hay lectores de Kanban disponibles.',
+  'No other readers have Procedures yet.':
+    'Ningún otro lector tiene acceso a Procedimientos todavía.',
+  Use: 'Usar',
+  folder: 'carpeta',
+  tag: 'etiqueta',
+  'Edit reading group': 'Editar grupo de lectura',
+  'Group name': 'Nombre del grupo',
+  'Example: Cutting team': 'Ejemplo de equipo de corte',
+  'Remove group': 'Quitar grupo',
+  'Choose any folder or tag to protect. A folder includes everything inside it.':
+    'Elija las carpetas o etiquetas que desea proteger. Una carpeta incluye todo su contenido.',
+  'Use this group’s tags on Kanban cards too':
+    'Usar también las etiquetas de este grupo en tarjetas Kanban',
+  'Enable Kanban to change these shared tags or Kanban readers.':
+    'Active Kanban para cambiar estas etiquetas compartidas o los lectores de Kanban.',
+  'Shared tags ·': 'Etiquetas compartidas ·',
+  Readers: 'Lectores',
+  'No readers selected. Only Procedures supervisors and administrators can read matches.':
+    'No se seleccionaron lectores. Solo los supervisores de Procedimientos y los administradores podrán leer las coincidencias.',
+  'selected for Procedures. Anyone in several protected areas needs access to each one.':
+    'seleccionados para Procedimientos. Quien trabaje en varias áreas protegidas necesita acceso a cada una.',
+  'Shared Kanban tags': 'Etiquetas compartidas de Kanban',
+  'Who can see matching Kanban cards?': '¿Quién puede ver las tarjetas Kanban coincidentes?',
+  'Only the tags above carry over. Folders stay in Procedures. Choose Kanban readers separately or add the selected procedure readers who already have Kanban.':
+    'Solo se comparten las etiquetas anteriores. Las carpetas siguen en Procedimientos. Elija los lectores de Kanban por separado o agregue a los lectores de procedimientos que ya tengan acceso a Kanban.',
+  'Add eligible procedure readers (': 'Agregar lectores de procedimientos autorizados (',
+  'Later reader changes stay separate.': 'Los cambios posteriores de lectores son independientes.',
+  'Kanban readers': 'Lectores de Kanban',
+  'No Kanban readers selected. Only Kanban supervisors and administrators will see these cards.':
+    'No se seleccionaron lectores de Kanban. Solo los supervisores de Kanban y los administradores verán estas tarjetas.',
+  'Every matching restriction applies, including supervisor-only tags. This does not grant Purchasing, Procedures or Kanban access.':
+    'Se aplican todas las restricciones correspondientes, incluidas las etiquetas exclusivas de supervisores. Esto no concede acceso a Compras, Procedimientos ni Kanban.',
+  'At least one tag required.': 'Se requiere al menos una etiqueta.',
+  'Tags optional.': 'Etiquetas opcionales.',
+  'Unassigned drafts are held until revised.':
+    'Los borradores sin asignar se retienen hasta que se revisen.',
+  'Unassigned drafts go to eligible supervisors for review.':
+    'Los borradores sin asignar pasan a los supervisores autorizados para su revisión.',
+  'Approval ·': 'Aprobación ·',
+  'Folders ·': 'Carpetas ·',
+  'Tags ·': 'Etiquetas ·',
+  'Any supervisor': 'Cualquier supervisor',
+  'The author may sign.': 'El autor puede firmar.',
+  'The author cannot sign.': 'El autor no puede firmar.',
+  'Readers can use instructions on screen only.':
+    'Los lectores solo pueden usar las instrucciones en pantalla.',
+  'Readers can print and save Word copies.':
+    'Los lectores pueden imprimir y guardar copias de Word.',
+  'Everyone with Procedures can read all approved instructions.':
+    'Todos los usuarios de Procedimientos pueden leer todas las instrucciones aprobadas.',
+  'Supervisors and administrators only': 'Solo supervisores y administradores',
+  'Kanban readers ·': 'Lectores de Kanban ·',
+  'Kanban supervisors and administrators only': 'Solo supervisores de Kanban y administradores',
+  'Check who can read and approve': 'Verificar quién puede leer y aprobar',
+  'These settings apply to new drafts and the next approval. A saved group or hold still protects its original revision. Each release requires a signed review.':
+    'Esta configuración se aplica a los borradores nuevos y a la siguiente aprobación. Los grupos y bloqueos guardados siguen protegiendo su revisión original. Cada publicación requiere una revisión firmada.',
+  'Drafts awaiting review under these approval rules ·':
+    'Borradores pendientes de revisión según estas reglas de aprobación ·',
+  '. A supervisor may need to save a new draft with the required reviewers.':
+    '. Un supervisor podría tener que guardar un borrador nuevo con los revisores requeridos.',
+  'protected procedure': 'procedimiento protegido',
+  'protected procedures': 'procedimientos protegidos',
+  'included through links': 'incluidos mediante enlaces',
+  task: 'tarea',
+  tasks: 'tareas',
+  'hidden from assignees': 'ocultas para las personas asignadas',
+  'Protected IDs': 'ID protegidos',
+  'Kanban after this change': 'Kanban después de este cambio',
+  'Cards covered by shared tags ·': 'Tarjetas cubiertas por etiquetas compartidas ·',
+  '. Open refills on those cards ·': '. Reposiciones pendientes de esas tarjetas ·',
+  'Sample card IDs': 'Ejemplos de ID de tarjeta',
+  'Card IDs': 'ID de tarjetas',
+  'Cards losing shared tag protection ·':
+    'Tarjetas que pierden la protección de las etiquetas compartidas ·',
+  '. Other operators may now see them.': '. Ahora otros operadores podrán verlas.',
+  'Sample IDs': 'Ejemplos de ID',
+  'Supervisor-only tags in Kanban ·': 'Etiquetas exclusivas de supervisores en Kanban ·',
+  '. Cards in this review that remain supervisor-only ·':
+    '. Tarjetas de esta revisión que siguen reservadas a supervisores ·',
+  '. Adding a reader here cannot override those tags.':
+    '. Agregar un lector aquí no anula esas etiquetas.',
+  'Check each group’s Kanban readers below. Every matching group applies across all versions. Supervisor-only tags in Kanban still take priority.':
+    'Compruebe los lectores de Kanban de cada grupo a continuación. Todos los grupos coincidentes se aplican a todas las versiones. Las etiquetas exclusivas de supervisores siguen teniendo prioridad.',
+  'No current matches for': 'Sin coincidencias actuales para',
+  '. Check the spelling. These groups will apply to future approvals.':
+    '. Revise la ortografía. Estos grupos se aplicarán a las próximas aprobaciones.',
+  'Some people would have tasks they could no longer open. Check the reader lists or reassign that work in Track tasks. It stays on the supervisor’s board.':
+    'Algunas personas ya no podrían abrir sus tareas. Revise las listas de lectores o reasigne ese trabajo en Seguimiento de tareas. Permanecerá en el tablero del supervisor.',
+  Now: 'Ahora',
+  'After you save': 'Después de guardar',
+  'These rules do not recall files or paper copies people already have. Team leads keep their supervisor access.':
+    'Estas reglas no retiran archivos ni copias impresas ya entregadas. Los responsables de equipo conservan el acceso de supervisor.',
+  'Reason for this change': 'Motivo del cambio',
+  'Example: Keep setup sheets with the trained cutting team.':
+    'Ejemplo para conservar las hojas de preparación con el equipo capacitado de corte.',
+  'Reviewer 1': 'Revisor 1',
+  'signs first. Then': 'firma primero. Después',
+  'Reviewer 2': 'Revisor 2',
+  'can approve or return this draft.': 'puede aprobar o devolver este borrador.',
+  'Share a draft': 'Compartir un borrador',
+  'Choose who can help. After you save, they’ll find the draft in':
+    'Elija quién puede colaborar. Después de guardar, encontrará el borrador en',
+  Colleague: 'Colaborador',
+  'Choose a supervisor': 'Elegir un supervisor',
+  'Unavailable · choose another person': 'No disponible · elija otra persona',
+  Remove: 'Quitar',
+  'Ask an administrator to check Procedures supervisor access.':
+    'Pida a un administrador que verifique el acceso de supervisor de Procedimientos.',
+  'Add another colleague': 'Agregar otro colaborador',
+  'Handover note (optional)': 'Nota de entrega (opcional)',
+  'Check the warning in step 2 against the new photo.':
+    'Compare la advertencia del paso 2 con la foto nueva.',
+  'All Procedures supervisors can read this note. Put any directions for operators in the steps.':
+    'Todos los supervisores de Procedimientos pueden leer esta nota. Incluya en los pasos las instrucciones para los operadores.',
+  '· Feedback is': '· Comentarios',
+  on: 'activados',
+  off: 'desactivados',
+  'This setting follows the procedure ID, including earlier sheets and later revisions.':
+    'Esta opción corresponde al ID del procedimiento e incluye las hojas anteriores y las revisiones posteriores.',
+  'Feedback is on for': 'Comentarios activados para',
+  'Feedback for future procedures is': 'Los comentarios de los procedimientos futuros están',
+  '. Existing procedures include IDs with drafts. A later revision keeps its procedure’s setting.':
+    '. Los procedimientos existentes incluyen los ID con borradores. Las nuevas revisiones conservan la configuración del procedimiento.',
+  'Turning feedback on allows signed-in readers to send comments. Readers with print access also get a feedback code on approved sheets. Turning it off blocks new comments from old copies too. Earlier comments, responses and requests for missing instructions stay available.':
+    'Al activar los comentarios, los lectores identificados pueden enviar observaciones. Los que tienen permiso de impresión también reciben un código en las hojas aprobadas. Al desactivarlos, tampoco se aceptan comentarios de copias anteriores. Se conservan las observaciones, respuestas y solicitudes de instrucciones faltantes.',
+  'Apply to': 'Aplicar a',
+  'Future procedures only': 'Solo procedimientos futuros',
+  'Existing procedures only': 'Solo procedimientos existentes',
+  'Existing and future procedures': 'Procedimientos existentes y futuros',
+  'Accept new feedback': 'Aceptar comentarios nuevos',
+  'Choose a setting': 'Elija una opción',
+  'This replaces individual choices across all folders, including restricted procedures.':
+    'Esto sustituye las opciones individuales en todas las carpetas, incluidos los procedimientos restringidos.',
+  'This selection already matches the current settings.':
+    'La selección ya coincide con la configuración actual.',
+  'will change.': 'cambiarán.',
+  'Reason for changing feedback': 'Motivo para cambiar los comentarios',
+  'Checking settings…': 'Comprobando configuración…',
+  'Save feedback settings': 'Guardar configuración de comentarios',
+  'Refresh settings': 'Actualizar configuración',
+  Resolved: 'Resuelto',
+  'Awaiting review': 'Pendiente de revisión',
+  'Whole procedure': 'Procedimiento completo',
+  Sent: 'Enviado',
+  'Supervisor resolution': 'Resolución del supervisor',
+  'Feedback I submitted': 'Mis comentarios enviados',
+  'Awaiting review only': 'Solo pendientes de revisión',
+  'Refresh feedback': 'Actualizar comentarios',
+  'There are no more results on this page. Choose Previous.':
+    'No hay más resultados en esta página. Elija Anterior.',
+  'No feedback is awaiting review here.': 'No hay comentarios pendientes de revisión aquí.',
+  'You have no feedback to show on this revision.': 'No tiene comentarios para esta revisión.',
+  'You have no feedback to show on the procedures you can read.':
+    'No tiene comentarios en los procedimientos que puede leer.',
+  'My feedback on this revision': 'Mis comentarios en esta revisión',
+  'Review your own reports and your supervisor’s answers. Only procedures and jobs you can still access appear here.':
+    'Consulte sus informes y las respuestas del supervisor. Solo se muestran procedimientos y trabajos a los que aún tiene acceso.',
+  'Print approved procedures': 'Imprimir procedimientos aprobados',
+  Requests: 'Solicitudes',
+  'My feedback': 'Mis comentarios',
+  'Track tasks': 'Seguimiento de tareas',
+  'Activity dashboard': 'Panel de actividad',
+  'New procedure': 'Nuevo procedimiento',
+  Job: 'Trabajo',
+  'Scan station code or enter procedure ID':
+    'Escanee el código de la estación o escriba el ID del procedimiento',
+  'Procedure ID, station, feedback, task or folder code':
+    'ID del procedimiento o código de estación, comentarios, tarea o carpeta',
+  'Procedure ID or a printed station, task or folder code':
+    'ID del procedimiento o código impreso de estación, tarea o carpeta',
+  'Open procedure': 'Abrir procedimiento',
+  Show: 'Mostrar',
+  'Latest revisions': 'Últimas revisiones',
+  'Approved for work': 'Aprobados para trabajar',
+  'Ready for my review': 'Listos para mi revisión',
+  'Shared with me': 'Compartidos conmigo',
+  'All waiting for review': 'Todos los pendientes de revisión',
+  'Without named reviewers': 'Sin revisores designados',
+  'Returned to me': 'Devueltos a mí',
+  'Returned for changes': 'Devueltos para cambios',
+  'Review due': 'Revisión pendiente',
+  'Linked procedure changed': 'Cambió un procedimiento vinculado',
+  'Open holds or feedback': 'Bloqueos o comentarios pendientes',
+  'Find procedures': 'Buscar procedimientos',
+  'ID, station, part, folder, tag or wording': 'ID, estación, pieza, carpeta, etiqueta o texto',
+  Approvals: 'Aprobaciones',
+  'Returned to me (': 'Devueltos a mí (',
+  'Browse folders': 'Explorar carpetas',
+  'Access and approval': 'Acceso y aprobación',
+  'Paper copies': 'Copias en papel',
+  'Feedback settings': 'Configuración de comentarios',
+  'Cancel selection': 'Cancelar selección',
+  'Print several': 'Imprimir varios',
+  Match: 'Coincidir con',
+  'of 20 selected': 'de 20 seleccionados',
+  'Choose current approved copies. You can search again and keep your selection.':
+    'Elija las copias aprobadas vigentes. Puede volver a buscar sin perder su selección.',
+  'Preview selected': 'Vista previa de la selección',
+  'No matching procedures. Create an instruction or adjust the search.':
+    'No hay coincidencias. Cree una instrucción o ajuste la búsqueda.',
+  'No matching approved procedures.': 'No hay procedimientos aprobados que coincidan.',
+  Procedure: 'Procedimiento',
+  Station: 'Estación',
+  'Part / operation': 'Pieza / operación',
+  Revision: 'Revisión',
+  Languages: 'Idiomas',
+  Updated: 'Actualizado',
+  step: 'paso',
+  steps: 'pasos',
+  'Review by': 'Revisar antes del',
+  'Open issues (': 'Problemas pendientes (',
+  of: 'de',
+  signed: 'firmas',
+  'Requested changes ·': 'Cambios solicitados ·',
+  '· Revision': '· Revisión',
+  Private: 'Privada',
+  'revision. Production use and printing require approval.':
+    'revisión. El uso en producción y la impresión requieren aprobación.',
+  'reviews complete.': 'revisiones completadas.',
+  'Shared with': 'Compartido con',
+  Select: 'Seleccione',
+  'Create revision': 'Crear revisión',
+  'to make changes. A new save starts a fresh review.':
+    'para realizar cambios. Al guardar se inicia una nueva revisión.',
+  'Printed reference': 'Referencia impresa',
+  'Printed reference ·': 'Referencia impresa ·',
+  'This copy belongs to the printed cover. To record work, open the instruction on your job or check the current station copy.':
+    'Esta copia pertenece a la portada impresa. Para registrar trabajo, abra la instrucción del trabajo o consulte la copia vigente en la estación.',
+  'Open current station instruction': 'Abrir instrucción vigente de la estación',
+  'Comparison only. Job': 'Solo para comparar. El trabajo',
+  'remains on revision': 'sigue en la revisión',
+  '. Return to that instruction to record checks.':
+    '. Vuelva a esa instrucción para registrar las comprobaciones.',
+  'Earlier revision.': 'Revisión anterior.',
+  'is current at the station.': 'es la vigente en la estación.',
+  'This translation is unavailable on the current revision. Do not substitute the older text.':
+    'Esta traducción no está disponible en la revisión vigente. No use el texto anterior en su lugar.',
+  'View current revision': 'Ver revisión vigente',
+  'Request revision review': 'Solicitar revisión de la versión',
+  'Return to job revision': 'Volver a la revisión del trabajo',
+  'View part': 'Ver pieza',
+  'Procedure feedback': 'Comentarios del procedimiento',
+  'Assign task': 'Asignar tarea',
+  'Open latest draft': 'Abrir último borrador',
+  'Activity and holds': 'Actividad y bloqueos',
+  'Work instruction': 'Instrucción de trabajo',
+  'A station code opens the current approved instruction. Job links can specify an earlier revision. Use history to compare the changes. A failed check needs an explanation and supervisor resolution.':
+    'El código de estación abre la instrucción aprobada vigente. Un enlace de trabajo puede indicar una revisión anterior. Compare cambios en el historial. Si falla una comprobación, explique el motivo y solicite la resolución del supervisor.',
+  'Supervisor review ·': 'Revisión del supervisor ·',
+  approved: 'aprobado',
+  'Approval rules': 'Reglas de aprobación',
+  'Required ·': 'Obligatorio ·',
+  Signed: 'Firmado',
+  'Needs one signature': 'Falta una firma',
+  'Create a revision with a matching reviewer':
+    'Cree una revisión con un revisor que cumpla la regla',
+  'Approval must come from someone other than the author.':
+    'Debe aprobar una persona distinta del autor.',
+  'Review changes from approved revision': 'Revisar cambios desde la revisión aprobada',
+  'Author ·': 'Autor ·',
+  You: 'Usted',
+  'Review in order': 'Revisar en orden',
+  'Alternate reviewers': 'Revisores suplentes',
+  'Assigned reviewers': 'Revisores asignados',
+  Supervisor: 'Supervisor',
+  Returned: 'Devuelto',
+  Unavailable: 'No disponible',
+  'Can sign now': 'Puede firmar ahora',
+  'Cannot sign now': 'No puede firmar ahora',
+  'Next to sign': 'Siguiente en firmar',
+  Waiting: 'En espera',
+  'Not needed': 'No se requiere',
+  'No signature': 'Sin firma',
+  'A linked procedure has changed. Return this draft or create a revision with the updated link.':
+    'Cambió un procedimiento vinculado. Devuelva el borrador o cree una revisión con el enlace actualizado.',
+  'Withdraw this draft': 'Retirar este borrador',
+  'The current approved version stays in use. Your draft and any signatures stay in history.':
+    'La versión aprobada vigente sigue en uso. El borrador y sus firmas quedan en el historial.',
+  'Why are you withdrawing this draft?': '¿Por qué retira este borrador?',
+  'Withdraw draft': 'Retirar borrador',
+  'An assigned reviewer is unavailable. Create a revision with an available reviewer.':
+    'Un revisor asignado no está disponible. Cree una revisión con otro revisor disponible.',
+  'Only the assigned supervisors can sign or return this revision.':
+    'Solo los supervisores asignados pueden firmar o devolver esta revisión.',
+  'A different supervisor must complete the next review.':
+    'Otro supervisor debe completar la siguiente revisión.',
+  'Check each step, open the photos and play the videos. Read the warnings and limits in every language before approving this revision for':
+    'Revise cada paso, abra las fotos y reproduzca los videos. Lea las advertencias y los límites en cada idioma antes de aprobar esta revisión para',
+  'I reviewed the': 'Revisé la',
+  'instruction for revision': 'instrucción de la revisión',
+  'Still to review ·': 'Falta revisar ·',
+  'Review note': 'Nota de revisión',
+  'When returning a draft, describe what to correct. The author sees your note in Returned to me. Other supervisors can read it in revision history.':
+    'Al devolver un borrador, indique qué corregir. El autor verá la nota en Devueltos a mí. Otros supervisores pueden leerla en el historial de revisiones.',
+  'Approve revision': 'Aprobar revisión',
+  'Sign first review': 'Firmar primera revisión',
+  'Return for changes': 'Devolver para cambios',
+  'Revision history and comparison': 'Historial y comparación de revisiones',
+  '· Saved by': '· Guardado por',
+  '· Re-verification required': '· Requiere nueva verificación',
+  'Open revision': 'Abrir revisión',
+  'Compare with': 'Comparar con',
+  to: 'a',
+  '· Failed': '· Falló',
+  Feedback: 'Comentarios',
+  'Reading acknowledged': 'Lectura confirmada',
+  'Failed checks': 'Comprobaciones fallidas',
+  Run: 'Ejecución',
+  'Open original instruction': 'Abrir instrucción original',
+  'Operator ·': 'Operador ·',
+  Started: 'Iniciado',
+  'Critical steps failed ·': 'Pasos críticos fallidos ·',
+  'Assigned to': 'Asignado a',
+  'Recorded results (': 'Resultados registrados (',
+  'Resolved ·': 'Resuelto ·',
+  'Open hold · The station supervisor must resolve the exception before another run.':
+    'Bloqueo activo · El supervisor de la estación debe resolver la excepción antes de volver a ejecutar.',
+  'Reassign review': 'Reasignar revisión',
+  'Assign review': 'Asignar revisión',
+  'Save assignment': 'Guardar asignación',
+  Resolution: 'Resolución',
+  'Resolve hold': 'Resolver bloqueo',
+  'Resolve feedback': 'Resolver comentario',
+  'Find activity': 'Buscar actividad',
+  'Job, serial, operator or note': 'Trabajo, serie, operador o nota',
+  Activity: 'Actividad',
+  'All types': 'Todos los tipos',
+  Runs: 'Ejecuciones',
+  'Reading acknowledgements': 'Confirmaciones de lectura',
+  'Critical failures': 'Fallos críticos',
+  'From (UTC)': 'Desde (UTC)',
+  'Through (UTC)': 'Hasta (UTC)',
+  'Open holds and feedback only': 'Solo bloqueos y comentarios pendientes',
+  'Export all matching activity and checks with photo references':
+    'Exportar la actividad y las comprobaciones coincidentes con referencias a fotos',
+  'No open holds or feedback.': 'No hay bloqueos ni comentarios pendientes.',
+  'No activity recorded.': 'No se ha registrado actividad.',
+  'Who must approve a change?': '¿Quién debe aprobar un cambio?',
+  'Every release needs a supervisor signature. Add a rule for a folder or tag to choose who can sign. Subfolders and earlier approved locations count too.':
+    'Cada publicación requiere la firma de un supervisor. Agregue una regla para elegir quién puede firmar según la carpeta o etiqueta. También cuentan las subcarpetas y ubicaciones aprobadas anteriormente.',
+  'Require at least one tag on every draft': 'Exigir al menos una etiqueta en cada borrador',
+  'Hold drafts without named reviewers': 'Retener borradores sin revisores designados',
+  'Authors may save unassigned drafts. To release one, save a revision with named reviewers or a matching group.':
+    'Los autores pueden guardar borradores sin asignar. Para publicarlos, guarde una revisión con revisores designados o un grupo que cumpla la regla.',
+  'When nobody is named, any eligible supervisor can review the draft. Every matching rule still applies.':
+    'Si no se designa a nadie, cualquier supervisor autorizado puede revisar el borrador. Se siguen aplicando todas las reglas correspondientes.',
+  'New rule': 'Nueva regla',
+  'Add rule': 'Agregar regla',
+  'No folder or tag rules': 'Sin reglas de carpeta o etiqueta',
+  'Authors choose who signs each draft. For example, add a rule for Calibration so an inspector must sign every change.':
+    'Los autores eligen quién firma cada borrador. Por ejemplo, agregue una regla de calibración para que un inspector deba firmar cada cambio.',
+  'Edit approval rule': 'Editar regla de aprobación',
+  'Rule name': 'Nombre de la regla',
+  'Example: Gauge inspection': 'Ejemplo de inspección de un medidor',
+  'Remove rule': 'Quitar regla',
+  'Who must sign this rule?': '¿Quién debe firmar según esta regla?',
+  'Everyone selected': 'Todas las personas seleccionadas',
+  'Any one selected reviewer': 'Cualquier revisor seleccionado',
+  'Select two to eight supervisors. Any one can cover this rule, even when others are away.':
+    'Seleccione de dos a ocho supervisores. Cualquiera de ellos puede cumplir esta regla aunque los demás estén ausentes.',
+  'Choose up to two reviewers. Leave the list empty to require an independent supervisor.':
+    'Elija hasta dos revisores. Deje la lista vacía para exigir un supervisor independiente.',
+  'A draft can require up to two signatures. Together they must cover every matching rule.':
+    'Un borrador puede requerir hasta dos firmas. Juntas deben cumplir todas las reglas aplicables.',
+  Folders: 'Carpetas',
+  Tags: 'Etiquetas',
+  'Required reviewers': 'Revisores obligatorios',
+  'Require someone other than the author to approve':
+    'Exigir que apruebe alguien distinto del autor',
+  'A named reviewer cannot write the draft. Choose a different author or change the rule.':
+    'Un revisor designado no puede redactar el borrador. Elija otro autor o cambie la regla.',
+  'Add a second Procedures supervisor in Settings before using independent approval.':
+    'Agregue un segundo supervisor de Procedimientos en Configuración antes de usar la aprobación independiente.',
+  'This instruction is no longer available for this answer. Check Procedures for the current approval.':
+    'Esta instrucción ya no está disponible para esta respuesta. Consulte la aprobación vigente en Procedimientos.',
+  'Choose a smaller ZIP. The limits are 100,000 files and 64 GiB.':
+    'Elija un ZIP más pequeño. Los límites son 100,000 archivos y 64 GiB.',
+  'This ZIP export is no longer open. Start a new export.':
+    'La exportación ZIP se cerró. Inicie una nueva exportación.',
+  'Fewer steps': 'Menos pasos',
+  'More steps': 'Más pasos',
+  'Back to previous steps': 'Volver a los pasos anteriores',
+  'Review suggestions again': 'Revisar las sugerencias de nuevo',
+  'Combine instructions or split complete sentences. Check the suggested times. Steps with clips stay unchanged.':
+    'Combine instrucciones o separe oraciones completas. Revise los tiempos sugeridos. Los pasos con clips no cambian.',
+  'Choose how many scene changes to review. Only the detected views are used.':
+    'Elija cuántos cambios de escena quiere revisar. Solo se usan las vistas detectadas.',
+} as const;

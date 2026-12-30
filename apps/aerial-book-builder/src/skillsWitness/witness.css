@@ -1,0 +1,78 @@
+.witness-site .witness-level {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.witness-level > bdi {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--teal);
+  color: #fff;
+  flex-shrink: 0;
+  font-size: 1.25rem;
+}
+.witness-level small,
+.witness-drawing h2 {
+  font-size: 0.9rem;
+  color: var(--quiet);
+  font-weight: 500;
+}
+.witness-site .witness-drawing {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 8px;
+}
+.witness-drawing button {
+  grid-column: 2;
+  grid-row: 1/3;
+  align-self: start;
+  min-height: 44px;
+  max-width: 8rem;
+  font-size: 0.875rem;
+}
+.witness-drawing .skills-pad {
+  grid-column: 1/-1;
+  width: 100%;
+  aspect-ratio: 4/1;
+  display: block;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  cursor: crosshair;
+  border-radius: 6px;
+  border: 1px solid #73919a;
+  background: linear-gradient(
+    to bottom,
+    #f9fbfb 75%,
+    #bdced3 75%,
+    #bdced3 calc(75% + 1px),
+    #f9fbfb calc(75% + 1px)
+  );
+  margin-top: 6px;
+}
+.witness-drawing p {
+  grid-column: 1/-1;
+}
+.witness-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  margin: 8px 0;
+}
+.witness-check input {
+  width: 24px;
+  min-height: 24px;
+  flex-shrink: 0;
+  accent-color: var(--teal);
+}
+@media print {
+  .witness-site {
+    display: none;
+  }
+}

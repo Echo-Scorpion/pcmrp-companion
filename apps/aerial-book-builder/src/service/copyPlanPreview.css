@@ -1,0 +1,89 @@
+.cp-plan {
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  padding: 10px 0;
+}
+.cp-compact {
+  border-bottom: 1px solid var(--workspace-edge);
+  padding: 6px 0;
+}
+.cp-body {
+  max-height: min(27vh, 18rem);
+  overflow: auto;
+  scrollbar-gutter: stable;
+  padding: 4px 8px;
+}
+.cp-plan summary {
+  cursor: pointer;
+  color: var(--color-sky);
+  padding: 4px 0;
+  font-weight: 600;
+}
+.cp-plan .cp-retained > summary {
+  color: var(--color-lift);
+}
+.cp-branches {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px 24px;
+  flex-wrap: wrap;
+  margin-block: 6px;
+}
+.cp-branches small,
+.cp-plan .bom-placements small {
+  display: block;
+  color: var(--workspace-muted);
+  font-size: inherit;
+}
+.cp-plan .bom-placements > div {
+  border-top: 1px solid var(--workspace-edge);
+  padding-block: 6px;
+}
+.cp-change {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3px 12px;
+}
+.cp-change > :first-child {
+  grid-column: 1 / -1;
+  color: var(--workspace-muted);
+}
+.cp-change strong {
+  color: var(--color-sky);
+}
+.cp-direct {
+  border-block: 1px solid var(--workspace-edge);
+  margin-block: 6px;
+}
+.cp-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.cp-link [aria-pressed='true'] {
+  background: var(--workspace-selected);
+  color: var(--color-sky);
+}
+.cp-marked {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.cp-marked p {
+  flex-basis: 100%;
+}
+.bom-copy-panel:has(.cp-direct) {
+  max-height: min(52vh, 32rem);
+  overflow: auto;
+}
+.lookup-dialog:has(.cp-direct) {
+  overflow: auto;
+}
+@media (max-width: 900px) {
+  .cp-change {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,98 @@
+.suggestion-dialog {
+  margin: auto;
+  width: min(34rem, calc(100vw - 2rem));
+  max-height: 90vh;
+  padding: 1.25rem;
+  overflow: auto;
+  color: var(--color-lift);
+  background: var(--workspace-panel);
+  border: 1px solid var(--workspace-edge);
+  border-radius: 8px;
+  box-shadow: 0 12px 50px #0009;
+}
+.suggestion-dialog::backdrop { background: #0009; }
+.suggestion-dialog h2 { font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem; }
+.suggestion-dialog label, .suggestion-manual label { display: block; font-weight: 600; font-size: 14px; }
+.suggestion-dialog textarea, .suggestion-manual textarea {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  min-height: 5rem;
+  margin-block: .5rem;
+  padding: .65rem;
+  border: 1px solid var(--workspace-edge);
+  border-radius: 4px;
+  background: var(--workspace-canvas);
+  font-size: 14px;
+}
+.suggestion-help, .suggestion-entry-head, .suggestion-pages, .suggestion-actions { display: flex; align-items: center; gap: .5rem; }
+.suggestion-help, .suggestion-entry-head { justify-content: space-between; }
+.suggestion-help, .suggestion-byline, .suggestion-pages span { color: var(--workspace-muted); font-size: 12px; }
+.suggestion-help { flex-wrap: wrap; }
+.suggestion-help span { white-space: nowrap; }
+.suggestion-context {
+  margin-block: .85rem;
+  padding-block: .65rem;
+  border-block: 1px solid var(--workspace-edge);
+}
+.suggestion-context label { display: flex; align-items: center; gap: .45rem; }
+.suggestion-context p { margin-top: .25rem; color: var(--workspace-muted); font-size: 13px; }
+.suggestion-confirmation {
+  position: fixed;
+  z-index: 32;
+  top: 3.6rem;
+  right: 1rem;
+  padding: .5rem .8rem;
+  background: var(--workspace-panel);
+  color: var(--color-success);
+  border: 1px solid var(--workspace-edge);
+  border-radius: 5px;
+}
+.suggestions-inbox { max-width: 54rem; }
+.suggestions-inbox .settings-title { flex-wrap: wrap; }
+.suggestion-list { display: grid; gap: .65rem; }
+.suggestion-list li, .suggestion-manual {
+  min-width: 0;
+  padding: .85rem 1rem;
+  background: var(--workspace-panel);
+  border: 1px solid var(--workspace-edge);
+  border-radius: 6px;
+}
+.suggestion-byline { margin-top: .15rem; overflow-wrap: anywhere; }
+.suggestion-message { margin-top: .55rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.suggestion-pages { justify-content: flex-end; margin-top: .9rem; }
+.suggestion-dialog h3 { margin-block: .9rem .5rem; font-weight: 700; }
+.suggestion-dialog .settings-form-actions { flex-wrap: wrap; }
+.suggestion-history, .suggestion-review-status {
+  margin-top: .65rem;
+  padding-top: .55rem;
+  border-top: 1px solid var(--workspace-edge);
+}
+.suggestion-history { display: grid; gap: .45rem; }
+.suggestion-history .suggestion-message { margin-top: .15rem; }
+.suggestion-review-status { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem; }
+.suggestion-review { margin-top: .6rem; }
+.suggestion-review fieldset, .suggestion-review label { display: grid; gap: .4rem; }
+.suggestion-review label { font-weight: 600; }
+.suggestion-review p { color: var(--workspace-muted); font-size: 13px; }
+.suggestion-review :is(select, input, textarea) {
+  border: 1px solid var(--workspace-edge);
+  background: var(--workspace-canvas);
+  padding: .5rem;
+  border-radius: 4px;
+  font-weight: 400;
+  min-width: 0;
+}
+.suggestion-review textarea { resize: vertical; }
+.suggestion-manual { margin-bottom: 1rem; }
+@media (min-width: 1021px) and (max-width: 1160px) {
+  .workspace-nav:has(.workspace-suggest-button) { gap: 12px; padding-inline: 12px; }
+  .workspace-suggest-button span { display: none; }
+}
+@media (max-width: 540px) {
+  .workspace-nav:has(.workspace-suggest-button) { flex-wrap: wrap; }
+  .settings-sections { flex-wrap: wrap; }
+}
+@media print {
+  .suggestion-confirmation, .suggestion-dialog, .workspace-suggest-button, .suggestions-inbox { display: none !important; }
+}

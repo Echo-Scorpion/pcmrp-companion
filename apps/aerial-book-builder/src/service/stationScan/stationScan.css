@@ -1,0 +1,56 @@
+.station-scan-dialog {
+  margin: auto;
+  padding: 0;
+  width: min(31rem, 94vw);
+  max-height: 92dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--workspace-edge);
+  border-radius: var(--workspace-radius);
+  background: var(--workspace-panel);
+  color: var(--workspace-text);
+  font: inherit;
+  overflow-wrap: anywhere;
+}
+
+.station-scan-dialog::backdrop {
+  background: rgb(0 0 0 / 65%);
+}
+
+.station-scan-dialog .lean-heading {
+  position: sticky;
+  top: 0;
+}
+
+.station-scan-dialog .lean-body {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.station-scan-dialog video {
+  width: 100%;
+  max-height: 48dvh;
+  object-fit: contain;
+  background: var(--workspace-canvas);
+}
+
+.lean-area .station-scan-dialog button {
+  min-height: 40px;
+}
+
+.station-scan-dialog h3:focus-visible {
+  outline: 2px solid var(--color-sky);
+  outline-offset: 3px;
+}
+
+.kb-scan:has(.station-scan) {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.kb-scan:has(.station-scan) > label {
+  flex: 1 1 13rem;
+}
+
+.kb-scan:has(.station-scan) > .lean-problem {
+  flex-basis: 100%;
+}

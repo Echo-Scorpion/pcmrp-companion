@@ -1,0 +1,141 @@
+.sop-insights .audit-views {
+  display: flex;
+  gap: 4px 14px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--workspace-edge);
+}
+.sop-insights .audit-views button {
+  background: transparent;
+  color: var(--workspace-muted);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 7px 5px 9px;
+  font-weight: 600;
+  border-block-end: 3px solid transparent;
+}
+.sop-insights .audit-views button:is(:hover, [aria-pressed='true']) {
+  color: inherit;
+  border-block-end-color: var(--color-primary, #008dc1);
+}
+.sop-insights .audit-proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 30px;
+  margin: 2px 0;
+  padding: 12px 0;
+  border-block: 1px solid var(--workspace-edge);
+}
+.sop-insights .audit-proof dt {
+  font-size: 0.9em;
+  color: var(--workspace-muted);
+}
+.sop-insights .audit-proof dd {
+  margin-inline-start: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.sop-insights .insight-priorities {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-block: 1px solid var(--workspace-edge);
+  background: var(--workspace-panel);
+}
+.sop-insights .insight-priorities button {
+  justify-content: start;
+  border: 0;
+  border-radius: 0;
+  gap: 10px;
+  padding: 12px 16px;
+  text-align: left;
+  min-height: 58px;
+  overflow-wrap: anywhere;
+}
+.sop-insights .insight-priorities button:disabled {
+  color: var(--workspace-muted);
+  opacity: 1;
+}
+.insight-priorities strong {
+  font-variant-numeric: tabular-nums;
+  font-size: 23px;
+  line-height: 1.2;
+  font-weight: 650;
+}
+.insight-priorities svg {
+  margin-left: auto;
+}
+.sop-insights .insight-priorities [data-urgent='true']:enabled strong,
+.sop-insights .insight-totals button[data-urgent='true'] {
+  color: var(--color-warning);
+}
+.sop-insights label.insight-group {
+  display: flex;
+  white-space: nowrap;
+  align-items: center;
+  gap: 10px;
+}
+.sop-insights .insight-totals {
+  max-height: max(21rem, 58vh);
+}
+.sop-insights .lean-table :is(td, th) {
+  padding: 8px 10px;
+}
+.sop-insights .insight-totals :is(td, thead th:not(:first-child)) {
+  text-align: center;
+  min-width: 4.8rem;
+}
+.sop-insights .insight-totals thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-block: 12px;
+  white-space: normal;
+  overflow-wrap: normal;
+  background: var(--workspace-chrome);
+}
+.insight-totals th:first-child {
+  min-width: 10rem;
+  max-width: 18rem;
+  font-weight: 600;
+}
+.sop-insights .insight-totals th[scope='row'] {
+  position: sticky;
+  left: 0;
+  background: var(--workspace-row);
+}
+.sop-insights .insight-totals .insight-all > * {
+  background: var(--workspace-panel);
+}
+.sop-insights .insight-totals button.lean-link {
+  min-width: 38px;
+  min-height: 32px;
+  justify-content: center;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sop-insights .insight-entries td {
+  width: 20%;
+  min-width: 9rem;
+  vertical-align: top;
+}
+.insight-entries small {
+  margin-top: 4px;
+}
+@container (max-width: 880px) {
+  .sop-insights .insight-priorities {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (max-width: 490px) {
+  .sop-insights .insight-priorities {
+    grid-template-columns: 1fr;
+  }
+  .sop-insights .insight-priorities button {
+    min-height: 44px;
+    padding-block: 7px;
+  }
+  .insight-totals th:first-child {
+    min-width: 7rem;
+  }
+}

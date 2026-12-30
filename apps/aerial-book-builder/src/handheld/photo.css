@@ -1,0 +1,57 @@
+.pg-photo {
+  display: block;
+  width: 100%;
+  background: #edf1f3;
+  border-color: var(--line, var(--stroke));
+  padding: 0;
+}
+.pg-photo img {
+  display: block;
+  width: 100%;
+  max-height: 55vh;
+  object-fit: contain;
+  border-radius: 0;
+}
+.pg-photo span {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font-size: 0.92rem;
+  padding: 0.3rem;
+}
+.pg-image {
+  color: white;
+  background: #142536;
+  border: none;
+  border-radius: 10px;
+  width: min(96vw, 90rem);
+  max-width: 96vw;
+  max-height: 97vh;
+  padding: 0.65rem;
+  overflow-wrap: anywhere;
+}
+.pg-image button {
+  color: #142536;
+  display: flex;
+  margin-left: auto;
+}
+.pg-photo-view {
+  width: 100%;
+  overflow: auto;
+  max-height: 72vh;
+  margin: 0.5rem 0;
+}
+.pg-photo-view img {
+  display: block;
+  width: auto;
+  min-width: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  border-radius: 0;
+}
+.pg-image::backdrop {
+  background: #061623c7;
+}

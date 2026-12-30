@@ -1,0 +1,87 @@
+{
+  "create": {
+    "action": "configure_card",
+    "fields": {
+      "card_id": "DEMO-BIN-07",
+      "expected_version": "0",
+      "expected_policy": "1",
+      "part_number": "DEMO-CLIP",
+      "stock_unit": "EA",
+      "note": "Set up a practice bin for clip fitting.",
+      "changes": {
+        "description": "Practice clip",
+        "used_for": "Fixture assembly",
+        "source_kind": "buy",
+        "source": "Sample supply",
+        "area": "Bench",
+        "bin": "Rack A",
+        "second_bin": "Rack B",
+        "trigger": "10",
+        "refill": "50",
+        "order_quantity": "1",
+        "order_unit": "BOX",
+        "lead_days": 5,
+        "design": {
+          "item_code": "SUP-07",
+          "barcode": "CLIP-0007",
+          "template": "standard",
+          "color": "blue",
+          "qr_target": "refill",
+          "tags": ["Fixture"],
+          "headings": {
+            "trigger": "Order at",
+            "refill": "Refill",
+            "source": "From",
+            "purchase": "Buy"
+          }
+        },
+        "replace_supplier": {
+          "links": ["https://example.invalid/clip"],
+          "email": "orders@example.invalid",
+          "price": "12.50",
+          "carriage": "3.00",
+          "currency": "USD"
+        }
+      }
+    }
+  },
+  "edit": {
+    "action": "configure_card",
+    "fields": {
+      "card_id": "DEMO-BIN-07",
+      "expected_version": "1",
+      "expected_policy": "1",
+      "part_number": "DEMO-CLIP",
+      "stock_unit": "EA",
+      "note": "Reference the released clip check and new lead time.",
+      "changes": {
+        "lead_days": 7,
+        "procedure_id": "DEMO-CHECK",
+        "design": {
+          "qr_target": "procedure",
+          "barcode": "CLIP-0008"
+        }
+      }
+    }
+  },
+  "archive": {
+    "action": "set_card_retired",
+    "fields": {
+      "card_id": "DEMO-BIN-07",
+      "expected_version": "2",
+      "expected_policy": "1",
+      "retired": true,
+      "note": "Retire the practice bin."
+    }
+  },
+  "restore": {
+    "action": "set_card_retired",
+    "fields": {
+      "card_id": "DEMO-BIN-07",
+      "expected_version": "3",
+      "expected_policy": "1",
+      "retired": false,
+      "note": "Restore the practice bin."
+    }
+  }
+}

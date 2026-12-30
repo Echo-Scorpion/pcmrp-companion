@@ -1,0 +1,30 @@
+.inventory-related,
+.job-work-links {
+  display: flex;
+  gap: 0.4rem 0.85rem;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  min-width: 0;
+}
+.inventory-related {
+  margin-block: 0.4rem;
+}
+.job-work-links {
+  margin-block: 0.25rem;
+}
+.job-work-links > div {
+  min-width: 0;
+  max-width: 100%;
+}
+.job-work-links > div:has([aria-expanded='true']) {
+  flex: 1 1 100%;
+}
+.job-work-links .cd-linked {
+  margin-top: 0.5rem;
+}
+@media print {
+  .inventory-related,
+  .job-work-links {
+    display: none;
+  }
+}

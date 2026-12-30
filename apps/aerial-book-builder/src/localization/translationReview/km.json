@@ -1,0 +1,14 @@
+{
+  "Translate procedure": "បកប្រែនីតិវិធី",
+  "Translate on save": "បកប្រែពេលរក្សាទុក",
+  "Select languages for this procedure. A ready model on this device suggests wording for blank or changed fields. You review every change before saving.": "ជ្រើសរើសភាសាសម្រាប់នីតិវិធីនេះ។ ម៉ូដែលដែលត្រៀមប្រើនៅលើឧបករណ៍នេះនឹងណែនាំអត្ថបទសម្រាប់ប្រអប់ទទេ ឬប្រអប់ដែលបានកែប្រែ។ អ្នកពិនិត្យការផ្លាស់ប្តូរនីមួយៗមុននឹងរក្សាទុក។",
+  "Review translations before saving": "ពិនិត្យការបកប្រែមុនពេលរក្សាទុក",
+  "Preparing translations…": "កំពុងរៀបចំការបកប្រែ…",
+  "Current translation": "ការបកប្រែបច្ចុប្បន្ន",
+  "Previous source": "អត្ថបទដើមពីមុន",
+  "Keep this translation": "រក្សាការបកប្រែនេះ",
+  "The source warning was removed. Check whether to keep the translated warning.": "ការព្រមានត្រូវបានដកចេញពីអត្ថបទដើម។ សូមពិនិត្យថាតើត្រូវរក្សាការព្រមានដែលបានបកប្រែឬអត់។",
+  "Remove translated warning": "ដកការព្រមានដែលបានបកប្រែចេញ",
+  "Review each language. Select the wording to use, then save the updated draft. Approval is still required.": "ពិនិត្យភាសានីមួយៗ។ ជ្រើសរើសអត្ថបទដែលត្រូវប្រើ រួចរក្សាទុកសេចក្ដីព្រាងដែលបានកែប្រែ។ នៅតែត្រូវការការអនុម័ត។",
+  "Back to draft": "ត្រឡប់ទៅសេចក្ដីព្រាង"
+}

@@ -1,0 +1,134 @@
+.quote-review summary,
+.quote-build-coverage summary,
+.quote-reference summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.quote-review-part,
+.quote-follow-up,
+.quote-conversation fieldset {
+  min-width: 0;
+  margin: 12px 0;
+  padding: 12px;
+  background: var(--workspace-canvas);
+  border: 1px solid var(--workspace-edge);
+  border-radius: var(--workspace-radius);
+}
+.quote-review-part legend,
+.quote-conversation legend,
+.quote-history h3 {
+  font-weight: 650;
+}
+.quote-dated-need,
+.quote-workspace .quote-review-confirm,
+.lookup-dialog .quote-review-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px;
+  margin: 8px 0;
+}
+.quote-workspace .quote-review-confirm,
+.lookup-dialog .quote-review-confirm {
+  align-items: center;
+  flex-wrap: nowrap;
+}
+.quote-review-confirm input[type='checkbox'] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--color-sky);
+  flex-shrink: 0;
+}
+.quote-follow-up ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  gap: 10px;
+  margin: 8px 0 0;
+  list-style: none;
+}
+.quote-follow-up li,
+.quote-history li {
+  overflow-wrap: anywhere;
+}
+.quote-follow-up small,
+.quote-build-coverage strong,
+.quote-history small {
+  display: block;
+  margin-top: 3px;
+}
+.quote-follow-up small,
+.quote-history small,
+.quote-follow-up p,
+.quote-review p {
+  color: var(--workspace-muted);
+  font-size: 13px;
+}
+.quote-warning,
+.quote-reference p.quote-warning,
+.quote-conversation [role='alert'] {
+  color: var(--color-warning);
+}
+.quote-reference {
+  margin-top: 8px;
+  font-size: 13px;
+}
+.quote-reference summary {
+  color: var(--color-sky);
+}
+.quote-entry-grid .quote-reference .quote-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+}
+.quote-entry-grid .quote-reference input {
+  max-width: 100%;
+}
+.quote-build-coverage {
+  min-width: 7rem;
+}
+.quote-build-coverage summary {
+  margin-top: 4px;
+  color: var(--color-sky);
+  font-size: 12px;
+}
+.lookup-dialog:has(.quote-conversation) {
+  width: min(42rem, 96vw);
+  overflow-y: auto;
+}
+.quote-conversation {
+  font-size: 14px;
+  line-height: 1.42;
+  overflow-wrap: anywhere;
+}
+.quote-conversation :is(label, p, .quote-actions) {
+  margin: 10px 0;
+}
+.quote-conversation label > input:not([type='checkbox']) {
+  margin-top: 4px;
+  width: 100%;
+}
+.quote-conversation button[aria-pressed='true'] {
+  border-color: var(--color-sky);
+  color: var(--color-sky);
+}
+.quote-history ol {
+  padding: 0;
+  list-style: none;
+}
+.quote-history li {
+  margin: 10px 0;
+  border-top: 1px solid var(--workspace-edge);
+  padding-top: 8px;
+}
+.quote-history li p {
+  margin: 2px 0;
+}
+@media print {
+  .quote-workspace,
+  .lookup-dialog:has(.quote-conversation, .quote-entry, .quote-split) {
+    display: none !important;
+  }
+  .supplier-rfq-print td {
+    overflow-wrap: anywhere;
+  }
+}

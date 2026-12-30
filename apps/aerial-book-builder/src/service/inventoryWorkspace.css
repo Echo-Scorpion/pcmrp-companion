@@ -1,0 +1,322 @@
+/* Inventory uses the same scroll position and fixed virtual row height for all states. */
+.inventory-workspace {
+  overflow: auto;
+}
+.inventory-source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+  padding: 10px var(--workspace-gutter);
+  color: var(--workspace-muted);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+.inventory-source span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.inventory-source svg {
+  flex: none;
+}
+.inventory-workspace .inventory-filters {
+  flex: none;
+  padding: 0 var(--workspace-gutter) 13px;
+  gap: 9px 12px;
+}
+.inventory-workspace .inventory-search {
+  flex: 1 1 18rem;
+  min-width: min(100%, 16rem);
+  max-width: 42rem;
+}
+.inventory-workspace .inventory-filters :is(input, select, .lookup-trigger) {
+  height: 38px;
+  font-size: 14px;
+  border-radius: var(--workspace-radius);
+}
+.inventory-workspace .inventory-type-filter {
+  min-width: 0;
+}
+.inventory-type-filter select {
+  max-width: min(16rem, 62vw);
+}
+.inventory-type-filter label {
+  font-size: 13px;
+  font-weight: 650;
+}
+.inventory-workspace .inventory-presets {
+  padding: 3px;
+  background: var(--workspace-chrome);
+  border: 1px solid var(--workspace-edge);
+  border-radius: 9px;
+  gap: 2px;
+}
+.inventory-workspace .inventory-presets button {
+  border-color: transparent;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 650;
+  padding: 5px 12px;
+  background: transparent;
+  color: var(--workspace-muted);
+  white-space: nowrap;
+}
+.inventory-workspace .inventory-presets button:hover {
+  background: var(--color-surface-2);
+  color: var(--color-lift);
+}
+.inventory-workspace .inventory-presets button[aria-pressed='true'] {
+  background: var(--workspace-selected);
+  color: var(--workspace-selection-ink);
+  border-color: #4887a9;
+}
+.inventory-workspace .inventory-applied {
+  flex-basis: 100%;
+  overflow-wrap: anywhere;
+}
+.inventory-applied span {
+  min-width: 0;
+}
+.inventory-applied span button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin: -2px -4px -2px 0;
+  border-radius: 4px;
+  color: var(--color-steel);
+}
+.inventory-applied span button:hover {
+  background: var(--color-surface-4);
+  color: var(--color-lift);
+}
+.inventory-results {
+  container: inventory-results / inline-size;
+  /* Leave enough height for rows below wrapped filters on short windows. */
+  min-height: 220px;
+  --inventory-columns: 36px minmax(139px, 1.32fr) minmax(177px, 3.1fr) minmax(144px, 1.08fr)
+    minmax(78px, 0.72fr) minmax(70px, 0.65fr) minmax(96px, 0.85fr) minmax(100px, 0.88fr)
+    minmax(94px, 0.8fr) minmax(108px, 0.95fr) minmax(71px, 0.59fr);
+}
+.inventory-grid-frame {
+  min-width: 1200px;
+}
+@container inventory-results (max-width: 1199px) {
+  .inventory-grid-frame {
+    min-width: 1056px;
+    --inventory-columns: 32px minmax(120px, 1.2fr) minmax(145px, 2.6fr) minmax(130px, 1.16fr)
+      minmax(70px, 0.66fr) minmax(62px, 0.6fr) minmax(84px, 0.8fr) minmax(90px, 0.84fr)
+      minmax(82px, 0.76fr) minmax(90px, 0.9fr) minmax(68px, 0.6fr);
+  }
+  .inventory-grid-frame .inventory-columns [data-column] {
+    padding-inline: 4px;
+    font-size: 12px;
+  }
+  .inventory-grid-frame .inventory-row > [role='gridcell'] {
+    padding-inline: 4px;
+  }
+}
+.inventory-grid .scroll-shadow:focus-visible {
+  outline-offset: -2px;
+}
+.inventory-results .scroll-shadow::before,
+.inventory-results .scroll-shadow::after {
+  content: none;
+}
+.inventory-results :is(.inventory-columns, .inventory-totals) {
+  flex: none;
+  height: 38px;
+  padding-inline-end: calc(1rem + var(--inventory-scrollbar, 0px));
+  border-block: 1px solid var(--workspace-edge);
+  text-transform: none;
+  font-size: 12.5px;
+  line-height: 1.4;
+  letter-spacing: 0;
+  font-weight: 700;
+  color: var(--color-steel);
+}
+.inventory-columns [data-column] > div > button:first-child {
+  min-height: 30px;
+  white-space: nowrap;
+  color: var(--color-steel);
+}
+.inventory-columns :is([aria-sort], [data-column]:hover) > div > button:first-child,
+.inventory-columns [data-column] > div > button[aria-expanded='true'] {
+  color: var(--color-sky);
+}
+.inventory-columns [data-numeric='true'] {
+  padding-inline-end: 8px;
+}
+.inventory-columns [data-column='locate'] {
+  padding-inline-start: 12px;
+}
+.inventory-columns [data-column='locate'] > div > div {
+  /* Space for the menu to the left of the last two columns. */
+  inset-inline: auto 0;
+}
+.inventory-columns [data-column] > div > div {
+  max-height: min(56vh, 26rem);
+  overflow-y: auto;
+  text-transform: none;
+  font-weight: 500;
+}
+.inventory-results .inventory-row {
+  background: var(--workspace-row);
+  border-color: var(--workspace-line);
+  font-variant-numeric: tabular-nums;
+}
+.inventory-row[data-row-stripe='even'] {
+  background: var(--workspace-stripe);
+}
+.inventory-row:hover {
+  background: var(--workspace-hover);
+}
+.inventory-row:is([aria-selected='true'], [data-detail-open='true']) {
+  background: var(--workspace-selected);
+  box-shadow: inset 3px 0 var(--color-sky);
+}
+.inventory-grid .scroll-shadow:focus .inventory-row[data-key-focused] {
+  outline: 2px solid var(--color-sky);
+  outline-offset: -2px;
+}
+.inventory-row:focus-within {
+  outline: 1px solid var(--color-sky);
+  outline-offset: -1px;
+}
+.inventory-row .inventory-lead {
+  display: block;
+  padding-inline-end: 8px;
+  text-align: end;
+}
+.inventory-results [role='gridcell'] button:focus-visible {
+  outline-offset: -2px;
+}
+.inventory-results .inventory-totals {
+  color: var(--color-lift);
+  font-size: 13px;
+}
+.inventory-totals > [title] {
+  padding: 0;
+  white-space: nowrap;
+}
+.inventory-results .inventory-footer {
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  color: var(--workspace-muted);
+  background: var(--workspace-chrome);
+  padding: 7px var(--workspace-gutter);
+  border: 0;
+}
+.inventory-detail-drawer {
+  padding: 16px 18px;
+  border-color: var(--workspace-input-edge);
+  box-shadow: -8px 0 28px #02070d42;
+  overflow-wrap: anywhere;
+}
+.inventory-detail-heading {
+  align-items: center;
+}
+.inventory-detail-heading h2 {
+  font-size: 20px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.inventory-detail-heading button {
+  flex: none;
+  border-radius: var(--workspace-radius);
+  padding: 7px;
+}
+.inventory-detail-heading button:hover {
+  background: var(--color-surface-3);
+}
+.inventory-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 15px;
+}
+.inventory-detail-actions button {
+  flex: 1 0 auto;
+}
+.inventory-detail-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  color: var(--color-sky);
+  font-size: 14px;
+  font-weight: 650;
+  text-align: start;
+}
+.inventory-detail-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.inventory-detail-link svg {
+  flex: none;
+}
+.inventory-detail-link[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.inventory-detail-quantities {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 12px;
+  margin-block: 12px;
+}
+.inventory-detail-quantities > div {
+  min-width: 0;
+  padding-block: 9px;
+  border-top: 1px solid var(--workspace-edge);
+}
+.inventory-detail-quantities > div[data-short='true'] :is(dt, dd span) {
+  color: inherit;
+}
+.inventory-detail-quantities dt {
+  color: var(--workspace-muted);
+  font-weight: 600;
+}
+.inventory-detail-quantities dd span {
+  font-weight: 700;
+  white-space: normal;
+}
+@media (max-width: 1120px) {
+  .inventory-workspace .inventory-presets button {
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+  .inventory-workspace .inventory-filters {
+    column-gap: 8px;
+  }
+}
+@media (max-width: 780px) {
+  .inventory-workspace .inventory-search {
+    min-width: min(100%, 11rem);
+    flex-basis: 13rem;
+  }
+  .inventory-workspace .inventory-type-filter {
+    flex: 1 1 auto;
+  }
+  .inventory-workspace .inventory-type-filter select {
+    flex: 1;
+  }
+}
+@media (max-width: 520px) {
+  .inventory-presets {
+    flex: 1;
+    justify-content: space-between;
+  }
+  .inventory-workspace .inventory-presets button {
+    flex: 1;
+    padding-inline: 5px;
+  }
+}
+@media (forced-colors: active) {
+  .inventory-workspace .inventory-presets button[aria-pressed='true'],
+  .inventory-row[aria-selected='true'] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

@@ -1,0 +1,91 @@
+.sm-choices {
+  display: grid;
+  gap: 4px;
+  max-height: 22rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.sm-choices > :is(label, div) {
+  padding: 9px;
+  border-block-start: 1px solid var(--workspace-edge);
+}
+.sm-choices :is(label, div):has(input:checked) {
+  background: var(--workspace-selected);
+  color: var(--workspace-selection-ink);
+}
+.sm-requirement {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sm-requirement > :first-child {
+  flex: 1 1 10rem;
+}
+.sm-requirement input[type='number'] {
+  width: 8rem;
+}
+.sm-requirement label:has(select) {
+  min-width: 0;
+  max-width: min(100%, 22rem);
+}
+.sm-requirement select {
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+.sm-library progress {
+  display: block;
+  max-width: 9rem;
+}
+.sm-guide .lean-stack {
+  margin-block-start: 12px;
+  white-space: pre-wrap;
+}
+.sm-grid {
+  max-height: min(65vh, 48rem);
+}
+.sm-grid thead th {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  white-space: normal;
+  max-width: 16rem;
+  background: var(--workspace-chrome);
+}
+.sm-grid thead th:first-child {
+  z-index: 3;
+}
+.sm-grid td {
+  padding: 6px;
+}
+.lean-area button.sm-result {
+  border-inline-start: 4px solid var(--workspace-input-edge);
+}
+.lean-area button.sm-result[data-status='qualified'] {
+  border-inline-start-color: var(--color-green, #35986b);
+}
+.lean-area button.sm-result[data-status='gap'] {
+  border-inline-start-color: var(--color-amber, #c47f26);
+}
+.lean-area button.sm-result[data-status='expiring'] {
+  border-inline-start-color: var(--color-sky);
+}
+.lean-area button.sm-result[data-status='expired'] {
+  border-inline-start-color: var(--color-red, #b3382a);
+}
+.sm-choices small,
+.sm-library small,
+.sm-grid small {
+  display: block;
+  font-weight: 400;
+}
+@container (max-width:520px) {
+  .sm-grid .skills-table th:first-child {
+    min-width: 8rem;
+    max-width: 8rem;
+  }
+  .sm-grid .skills-table td {
+    min-width: 9rem;
+  }
+}

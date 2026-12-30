@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net481</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>Pcmrp.BridgeService</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="[1.0.3]" PrivateAssets="All" />
+    <Reference Include="System.ServiceProcess" />
+    <Reference Include="System.Web.Extensions" />
+    <Compile Include="OwnedWorker.cs" />
+    <Compile Include="BridgeService.cs" />
+    <Compile Include="ServiceDefinition.cs" />
+    <Compile Include="HostDeadline.cs" />
+    <Compile Include="ServiceRuntime.cs" />
+    <Compile Include="IServiceRuntime.cs" />
+    <Compile Include="WorkerLaunch.cs" />
+    <Compile Include="HostFiles.cs" />
+  </ItemGroup>
+</Project>

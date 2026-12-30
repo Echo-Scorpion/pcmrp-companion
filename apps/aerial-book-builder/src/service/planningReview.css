@@ -1,0 +1,188 @@
+.planning-link.planning-arrival {
+  display: block;
+  margin-top: 0.35rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: inherit;
+}
+.planning-dialog {
+  position: fixed;
+  display: none;
+  inset: 0;
+  margin: auto;
+  width: min(56rem, calc(100vw - 1.25rem));
+  max-width: calc(100vw - 1.25rem);
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 1px solid var(--workspace-edge);
+  border-radius: 0.5rem;
+  background: var(--workspace-panel);
+  color: var(--workspace-text);
+  box-shadow: 0 0.8rem 3rem #101a302a;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.planning-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.planning-dialog::backdrop {
+  background: #0a192c80;
+}
+.planning-dialog > header,
+.planning-fields {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.planning-dialog > header {
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: nowrap;
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--workspace-edge);
+}
+.planning-dialog h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+.planning-dialog :is(p, ul, fieldset) {
+  margin: 0;
+}
+.planning-body {
+  min-height: 0;
+  overflow: auto;
+  display: grid;
+  align-content: start;
+  gap: 0.85rem;
+  padding: 1rem;
+}
+.planning-body > * {
+  min-width: 0;
+}
+.planning-dialog fieldset {
+  display: grid;
+  min-width: 0;
+  gap: 0.5rem;
+  padding: 0.65rem;
+  border: 1px solid var(--workspace-edge);
+  border-radius: 5px;
+}
+.planning-dialog legend {
+  padding-inline: 0.25rem;
+  font-weight: 650;
+}
+.planning-fields label {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+  flex: 1 1 9.5rem;
+}
+.planning-dialog :is(input, select, textarea, button:not(.planning-link)) {
+  border: 1px solid var(--workspace-edge);
+  border-radius: 4px;
+  padding: 0.32rem 0.55rem;
+  background: var(--workspace-panel);
+  color: inherit;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 2rem;
+}
+.planning-dialog button,
+button.planning-link {
+  cursor: pointer;
+}
+.planning-dialog button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.planning-dialog button:not(:disabled):hover {
+  background: color-mix(in srgb, currentColor 6%, transparent);
+}
+.planning-dialog :focus-visible,
+button.planning-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.planning-dialog small {
+  display: block;
+  font-size: 0.8rem;
+}
+.planning-summary {
+  padding: 0.7rem;
+  border-left: 3px solid currentColor;
+  background: color-mix(in srgb, currentColor 5%, transparent);
+  font-variant-numeric: tabular-nums;
+}
+.planning-summary p + p {
+  margin-top: 0.3rem;
+}
+.planning-builds {
+  list-style: none;
+  padding: 0;
+}
+.planning-builds li {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  gap: 0.6rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--workspace-edge);
+}
+.planning-builds li > div {
+  min-width: 0;
+}
+.plan-comparison,
+.plan-handoffs,
+.plan-link-selector {
+  display: grid;
+  gap: 0.45rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+.plan-comparison h3,
+.plan-handoffs h3 {
+  font-size: 1rem;
+  font-weight: 650;
+}
+.plan-comparison table {
+  width: 100%;
+  table-layout: fixed;
+  font-variant-numeric: tabular-nums;
+}
+.plan-comparison :is(th, td) {
+  padding: 0.24rem;
+  border-bottom: 1px solid var(--workspace-edge);
+  text-align: right;
+}
+.plan-comparison th:first-child {
+  text-align: left;
+  width: 46%;
+}
+.plan-comparison tr:nth-child(even) {
+  background: var(--workspace-stripe);
+}
+.planning-summary button {
+  margin-top: 0.45rem;
+}
+.planning-warning {
+  color: var(--color-warning);
+}
+button.planning-link {
+  display: block;
+  width: fit-content;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  font-weight: 600;
+  color: inherit;
+  padding: 0.2rem 0;
+  font-size: 0.81rem;
+  text-align: left;
+}
+@media print {
+  .planning-dialog[open],
+  button.planning-link {
+    display: none;
+  }
+}

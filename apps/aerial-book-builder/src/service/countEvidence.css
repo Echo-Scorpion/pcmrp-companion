@@ -1,0 +1,28 @@
+.inventory-recounts,
+.inventory-lot-trace {
+  font-variant-numeric: tabular-nums;
+}
+.inventory-recounts .count-comparison {
+  margin-block: 0.5rem;
+}
+.inventory-recounts .count-comparison summary,
+.inventory-lot-trace details summary {
+  cursor: pointer;
+  color: var(--workspace-muted);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.inventory-recounts form,
+.inventory-lot-trace [aria-label='Lot evidence'] {
+  border-top: 1px solid var(--workspace-edge);
+  margin-top: 0.75rem;
+}
+.inventory-recounts input[aria-invalid='true'],
+.inventory-lot-trace input[aria-invalid='true'] {
+  border-color: currentColor;
+}
+.inventory-recounts :is(button, input, select, summary, [data-count-case]):focus-visible,
+.inventory-lot-trace :is(button, input, summary):focus-visible {
+  outline: 2px solid var(--color-sky);
+  outline-offset: 2px;
+}

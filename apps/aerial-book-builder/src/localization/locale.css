@@ -1,0 +1,116 @@
+/* Native names must be legible before the employee selects a language.
+   Use local Windows script fonts and the platform fallback on staff phones. */
+.ui-locale {
+  font-family: 'Segoe UI', system-ui, 'Nirmala UI', 'Leelawadee UI', 'Myanmar Text', sans-serif;
+  max-inline-size: 100%;
+}
+.ui-locale option {
+  font-size: 1rem;
+}
+.ui-locale-short {
+  min-inline-size: 3.8rem;
+}
+:where(.workspace-shell, .staff-locale, .ui-locale option):lang(km),
+:where(.workspace-shell, .staff-locale, .ui-locale option):lang(th) {
+  font-family: 'Leelawadee UI', 'Noto Sans Khmer', 'Noto Sans Thai', system-ui, sans-serif;
+}
+:where(.workspace-shell, .staff-locale, .ui-locale option):lang(my) {
+  font-family: 'Myanmar Text', 'Noto Sans Myanmar', system-ui, sans-serif;
+}
+:where(.workspace-shell, .staff-locale, .ui-locale option):lang(si) {
+  font-family: 'Nirmala UI', 'Noto Sans Sinhala', system-ui, sans-serif;
+}
+:where(.workspace-shell, .staff-locale, .ui-locale option):lang(ja) {
+  font-family: 'Yu Gothic UI', 'Meiryo', 'Noto Sans JP', system-ui, sans-serif;
+}
+:where(.workspace-shell, .staff-locale, .ui-locale option):lang(zh) {
+  font-family: 'Microsoft YaHei UI', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif;
+}
+:where(.workspace-shell, .staff-locale, .ui-locale option):lang(ar) {
+  font-family: 'Segoe UI', 'Tahoma', 'Noto Sans Arabic', system-ui, sans-serif;
+  letter-spacing: normal;
+}
+:where(.workspace-shell, .staff-locale)[dir='rtl']
+  :is(
+    code,
+    kbd,
+    input[type='email'],
+    input[type='number'],
+    input[type='date'],
+    input[type='time'],
+    input[type='url'],
+    canvas
+  ) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+:where(.workspace-shell, .staff-locale)[dir='rtl']
+  :is(input[type='text'], input:not([type]), textarea, bdi) {
+  unicode-bidi: plaintext;
+}
+:where(.workspace-shell, .staff-locale)[dir='rtl']
+  :is(.lucide-chevron-right, .lucide-chevron-left, .lucide-arrow-left, .lucide-arrow-right) {
+  transform: scaleX(-1);
+}
+:where(.workspace-shell, .staff-locale):not(:lang(en), :lang(es))
+  :is(.lean-area, .settings-scroll, .workspace-nav, header)
+  button {
+  overflow-wrap: anywhere;
+}
+
+/* A department can grow significantly in translation. Let its caption wrap
+   before it can overlap the next control, including a nested list of BOMs. */
+.workspace-shell:not(:lang(en), :lang(es)) .workspace-nav[data-navigation='top'] {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+.workspace-shell:not(:lang(en), :lang(es))
+  .workspace-nav[data-navigation='top']
+  :is(.workspace-tabs, .workspace-tools) {
+  flex-wrap: wrap;
+  min-inline-size: 0;
+}
+.workspace-shell:not(:lang(en), :lang(es))
+  .workspace-nav[data-navigation='top']
+  :is(.workspace-department, .workspace-nav-button) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  white-space: normal;
+}
+.workspace-shell:not(:lang(en), :lang(es)) .workspace-dropdown:not([data-side='inline']) {
+  inline-size: max-content;
+  max-inline-size: min(22rem, calc(100vw - 16px));
+}
+/* Open the last department toward the centre even before the language's
+   fonts have loaded. Narrow grids have a different final row and are clamped
+   to the viewport using the actual menu size instead. */
+@media (min-width: 641px) {
+  .workspace-shell:not(:lang(en), :lang(es))
+    .workspace-nav[data-navigation='top']
+    .workspace-department:last-child
+    > .workspace-dropdown {
+    inset-inline: auto 0;
+  }
+}
+.workspace-shell:not(:lang(en), :lang(es)) .workspace-flyout[data-side='inline'] {
+  min-inline-size: 0;
+}
+.workspace-shell:not(:lang(en), :lang(es)) .workspace-dropdown button {
+  white-space: normal;
+  padding-block: 6px;
+}
+.workspace-shell:not(:lang(en), :lang(es)) .workspace-dropdown button > svg {
+  flex: none;
+}
+@media (max-width: 1599px) {
+  .workspace-shell:not(:lang(en), :lang(es)) .workspace-nav[data-navigation='top'] .workspace-tabs {
+    order: 1;
+    inline-size: 100%;
+    justify-content: space-evenly;
+  }
+  .workspace-shell:not(:lang(en), :lang(es))
+    .workspace-nav[data-navigation='top']
+    .workspace-nav-button {
+    min-height: 37px;
+  }
+}

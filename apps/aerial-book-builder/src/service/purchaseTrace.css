@@ -1,0 +1,38 @@
+.po-trace {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.po-trace-current {
+  margin-top: 12px;
+  padding-inline-start: 12px;
+  border-inline-start: 3px solid var(--workspace-line);
+}
+.po-trace-current ul {
+  padding-inline-start: 18px;
+  list-style-type: disc;
+}
+.po-trace ol {
+  list-style: none;
+  margin-block: 12px;
+  padding: 0;
+}
+.po-trace ol li {
+  display: grid;
+  gap: 4px;
+  border-block-start: 1px solid var(--workspace-line);
+  padding-block: 10px;
+}
+.po-trace li.po-trace-selected {
+  border-inline-start: 3px solid var(--color-sky);
+  padding-inline-start: 10px;
+}
+.po-trace p {
+  margin-block: 3px;
+}
+.po-trace .po-row {
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.po-trace .settings-button {
+  margin-top: 6px;
+}

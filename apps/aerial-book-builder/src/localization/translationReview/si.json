@@ -1,0 +1,14 @@
+{
+  "Translate procedure": "ක්‍රියා පටිපාටිය පරිවර්තනය කරන්න",
+  "Translate on save": "සුරකින විට පරිවර්තනය කරන්න",
+  "Select languages for this procedure. A ready model on this device suggests wording for blank or changed fields. You review every change before saving.": "මෙම ක්‍රියා පටිපාටිය සඳහා භාෂා තෝරන්න. මෙම උපාංගයේ භාවිතයට සූදානම් ආකෘතියක් හිස් හෝ වෙනස් කළ ක්ෂේත්‍ර සඳහා පෙළ යෝජනා කරයි. සුරැකීමට පෙර එක් එක් වෙනස පරීක්ෂා කරන්න.",
+  "Review translations before saving": "සුරැකීමට පෙර පරිවර්තන සමාලෝචනය කරන්න",
+  "Preparing translations…": "පරිවර්තන සකසමින්…",
+  "Current translation": "වත්මන් පරිවර්තනය",
+  "Previous source": "පෙර මූලාශ්‍ර පෙළ",
+  "Keep this translation": "මෙම පරිවර්තනය තබා ගන්න",
+  "The source warning was removed. Check whether to keep the translated warning.": "මූලාශ්‍ර පෙළෙන් අනතුරු ඇඟවීම ඉවත් කර ඇත. පරිවර්තනය කළ අනතුරු ඇඟවීම තබා ගත යුතුදැයි පරීක්ෂා කරන්න.",
+  "Remove translated warning": "පරිවර්තනය කළ අනතුරු ඇඟවීම ඉවත් කරන්න",
+  "Review each language. Select the wording to use, then save the updated draft. Approval is still required.": "එක් එක් භාෂාව සමාලෝචනය කරන්න. භාවිත කළ යුතු පෙළ තෝරා යාවත්කාලීන කළ කෙටුම්පත සුරකින්න. තවමත් අනුමැතිය අවශ්‍යයි.",
+  "Back to draft": "කෙටුම්පතට ආපසු"
+}

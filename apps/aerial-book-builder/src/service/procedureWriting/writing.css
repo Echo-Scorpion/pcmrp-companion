@@ -1,0 +1,133 @@
+.pw-dialog {
+  container-type: inline-size;
+  margin: auto;
+  padding: 0;
+  width: min(56rem, 96vw);
+  max-width: 96vw;
+  max-height: 92dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 76px 90px;
+  border: 1px solid var(--workspace-edge);
+  border-radius: var(--workspace-radius);
+  background: var(--workspace-panel);
+  color: var(--workspace-text);
+  font: inherit;
+  overflow-wrap: anywhere;
+}
+.pw-dialog::backdrop {
+  background: rgb(0 0 0 / 65%);
+}
+.pw-dialog,
+.pw-dialog * {
+  box-sizing: border-box;
+}
+.pw-dialog .lean-heading,
+.pw-footer {
+  position: sticky;
+  z-index: 1;
+  background: var(--workspace-chrome);
+}
+.pw-dialog .lean-heading {
+  top: 0;
+}
+.pw-dialog .lean-heading h2 {
+  flex-basis: 10rem;
+}
+.pw-dialog .lean-heading h2:focus {
+  outline: 0;
+}
+.pw-footer {
+  bottom: 0;
+  border-top: 1px solid var(--workspace-edge);
+  padding: 12px var(--workspace-gutter);
+}
+.pw-footer small {
+  flex: 1 1 12rem;
+}
+.pw-step {
+  border-top: 1px solid var(--workspace-edge);
+  padding-block: 12px 4px;
+}
+.pw-dialog .lean-stack {
+  grid-template-columns: minmax(0, 1fr);
+}
+.pw-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 16px;
+  align-items: start;
+}
+.pw-columns [dir='auto'] {
+  white-space: pre-wrap;
+  tab-size: 4;
+}
+.pw-options {
+  padding: 0;
+  border: none;
+  min-width: 0;
+  margin: 0;
+}
+.pw-options legend {
+  font-size: 15px;
+  margin-block-end: 6px;
+}
+.pw-dialog label.pw-choice {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px;
+  padding: 8px;
+  font-weight: 400;
+  min-height: 36px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.pw-choice input {
+  margin: 2px 0 0;
+}
+.pw-choice span[dir] {
+  display: block;
+  margin-top: 2px;
+}
+.pw-choice:hover {
+  background: var(--workspace-hover);
+}
+.pw-dialog label.pw-choice:has(:checked) {
+  border-color: var(--color-sky);
+  background: var(--workspace-selected);
+  color: var(--workspace-selection-ink);
+}
+.pw-advice {
+  border-top: 1px solid var(--workspace-line);
+  padding-top: 10px;
+  margin-top: 4px;
+}
+.pw-advice ul {
+  list-style: disc;
+  margin: 4px 0 0;
+  padding-inline-start: 18px;
+}
+.pw-advice li + li {
+  margin-top: 4px;
+}
+@container (max-width:640px) {
+  .pw-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pw-footer small {
+    flex-basis: 100%;
+  }
+  .pw-footer .lean-actions {
+    flex: 1;
+  }
+  .pw-footer button {
+    flex: 1 1 8rem;
+  }
+}
+@media (max-height: 520px), (max-width: 420px) {
+  .pw-dialog .lean-heading,
+  .pw-footer {
+    position: static;
+  }
+}

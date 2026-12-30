@@ -1,0 +1,8 @@
+.kb-phone-code .lean-qr {
+  width: min(100%, 280px);
+  height: auto;
+  display: block;
+}
+.kb-phone-code + code {
+  overflow-wrap: anywhere;
+}

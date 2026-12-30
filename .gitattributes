@@ -1,0 +1,4 @@
+# Companion enrollment hashes the exact bytes of these versioned SQL files.
+python/book_builder/service/migrations/*.sql text eol=lf
+# Keep the reviewed, read-only Windows renderer probe identical across checkouts.
+scripts/probes/word-conversion/Test-InstalledBookRenderer.ps1 text eol=lf

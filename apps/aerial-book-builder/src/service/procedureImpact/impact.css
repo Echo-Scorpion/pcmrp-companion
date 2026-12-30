@@ -1,0 +1,127 @@
+.lean-area dialog.sop-impact {
+  color: var(--workspace-text);
+  background: var(--workspace-canvas);
+  border: 1px solid var(--workspace-input-edge);
+  width: min(48rem, 95vw);
+  max-width: 95vw;
+  max-height: min(85dvh, 50rem);
+  margin: auto;
+  padding: 0;
+  border-radius: 0.75rem;
+  box-shadow: 0 1.3rem 5rem #0005;
+  overflow: auto;
+  overscroll-behavior: contain;
+  font-size: 0.91rem;
+  container-type: inline-size;
+}
+.lean-area dialog.sop-impact[open] {
+  display: flex;
+  flex-direction: column;
+}
+.sop-impact::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+.sop-impact > p,
+.sop-impact header,
+.sop-impact footer,
+.sop-impact-nav,
+.sop-impact-foot {
+  flex: none;
+  margin: 0;
+  padding: 0.9rem 1.2rem;
+}
+.sop-impact header,
+.sop-impact-foot,
+.sop-impact-nav,
+.sop-impact li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+.sop-impact header div,
+.sop-impact li div {
+  flex: 1 1 15rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sop-impact h2 {
+  font-size: 1.2rem;
+  font-weight: 650;
+  line-height: 1.25;
+  margin: 0.16rem 0;
+}
+.sop-impact small,
+.sop-impact footer,
+.sop-impact li div div {
+  color: var(--workspace-muted, var(--color-steel));
+  font-size: 0.84rem;
+}
+.sop-impact .sop-impact-effect {
+  background: var(--workspace-field);
+}
+.sop-impact-nav {
+  gap: 0.4rem;
+  border-bottom: 1px solid var(--workspace-input-edge);
+}
+.sop-impact-nav button b {
+  font-size: 0.82rem;
+  padding-inline: 0.25rem;
+  font-variant-numeric: tabular-nums;
+}
+.sop-impact .sop-impact-nav button[aria-pressed='true'] {
+  color: var(--workspace-action-ink);
+  background: var(--workspace-action, var(--color-sky));
+  border-color: transparent;
+}
+.sop-impact-body {
+  min-height: 6rem;
+  overflow: auto;
+  padding: 0.6rem 1.2rem;
+}
+.sop-impact-body p {
+  margin: 0.1rem 0 0.7rem;
+}
+.sop-impact ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.sop-impact li {
+  gap: 0.6rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--workspace-input-edge);
+}
+.sop-impact li strong {
+  font-size: 1rem;
+  font-weight: 600;
+}
+.sop-impact li [data-urgent='true'] {
+  color: var(--color-warning);
+}
+.sop-impact-foot {
+  justify-content: space-between;
+  padding-block: 0.45rem;
+}
+.sop-impact footer {
+  border-top: 1px solid var(--workspace-input-edge);
+}
+@container (max-width:32rem) {
+  .sop-impact > p,
+  .sop-impact header,
+  .sop-impact footer,
+  .sop-impact-nav,
+  .sop-impact-foot,
+  .sop-impact-body {
+    padding: 0.6rem;
+  }
+  .sop-impact header div {
+    flex-basis: 11rem;
+  }
+  .sop-impact li {
+    align-items: flex-start;
+  }
+  .sop-impact .sop-impact-nav button {
+    padding: 0.3rem 0.4rem;
+  }
+}

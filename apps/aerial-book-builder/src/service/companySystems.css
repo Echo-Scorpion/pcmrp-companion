@@ -1,0 +1,219 @@
+.company-systems {
+  max-width: 1310px;
+  margin: 0 auto;
+  font-size: 14px;
+}
+.company-systems :is(p, small, .company-actions span) {
+  color: var(--workspace-muted);
+}
+.company-systems small {
+  display: block;
+  font-weight: 500;
+  font-size: 12px;
+}
+.company-systems .company-warning {
+  color: var(--color-warning);
+  padding-block: 10px;
+}
+.company-note {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+.company-split {
+  display: grid;
+  grid-template-columns: minmax(255px, 29%) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.company-list,
+.company-editor {
+  border: 1px solid var(--workspace-edge);
+  border-radius: var(--workspace-radius);
+  background: var(--workspace-panel);
+  overflow: hidden;
+}
+.company-list button {
+  padding: 11px 12px;
+  text-align: left;
+  width: 100%;
+  border-left: 3px solid transparent;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.company-list button + button {
+  border-top: 1px solid var(--workspace-edge);
+}
+.company-list button:hover:enabled {
+  background: var(--color-surface-2);
+}
+.company-list button[aria-current] {
+  border-left-color: var(--color-brand, #16a6d4);
+  background: var(--workspace-selected);
+  color: var(--workspace-selection-ink);
+}
+.company-list [data-scope] {
+  margin-left: auto;
+  font-weight: 600;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.company-list [data-scope='off'] {
+  color: var(--workspace-muted);
+  font-weight: 500;
+}
+.company-list button:disabled:not([aria-current]) {
+  opacity: 0.75;
+}
+.company-list button svg {
+  flex: none;
+}
+.company-editor {
+  padding: clamp(16px, 2vw, 30px);
+  min-width: 0;
+}
+.company-editor h3 {
+  font-size: 21px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.company-editor fieldset {
+  min-width: 0;
+  margin: 22px 0;
+}
+.company-editor legend {
+  font-weight: 650;
+  margin-bottom: 8px;
+}
+.company-audience,
+.company-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.company-audience {
+  margin-bottom: 12px;
+}
+.company-audience label {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 9px 13px;
+  border: 1px solid var(--workspace-edge);
+  border-radius: var(--workspace-radius);
+  font-weight: 600;
+}
+.company-audience label:has(:enabled) {
+  cursor: pointer;
+}
+.company-audience label[data-checked='true'] {
+  background: var(--workspace-selected);
+  border-color: #4887a9;
+  color: var(--workspace-selection-ink);
+}
+.company-search {
+  margin: 18px 0 8px;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-surface-2);
+  border-radius: var(--workspace-radius);
+  border: 1px solid var(--workspace-edge);
+}
+.company-search input {
+  min-width: 0;
+  flex: 1;
+  min-height: 27px;
+}
+.company-search span,
+.company-actions span,
+.company-last {
+  color: var(--workspace-muted);
+  font-size: 12px;
+}
+.company-roster {
+  max-height: min(340px, 40vh);
+  overflow: auto;
+  border: 1px solid var(--workspace-edge);
+  border-radius: var(--workspace-radius);
+  margin-bottom: 10px;
+}
+.company-roster table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.company-roster thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--color-surface-2);
+  font-weight: 600;
+  font-size: 13px;
+}
+.company-roster th,
+.company-roster td {
+  padding: 9px 12px;
+  text-align: center;
+  width: 100px;
+  border-bottom: 1px solid var(--workspace-edge);
+}
+.company-roster th:first-child {
+  width: auto;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.company-roster tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.company-roster tbody tr:hover {
+  background: var(--color-surface-2);
+}
+.company-roster p {
+  padding: 14px;
+}
+.company-roster input,
+.company-audience input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-brand, #067ba8);
+}
+.company-actions {
+  padding-top: 16px;
+  border-top: 1px solid var(--workspace-edge);
+}
+.company-save:enabled {
+  background: #08688e;
+  border-color: #08688e;
+  color: white;
+}
+.company-save:enabled:hover {
+  background: #075579;
+}
+.company-last {
+  margin-top: 16px;
+}
+@media (max-width: 900px) {
+  .company-split {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .company-list {
+    max-height: 180px;
+    overflow: auto;
+  }
+}
+@media (max-width: 480px) {
+  .company-editor {
+    padding: 12px;
+  }
+  .company-roster th,
+  .company-roster td {
+    padding: 8px 5px;
+    width: 66px;
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "metadata": {
+    "action": "edit_procedure",
+    "fields": {
+      "procedure_id": "DEMO-CHECK",
+      "expected_revision": "4",
+      "revision_note": "Set label printer layout.",
+      "title": "Check practice marks",
+      "folder": "Training / Bench",
+      "station": "Training bench",
+      "tags": ["Practice"],
+      "review_on": "2027-03-01",
+      "paper": {
+        "orientation": "landscape",
+        "steps_per_page": 2,
+        "cover": true,
+        "full_images": true,
+        "header_colour": "#135D59",
+        "header_text": "white"
+      }
+    }
+  },
+  "details": {
+    "action": "edit_step_details",
+    "fields": {
+      "procedure_id": "DEMO-LABEL",
+      "expected_revision": "1",
+      "revision_note": "Show why the marks must line up.",
+      "step": 1,
+      "title": "Verify both marks",
+      "fields": [
+        {
+          "label": "Why",
+          "text": "A shifted mark means the practice fixture moved."
+        }
+      ],
+      "planned_seconds": 30,
+      "seconds_per_part": 5
+    }
+  }
+}

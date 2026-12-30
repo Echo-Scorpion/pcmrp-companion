@@ -1,0 +1,392 @@
+.quote-workspace {
+  display: grid;
+  grid-template-columns: minmax(225px, 25%) minmax(0, 1fr);
+  min-height: 0;
+  flex: 1;
+  font-size: 14px;
+}
+.quote-workspace h2 {
+  font-size: 18px;
+  font-weight: 700;
+}
+.quote-workspace h3 {
+  font-size: 15px;
+  font-weight: 650;
+}
+.quote-requests,
+.quote-content {
+  overflow: auto;
+  min-width: 0;
+}
+.quote-requests {
+  padding: 20px 16px;
+  border-right: 1px solid var(--workspace-edge);
+  background: var(--workspace-panel);
+}
+.quote-workspace label,
+.quote-print-controls label {
+  display: grid;
+  gap: 5px;
+  font-weight: 600;
+  color: var(--color-steel);
+  font-size: 13px;
+  min-width: 0;
+}
+.quote-workspace input,
+.quote-workspace select {
+  border: 1px solid var(--workspace-edge);
+  border-radius: var(--workspace-radius);
+  background: var(--workspace-field);
+  padding: 7px 9px;
+  min-width: 0;
+  width: 100%;
+  color: var(--color-lift);
+  font-size: 14px;
+}
+.quote-workspace :is(input, select, button):focus-visible {
+  outline: 2px solid var(--color-sky);
+  outline-offset: 2px;
+}
+.quote-workspace p {
+  margin: 6px 0;
+  color: var(--workspace-muted);
+}
+.quote-workspace [role='alert'] {
+  color: var(--color-warning);
+}
+.quote-requests > label {
+  margin: 13px 0 15px;
+}
+.quote-requests li > button {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 1fr auto;
+  text-align: left;
+  padding: 10px 9px;
+  gap: 2px 6px;
+  border-bottom: 1px solid var(--workspace-edge);
+}
+.quote-requests li > button:hover,
+.quote-requests li > button[aria-current='true'] {
+  background: var(--color-surface-2);
+}
+.quote-requests li > button[aria-current='true'] {
+  box-shadow: inset 3px 0 var(--color-sky);
+  background: var(--workspace-selected);
+}
+.quote-requests li > button span,
+.quote-requests li > button small:last-child {
+  grid-column: 1/-1;
+}
+.quote-requests small,
+.quote-table small {
+  font-size: 12px;
+  color: var(--workspace-muted);
+}
+.quote-content {
+  padding: 18px 24px;
+}
+.quote-card {
+  max-width: 1360px;
+  margin: 0 auto;
+  background: var(--workspace-panel);
+  border: 1px solid var(--workspace-edge);
+  border-radius: 7px;
+  padding: 20px;
+}
+.quote-form-section {
+  padding: 16px 0;
+  border-top: 1px solid var(--workspace-edge);
+  margin-top: 14px;
+}
+.quote-form-section h3 {
+  margin-bottom: 9px;
+}
+.quote-form-row,
+.quote-actions,
+.quote-print-controls,
+.quote-title,
+.quote-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.quote-title {
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.quote-title > strong {
+  color: var(--workspace-muted);
+}
+.quote-form-row,
+.quote-print-controls {
+  align-items: flex-end;
+}
+.quote-form-row {
+  margin-top: 8px;
+}
+.quote-form-row label {
+  min-width: 180px;
+  flex: 1;
+}
+.quote-workspace .settings-button,
+.page-header:has(+ .quote-workspace) button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.quote-workspace button:disabled {
+  color: var(--color-off);
+  cursor: not-allowed;
+}
+.quote-table-wrap {
+  overflow: auto;
+}
+.quote-table {
+  width: 100%;
+  margin: 9px 0;
+  border-collapse: collapse;
+}
+.quote-table th,
+.quote-table td {
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--workspace-edge);
+}
+.quote-table thead {
+  background: var(--color-surface-2);
+  color: var(--color-steel);
+  font-size: 13px;
+}
+.quote-table tbody tr {
+  background: var(--workspace-row);
+}
+.quote-table tbody tr:nth-child(even) {
+  background: var(--workspace-stripe);
+}
+.quote-table td {
+  font-variant-numeric: tabular-nums;
+}
+.quote-table td input {
+  max-width: 112px;
+}
+.quote-table small {
+  display: block;
+  font-weight: 400;
+  margin-top: 3px;
+}
+.quote-link {
+  color: var(--color-sky);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.quote-chips {
+  margin-bottom: 12px;
+}
+.quote-chips li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--color-surface-2);
+  border: 1px solid var(--workspace-edge);
+  border-radius: 4px;
+  padding: 3px 7px;
+}
+.quote-chips button {
+  padding: 3px;
+}
+.quote-reply-form {
+  background: var(--workspace-canvas);
+  padding: 12px 16px;
+  border: 1px solid var(--workspace-edge);
+  border-radius: 5px;
+}
+.quote-reply-form legend {
+  font-weight: 650;
+}
+.quote-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+.supplier-rfq-print {
+  display: none;
+}
+@media (max-width: 760px) {
+  .quote-workspace {
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+  }
+  .quote-requests {
+    max-height: 210px;
+    flex: none;
+    border-right: 0;
+    border-bottom: 1px solid var(--workspace-edge);
+  }
+  .quote-content {
+    overflow: visible;
+    padding: 12px;
+  }
+  .quote-card {
+    padding: 12px;
+  }
+}
+@page supplier-rfq {
+  size: portrait;
+  margin: 15mm;
+}
+@media print {
+  html:has(body > .supplier-rfq-print),
+  body:has(> .supplier-rfq-print) {
+    page: supplier-rfq !important;
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: white !important;
+    color: black !important;
+  }
+  body:has(> .supplier-rfq-print) > :not(.supplier-rfq-print) {
+    display: none !important;
+  }
+  body > .supplier-rfq-print {
+    display: block !important;
+    page: supplier-rfq;
+    background: white;
+    color: black;
+    color-scheme: light;
+    font:
+      11pt Arial,
+      sans-serif;
+  }
+  .supplier-rfq-print header {
+    border-bottom: 2px solid #333;
+    padding-bottom: 3mm;
+    margin-bottom: 6mm;
+  }
+  .supplier-rfq-print h1 {
+    font-size: 19pt;
+    font-weight: bold;
+  }
+  .supplier-rfq-print p {
+    margin: 3mm 0;
+  }
+  .supplier-rfq-print table {
+    width: 100%;
+    margin-top: 6mm;
+    border-collapse: collapse;
+  }
+  .supplier-rfq-print th,
+  .supplier-rfq-print td {
+    border-bottom: 1px solid #777;
+    padding: 2.8mm 1.5mm;
+    text-align: left;
+  }
+  .supplier-rfq-print thead {
+    display: table-header-group;
+  }
+  .supplier-rfq-print tr {
+    break-inside: avoid;
+  }
+}
+
+.quote-coverage,
+.quote-batch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.quote-coverage label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+}
+.quote-coverage input[type='checkbox'] {
+  width: auto;
+  min-height: 0;
+}
+.quote-batch {
+  padding-bottom: 12px;
+}
+.quote-batch [aria-current='page'] {
+  border-color: var(--color-sky);
+}
+
+.quote-workspace .quote-table td > input[type='checkbox'] {
+  width: 17px;
+  height: 17px;
+  padding: 0;
+  accent-color: var(--color-sky);
+  cursor: pointer;
+}
+.quote-replies {
+  min-width: min(620px, 100%);
+}
+.quote-replies :is(th, td) {
+  padding-inline: 6px;
+  overflow-wrap: anywhere;
+}
+.quote-replies thead th {
+  overflow-wrap: normal;
+}
+.quote-replies th:first-child {
+  min-width: 7rem;
+}
+.quote-replies td small,
+.quote-replies td strong {
+  overflow-wrap: anywhere;
+}
+.quote-replies .quote-link {
+  white-space: normal;
+}
+.quote-other-rfq {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: 600;
+}
+.quote-table-wrap .quote-table th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: inherit;
+}
+.quote-table-wrap .quote-table thead th:first-child {
+  background: var(--color-surface-2);
+}
+.quote-table-wrap .quote-table td .settings-button {
+  white-space: normal;
+}
+@media (max-width: 900px) {
+  .quote-replies {
+    min-width: 610px;
+  }
+}
+.quote-replies tbody tr:has(input:checked) {
+  background: var(--workspace-selected);
+}
+.quote-replies .quote-best,
+.quote-selection-count {
+  color: var(--color-success);
+  font-weight: 600;
+}
+.quote-table .quote-expired,
+.quote-table .quote-excess {
+  color: var(--color-warning);
+}
+.quote-table .quote-awaiting {
+  color: var(--workspace-muted);
+}
+.quote-actions .quote-link > svg {
+  display: inline-block;
+  vertical-align: text-bottom;
+}
+.quote-replies th,
+.quote-table th {
+  font-weight: 600;
+}

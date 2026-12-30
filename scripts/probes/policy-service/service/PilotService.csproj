@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net481</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>Pcmrp.PilotService</AssemblyName>
+    <StartupObject>Pcmrp.PilotHost.Program</StartupObject>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="[1.0.3]" PrivateAssets="All" />
+    <Reference Include="System.ServiceProcess" />
+    <Reference Include="System.Web.Extensions" />
+    <Compile Include="../../service-bridge/service/OwnedWorker.cs" />
+    <Compile Include="../../service-bridge/service/ServiceDefinition.cs" />
+    <Compile Include="../../service-bridge/service/HostDeadline.cs" />
+    <Compile Include="../../service-bridge/service/ServiceRuntime.cs" />
+    <Compile Include="../../service-bridge/service/IServiceRuntime.cs" />
+    <Compile Include="../../service-bridge/service/WorkerLaunch.cs" />
+    <Compile Include="../../service-bridge/service/HostFiles.cs" />
+    <Compile Include="../../service-bridge/service/BridgeService.cs" />
+    <Compile Include="Program.cs" />
+  </ItemGroup>
+</Project>

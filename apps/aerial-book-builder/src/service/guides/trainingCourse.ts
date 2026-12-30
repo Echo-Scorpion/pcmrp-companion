@@ -1,0 +1,242 @@
+import { prepareCourse } from './course';
+
+export const trainingCourse = prepareCourse({
+  id: 'course-training',
+  page: 'skills',
+  title: 'Train a shift and check who can work alone',
+  summary:
+    'Kitting needs two people who can match labels without help. Assign a group quiz, coach Ari after a mix-up and plan a renewal before the new result expires.',
+  terms:
+    'full course worked example Skills supervisor shift coverage staffing minimum group training assignments lesson quiz retries attempts slips My training demonstration trainer sign-off expiry renewal Kitting KIT-7 PAIR',
+  needs: ['supervise:skills'],
+  chapters: [
+    {
+      title: 'Set a shift minimum',
+      detail:
+        'Open **Production** → **Skills** as a supervisor. In **Matrix**, Ari has reached level 2 with help. Nia has reached level 3 and can work alone. Both meet their own targets. Does that give Kitting two people who can work alone? Open **Coverage & history** → **By station & shift**. In the Kitting / Day row, choose **Set minimum**. Enter **2** people at **3 · Independent**, then **Save minimum**. Check for **1 more needed**.',
+      cues: [
+        'Kitting needs two people who can match labels without help. Sam opens Skills as supervisor.',
+        'Two out of two looks good. But does it mean both people can work alone?',
+        'Read the first number as the level reached. Ari has 2 out of 2. At level 2, Ari still needs help.',
+        'Nia has 3 out of 3. Level 3 means independent. Only Nia can do this check alone so far.',
+        'Open Coverage & history to put the team’s needs next to those personal targets.',
+        'Leave Employee ID and Procedure ID blank. Choose By station & shift.',
+        'Find Match kit labels in Kitting on the day shift. Choose Set minimum on that row.',
+        'Enter 2 people for this shift.',
+        'Check for 3, Independent. A score of 2 meets Ari’s own goal but falls short here.',
+        'Save minimum keeps both personal targets in place.',
+        'We’re one person short at level 3. Let’s train Ari and Bo so we’ll have a backup.',
+      ],
+    },
+    {
+      title: 'Create a course for the same skill',
+      detail:
+        'In **Courses** choose **New course**. Give the course its own ID, **KIT-7**, and name it **Pick the matching bag**. Explain what the learner will do. Choose **0** retries for this example so a missed question leads to coaching. Keep **Require signature** on. Under the first section, use the existing skill **PAIR · Match kit labels**. Check the target level even when the form fills it in for you.',
+      cues: [
+        'Open Courses. A course lets both learners practise the same task and answer the same question.',
+        'There is no course yet for this task. Choose New course.',
+        'Use KIT-7 for this course. We’ll connect it to the existing skill, PAIR.',
+        'Call it Pick the matching bag. This name will go on each person’s slip.',
+        'Tell learners to pick the bag and show a trainer how they spotted a mix-up.',
+        'Choose zero retries here. Everyone gets a first try. A miss means the trainer will help before another try.',
+        'Keep Require signature on. Each person signs for their own attempt.',
+        'Name this section At the kit table so the learner knows where to practise.',
+        'Select PAIR to keep this skill in the same matrix column.',
+        'The list resets. Check the filled fields for PAIR and Match kit labels.',
+        'Set the target to 3, Independent. The skill can have a different target for someone else.',
+      ],
+    },
+    {
+      title: 'Write a quiz that also needs a trainer',
+      detail:
+        'In **What to read or do**, describe how to compare all four digits. Choose **Quiz** and enter **30** days for renewal. Keep **Also require a Skills supervisor to check this item** selected. Use two believable choices for card 0412. Mark **Bag 0412** correct. Compare the digits yourself before choosing **Save course**. Check the revision and title. Saving the course leaves the team unassigned.',
+      cues: [
+        'Give the steps. Compare all four digits, including the zero. Say what to do with a mismatch.',
+        'Choose Quiz. We’ll use one question that catches an easy mistake.',
+        'Enter 30 days for this practice skill. The clock starts when the level is recorded.',
+        'Keep the supervisor check on. Even a perfect score will wait for someone else to check the work.',
+        'Ask which bag belongs with card 0412. The learner has to compare the whole number.',
+        'Make the first choice Bag 0421. The last two digits are in the wrong order.',
+        'Enter Bag 0412 for the second choice. Compare it with the card from left to right.',
+        'Mark the second choice correct. Check the question and both choices before anyone takes the quiz.',
+        'Save course. This creates the lesson. We still have to choose who takes it.',
+        'Look for revision 1. Assigned copies will keep these questions.',
+      ],
+    },
+    {
+      title: 'Assign training to a group',
+      detail:
+        'Choose **Assign course** on KIT-7. For this example set the due date to **April 9** and the session to **April 5**, the practice day. Leave **Set targets only** off so people receive the quiz. Filter to **Kitting** and **Day** before choosing **Select all shown**. Ari and Bo have sign-ins. Nia’s record still counts in coverage but cannot receive a course. Check the total across all filters. Use **Clear all** if you picked the wrong shift.',
+      cues: [
+        'Choose Assign course beside Pick the matching bag. You can start here if your course already exists.',
+        'Confirm KIT-7 and revision 1. Each person will get a copy of this version.',
+        'Today is April 5 in our example. Give both people until April 9 to finish.',
+        'We’ll meet at the kit table today. Put April 5 in Training session. The deadline stays April 9.',
+        'Leave Set targets only off. Turning it on would give people a goal in the matrix and no quiz to take.',
+        'Choose Kitting to leave out other stations.',
+        'Now choose Day. This leaves the night shift out of the class.',
+        'Nia is marked Record only. A result can count for coverage even when the person has no linked sign-in.',
+        'Select all shown picks the two people here who can take a course. Look for Ari and Bo.',
+        'The total includes hidden choices from earlier filters. If it looks wrong, use Clear all and pick again.',
+      ],
+    },
+    {
+      title: 'Check the targets and hand out slips',
+      detail:
+        'Choose **Preview assignment**. Compare Ari’s level 2 and old target 2 with the new target 3. Bo has no result for this skill. Check both IDs and dates. Choose **Assign to 2 people** once. Read the confirmation and match the names on both slips. To give out paper copies, use **Print or save PDF**. Keep each slip with the named person. Open **View assignments** to check that both people still need to finish.',
+      cues: [
+        'Preview assignment shows what will change for each person. You can still go back and correct the selection.',
+        'Ari’s target goes from 2 to 3. Read Last result beside it. Ari has shown level 2 so far.',
+        'Bo’s dash means there is no old target here. Bo will have the same goal of 3.',
+        'Read the new date down both rows. Does each person have until April 9 to finish?',
+        'Confirm both names, goals and dates. Choose Assign to 2 people once.',
+        'Check the saved message. Both people can now open the course from their own accounts.',
+        'Ari Chen, 00041. This code finds Ari’s assignment. It cannot sign anyone in.',
+        'Bo gets a different code. If you print the slips, cut them apart and give each to the person named on it.',
+        'Open View assignments for the list you’ll use to follow up.',
+        'Both courses are waiting. Which count should change when someone tries the quiz?',
+      ],
+    },
+    {
+      title: 'See what happens after a missed question',
+      detail:
+        'Ari opens **Skills** under a separate sign-in. **My training** shows Ari’s own work. Type the code from Ari’s slip and choose **Open slip**, or use **Start course**. The practice card reads 0412. Ari picks 0421 by mistake, signs, confirms the work and chooses **Submit quiz**. The score is zero. With no tries left, Ari needs help from a trainer. Keep the original assignment.',
+      cues: [
+        'Now Ari signs in and opens Skills. Let’s see the same course from the learner’s side.',
+        'My training shows Ari’s own work. Start course works without a paper slip.',
+        'Ari has a slip, so we’ll type its code. You can also scan it here.',
+        'Choose Open slip. Check that the course and the kit table are the ones you expected.',
+        'Compare the card with both bags. Which digits are easy to mix up?',
+        'Ari picks 0421 by mistake. The card says 0412. Watch what happens.',
+        'Ari asks about checking only the first two digits. This tells Sam where to start the coaching.',
+        'Ari types a full name. The service also keeps the sign-in and the time.',
+        'Ari confirms doing the work personally. A trainer should never tick this for a learner.',
+        'Submit quiz checks the choice against the saved question.',
+        'Zero out of one. Look at the final pair of digits on the card again.',
+        'No attempts left. Ask a trainer to work through the mistake. Keep this assignment so the first try stays with it.',
+      ],
+    },
+    {
+      title: 'Allow one more try after coaching',
+      detail:
+        'As the supervisor, open **Skills** → **Assignments** → **Needs coaching**. Choose **Check work** for Ari. Compare **Answer** and **Correct choice**, then read Ari’s note. Lay the card beside both bags and ask Ari to point to each digit. Record the coaching in **What you saw or what to practice**. Sign, check the name and choose **Allow one more try**. This gives Ari a fresh attempt on the same course.',
+      cues: [
+        'Back on Sam’s account, open Skills. The missed question leaves Ari’s last level in place.',
+        'Open Assignments. You can find the missed quiz without Ari’s slip.',
+        'Needs coaching finds people who used every try.',
+        'Match Ari Chen and KIT-7, then open Check work.',
+        'Ari picked 0421. Check the saved answer before deciding how to help.',
+        'Both bags start with 04. Only one ends in 12.',
+        'Ari’s note explains the mix-up. Place the card beside each bag. Ask Ari to point to all four digits in order.',
+        'After practising together, check the decision. Allow one more try is the only choice for a locked quiz.',
+        'Write the step to repeat. Ari will see this note above the question.',
+        'Sam signs below the trainer note.',
+        'Confirm the name before giving another try. Bo’s assignment should stay as it is.',
+        'Allow one more try keeps the first attempt in history.',
+        'Look for Saved and Ari’s name. This opens the question again. Ari still has to answer it.',
+      ],
+    },
+    {
+      title: 'Pass the quiz and ask for a check',
+      detail:
+        'Ari returns to **Skills** → **My training** and chooses **Continue course**. The trainer’s note appears above the question. Compare every digit and select **Bag 0412**. Sign this attempt, confirm the work and submit it. Pause at **Waiting for a trainer**. Even a perfect score leaves Ari at level 2 until a different person checks the work and approves level 3.',
+      cues: [
+        'Ari returns to Skills under the learner’s sign-in. If My training is already open, use Refresh.',
+        'Choose Continue course on Pick the matching bag. This is still the same assignment.',
+        'Read Sam’s note. Place the labels side by side and start at the first zero.',
+        'There is one try left. The earlier score still shows above it.',
+        'Zero, four, one, two. This time Ari picks the bag that matches every digit.',
+        'Ari signs the new attempt separately.',
+        'Check that the choice still reads 0412 and confirm the work.',
+        'Submit again. Will a perfect score fill the staffing gap?',
+        'One out of one. Ari can pick the correct answer. Sam still needs to see Ari do the check.',
+        'Waiting for a trainer means the level has not changed yet. Ari brings the practice bags to Sam.',
+      ],
+    },
+    {
+      title: 'Check the demonstration before signing',
+      detail:
+        'Sam opens **Assignments** → **Trainer checks** and chooses **Check work** for Ari. Read the latest answer. Use a fresh practice card with 0753 and bags marked 0753 and 0735. Watch Ari compare every digit without a hint. If Ari needs help, choose **Send back for practice** and explain what to repeat. Here Sam saw independent work. Enter that observation, sign and confirm Ari’s level and skill before choosing **Approve and record level**.',
+      cues: [
+        'Sam opens Skills as supervisor. Look at Ari’s last result before the demonstration.',
+        'Ari still shows 2 out of 3. The quiz alone hasn’t changed the result.',
+        'Open Assignments to find work waiting for a decision.',
+        'Choose Trainer checks. Ari has moved here from Needs coaching.',
+        'Match the name and open Check work for Ari.',
+        'Ari got 0412 right. Now give Ari a different card, 0753, and bags marked 0753 and 0735.',
+        'Watch without giving hints. Does Ari match 0753, leave 0735 in the tray and tell Sam about it?',
+        'For work that needed a hint, choose Send back for practice. Ari worked alone.',
+        'Describe what Ari did on the new kit. Include both numbers.',
+        'Sam signs for the demonstration. Use your own name when you observe the work.',
+        'Read the person, level and skill together. Confirm only if all three match.',
+        'Approve and record level puts this result on the matrix.',
+        'Completed April 5. The 30 days run to May 5. Where can Sam check whether the shift now has enough people?',
+      ],
+    },
+    {
+      title: 'Check staffing and find the next expiry',
+      detail:
+        'Choose **Back**. Your last filter stays on. Select **Trainer checks** again to clear it. Only one of two assignments is complete. Use **Unfinished** to find Bo, then open **Coverage & history** → **By station & shift**. Two of three personal targets are met. The shift has the two independent people it needs, Ari and Nia. Select **Expires in 30 days**. Locate Ari’s 3 out of 3 and the May 5 expiry. Plan another check before then.',
+      cues: [
+        'Go back. Trainer checks shows zero. Current and complete sums up work outside that filter.',
+        'Choose Trainer checks again to clear the filter. One of the two assignments is complete.',
+        'Choose Unfinished to see who still needs help this week.',
+        'Bo is due April 9. Keep that session on the plan even if today’s staffing minimum is met.',
+        'Choose Coverage & history to include Nia’s earlier result as well as the people on this course.',
+        'Two people meet their personal targets now. Bo is the one gap.',
+        'Open By station & shift. Read the minimum for this skill on the day shift.',
+        'Ari and Nia meet the minimum. Follow your shop’s separate rules for permission to work.',
+        'Choose Expires in 30 days. A person can count today and still need a renewal soon.',
+        'Ari’s result expires May 5. The April 9 deadline belonged to the first course. Plan the next check before May 5.',
+      ],
+    },
+    {
+      title: 'Schedule a renewal',
+      detail:
+        'In **Coverage & history** → **Expires in 30 days**, choose **Renew** on Ari’s PAIR row. Check the course revision and the one selected person. Set the deadline to **April 30** before setting the session to **April 28**. Choose **Preview assignment**. Confirm Ari’s last level, the unchanged target of 3 and the new date. Choose **Assign to 1 person**. The renewal gets a new slip. Booking it leaves the current result’s expiry in place.',
+      cues: [
+        'Choose Renew on Ari’s row. Check the skill as well as the name when several results are due.',
+        'Verify KIT-7 and revision 1. A renewal assigns the course, so check what the course includes.',
+        'Only Ari is selected. Leave Bo on the original assignment.',
+        'Set the new deadline first. April 30 gives time for more practice before the current result expires.',
+        'Book April 28 with the trainer. That leaves two days before the new deadline.',
+        'Preview the renewal. Look for just one row.',
+        'The last result is still 3. It expires May 5. The target beside it stays at 3.',
+        'The deadline moves from April 9 to April 30. That change alone cannot extend the result.',
+        'Choose Assign to 1 person once. Wait for a fresh slip for Ari.',
+        'Check the new slip. April 28 is the session, April 30 is the deadline and this assignment has its own code.',
+      ],
+    },
+    {
+      title: 'Reopen both quiz attempts',
+      detail:
+        'In **View assignments**, set **Show** to **Current and complete**. Find Ari’s renewal and completed course. Open **Coverage & history** → **Course records** and choose **View evidence** for the completed copy due April 9. Read the original 0421 answer, the coaching note, the corrected 0412 answer and Sam’s observation. Choose **Back** to return to **Course records**. Open **Matrix** and compare Ari’s planned date with the expiry.',
+      cues: [
+        'View assignments opens the list again. Can you find both of Ari’s copies?',
+        'Choose Current and complete. An Unfinished filter can hide the original copy.',
+        'The April 30 renewal is unfinished.',
+        'The completed April 9 copy holds the first quiz and the demonstration.',
+        'Open Coverage & history. You can check earlier answers even after scheduling a renewal.',
+        'Choose Course records. There are three records for two learners because Ari has a renewal.',
+        'Find Ari’s completed copy due April 9. Choose View evidence to read its history.',
+        'Start with the first attempt. The missed answer, 0421, is still here.',
+        'Read upward. Sam allowed one more try after going over each digit.',
+        'On the next try Ari chose 0412. Both answers stayed on this assignment.',
+        'Sam’s observation names the second card, 0753. That explains why the trainer signed for independent work.',
+        'Choose Back to return to Course records. Which dates will the next supervisor need?',
+        'Open Matrix. Find Ari and read the dates under Match kit labels.',
+        'Ari is booked for April 28. May 5 is still the expiry. Follow up with Bo now and check Ari’s new result before May 5.',
+      ],
+    },
+  ],
+  practice:
+    'Pause when Ari gets every answer right. How many people count toward the shift minimum now? After the trainer signs, can the team count on two people after May 5 if all they do is book a renewal? Use the dates in this practice example.',
+  check:
+    'Only Nia counts while Ari waits for a trainer. After approval, Nia and Ari count. Bo still needs training. Booking a renewal leaves the May 5 expiry in place. If nobody else qualifies and Ari lets it expire, only Nia will count again.',
+  outcome:
+    'The day shift meets its two-person minimum. Ari has a signed result, a separate renewal and a record of both quiz attempts. Bo’s first course stays open.',
+  warning:
+    'Use your own sign-in. Sign only for what you did or checked. These sample labels, people and dates are fictional. Training records do not give anyone permission to start a job.',
+  tip: 'Need to help someone today? Jump to **Allow one more try** for a locked quiz, **Check the demonstration** for a pass awaiting review or **Schedule a renewal** for an approaching expiry.',
+  related: ['overview-skills', 'setup-skills', 'use-skills'],
+});

@@ -1,0 +1,6 @@
+# Reuse reviewed backend and PDF versions without changing existing payloads.
+-c ../requirements-build.lock
+-c ../../probes/policy-service/requirements-build.lock
+cryptography==50.0.2
+pypdf==6.19.0
+PyInstaller==6.22.2

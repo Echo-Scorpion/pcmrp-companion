@@ -1,0 +1,79 @@
+{
+  "create": {
+    "action": "create_course",
+    "fields": {
+      "course_id": "DEMO-INSPECT",
+      "title": "Practice inspection",
+      "description": "Compare the two marks on a sample fixture.",
+      "minutes": 12,
+      "retries": 1,
+      "show_failures": false,
+      "require_signature": true,
+      "require_photo": false,
+      "sections": [
+        {
+          "title": "At the bench",
+          "items": [
+            {
+              "skill_id": "DEMO-ALIGN",
+              "skill": "Mark alignment",
+              "level": 2,
+              "material": "Ask the trainer to watch how you align the sample.",
+              "check": "trainer",
+              "renew_days": 365
+            },
+            {
+              "skill_id": "DEMO-COLOUR",
+              "skill": "Mark colour",
+              "level": 1,
+              "material": "Use the two blue marks.",
+              "check": "quiz",
+              "questions": [
+                {
+                  "prompt": "Which two marks should be compared?",
+                  "choices": ["The blue pair", "The orange pair"],
+                  "correct": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "edit": {
+    "action": "revise_course",
+    "fields": {
+      "course_id": "DEMO-INSPECT",
+      "expected_version": "1",
+      "title": "Practice inspection",
+      "description": "Check the sample fixture with your trainer.",
+      "minutes": 15,
+      "materials": [
+        {
+          "skill_id": "DEMO-ALIGN",
+          "material": "Ask the trainer to watch you check the fixture on a flat bench."
+        }
+      ]
+    }
+  },
+  "assign": {
+    "action": "assign_course",
+    "fields": {
+      "course_id": "DEMO-INSPECT",
+      "revision": "2",
+      "employees": ["DEMO-E7"],
+      "due_on": "2030-03-12",
+      "planned_on": "2030-03-09",
+      "station_pass": false
+    }
+  },
+  "archive": {
+    "action": "set_course_archived",
+    "fields": {
+      "course_id": "DEMO-INSPECT",
+      "expected_version": "2",
+      "archived": true
+    }
+  }
+}

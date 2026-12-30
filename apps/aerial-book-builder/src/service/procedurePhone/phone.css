@@ -1,0 +1,85 @@
+dialog.lean-area.phone-pair {
+  margin: auto;
+  width: min(720px, calc(100vw - 32px));
+  height: auto;
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  border: 1px solid var(--lean-border, #a4b7c2);
+  border-radius: 12px;
+  padding: 0;
+  color: var(--workspace-text);
+  overflow: hidden;
+}
+dialog.lean-area.phone-pair:not([open]) {
+  display: none;
+}
+dialog.lean-area.phone-pair[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.phone-pair::backdrop {
+  background: #0b1e30ad;
+}
+.phone-pair > header,
+.phone-pair > footer,
+.phone-pair > .phone-body {
+  padding: 16px 20px;
+}
+.phone-pair > .phone-body {
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.phone-pair .phone-words {
+  white-space: pre-wrap;
+}
+.phone-pair .phone-scan {
+  display: grid;
+  grid-template-columns: minmax(190px, 38%) 1fr;
+  align-items: center;
+  gap: 20px;
+}
+.phone-pair .phone-scan > div:first-child {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.2rem;
+  letter-spacing: 0.08em;
+}
+.phone-pair .phone-scan .lean-qr {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  max-width: 260px;
+  margin: auto;
+}
+.phone-pair .phone-files {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(232px, 100%), 1fr));
+  gap: 14px;
+}
+.phone-pair figure {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+.phone-pair .capture-preview img,
+.phone-pair .capture-preview video {
+  width: 100%;
+  max-height: 40vh;
+  object-fit: contain;
+}
+.phone-pair .capture-preview video {
+  background: #101e28;
+  min-height: 150px;
+}
+@media (max-width: 580px) {
+  .phone-pair .phone-scan {
+    grid-template-columns: 1fr;
+  }
+}
+@media print {
+  dialog.phone-pair[open] {
+    display: none !important;
+  }
+}

@@ -1,0 +1,55 @@
+# Maintaining a release
+
+[Project overview](../../README.md) · [Testing](testing.md) · [Contributing](../../CONTRIBUTING.md)
+
+Track three facts separately. A source revision identifies the code. A packaged desktop version identifies a build. Installation in a particular environment has its own record. A release note or Git tag alone cannot establish that an installation took place.
+
+## Describe the change while it is fresh
+
+For a visible change, write one sentence explaining what the person at the screen can now do or what was fixed. Name the screen and the outcome. Omit internal references, company details and raw commit messages.
+
+Use the [Companion changelog helper](../../apps/aerial-book-builder/scripts/companion-changelog.mjs) from `apps/aerial-book-builder` with Node 24 and the locked npm dependencies installed. The following example **edits the pending history**. Replace both arguments with the actual change before running it.
+
+```sh
+npm run changelog:add -- "Planning" "See the receipt date beside each late component."
+```
+
+Review the change to `src/service/changeHistory.json` with the implementation. The app reads released entries. Pending notes are drafts for the next version.
+
+To validate a draft and exercise the changelog helper, run these from the same directory.
+
+```sh
+node scripts/companion-changelog.mjs validate
+npm run changelog:test
+```
+
+## Prepare a desktop candidate
+
+1. Review the pending entries for omissions and duplicate descriptions. Keep the text useful to someone who has never seen the pull request.
+2. Choose a higher three-part desktop version and a short headline. Use `npm run changelog:release -- <version> "<headline>"` once, replacing both placeholders. This edits the history and `src-tauri/tauri.companion.conf.json`. Review and commit the two changes together. The original desktop, npm and Python package versions have separate purposes.
+3. Run `npm run changelog:test` and `npm run changelog:check`. The packaging check rejects pending entries or a mismatch between the expected version and the newest history entry. A pending note during development is expected.
+4. Record the exact candidate commit. Run the [checks relevant to the change](testing.md). For a service or data format change, record which client and service versions were tested together and how existing records were checked.
+5. For a desktop package, verify the actual artifact in an isolated Windows environment. Record the build version, platform, file digest, signature result where applicable, and results from a clean launch and upgrade. Keep site settings and signing materials outside the public repository.
+
+An entry in the in-app history may describe a preview or trial. Preserve that distinction when describing availability.
+
+## Write useful public release notes
+
+Start with the task that improved and who benefits. Include only artifacts and checks that exist for this revision. A source-only release can point to the reproducible examples. A binary release needs to identify the exact files people can download.
+
+| Section | Include |
+| --- | --- |
+| What changed | The affected workflow, previous difficulty and new behavior. |
+| Compatibility | Supported artifact type, tested platform and any required client, service or data changes. |
+| How to check it | A fictional input, the expected result and a link to the relevant test or walkthrough. |
+| Evidence | Source revision, successful checks, omitted checks and any known limits. |
+| Downloads | Filename, platform and SHA-256 for each distributed package. Omit this section when only source is available. |
+| Upgrade notes | User-visible steps, known incompatibilities and recovery limitations, without deployment credentials or site instructions. |
+
+Before publishing, inspect the exact files being offered. Remove local paths, real business records, private screenshots and build logs. Check that the documentation links, license, notices and included third-party terms match that package.
+
+## After publication
+
+If a released change needs correction, describe the fix under a new version. Preserve the relationship between each published version, its source commit and its downloadable files.
+
+Deployment to a test or production environment is a separate operator action. Keep its environment-specific approvals, recovery instructions and operational logs in the appropriate private workspace.

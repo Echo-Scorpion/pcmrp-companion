@@ -1,0 +1,35 @@
+{
+  "version": "pilot-source-v1",
+  "as_of_date": "2026-09-01",
+  "source_time": "2026-09-01T12:00:00+00:00",
+  "parts": [
+    {
+      "PARTNO": "UTLN-PILOT-1",
+      "DESCRIPT": "Synthetic trial unit",
+      "PART_ASSY": "A",
+      "LOCATE": "ASSY",
+      "ONHAND": 0,
+      "AREA2QTY": 0,
+      "LTIME": 0
+    },
+    {
+      "PARTNO": "PILOT-FAB-1",
+      "DESCRIPT": "Synthetic fabricated component",
+      "PART_ASSY": "A",
+      "RAW_PARTTYPE": "PILOT_FAB",
+      "ONHAND": -2,
+      "AREA2QTY": 0,
+      "LTIME": 0
+    }
+  ],
+  "bom": [["UTLN-PILOT-1", "PILOT-FAB-1", 3, "1", "", "", ""]],
+  "sales": [
+    {
+      "SONO": "SYNTHETIC-1",
+      "PARTNO": "UTLN-PILOT-1",
+      "QTYORD": 1,
+      "QTYFILL": 0,
+      "DATEREQ": "2026-11-01"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+.bom-usage-review {
+  font-size: 13px;
+  line-height: 1.4;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  border-inline-start: 3px solid var(--color-lift);
+  padding-inline-start: 10px;
+}
+.bom-usage-review summary {
+  cursor: pointer;
+  color: var(--color-lift);
+  font-weight: 600;
+  padding-block: 5px;
+}
+.bur-review {
+  max-height: min(28vh, 18rem);
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+.bur-review p {
+  margin: 4px 0 8px;
+}
+.bur-pair {
+  display: grid;
+  gap: 6px 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--workspace-edge);
+  padding-block: 6px;
+}
+.bur-pair span {
+  display: block;
+  color: var(--workspace-muted);
+}
+@media (max-width: 800px) {
+  .bur-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bur-pair > div:first-child {
+    grid-column: 1/-1;
+  }
+}

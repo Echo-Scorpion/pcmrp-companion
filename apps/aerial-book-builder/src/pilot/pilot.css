@@ -1,0 +1,255 @@
+.pilot-app {
+  height: 100%;
+  overflow: auto;
+  background: var(--color-surface-1);
+}
+.pilot-shell {
+  max-width: 1056px;
+  padding: 40px 28px 28px;
+  margin: 0 auto;
+}
+.pilot-header,
+.pilot-connection,
+.pilot-recovery li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.pilot-header {
+  margin-bottom: 28px;
+}
+.pilot-app h1 {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin: 4px 0 8px;
+}
+.pilot-app h2 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+.pilot-app p {
+  line-height: 1.65;
+}
+.pilot-eyebrow {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-sky);
+}
+.pilot-header > div > p:last-child,
+.pilot-muted,
+.pilot-connection p,
+.pilot-footer {
+  color: #bfc5ca;
+  font-size: 13px;
+}
+.pilot-reports {
+  margin-top: 24px;
+}
+.pilot-report-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.pilot-report-header h2 {
+  margin-bottom: 6px;
+}
+.pilot-report-header h3 {
+  font-weight: 600;
+  font-size: 14px;
+}
+.pilot-report-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.pilot-pdf {
+  margin-top: 14px;
+}
+.pilot-pdf > .pilot-muted {
+  margin-bottom: 8px;
+}
+.pilot-report-status {
+  font-weight: 400;
+  font-size: 12px;
+  color: #bfc5ca;
+  margin-left: 10px;
+  text-transform: capitalize;
+}
+.pilot-report-list {
+  margin-top: 20px;
+  list-style: none;
+}
+.pilot-report-list > li {
+  padding: 18px 0;
+  border-top: 1px solid #373737;
+}
+.pilot-empty {
+  margin-top: 22px;
+  font-size: 13px;
+  color: #bfc5ca;
+}
+.pilot-report-recovery {
+  margin-top: 18px;
+  padding: 14px;
+  border-left: 3px solid #ffb302;
+  background: #28251c;
+  font-size: 13px;
+}
+.pilot-report-recovery .pilot-button {
+  margin-top: 12px;
+}
+.pilot-badge {
+  white-space: nowrap;
+  border: 1px solid #615427;
+  color: #ffe29a;
+  background: #2f2a1c;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+.pilot-connection {
+  border-block: 1px solid #373737;
+  padding: 18px 0;
+  margin-bottom: 24px;
+}
+.pilot-connection strong {
+  font-size: 14px;
+}
+.pilot-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.pilot-panel {
+  border: 1px solid #373737;
+  background: var(--color-surface-2);
+  border-radius: 8px;
+  padding: 24px;
+}
+.pilot-value {
+  font-size: 52px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.pilot-value > span:last-child {
+  font-size: 18px;
+  color: #bfc5ca;
+  font-weight: 400;
+}
+.pilot-facts {
+  margin: 14px 0 20px;
+}
+.pilot-facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+  border-bottom: 1px solid #373737;
+  font-size: 14px;
+}
+.pilot-facts dt {
+  color: #bfc5ca;
+}
+.pilot-facts dd {
+  font-variant-numeric: tabular-nums;
+}
+.pilot-app label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+.pilot-app input {
+  display: block;
+  width: 100%;
+  color: white;
+  background: var(--color-surface-1);
+  border: 1px solid #666;
+  padding: 10px 12px;
+  border-radius: 5px;
+  font-variant-numeric: tabular-nums;
+}
+.pilot-app form > p {
+  margin-top: 10px;
+  font-size: 13px;
+}
+.pilot-button {
+  padding: 10px 14px;
+  border: 1px solid #737373;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.pilot-button:hover:not(:disabled) {
+  background: #343434;
+}
+.pilot-button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.pilot-primary {
+  margin-top: 20px;
+  background: #17aeeb;
+  color: #001720;
+  border-color: #17aeeb;
+}
+.pilot-primary:hover:not(:disabled) {
+  background: #71ceff;
+}
+.pilot-conflict {
+  border-left: 3px solid #ffb302;
+  padding-left: 12px;
+  margin-top: 16px;
+  font-size: 13px;
+}
+.pilot-link {
+  margin-top: 8px;
+  color: #71ceff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.pilot-message {
+  margin-top: 18px;
+  font-size: 14px;
+}
+.pilot-recovery {
+  margin-top: 20px;
+}
+.pilot-recovery ul {
+  list-style: none;
+}
+.pilot-recovery li {
+  padding-top: 18px;
+  font-size: 14px;
+}
+.pilot-app code {
+  overflow-wrap: anywhere;
+  font-size: 11px;
+  color: #bfc5ca;
+}
+.pilot-footer {
+  padding-top: 28px;
+}
+@media (max-width: 700px) {
+  .pilot-shell {
+    padding: 24px 18px;
+  }
+  .pilot-grid {
+    grid-template-columns: 1fr;
+  }
+  .pilot-header,
+  .pilot-connection,
+  .pilot-recovery li {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}

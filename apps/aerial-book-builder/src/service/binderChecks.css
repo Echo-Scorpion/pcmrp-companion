@@ -1,0 +1,67 @@
+.binder-checks {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.binder-checks summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding-block: 0.2rem;
+}
+.binder-checks p {
+  margin: 0.35rem 0;
+}
+.binder-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.binder-checks ol {
+  max-height: 12rem;
+  overflow: auto;
+  margin: 0.5rem 0;
+}
+.binder-checks ol li {
+  padding: 0.4rem;
+  border-top: 1px solid var(--color-surface-3, currentColor);
+  overflow-wrap: anywhere;
+}
+.binder-checks ol span {
+  display: block;
+}
+.binder-checks fieldset {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  align-items: end;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+  min-width: 0;
+}
+.binder-checks label {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+.binder-checks input,
+.binder-checks select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--color-surface-3, currentColor);
+  padding: 0.4rem;
+  border-radius: 4px;
+  background: var(--color-surface-1, Canvas);
+  color: inherit;
+}
+.binder-checks fieldset p {
+  grid-column: 1/-1;
+  margin: 0;
+}
+.binder-checks legend {
+  font-weight: 600;
+  padding-block: 0.4rem;
+}
+@media print {
+  .binder-checks {
+    display: none;
+  }
+}

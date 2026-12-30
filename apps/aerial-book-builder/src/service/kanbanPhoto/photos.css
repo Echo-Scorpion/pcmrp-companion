@@ -1,0 +1,29 @@
+.kb-public-search {
+  padding: 12px;
+  border-inline-start: 3px solid var(--color-sky);
+  background: var(--workspace-chrome);
+  overflow-wrap: anywhere;
+}
+.kb-public-search :is(h4, p) {
+  margin: 0;
+}
+.kb-public-credit {
+  display: grid;
+  gap: 4px;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.kb-public-search .kb-photos button {
+  grid-template-rows: 8rem auto;
+  gap: 6px;
+  text-align: start;
+}
+.kb-public-search .kb-photos small {
+  display: block;
+}
+.kb-public-search section > img {
+  width: 100%;
+  object-fit: contain;
+  max-height: 18rem;
+  background: white;
+}

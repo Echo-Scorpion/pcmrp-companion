@@ -1,0 +1,136 @@
+.label-preview-grid {
+  display: grid;
+  grid-template-columns: minmax(16rem, 0.9fr) minmax(0, 1.65fr);
+  gap: 18px;
+}
+.label-boxes,
+.label-proof {
+  min-width: 0;
+  max-height: min(48vh, 32rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.label-boxes legend {
+  font-weight: 650;
+}
+.label-destination {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  padding: 12px 4px;
+}
+.label-destination + .label-destination {
+  border-top: 1px solid var(--workspace-edge);
+}
+.label-box-input {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto minmax(4rem, 1fr) auto 2rem;
+  width: 100%;
+  gap: 8px;
+}
+.label-box-input input {
+  text-align: right;
+}
+.label-box-input button {
+  padding-inline: 4px;
+}
+.label-proof {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--workspace-radius);
+  border: 1px solid var(--workspace-edge);
+  background: var(--workspace-canvas);
+}
+.label-proof > p {
+  margin: auto;
+  color: var(--workspace-muted);
+  text-align: center;
+}
+.label-proof:focus-visible {
+  outline: 2px solid var(--color-sky);
+}
+.receiver-box-label {
+  display: grid;
+  align-content: space-between;
+  gap: 0.45em;
+  padding: 0.9em 1.1em;
+  border: 1.5px solid black;
+  font:
+    13px/1.18 Arial,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: black;
+  background: white;
+  overflow-wrap: anywhere;
+}
+.receiver-box-banner,
+.receiver-box-count,
+.receiver-box-ids {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.35em 0.75em;
+}
+.receiver-box-banner {
+  border-bottom: 2px solid;
+  padding-bottom: 0.45em;
+  font-weight: bold;
+}
+.receiver-box-banner strong {
+  font-size: 1.3em;
+  letter-spacing: 0.04em;
+}
+.receiver-box-banner b {
+  border: 2px solid;
+  padding: 0.1em 0.45em;
+}
+.receiver-box-banner span {
+  margin-left: auto;
+}
+.receiver-box-part {
+  font:
+    bold 1.8em/1.1 'Courier New',
+    monospace;
+}
+.receiver-box-count strong {
+  font-size: 1.8em;
+}
+.receiver-box-ids {
+  border-top: 1px solid;
+  padding-top: 0.55em;
+}
+.receiver-box-origin {
+  font-size: 0.82em;
+}
+@media (max-width: 780px) {
+  .label-preview-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .label-proof,
+  .label-boxes {
+    max-height: 30vh;
+  }
+}
+@media print {
+  /* The ordinary PO print portal can be mounted at the same time. */
+  body:has(.receiver-label-preview, > .po-label-sheet) > .po-print-sheet:not(.po-label-sheet) {
+    display: none !important;
+  }
+  .po-label-sheet .receiver-box-label {
+    min-height: 70mm;
+    font-size: 12pt;
+    border-width: 1pt;
+    break-inside: avoid;
+  }
+  .po-label-sheet .receiver-box-label + .receiver-box-label {
+    margin-block-start: 5mm;
+  }
+  .po-label-sheet .receiver-box-label:nth-child(3n + 4) {
+    margin-block-start: 0;
+    break-before: page;
+  }
+}

@@ -1,0 +1,18 @@
+PCMRP Companion
+Copyright 2026 Echo-Scorpion
+
+Original project code is provided under the Apache License, Version 2.0.
+Third-party components remain subject to their own terms.
+
+Manrope variable font
+Copyright 2019 The Manrope Project Authors (https://github.com/sharanda/manrope)
+SIL Open Font License 1.1. See apps/aerial-book-builder/public/licenses/Manrope-OFL.txt.
+
+See apps/aerial-book-builder/public/licenses/jsqr.txt for jsQR licensing.
+See scripts/release/companion/dbfread-LICENSE.txt for the dbfread notice.
+Optional local language tools have separate notices in
+apps/aerial-book-builder/src-tauri/translation_worker/NOTICE.txt.
+
+Product names and marks belong to their respective owners.
+This source distribution provides no rights to use those marks for branding
+or to imply endorsement.

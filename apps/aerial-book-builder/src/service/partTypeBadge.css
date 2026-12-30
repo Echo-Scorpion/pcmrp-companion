@@ -1,0 +1,61 @@
+.service-part-type {
+  --part-type-color: #9ea7ad;
+  display: inline-block;
+  max-width: 100%;
+  min-width: 0;
+  padding: 0.18rem 0.43rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+  border: 1px solid color-mix(in srgb, var(--part-type-color) 34%, var(--workspace-line, #283746));
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--part-type-color) 14%, var(--workspace-canvas, #101820));
+  color: color-mix(in srgb, var(--part-type-color) 35%, white);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.service-part-type::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  vertical-align: 1px;
+  margin-inline-end: 6px;
+  border-radius: 50%;
+  background-color: var(--part-type-color);
+  box-shadow: 0 0 0 1px #ffffff38;
+}
+@media print {
+  .service-part-type::before {
+    display: none;
+  }
+}
+.part-type-assignment {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 25px;
+  max-width: 100%;
+  color: var(--color-steel);
+  cursor: pointer;
+}
+.part-type-assignment > svg {
+  flex-shrink: 0;
+}
+.part-type-assignment:not(:disabled):is(:hover, :focus-visible) .service-part-type {
+  border-color: var(--part-type-color);
+  color: var(--color-lift);
+}
+.part-type-assignment:focus-visible {
+  outline: 2px solid var(--color-sky);
+  outline-offset: -1px;
+}
+.part-type-assignment:disabled {
+  cursor: default;
+  opacity: 0.6;
+}

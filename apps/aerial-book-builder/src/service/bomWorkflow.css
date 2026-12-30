@@ -1,0 +1,172 @@
+.bom-workflow {
+  margin-block: 6px 10px;
+}
+.bom-workflow-tabs,
+.bom-workflow-buttons,
+.bom-workflow-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px 12px;
+}
+.bom-workflow-tabs {
+  border-bottom: 1px solid var(--workspace-edge);
+  align-items: stretch;
+}
+.bom-workflow-tabs button {
+  border-bottom: 2px solid transparent;
+}
+.bom-workflow-tabs button[aria-expanded='true'] {
+  border-bottom-color: var(--color-sky);
+  color: var(--color-sky, #88c8e9);
+}
+.bom-workflow :is(input:not([type='checkbox']):not([type='radio']), textarea, select) {
+  color: inherit;
+  background: var(--workspace-panel);
+  border: 1px solid var(--workspace-edge);
+  border-radius: 4px;
+  padding: 6px 8px;
+}
+.bom-workflow label {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+}
+.bom-workflow label:has(input:is([type='checkbox'], [type='radio'])) {
+  display: flex;
+  gap: 7px;
+  align-items: baseline;
+}
+.bom-workflow-panel {
+  display: grid;
+  gap: 10px;
+  padding: 14px 10px;
+  border-bottom: 1px solid var(--workspace-edge);
+}
+.bom-workflow-panel :is(h3, h4) {
+  font-weight: 650;
+}
+.bom-workflow-panel h4 {
+  font-size: 13px;
+}
+.bom-workflow button {
+  font-size: 13px;
+  background: var(--workspace-panel);
+  border: 1px solid var(--workspace-edge);
+  border-radius: 4px;
+  padding: 5px 8px;
+  justify-self: start;
+}
+.bom-workflow button:disabled {
+  opacity: 0.5;
+}
+.bom-workflow table {
+  width: 100%;
+  font-size: 12px;
+  border-collapse: collapse;
+}
+.bom-workflow :is(td, th) {
+  text-align: left;
+  vertical-align: top;
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--workspace-edge);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.bom-workflow .bom-change-list,
+.bom-workflow-scroll {
+  max-height: 20rem;
+  overflow: auto;
+}
+.bom-workflow small {
+  color: var(--workspace-muted);
+}
+.bom-workflow details summary {
+  cursor: pointer;
+  padding: 4px 0;
+}
+.bom-review {
+  max-width: 64rem;
+  align-content: start;
+  gap: 1rem;
+}
+.bom-review-revision,
+.bom-audit small,
+.bom-review-scope summary {
+  color: var(--workspace-muted);
+}
+.bom-review-form,
+.bom-review-status,
+.bom-review-scope[open],
+.bom-revision-management[open] {
+  display: grid;
+  gap: 0.7rem;
+}
+.bom-review-form {
+  max-width: 42rem;
+}
+.bom-review-form textarea {
+  resize: vertical;
+  min-height: 4.5rem;
+}
+.bom-review button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.bom-audit-scroll {
+  overflow: auto;
+  max-height: min(58vh, 38rem);
+  border: 1px solid var(--workspace-edge);
+  border-radius: 5px;
+}
+.bom-workflow .bom-audit {
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 33rem;
+}
+.bom-audit thead th {
+  position: sticky;
+  top: 0;
+  background: var(--workspace-panel);
+}
+.bom-workflow .bom-audit :is(th, td) {
+  padding: 0.58rem 0.7rem;
+}
+.bom-audit td:nth-child(2) {
+  width: 52%;
+}
+.bom-audit time,
+.bom-audit-revision {
+  font-variant-numeric: tabular-nums;
+}
+.bom-audit p,
+.bom-audit time small,
+.bom-audit td > small {
+  display: block;
+  margin-top: 0.2rem;
+}
+.bom-audit details ul {
+  list-style: disc;
+  padding-inline-start: 1.3rem;
+}
+.bom-audit li + li {
+  margin-top: 0.22rem;
+}
+.bom-save-description {
+  display: grid;
+  gap: 2px;
+  color: var(--workspace-text);
+  font-size: 12px;
+}
+.bom-save-description small {
+  color: var(--workspace-muted);
+}
+.bom-save-description input {
+  width: clamp(9rem, 15vw, 16rem);
+  padding: 4px 8px;
+  color: inherit;
+  background: var(--workspace-panel);
+  border: 1px solid var(--workspace-edge);
+  border-radius: 4px;
+}

@@ -1,0 +1,83 @@
+.po-receiver-documents {
+  border-top: 1px solid var(--workspace-edge);
+  padding-top: 12px;
+}
+.po-receiver-documents > .po-row {
+  align-items: end;
+}
+.po-receiver-documents label {
+  display: grid;
+  gap: 5px;
+  flex: 1 1 13rem;
+  max-width: 30rem;
+  min-width: 0;
+}
+.po-receiver-documents select {
+  min-width: 0;
+  width: 100%;
+}
+.po-activity-scroll .po-grid :is(th, td) small {
+  display: block;
+  margin-block-start: 2px;
+}
+@media print {
+  /* Only the selected output may print, even when the PO itself has a printable copy mounted. */
+  body:has(> .po-receiver-sheet, > .po-report-sheet)
+    > .po-print-sheet:not(.po-receiver-sheet, .po-report-sheet) {
+    display: none !important;
+  }
+  .po-print-sheet:is(.po-receiver-sheet, .po-report-sheet) {
+    overflow-wrap: anywhere;
+  }
+  .po-receipt-page + .po-receipt-page {
+    break-before: page;
+  }
+  .po-receiver-sheet .po-receipt-page h2 {
+    text-align: left;
+    break-after: avoid;
+    margin: 4mm 0 2mm;
+  }
+  .po-receiver-sheet .po-receipt-page dl {
+    gap: 3mm;
+    margin-block: 3mm;
+  }
+  .po-receiver-sheet .po-receipt-page :is(td, th) {
+    padding: 1.5mm 2mm;
+  }
+  .po-receipt-page .po-receipt-balance,
+  .po-receipt-page dl > div {
+    break-inside: avoid;
+  }
+  .po-print-sheet:is(.po-receiver-sheet, .po-report-sheet) thead {
+    display: table-header-group;
+  }
+  .po-print-sheet:is(.po-receiver-sheet, .po-report-sheet) thead th {
+    border-bottom: 1.5px solid #222;
+  }
+  .po-receipt-page table th:nth-child(5) {
+    width: 27%;
+  }
+  .po-report-sheet table {
+    table-layout: fixed;
+  }
+  .po-report-sheet .po-related-number {
+    display: inline-block;
+    max-width: 100%;
+  }
+  .po-report-sheet thead th:nth-child(1) {
+    width: 12%;
+  }
+  .po-report-sheet thead th:nth-child(2) {
+    width: 15%;
+  }
+  .po-report-sheet thead th:nth-child(4) {
+    width: 13%;
+  }
+  .po-report-sheet thead th:nth-child(9) {
+    width: 12%;
+  }
+  .po-print-sheet .po-print-caption {
+    font-size: 8.5pt;
+    margin-bottom: 3mm;
+  }
+}

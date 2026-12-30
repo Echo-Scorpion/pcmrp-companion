@@ -1,0 +1,79 @@
+{
+  "item": {
+    "action": "define_skill",
+    "fields": {
+      "skill_id": "DEMO-SIZE",
+      "expected_version": "0",
+      "skill": "Compare fixture sizes",
+      "site": "ALL",
+      "tags": ["Fixture"]
+    }
+  },
+  "edit": {
+    "action": "define_skill",
+    "fields": {
+      "skill_id": "DEMO-SIZE",
+      "expected_version": "1",
+      "skill": "Compare fixture widths",
+      "site": "ALL"
+    }
+  },
+  "person": {
+    "action": "amend_person",
+    "fields": {
+      "employee_id": "DEMO-E7",
+      "expected_version": "1",
+      "department": "Fabrication",
+      "site": "ALL",
+      "clock_number": "DEMO-007",
+      "tags": ["Fixture"]
+    }
+  },
+  "schedule": {
+    "action": "record_training",
+    "fields": {
+      "employee_id": "DEMO-E7",
+      "skill_id": "DEMO-SIZE",
+      "expected_version": "1",
+      "planned_on": "2030-03-09"
+    }
+  },
+  "observe": {
+    "action": "record_training",
+    "fields": {
+      "employee_id": "DEMO-E7",
+      "skill_id": "DEMO-SIZE",
+      "expected_version": "2",
+      "observation": {
+        "level": 3,
+        "assessed_on": "2030-03-09",
+        "trainer": "Practice trainer",
+        "evidence": "Matched both fixture widths without help.",
+        "expires_on": "2031-03-09"
+      },
+      "planned_on": "2031-03-02"
+    }
+  },
+  "sections": {
+    "action": "edit_course_sections",
+    "fields": {
+      "course_id": "DEMO-INSPECT",
+      "expected_version": "2",
+      "replace_sections": false,
+      "sections": [
+        {
+          "title": "At the bench",
+          "items": [
+            {
+              "skill_id": "DEMO-SIZE",
+              "skill": "Compare fixture widths",
+              "level": 3,
+              "material": "Check the fixture against both width marks.",
+              "check": "trainer"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,126 @@
+.kp main,
+.kp .kp-group:not([hidden]),
+.kp section,
+.kp fieldset {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.kp [hidden] {
+  display: none !important;
+}
+.kp :is(input, button, textarea, select, summary):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+.kp input[aria-invalid='true'] {
+  border-style: double;
+  border-width: 3px;
+}
+.kp header strong {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.kp section,
+.kp fieldset {
+  padding: 0;
+  border: none;
+  margin: 0;
+}
+.kp section {
+  background: white;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid #c6d7db;
+  box-shadow: 0 3px 8px #102f3b08;
+}
+.kp h1 {
+  color: #113c46;
+  margin-top: 0.35rem;
+}
+.kp h2 {
+  color: #075f60;
+}
+.kp label,
+.kp fieldset,
+.kp summary {
+  min-width: 0;
+}
+.kp .kp-pair {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.kp img {
+  display: block;
+  width: 100%;
+  max-height: 240px;
+  object-fit: contain;
+  background: #f2f6f7;
+  border-radius: 8px;
+}
+.kp summary {
+  font-weight: 650;
+  color: #075f60;
+  cursor: pointer;
+  padding: 12px 0;
+}
+.kp details {
+  border-top: 1px solid #c6d7db;
+}
+.kp table {
+  table-layout: fixed;
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.92rem;
+}
+.kp th,
+.kp td {
+  padding: 0.55rem 0.25rem;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid #d3e1e6;
+}
+.kp [data-change='true'] {
+  background: #e2f4ee;
+  font-weight: 650;
+}
+.kp .kp-caution {
+  padding: 12px;
+  background: #fff1d9;
+  color: #593d17;
+  border-left: 3px solid #ae6f18;
+}
+.kp .kp-confirm {
+  grid-template-columns: 26px minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+  margin-block: 6px;
+}
+.kp input[type='checkbox'] {
+  width: 24px;
+  height: 24px;
+  min-height: 24px;
+  padding: 0;
+  margin: 0;
+  accent-color: var(--teal);
+}
+.kp [role='alert'] {
+  background: #fff1ec;
+  color: #7c2619;
+  border-left: 4px solid #ba4937;
+  padding: 12px;
+}
+.kp [role='status'] {
+  color: #075f60;
+  font-weight: 650;
+}
+@media print {
+  .kp {
+    display: none;
+  }
+}

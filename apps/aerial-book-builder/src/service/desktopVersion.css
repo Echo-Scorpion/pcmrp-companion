@@ -1,0 +1,128 @@
+.workspace-product {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  line-height: 1.2;
+}
+.desktop-version {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 21px;
+  color: var(--color-off);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-underline-offset: 3px;
+}
+.desktop-version:is(:hover, :focus-visible) {
+  color: var(--color-sky);
+  text-decoration: underline;
+}
+.workspace-nav .desktop-version:focus-visible {
+  outline-offset: 2px;
+}
+.desktop-updates {
+  position: fixed;
+  overflow: auto;
+  inset: min(3.75rem, 12vh) auto auto 0.75rem;
+  width: min(23rem, calc(100vw - 1.5rem));
+  max-height: calc(100vh - min(3.75rem, 12vh) - 0.75rem);
+  margin: 0;
+  padding: 1rem;
+  color: var(--color-lift);
+  background: var(--workspace-panel);
+  border: 1px solid var(--workspace-edge);
+  border-radius: 10px;
+  box-shadow: var(--workspace-shadow);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.desktop-updates header,
+.desktop-update-state,
+.desktop-updates button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.desktop-updates header {
+  justify-content: space-between;
+}
+.desktop-updates h2 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+.desktop-updates button {
+  justify-content: center;
+  padding: 0.4rem 0.7rem;
+  background: var(--color-surface-2);
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.desktop-updates header button {
+  padding: 0.45rem;
+  background: transparent;
+}
+.desktop-updates button[aria-disabled='true'] {
+  cursor: default;
+  color: var(--workspace-muted);
+}
+.desktop-updates button:not([aria-disabled='true']):hover {
+  background: var(--color-surface-3);
+}
+.desktop-update-state {
+  margin-top: 0.85rem;
+  color: var(--color-sky);
+  font-weight: 650;
+}
+.desktop-update-state:is([data-state='current'], [data-state='installed']) {
+  color: var(--color-success, #69d99f);
+}
+.desktop-update-state[data-state='failed'] {
+  color: var(--color-warning);
+}
+.desktop-window-list {
+  margin-block: 0.5rem;
+  font-size: 0.85rem;
+}
+.desktop-window-list ul {
+  max-height: clamp(6rem, 23vh, 12rem);
+  overflow: auto;
+  margin-block: 0.4rem;
+}
+.desktop-window-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.35rem 0;
+}
+.desktop-updates dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.4rem 0.8rem;
+  margin-block: 0.8rem;
+  padding-block: 0.8rem;
+  border-block: 1px solid var(--workspace-edge);
+}
+.desktop-updates dt,
+.desktop-updates p {
+  color: var(--workspace-muted);
+}
+.desktop-updates p {
+  font-size: 13px;
+  margin-bottom: 1rem;
+}
+.desktop-updates dd {
+  text-align: end;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+@media print {
+  .desktop-updates,
+  .desktop-version {
+    display: none;
+  }
+}

@@ -1,0 +1,101 @@
+.access-desk {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  max-height: min(88vh, 58rem);
+  width: min(44rem, 94vw);
+  color: var(--color-lift);
+  background: var(--color-rivet);
+  border: 1px solid var(--workspace-input-edge);
+  border-radius: 0.75rem;
+  box-shadow: 0 14px 64px #0006;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.access-desk[open] {
+  display: flex;
+  flex-direction: column;
+}
+.access-desk::backdrop {
+  background: #070d1966;
+}
+.access-desk > header,
+.access-line,
+.access-choices,
+.access-desk h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.access-desk > header,
+.access-line {
+  justify-content: space-between;
+}
+.access-desk > header {
+  border-bottom: 1px solid var(--workspace-edge);
+  padding: 0.8rem 1.25rem;
+}
+.access-desk h2 {
+  font-size: 1.125rem;
+  font-weight: 650;
+}
+.access-desk h3 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+.access-body {
+  padding: 1rem 1.25rem;
+  overflow: auto;
+  font-size: 0.9rem;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+.access-line,
+.access-choices,
+.access-desk .settings-form-actions {
+  flex-wrap: wrap;
+}
+.access-choices {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--workspace-edge);
+}
+.access-choices .settings-button[aria-pressed='true'] {
+  background: var(--color-surface-3);
+  box-shadow: inset 0 -3px var(--color-link, #16a7ce);
+}
+.access-line time {
+  font-size: 0.8rem;
+  color: var(--workspace-muted);
+}
+.access-line + article {
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--workspace-edge);
+}
+.access-desk :is(fieldset, div, label) {
+  min-width: 0;
+}
+.access-desk :is(button, label) {
+  white-space: normal;
+}
+.access-desk .settings-type-form {
+  max-width: none;
+  width: 100%;
+}
+.access-desk .employee-input {
+  display: block;
+  min-width: 0;
+  width: 100%;
+}
+.employee-account-dialog .settings-form-actions {
+  flex-wrap: wrap;
+}
+.employee-account-dialog :is(fieldset, label, input) {
+  min-width: 0;
+}
+@media print {
+  .access-desk {
+    display: none !important;
+  }
+}

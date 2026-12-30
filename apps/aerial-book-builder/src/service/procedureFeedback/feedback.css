@@ -1,0 +1,32 @@
+.sop-feedback {
+  max-width: 56rem;
+}
+
+.sop-feedback-item {
+  overflow-wrap: anywhere;
+}
+
+.sop-feedback-item .sop-feedback-text {
+  white-space: pre-wrap;
+}
+
+.sop-feedback-answer {
+  border-top: 1px solid var(--workspace-line);
+  padding-top: 12px;
+}
+
+.sop-feedback-answer time {
+  color: var(--workspace-muted);
+  font-size: 13px;
+}
+
+.sop-feedback fieldset {
+  padding: 0;
+  border: 0;
+  margin: 0;
+}
+
+.sop-feedback select {
+  width: 100%;
+  min-width: 0;
+}

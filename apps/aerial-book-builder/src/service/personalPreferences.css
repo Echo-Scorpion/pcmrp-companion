@@ -1,0 +1,55 @@
+.settings-personal-layout,
+.settings-language-choice,
+.settings-menu-default {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.settings-language-choice,
+.settings-menu-default {
+  margin-block-start: 0.75rem;
+}
+
+.settings-personal-layout label {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-block-size: 2rem;
+}
+
+.settings-personal-layout label:has(:enabled) {
+  cursor: pointer;
+}
+
+.settings-personal-layout input {
+  flex: none;
+}
+
+.settings-personal-layout kbd {
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.settings-language-choice select {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: 2rem;
+}
+
+.settings-language-choice [role='status'],
+.settings-menu-default [role='status'],
+.settings-menu-default p + p {
+  margin-block-start: 0.5rem;
+}
+
+:is(.settings-personal-layout, .settings-language-choice, .settings-menu-default)
+  :is(button, select, input):focus-visible {
+  outline: 2px solid var(--workspace-brand, currentColor);
+  outline-offset: 3px;
+}
+
+@media (max-height: 480px) {
+  .settings-type-form.settings-personal-layout {
+    padding-block: 0.375rem;
+  }
+}

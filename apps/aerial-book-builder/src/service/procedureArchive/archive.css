@@ -1,0 +1,73 @@
+.sop-archive-review {
+  width: min(100%, 46rem);
+  overflow-wrap: anywhere;
+}
+.sop-archive-review p,
+.sop-archive-review h3 {
+  margin: 0;
+  line-height: 1.5;
+}
+.sop-archive-review textarea {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  margin-block-start: 6px;
+}
+.sop-archive-review li + li {
+  margin-top: 0.35rem;
+}
+.sop-archive-search {
+  max-width: 36rem;
+}
+.sop-archive-search input {
+  width: 100%;
+}
+.sop-archive-search svg,
+.sop-archive-review svg,
+.sop-archived-list svg {
+  vertical-align: middle;
+}
+.sop-archived-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 12px;
+}
+.sop-archived-entry {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 0.35rem;
+  min-width: 0;
+}
+.lean-area .sop-archived-entry > button:first-child {
+  display: grid;
+  text-align: left;
+  justify-content: stretch;
+  align-items: start;
+  padding: 16px;
+  gap: 10px;
+  overflow-wrap: anywhere;
+  font-weight: 400;
+  line-height: 1.45;
+  white-space: normal;
+}
+.sop-archived-list button > strong {
+  font-size: 1.05em;
+}
+.sop-archived-list button > span:last-child {
+  align-self: end;
+  border-top: 1px solid var(--workspace-edge);
+  padding-top: 10px;
+  font-weight: 600;
+}
+.sop-archive-record {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.sop-archive-record span:first-child {
+  font-size: 0.92em;
+  color: var(--workspace-muted);
+}
+.sop-archive-record span:last-child {
+  white-space: pre-wrap;
+}

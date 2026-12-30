@@ -1,0 +1,14 @@
+{
+  "Translate procedure": "လုပ်ထုံးလုပ်နည်းကို ဘာသာပြန်ရန်",
+  "Translate on save": "သိမ်းချိန်တွင် ဘာသာပြန်ရန်",
+  "Select languages for this procedure. A ready model on this device suggests wording for blank or changed fields. You review every change before saving.": "ဤလုပ်ထုံးလုပ်နည်းအတွက် ဘာသာစကားများကို ရွေးပါ။ ဤစက်တွင် အသုံးပြုရန် အဆင်သင့်ဖြစ်နေသော မော်ဒယ်က အလွတ်ကွက်များ သို့မဟုတ် ပြင်ထားသော အကွက်များအတွက် စာသား အကြံပြုပါမည်။ မသိမ်းမီ ပြောင်းလဲမှုတစ်ခုစီကို စစ်ဆေးပါ။",
+  "Review translations before saving": "မသိမ်းမီ ဘာသာပြန်ချက်များကို စစ်ဆေးရန်",
+  "Preparing translations…": "ဘာသာပြန်ချက်များ ပြင်ဆင်နေသည်…",
+  "Current translation": "လက်ရှိ ဘာသာပြန်ချက်",
+  "Previous source": "ယခင်မူရင်းစာသား",
+  "Keep this translation": "ဤဘာသာပြန်ချက်ကို ဆက်ထားရန်",
+  "The source warning was removed. Check whether to keep the translated warning.": "မူရင်းစာသားမှ သတိပေးချက်ကို ဖယ်ရှားထားသည်။ ဘာသာပြန်ထားသည့် သတိပေးချက်ကို ဆက်ထားသင့်မသင့် စစ်ဆေးပါ။",
+  "Remove translated warning": "ဘာသာပြန်ထားသော သတိပေးချက်ကို ဖယ်ရှားရန်",
+  "Review each language. Select the wording to use, then save the updated draft. Approval is still required.": "ဘာသာစကားတစ်ခုစီကို စစ်ဆေးပါ။ အသုံးပြုမည့် စာသားကို ရွေးပြီး ပြင်ဆင်ထားသော မူကြမ်းကို သိမ်းပါ။ အတည်ပြုချက် လိုအပ်နေဆဲ ဖြစ်သည်။",
+  "Back to draft": "မူကြမ်းသို့ ပြန်သွားရန်"
+}

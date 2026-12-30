@@ -1,0 +1,8 @@
+.bom-placement-pages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-block: 6px;
+  font-size: 13px;
+}

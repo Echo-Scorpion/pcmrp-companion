@@ -1,0 +1,128 @@
+.task-faces {
+  --task-width: 7in;
+  --task-height: 5in;
+  --task-ink: #14212b;
+  font:
+    12pt/1.25 Arial,
+    sans-serif;
+  color: var(--task-ink);
+  color-scheme: light;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+  min-width: var(--task-width);
+}
+.task-faces[data-size='small'] {
+  --task-width: 6in;
+  --task-height: 4in;
+  font-size: 10pt;
+}
+.task-paper-page {
+  display: flex;
+  justify-content: center;
+  break-inside: avoid;
+}
+.task-paper-page + .task-paper-page {
+  break-before: page;
+}
+.lean-preview .task-paper-page + .task-paper-page {
+  margin-top: 16px;
+}
+.task-faces .task-card {
+  --face: #a72424;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  width: var(--task-width);
+  height: var(--task-height);
+  background: white;
+  border: 2.5pt solid var(--face);
+  color: var(--task-ink);
+  overflow-wrap: anywhere;
+}
+.task-card[data-face='green'] {
+  --face: #08623c;
+}
+.task-card[data-custom] :is(header, footer) {
+  color: var(--face-text);
+  background-color: var(--face);
+}
+.task-card[data-custom] header strong {
+  font-size: 1.55em;
+}
+.task-card[data-custom] header span {
+  flex-shrink: 0;
+}
+.task-card header {
+  display: flex;
+  align-items: center;
+  gap: 0.1in;
+  font-weight: bold;
+  color: white;
+  background-color: var(--face);
+  padding: 0.07in 0.15in;
+  border-bottom: 1.5pt solid var(--face);
+}
+.task-card header svg {
+  width: 1.9em;
+  height: 1.9em;
+}
+.task-card header strong {
+  font-size: 1.9em;
+  letter-spacing: 0.04em;
+}
+.task-card header span {
+  margin-left: auto;
+}
+.task-card-info {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1.46in;
+  align-items: center;
+  padding: 0.1in 0.14in;
+  gap: 0.09in;
+}
+.task-faces .task-card :is(h3, p) {
+  margin: 0;
+  color: var(--task-ink);
+}
+.task-faces .task-card h3 {
+  font:
+    bold 1.3em/1.15 Arial,
+    sans-serif;
+}
+.task-card-info p + p,
+.task-card-info h3 + p {
+  padding-top: 0.038in;
+}
+.task-card-time {
+  font-weight: bold;
+}
+.task-card-code {
+  display: grid;
+  justify-items: center;
+  align-self: center;
+  font-size: 9pt;
+  text-align: center;
+}
+.task-card-code .lean-qr {
+  width: 1.3in;
+  height: 1.3in;
+}
+.task-card-code span {
+  font:
+    8.5pt/1.2 Consolas,
+    monospace;
+  width: 100%;
+  padding-top: 0.04in;
+}
+.task-card footer {
+  color: var(--face);
+  border-top: 1pt solid var(--face);
+  font-size: 0.88em;
+  font-weight: 700;
+  padding: 0.07in 0.14in;
+}
+@media print {
+  body:has(> .lean-paper) .task-faces {
+    width: 100%;
+  }
+}

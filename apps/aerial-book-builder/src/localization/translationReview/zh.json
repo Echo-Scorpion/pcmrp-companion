@@ -1,0 +1,14 @@
+{
+  "Translate procedure": "翻译作业规程",
+  "Translate on save": "保存时翻译",
+  "Select languages for this procedure. A ready model on this device suggests wording for blank or changed fields. You review every change before saving.": "选择此作业规程的语言。本机上已就绪的模型会为留空或已修改的字段提供译文建议。保存前，请逐项检查更改。",
+  "Review translations before saving": "保存前检查译文",
+  "Preparing translations…": "正在准备译文…",
+  "Current translation": "当前译文",
+  "Previous source": "先前的原文",
+  "Keep this translation": "保留此译文",
+  "The source warning was removed. Check whether to keep the translated warning.": "原文中的警告已删除。请确认是否保留该警告的译文。",
+  "Remove translated warning": "删除警告译文",
+  "Review each language. Select the wording to use, then save the updated draft. Approval is still required.": "逐一检查各语言版本，选定要使用的措辞，再保存更新后的草稿。草稿仍需审批。",
+  "Back to draft": "返回草稿"
+}

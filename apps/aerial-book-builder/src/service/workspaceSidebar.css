@@ -1,0 +1,332 @@
+.workspace-shell {
+  position: relative;
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  --bar-height: 66px;
+  --side-width: 224px;
+  --reserved: 0px;
+  padding-inline-start: var(--reserved);
+}
+.workspace-shell:has(> .workspace-nav[data-navigation='side']) {
+  --reserved: var(--side-width);
+}
+.workspace-shell:has(> .workspace-nav[data-navigation='compact']) {
+  --reserved: 60px;
+}
+.workspace-shell > .workspace-nav:not([data-navigation='top']) {
+  height: var(--bar-height);
+  margin-inline-start: calc(-1 * var(--reserved));
+  flex-wrap: nowrap;
+  gap: 10px;
+  align-items: center;
+  padding-inline: 14px var(--workspace-gutter);
+  background: var(--workspace-chrome);
+}
+.workspace-nav:not([data-navigation='top']) .workspace-brand img {
+  width: 116px;
+  height: 40px;
+}
+.workspace-nav:not([data-navigation='top']) .workspace-brand {
+  gap: 15px;
+}
+.workspace-nav:not([data-navigation='top']) .workspace-product > span {
+  display: inline;
+  font-weight: 750;
+  letter-spacing: -0.015em;
+}
+.workspace-nav:not([data-navigation='top']) .workspace-tools {
+  gap: 8px;
+  align-items: center;
+}
+.workspace-nav:not([data-navigation='top']) .workspace-nav-button,
+.workspace-layout {
+  color: var(--color-steel);
+  font-weight: 600;
+  font-size: 13px;
+  min-height: 38px;
+  line-height: 1.2;
+  gap: 7px;
+  padding-inline: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--workspace-line);
+}
+.workspace-nav:not([data-navigation='top']) .workspace-nav-button:hover:not(:disabled),
+.workspace-layout:hover {
+  background: var(--color-surface-2);
+  color: var(--workspace-text);
+  border-color: var(--workspace-edge);
+}
+.workspace-nav:not([data-navigation='top']) .workspace-nav-button:disabled {
+  color: var(--workspace-muted);
+  opacity: 0.64;
+}
+.workspace-nav:not([data-navigation='top']) .workspace-nav-button[aria-current='page'] {
+  background: var(--color-surface-3);
+}
+.workspace-layout {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  align-self: center;
+  padding: 0;
+  border-color: transparent;
+  width: 36px;
+}
+.workspace-sidebar {
+  position: absolute;
+  container: directory / size;
+  inset-block: var(--bar-height) 0;
+  inset-inline-start: 0;
+  width: var(--reserved);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  background: #161618;
+  border-inline-end: 1px solid var(--workspace-line);
+  line-height: 1.38;
+  color: var(--workspace-text);
+  font-size: 14px;
+}
+.workspace-sidebar-find {
+  position: relative;
+  margin: 16px 12px 5px;
+  display: flex;
+  flex: none;
+  gap: 7px;
+  align-items: center;
+  height: 39px;
+  padding: 0 9px;
+  border-radius: 8px;
+  border: 1px solid var(--workspace-edge);
+  color: var(--workspace-muted);
+  background: var(--workspace-field);
+}
+.workspace-sidebar-find:focus-within {
+  outline: 2px solid var(--color-sky);
+  outline-offset: 1px;
+}
+.workspace-sidebar-find > svg,
+.workspace-side-link > svg {
+  flex: none;
+}
+.companion-workspace .workspace-sidebar-find input,
+.companion-workspace .workspace-sidebar-find input:focus-visible {
+  width: 0;
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  outline: 0;
+  box-shadow: none;
+  color: var(--workspace-text);
+  background: transparent;
+  line-height: 35px;
+  font-size: 14px;
+}
+.workspace-sidebar-find input::-webkit-search-cancel-button {
+  display: none;
+}
+.workspace-sidebar-find kbd {
+  font: inherit;
+  font-size: 11px;
+  color: var(--workspace-muted);
+}
+.workspace-sidebar-find:focus-within kbd {
+  display: none;
+}
+.workspace-sidebar-find button {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 28px;
+}
+.workspace-sidebar-list {
+  flex: 1;
+  padding: 0 10px 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scroll-padding-block: 8px;
+}
+.workspace-sidebar-list h2 {
+  margin: 21px 11px 6px;
+  font-size: 11px;
+  text-transform: uppercase;
+  line-height: 16px;
+  color: var(--workspace-muted);
+  font-weight: 650;
+  letter-spacing: 0.05em;
+}
+.workspace-side-link {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  text-align: start;
+  min-height: 37px;
+  padding: 8px 10px;
+  gap: 10px;
+  margin-block: 1px;
+  border-radius: 8px;
+  color: var(--color-steel);
+  font-weight: 500;
+}
+.workspace-side-link > svg {
+  color: var(--workspace-muted);
+}
+.workspace-side-link:hover {
+  background: var(--color-surface-2);
+  color: white;
+}
+.workspace-side-link[aria-current='page'] {
+  font-weight: 700;
+  color: white;
+  background: #39393e;
+}
+.workspace-side-link[aria-current='page'] > svg,
+.workspace-nav:not([data-navigation='top']) .workspace-nav-button[aria-current='page'] > svg {
+  color: #ff8178;
+}
+.workspace-sidebar-foot {
+  flex: none;
+  padding: 7px 10px;
+  border-top: 1px solid var(--workspace-line);
+}
+.workspace-sidebar-list p {
+  margin: 18px 10px;
+  color: var(--workspace-muted);
+}
+[data-navigation='compact'] .workspace-sidebar-list [role='group'] {
+  padding-block: 6px;
+}
+[data-navigation='compact'] .workspace-sidebar-list [role='group'] + [role='group'] {
+  border-top: 1px solid var(--workspace-line);
+}
+[data-navigation='compact'] .workspace-side-link {
+  justify-content: center;
+}
+[data-navigation='drawer'] .workspace-sidebar {
+  width: min(var(--side-width), 92vw);
+  z-index: 35;
+  box-shadow: 12px 8px 36px #0006;
+}
+@media (max-height: 850px) {
+  .workspace-shell {
+    --bar-height: 58px;
+  }
+}
+/* Base the available space on the menu itself. Practice reserves a banner
+   above it, and a small window must still allow scrolling at large zoom. */
+@container directory (max-height: 880px) {
+  .workspace-sidebar-list {
+    padding-bottom: 4px;
+  }
+  .workspace-sidebar-list h2 {
+    margin-block: clamp(6px, 6cqh - 32px, 20px) 3px;
+  }
+  .workspace-side-link {
+    min-height: clamp(29px, 4.6cqh, 37px);
+    margin-block: 0;
+    padding-block: 4px;
+  }
+  .workspace-sidebar-find {
+    margin-block: 7px 2px;
+    height: 35px;
+  }
+  .workspace-sidebar-foot {
+    padding-block: 4px;
+  }
+}
+/* A snapped window shares its height with both the preview and the data
+   status bars. Preserve full-size type and a scrolling list below 26px per row. */
+@container directory (max-height: 560px) {
+  [data-navigation='drawer'] .workspace-side-link {
+    min-height: clamp(26px, 5cqh, 29px);
+    padding-block: 3px;
+  }
+}
+@media (max-width: 1370px) {
+  .workspace-shell {
+    --side-width: 204px;
+  }
+  .workspace-side-link {
+    gap: 8px;
+    font-size: 13px;
+    padding-inline: 9px;
+  }
+  .workspace-sidebar-list {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 935px) {
+  .workspace-nav:not([data-navigation='top']) .workspace-brand img {
+    width: 86px;
+  }
+  .workspace-shell > .workspace-nav:not([data-navigation='top']) {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+  .workspace-nav:not([data-navigation='top']) .workspace-nav-button {
+    padding-inline: 8px;
+  }
+  .workspace-nav:not([data-navigation='top']) > .workspace-tools {
+    gap: 4px;
+  }
+}
+@media (max-width: 720px) {
+  .workspace-nav:not([data-navigation='top']) .workspace-brand img {
+    width: 64px;
+  }
+  .workspace-nav:not([data-navigation='top']) .workspace-brand {
+    gap: 5px;
+  }
+  .workspace-nav:not([data-navigation='top']) .workspace-product > span {
+    display: none;
+  }
+  .workspace-nav:not([data-navigation='top']) .workspace-tools {
+    width: auto;
+    flex-wrap: nowrap;
+    margin-inline-start: auto;
+  }
+  .workspace-nav:not([data-navigation='top']) .workspace-brand .workspace-product {
+    display: grid;
+  }
+  .workspace-layout {
+    width: 28px;
+  }
+}
+/* The account can have both review and suggestion buttons. Keep every
+   action reachable and start the drawer below both rows on a narrow screen. */
+@media (max-width: 560px) {
+  .workspace-shell:has(> .workspace-nav[data-navigation='drawer']) {
+    --bar-height: 88px;
+  }
+  .workspace-shell > .workspace-nav[data-navigation='drawer'] {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-rows: 1fr 1fr;
+    row-gap: 0;
+  }
+  .workspace-nav[data-navigation='drawer'] .workspace-tools {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    margin-inline: 0;
+  }
+}
+@media (forced-colors: active) {
+  .workspace-side-link[aria-current='page'] {
+    border: 2px solid Highlight;
+  }
+}
+@media print {
+  .workspace-shell {
+    display: contents;
+    /* Report print styles can restore a block. Never reserve the hidden menu. */
+    padding-inline-start: 0;
+  }
+  .workspace-shell .workspace-nav {
+    display: none !important;
+  }
+}

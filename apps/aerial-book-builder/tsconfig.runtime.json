@@ -1,0 +1,24 @@
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "composite": true,
+    "noEmit": false,
+    "emitDeclarationOnly": true,
+    "rootDir": ".",
+    "outDir": "./tmp/type-runtime",
+    "tsBuildInfoFile": "./tmp/tsconfig.runtime.tsbuildinfo"
+  },
+  "references": [
+    {
+      "path": "./tsconfig.catalog.json"
+    }
+  ],
+  "include": ["src", "src/**/*.json", "training/main.tsx", "posted/main.tsx", "capture/main.tsx"],
+  "exclude": [
+    "src/**/*.test.*",
+    "src/**/*.spec.*",
+    "src/localization/**/*.json",
+    "src/localization/catalog.ts",
+    "src/localization/locales.ts"
+  ]
+}

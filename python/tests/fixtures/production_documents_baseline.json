@@ -1,0 +1,213 @@
+{
+  "aerial": {
+    "part_number": "UTLN90001",
+    "description": "Sanitized Baseline Aerial",
+    "sales_order": "SO-BASE-17",
+    "account_no": "ACCT-BASE",
+    "customer_po": "PO-BASE-17",
+    "customer_name": "Baseline Customer",
+    "model_prefix": "UTLN46"
+  },
+  "work_order_types": [
+    "WELD",
+    "FAB",
+    "ASSEMBLY"
+  ],
+  "tree": [
+    {
+      "part_number": "WELD-FRAME",
+      "description": "STR, BASELINE FRAME",
+      "model_no": "FRAME-17",
+      "rev_level": "A",
+      "level": 0,
+      "qty_per": 1,
+      "qty_required": 1,
+      "on_hand": 0,
+      "effective_available": 0,
+      "part_assy": "A",
+      "locate": "WELD",
+      "uom": "EA",
+      "item_number": "0010",
+      "refdesmemo": "Verify frame weld sequence before release.",
+      "net_needed": 1,
+      "ticket_type": "WELD",
+      "children": [
+        {
+          "part_number": "BUY-BOLT",
+          "description": "Baseline fastener",
+          "model_no": "",
+          "rev_level": "",
+          "level": 1,
+          "qty_per": 4,
+          "qty_required": 4,
+          "on_hand": 12,
+          "effective_available": 12,
+          "part_assy": "P",
+          "locate": "STORES",
+          "uom": "EA",
+          "item_number": "0011",
+          "refdesmemo": "",
+          "net_needed": 0,
+          "ticket_type": "PURCHASED",
+          "children": []
+        }
+      ]
+    },
+    {
+      "part_number": "FAB-BRACKET",
+      "description": "BASELINE FAB BRACKET",
+      "model_no": "BRACKET-17",
+      "rev_level": "B",
+      "level": 0,
+      "qty_per": 1,
+      "qty_required": 2,
+      "on_hand": 0,
+      "effective_available": 0,
+      "part_assy": "A",
+      "locate": "FAB",
+      "uom": "EA",
+      "item_number": "0020",
+      "refdesmemo": "Deburr all edges.",
+      "net_needed": 2,
+      "ticket_type": "FAB",
+      "children": [
+        {
+          "part_number": "RAW-PLATE",
+          "description": "PLATE BASELINE STOCK",
+          "model_no": "",
+          "rev_level": "",
+          "level": 1,
+          "qty_per": 0.5,
+          "qty_required": 1,
+          "on_hand": 8,
+          "effective_available": 8,
+          "part_assy": "P",
+          "locate": "FLT",
+          "uom": "FT",
+          "item_number": "0021",
+          "refdesmemo": "",
+          "net_needed": 0,
+          "ticket_type": "PURCHASED",
+          "children": []
+        }
+      ]
+    },
+    {
+      "part_number": "ASSEMBLY-CONTROL",
+      "description": "BASELINE CONTROL ASSEMBLY",
+      "model_no": "CONTROL-17",
+      "rev_level": "C",
+      "level": 0,
+      "qty_per": 1,
+      "qty_required": 1,
+      "on_hand": 0,
+      "effective_available": 0,
+      "part_assy": "A",
+      "locate": "SHOP",
+      "uom": "EA",
+      "item_number": "0030",
+      "refdesmemo": "",
+      "net_needed": 1,
+      "ticket_type": "ASSEMBLY",
+      "children": []
+    },
+    {
+      "part_number": "SHIP-KIT",
+      "description": "SHIPOUT BASELINE KIT",
+      "model_no": "SHIP-17",
+      "rev_level": "A",
+      "level": 0,
+      "qty_per": 1,
+      "qty_required": 1,
+      "on_hand": 0,
+      "effective_available": 0,
+      "part_assy": "A",
+      "locate": "SHIP",
+      "uom": "EA",
+      "item_number": "0040",
+      "refdesmemo": "Pack with the production book.",
+      "net_needed": 1,
+      "ticket_type": "SHIPOUT",
+      "children": [
+        {
+          "part_number": "SHIP-HARDWARE",
+          "description": "Baseline shipping hardware",
+          "model_no": "",
+          "rev_level": "",
+          "level": 1,
+          "qty_per": 2,
+          "qty_required": 2,
+          "on_hand": 2,
+          "effective_available": 2,
+          "part_assy": "P",
+          "locate": "STORES",
+          "uom": "EA",
+          "item_number": "0041",
+          "refdesmemo": "Bag and label.",
+          "net_needed": 0,
+          "ticket_type": "PURCHASED",
+          "children": []
+        }
+      ]
+    }
+  ],
+  "expected_book_sections": [
+    "cover",
+    "shortage_list",
+    "shipout_list",
+    "shipout_bom_SHIP-KIT",
+    "checklist_UTLN90001",
+    "top_level_bom_UTLN90001",
+    "expanded_bom_EXPANDED_BOM_WELD-FRAME.pdf",
+    "expanded_bom_EXPANDED_BOM_FAB-BRACKET.pdf",
+    "expanded_bom_EXPANDED_BOM_SHIP-KIT.pdf",
+    "divider_WELD",
+    "wo_WELD-FRAME",
+    "drawing_WELD-FRAME",
+    "divider_FAB",
+    "wo_FAB-BRACKET",
+    "drawing_FAB-BRACKET_p1",
+    "drawing_FAB-BRACKET_p2",
+    "divider_ASSEMBLY",
+    "wo_ASSEMBLY-CONTROL",
+    "bom_comments"
+  ],
+  "expected_book_page_markers": [
+    "PRODUCTION BOOK",
+    "BASELINE SHORTAGE FORM",
+    "SHIPOUT LIST - UTLN90001",
+    "Shipout Kit BOM - SHIP-KIT",
+    "BASELINE PRODUCTION CHECKLIST",
+    "Top Level BOM - UTLN90001",
+    "WELD-FRAME - STR, BASELINE FRAME",
+    "FAB-BRACKET - BASELINE FAB BRACKET",
+    "SHIP-KIT - SHIPOUT BASELINE KIT",
+    "WELD",
+    "WELD-FRAME  Rev A  -  STR, BASELINE FRAME",
+    "DRAWING WELD-FRAME",
+    "FAB",
+    "FAB-BRACKET  Rev B  -  BASELINE FAB BRACKET",
+    "DRAWING FAB-BRACKET PAGE 1",
+    "DRAWING FAB-BRACKET PAGE 2",
+    "ASSEMBLY",
+    "ASSEMBLY-CONTROL  Rev C  -  BASELINE CONTROL ASSEMBLY",
+    "BOM COMMENTS - UTLN90001"
+  ],
+  "individual_packet_items": [
+    {
+      "part_number": "FAB-BRACKET",
+      "qty": 3
+    },
+    {
+      "part_number": "WELD-FRAME",
+      "qty": 2
+    }
+  ],
+  "expected_individual_packet_page_markers": [
+    "FAB-BRACKET  Rev B  -  BASELINE FAB BRACKET",
+    "DRAWING FAB-BRACKET PAGE 1",
+    "DRAWING FAB-BRACKET PAGE 2",
+    "WELD-FRAME  Rev A  -  STR, BASELINE FRAME",
+    "DRAWING WELD-FRAME"
+  ]
+}

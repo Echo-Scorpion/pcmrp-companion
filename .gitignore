@@ -1,0 +1,124 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.venv*/
+venv/
+*.egg
+
+# Python venv (explicit location)
+python/.venv/
+
+# Node
+node_modules/
+dist/
+.next/
+
+# Tauri build output (new location)
+apps/aerial-book-builder/src-tauri/target/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+nul
+
+# SQLite databases
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.db.backup_*
+
+# Local PCMRP operational data
+data/pcmrp_copy/
+
+# Generated output
+output/
+
+# PyInstaller build artifacts
+python/build/
+python/dist/
+apps/aerial-book-builder/build/
+
+# Compiled sidecar binary (new location)
+apps/aerial-book-builder/src-tauri/resources/sidecar.exe
+
+# Node modules (new location)
+apps/aerial-book-builder/node_modules/
+
+# Pytest cache
+.pytest_cache/
+.coverage
+.coverage.*
+
+# Agent/tool runtime and local skill installations
+.claude/
+.codex/
+.agents/
+.beads/
+
+# Test artifacts and reports
+apps/aerial-book-builder/playwright-report/
+apps/aerial-book-builder/test-results/
+test-screenshots/
+
+# Temp test artifacts
+scripts/probes/policy-service/setup-host/bin/
+scripts/probes/policy-service/setup-host/obj/
+docs/bmad/test-artifacts/tmp/
+tmp/
+
+# Operational data outside source control
+pcmrp-help/pcmrp_copy/
+
+# Local QA and recovery artifacts
+qa-screenshots/
+.impeccable/review/
+docs/plans/evidence/
+dev/null/
+scripts/probes/policy-service/database/bin/
+scripts/probes/policy-service/database/obj/
+
+# Native Companion service build outputs
+scripts/service/**/bin/
+scripts/service/**/obj/
+
+# Keep local business inputs and installation evidence outside the repository.
+/data/
+/_bmad/
+/.opencode/
+/work/
+/local-data/
+/private/
+*.dbf
+*.cdx
+*.fpt
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.bak
+*.log
+*.pfx
+*.p12
+*.key
+*.pem
+*.cer
+.env
+.env.*
+!.env.example
+**/coverage/
+**/.ruff_cache/
+**/.mypy_cache/
+**/target/
+**/*.tsbuildinfo
+/AGENTS.local.md
+/test_output.txt
+/apps/aerial-book-builder/batch-eslint.json
+/apps/aerial-book-builder/eslint-errors.txt
+/apps/aerial-book-builder/eslint-out.txt

@@ -1,0 +1,14 @@
+{
+  "Translate procedure": "แปลวิธีปฏิบัติงาน",
+  "Translate on save": "แปลเมื่อบันทึก",
+  "Select languages for this procedure. A ready model on this device suggests wording for blank or changed fields. You review every change before saving.": "เลือกภาษาสำหรับวิธีปฏิบัติงานนี้ โมเดลที่พร้อมใช้งานในอุปกรณ์นี้จะแนะนำข้อความสำหรับช่องที่ว่างหรือมีการแก้ไข คุณจะได้ตรวจทานทุกจุดที่เปลี่ยนแปลงก่อนบันทึก",
+  "Review translations before saving": "ตรวจทานคำแปลก่อนบันทึก",
+  "Preparing translations…": "กำลังเตรียมคำแปล…",
+  "Current translation": "คำแปลปัจจุบัน",
+  "Previous source": "ต้นฉบับก่อนหน้า",
+  "Keep this translation": "เก็บคำแปลนี้ไว้",
+  "The source warning was removed. Check whether to keep the translated warning.": "คำเตือนถูกลบออกจากต้นฉบับแล้ว โปรดตรวจสอบว่าควรเก็บคำเตือนที่แปลไว้หรือไม่",
+  "Remove translated warning": "ลบคำเตือนที่แปลแล้ว",
+  "Review each language. Select the wording to use, then save the updated draft. Approval is still required.": "ตรวจทานทีละภาษา เลือกข้อความที่จะใช้แล้วบันทึกฉบับร่างที่แก้ไข ยังต้องผ่านการอนุมัติ",
+  "Back to draft": "กลับไปที่ฉบับร่าง"
+}

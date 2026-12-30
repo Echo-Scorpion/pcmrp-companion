@@ -1,0 +1,821 @@
+.mrp-workspace .page-header {
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, 34rem) auto auto;
+}
+.mrp-workspace .page-header > div:last-child {
+  display: contents;
+}
+.mrp-find-panel {
+  min-width: 0;
+}
+.mrp-find-heading,
+.mrp-find-controls,
+.mrp-find-field {
+  display: flex;
+  align-items: center;
+}
+.mrp-find-heading {
+  gap: 8px;
+  margin-bottom: 3px;
+  font-size: 0.75rem;
+  line-height: 1.1rem;
+  color: var(--workspace-muted);
+}
+.mrp-find-heading label {
+  flex: none;
+  color: var(--color-lift);
+  font-weight: 650;
+}
+.mrp-find-description {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mrp-find-heading [role='status'] {
+  margin-inline-start: auto;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.mrp-find-controls {
+  gap: 5px;
+  font-size: 0.8rem;
+}
+.mrp-find-field {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+}
+.mrp-find-field > svg {
+  position: absolute;
+  left: 9px;
+  pointer-events: none;
+  color: var(--workspace-muted);
+}
+.mrp-find-field input {
+  width: 100%;
+  min-width: 0;
+  height: 2.15rem;
+  padding: 0 2rem;
+  border: 1px solid var(--workspace-edge);
+  border-radius: var(--workspace-radius);
+  background: var(--workspace-field);
+}
+.mrp-find-field input::-webkit-search-cancel-button {
+  display: none;
+}
+.mrp-find-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 0 7px;
+  height: 2.15rem;
+  min-width: 2rem;
+  border: 1px solid var(--workspace-edge);
+  border-radius: 5px;
+}
+.mrp-find-controls button:not(:disabled):hover {
+  background: var(--color-surface-3);
+}
+.mrp-find-field button {
+  position: absolute;
+  right: 2px;
+  height: calc(100% - 4px);
+  min-width: 1.75rem;
+  border: 0;
+}
+.mrp-find-panel button:disabled {
+  color: var(--color-off);
+  opacity: 0.85;
+}
+.mrp-find-field button:disabled {
+  visibility: hidden;
+}
+@media (max-width: 850px) {
+  .mrp-find-controls button span {
+    display: none;
+  }
+}
+@media (max-width: 790px) {
+  .mrp-workspace .page-header {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    row-gap: 6px;
+  }
+  .mrp-find-panel {
+    grid-area: 2 / 1 / 3 / -1;
+  }
+}
+@media screen {
+  .mrp-row[data-find-hit] {
+    outline: 2px solid var(--color-warning);
+    outline-offset: -2px;
+  }
+}
+.mrp-print {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.mrp-filters {
+  flex: none;
+  margin: 12px var(--workspace-gutter) 0;
+  min-inline-size: 0;
+  max-height: max(80px, 18vh);
+  overflow: auto;
+}
+.mrp-filters legend {
+  margin-bottom: 5px;
+  font-size: 0.78rem;
+  font-weight: 650;
+  color: var(--color-steel);
+}
+.mrp-filters button {
+  margin: 0 5px 5px 0;
+  padding: 5px 10px;
+  border: 1px solid var(--workspace-edge);
+  border-radius: 5px;
+  background: var(--workspace-panel);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-steel);
+}
+.mrp-filters button[aria-pressed='true'] {
+  background: var(--workspace-selected);
+  border-color: var(--color-sky);
+  color: var(--workspace-selection-ink);
+}
+.mrp-filters button:hover {
+  border-color: var(--color-sky);
+}
+.mrp-toolbar {
+  display: grid;
+  flex: none;
+  align-items: center;
+  min-height: 3rem;
+}
+.mrp-toolbar > * {
+  grid-area: 1 / 1;
+}
+.mrp-toolbar:has(.mrp-selection-actions) .mrp-summary {
+  visibility: hidden;
+}
+.mrp-selection-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 0 var(--workspace-gutter);
+}
+.mrp-selection-actions > .settings-button {
+  flex: none;
+}
+.mrp-edit-controls {
+  min-inline-size: 0;
+  flex: 1;
+}
+.mrp-edit-controls form {
+  margin: 0;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+}
+.mrp-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  flex: none;
+  gap: 6px 18px;
+  padding: 4px var(--workspace-gutter);
+}
+.mrp-summary h2 {
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+.mrp-summary span,
+.mrp-note {
+  font-size: 0.8rem;
+  color: var(--workspace-muted);
+}
+.mrp-check {
+  color: var(--color-warning);
+  font-weight: 650;
+  font-size: 0.8rem;
+}
+.mrp-plan-status {
+  display: flex;
+  align-items: baseline;
+  align-content: flex-start;
+  flex-wrap: wrap;
+  flex: none;
+  /* Reserve the source line and the full-height recovery control, even after a successful check. */
+  min-height: calc(1.3rem + 30px);
+  gap: 0 12px;
+  margin: 0 var(--workspace-gutter) 6px;
+  font-variant-numeric: tabular-nums;
+  color: var(--workspace-muted);
+  font-size: 0.8rem;
+  line-height: 1.3rem;
+}
+.mrp-source-message {
+  flex-basis: 100%;
+}
+.mrp-source-message[role='alert'] {
+  color: var(--color-warning);
+}
+.mrp-row .part-type-assignment:disabled {
+  opacity: 1;
+}
+.mrp-row .part-type-assignment:disabled svg {
+  opacity: 0.4;
+}
+.mrp-select {
+  display: inline-flex;
+  vertical-align: middle;
+  margin-inline-end: 6px;
+}
+.mrp-viewport {
+  min-height: 0;
+  overflow: auto;
+  overflow-anchor: none;
+  flex: 1;
+  margin: 0 var(--workspace-gutter) 16px;
+  border: 1px solid var(--workspace-edge);
+  border-radius: 6px;
+}
+.mrp-table {
+  width: 100%;
+  --mrp-supplier-width: 5.5rem;
+  --mrp-destination-width: 0px;
+  --mrp-action-width: calc(var(--mrp-supplier-width) + var(--mrp-destination-width));
+  /* Leave at least 99px for the flexible Description column. */
+  min-width: calc(958px + var(--mrp-destination-width));
+  table-layout: fixed;
+  font-size: 0.82rem;
+}
+.mrp-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.mrp-table :is(th, td) {
+  text-align: left;
+  padding-inline: 10px;
+}
+.mrp-table thead th {
+  padding-block: 9px;
+}
+.mrp-table :is(th, td):nth-child(n + 4):nth-child(-n + 9) {
+  text-align: right;
+}
+@media screen {
+  .mrp-workspace {
+    overflow: auto;
+  }
+  .mrp-viewport {
+    container: requirements / inline-size;
+    min-height: 185px;
+    background: var(--workspace-row);
+    scroll-padding-block-start: 60px;
+  }
+  /* Size fixed columns from the space left by navigation and the optional
+     destination. The description takes the remainder. Using viewport units
+     here could leave it no space at all on a laptop with the sidebar open. */
+  .mrp-table {
+    --mrp-unit: calc((100cqi - var(--mrp-destination-width)) / 100);
+    --mrp-supplier-width: clamp(72px, 6.2cqi, 88px);
+  }
+  .mrp-table thead th:first-child {
+    width: clamp(115px, 11 * var(--mrp-unit), 200px);
+  }
+  .mrp-table thead th:nth-child(3) {
+    width: clamp(131px, 11.5 * var(--mrp-unit), 188px);
+  }
+  .mrp-table thead th:nth-child(4) {
+    width: clamp(62px, 5.8 * var(--mrp-unit), 142px);
+  }
+  .mrp-table thead th:nth-child(5) {
+    width: clamp(88px, 7.8 * var(--mrp-unit), 154px);
+  }
+  .mrp-table thead th:nth-child(6),
+  .mrp-table thead th:nth-child(8) {
+    width: clamp(56px, 5.6 * var(--mrp-unit), 142px);
+  }
+  .mrp-table thead th:nth-child(7) {
+    width: clamp(51px, 4.8 * var(--mrp-unit), 142px);
+  }
+  .mrp-table thead th:nth-child(9) {
+    width: clamp(90px, 7.5 * var(--mrp-unit), 148px);
+  }
+  .mrp-with-targets thead th:nth-child(10) {
+    width: clamp(78px, 7.5 * var(--mrp-unit), 154px);
+  }
+  .mrp-table thead th.mrp-order-column {
+    width: clamp(138px, 13.2 * var(--mrp-unit), 242px);
+  }
+  .mrp-table tbody .mrp-row td:nth-child(n + 4) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .mrp-table :is(th, td) {
+    padding-inline: 8px;
+  }
+  .mrp-table thead th {
+    border-bottom: 1px solid var(--workspace-input-edge);
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+  .mrp-row {
+    font-size: 13.5px;
+  }
+  .mrp-description {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.4;
+    color: var(--color-steel);
+  }
+  .mrp-explain > span:first-child {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.35;
+  }
+  .mrp-row small {
+    font-size: 12px;
+  }
+  .mrp-row td[data-short] {
+    font-size: 14px;
+  }
+  .mrp-table .part-type-assignment {
+    gap: 2px;
+  }
+}
+@media print {
+  .mrp-table thead th:nth-child(1) {
+    width: calc((100% - var(--mrp-action-width)) * 0.12);
+  }
+  .mrp-table thead th:nth-child(2) {
+    width: calc((100% - var(--mrp-action-width)) * 0.16);
+  }
+  .mrp-table thead th:nth-child(3) {
+    width: calc((100% - var(--mrp-action-width)) * 0.11);
+  }
+  .mrp-table thead th:where(:nth-child(n + 4):nth-child(-n + 8)) {
+    width: calc((100% - var(--mrp-action-width)) * 0.07);
+  }
+  .mrp-table thead th:nth-child(5) {
+    width: calc((100% - var(--mrp-action-width)) * 0.09);
+  }
+  .mrp-table thead th:nth-child(9) {
+    width: calc((100% - var(--mrp-action-width)) * 0.1);
+  }
+
+  .mrp-with-targets thead th:nth-child(2) {
+    width: calc((100% - var(--mrp-action-width)) * 0.13);
+  }
+  .mrp-with-targets thead th:nth-child(3) {
+    width: calc((100% - var(--mrp-action-width)) * 0.1);
+  }
+  .mrp-with-targets thead th:nth-child(10) {
+    width: calc((100% - var(--mrp-action-width)) * 0.09);
+  }
+}
+.mrp-with-targets {
+  /* Compact cells use 5px padding per side instead of 8px. Let Description
+     give up those six pixels before making the buyer scroll horizontally. */
+  min-width: calc(1030px + var(--mrp-destination-width));
+}
+.mrp-with-destination {
+  --mrp-destination-width: 8.25rem;
+}
+.mrp-with-targets :is(th, td):nth-child(10) {
+  text-align: right;
+}
+.mrp-row {
+  height: 54px;
+}
+.mrp-row :is(td, th) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mrp-row th {
+  font-weight: 650;
+  border-bottom: 1px solid var(--workspace-line);
+}
+.mrp-row strong,
+.mrp-row small {
+  display: block;
+}
+.mrp-row small {
+  color: var(--workspace-muted);
+}
+.mrp-table thead th.mrp-destination-column {
+  width: var(--mrp-destination-width);
+}
+.mrp-table thead th.mrp-supplier-column {
+  width: var(--mrp-supplier-width);
+}
+@container requirements (width < 1300px) {
+  .mrp-table :is(th, td) {
+    padding-inline: 5px;
+  }
+  .mrp-table .service-part-type {
+    padding-inline: 5px;
+  }
+}
+.mrp-row-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 1.7rem;
+  font-weight: 650;
+  color: var(--color-sky);
+  font-size: 0.75rem;
+}
+.mrp-row-link:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+.mrp-row-link:disabled {
+  color: var(--workspace-muted);
+}
+.mrp-empty {
+  padding: 25px;
+  color: var(--color-steel);
+}
+.mrp-retry {
+  text-decoration: underline;
+  margin-inline-start: 8px;
+}
+/* Keep the accessible quantity prompt inside the scrolling table. */
+.mrp-explain {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  max-width: 100%;
+  min-height: 1.7rem;
+  text-align: left;
+}
+.mrp-explain > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mrp-explain svg {
+  flex-shrink: 0;
+  align-self: flex-start;
+  margin-top: 0.17rem;
+  color: var(--color-sky);
+}
+.mrp-explain:is(:hover, :focus-visible) > span {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.mrp-explain:disabled {
+  color: var(--workspace-muted);
+}
+.mrp-quantity-dialog {
+  margin: auto;
+  width: min(47rem, calc(100vw - 2rem));
+  max-height: min(88vh, 58rem);
+  padding: 0;
+  color: var(--color-lift);
+  background: var(--workspace-panel);
+  border: 1px solid var(--workspace-edge);
+  border-radius: 8px;
+  box-shadow: 0 12px 50px #0009;
+}
+.mrp-quantity-dialog::backdrop {
+  background: #0009;
+}
+.mrp-quantity-dialog header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--workspace-panel);
+  border-bottom: 1px solid var(--workspace-edge);
+}
+.mrp-quantity-dialog header button {
+  padding: 0.35rem;
+}
+.mrp-quantity-dialog h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.mrp-quantity-dialog header p,
+.mrp-quantity-dialog small,
+.mrp-quantity-target {
+  color: var(--workspace-muted);
+}
+.mrp-quantity-body {
+  padding: 1rem 1.25rem;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+.mrp-quantity-recommendation {
+  font-size: 1.1rem;
+  margin-bottom: 0.8rem;
+}
+.mrp-quantity-recommendation small {
+  display: inline-block;
+  font-size: 0.8rem;
+  margin-left: 0.5rem;
+}
+.mrp-quantity-balances {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.5rem;
+}
+.mrp-quantity-balances [data-operation] {
+  position: relative;
+  padding-left: 0.45rem;
+}
+.mrp-quantity-balances [data-operation]::before {
+  content: attr(data-operation);
+  position: absolute;
+  left: -0.9rem;
+  bottom: 0;
+  color: var(--workspace-muted);
+}
+.mrp-quantity-balances dt,
+.mrp-quantity-target {
+  font-size: 0.78rem;
+}
+.mrp-quantity-balances dt {
+  color: var(--workspace-muted);
+}
+.mrp-quantity-balances dd {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.mrp-quantity-body section,
+.mrp-quantity-allocations {
+  margin-top: 1.1rem;
+}
+.mrp-quantity-body h3,
+.mrp-quantity-allocations summary {
+  font-weight: 650;
+}
+.mrp-quantity-body h3 span {
+  margin-left: 0.5rem;
+  font-weight: 400;
+}
+.mrp-quantity-body section > p,
+.mrp-quantity-target {
+  margin-top: 0.35rem;
+  color: var(--workspace-muted);
+}
+.mrp-quantity-body table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.8rem;
+  margin-top: 0.45rem;
+}
+.mrp-quantity-body :is(th, td) {
+  border-bottom: 1px solid var(--workspace-edge);
+  padding: 0.4rem 0.45rem;
+  text-align: left;
+  vertical-align: top;
+}
+.mrp-quantity-body thead {
+  color: var(--workspace-muted);
+  background: var(--workspace-canvas);
+}
+.mrp-quantity-body tbody th {
+  font-weight: 500;
+}
+.mrp-quantity-body :is(th, td):last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.mrp-quantity-body small {
+  display: block;
+}
+.mrp-quantity-allocations summary {
+  cursor: pointer;
+}
+.mrp-supplier-dialog {
+  width: min(36rem, calc(100vw - 2rem));
+}
+.mrp-supplier-picker {
+  display: grid;
+  gap: 0.35rem;
+  margin: 1rem 0;
+  font-weight: 650;
+}
+.mrp-supplier-picker select {
+  width: 100%;
+  padding: 0.5rem;
+  font-weight: 500;
+  color: var(--color-lift);
+  background: var(--color-surface-1);
+  border: 1px solid var(--workspace-edge);
+  border-radius: 5px;
+}
+.mrp-supplier-asof,
+.supplier-price-source,
+.mrp-supplier-choice p {
+  color: var(--workspace-muted);
+  font-size: 0.8rem;
+}
+.mrp-supplier-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.8rem 1.25rem;
+}
+.mrp-supplier-facts dt {
+  color: var(--workspace-muted);
+  font-size: 0.76rem;
+}
+.mrp-supplier-facts dd {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.mrp-supplier-choice {
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--workspace-edge);
+}
+.mrp-supplier-choice > div {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+.mrp-supplier-clear {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.mrp-supplier-dialog .mrp-supplier-warning {
+  margin-block: 0.65rem;
+  color: var(--color-warning);
+}
+@media (max-width: 800px) {
+  .mrp-toolbar {
+    /* Two wrapped control rows, including the native select and Preview impact. */
+    min-height: 4.75rem;
+  }
+  .mrp-edit-controls form {
+    gap: 4px 8px;
+  }
+}
+@media (max-width: 700px) {
+  .mrp-filters {
+    margin-inline: 12px;
+  }
+  .mrp-summary {
+    padding-inline: 12px;
+  }
+  .mrp-toolbar {
+    min-height: 5.5rem;
+  }
+  .mrp-selection-actions {
+    padding-inline: 12px;
+  }
+  .mrp-plan-status {
+    margin-inline: 12px;
+  }
+  .mrp-viewport {
+    margin-inline: 10px;
+  }
+}
+@page purchasing-mrp {
+  size: landscape;
+  margin: 10mm;
+}
+@media print {
+  .mrp-quantity-dialog,
+  .mrp-quantity-dialog::backdrop,
+  .mrp-destination-column,
+  .mrp-supplier-column,
+  .mrp-explain svg {
+    display: none !important;
+  }
+  .mrp-explain,
+  .mrp-explain > span {
+    display: contents;
+  }
+  .mrp-workspace:has(.mrp-viewport[aria-busy='true']) :is(.mrp-summary, .mrp-viewport) {
+    display: none !important;
+  }
+  html:has(.mrp-workspace),
+  body:has(.mrp-workspace),
+  #root:has(.mrp-workspace),
+  #root *:has(.mrp-workspace),
+  .mrp-workspace {
+    page: purchasing-mrp;
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    color-scheme: light;
+    background: white !important;
+    color: black !important;
+  }
+  .companion-workspace:has(.mrp-workspace) > :not(.workspace-shell),
+  .workspace-shell:has(.mrp-workspace) > :not(.mrp-workspace),
+  .mrp-workspace
+    :is(
+      .mrp-filters,
+      .mrp-find-panel,
+      .mrp-print,
+      .mrp-retry,
+      .mrp-edit-controls,
+      .mrp-confirmed,
+      .mrp-select,
+      .workflow-part-editor,
+      .part-type-assignment svg
+    ) {
+    display: none !important;
+  }
+  .mrp-workspace .page-header {
+    display: block;
+    background: white;
+    border: 0;
+    padding: 0;
+  }
+  .mrp-workspace .page-header h1 {
+    color: #111;
+    font-size: 16pt;
+  }
+  .mrp-workspace .page-header svg {
+    display: none;
+  }
+  .mrp-summary {
+    padding: 3mm 0;
+    gap: 2mm 6mm;
+  }
+  .mrp-toolbar {
+    display: block;
+    min-height: 0;
+  }
+  .mrp-plan-status {
+    min-height: 0;
+    margin: 0 0 3mm;
+    color: #333;
+    font-size: 8pt;
+  }
+  .mrp-summary :is(span, strong),
+  .mrp-workspace :is(.mrp-note, .mrp-check, .mrp-row small, .mrp-empty) {
+    color: #333;
+    font-size: 8pt;
+  }
+  .mrp-viewport {
+    display: block;
+    height: auto;
+    overflow: visible;
+    margin: 0;
+    border: 0;
+  }
+  .mrp-table,
+  .mrp-table.mrp-with-destination {
+    --mrp-supplier-width: 0px;
+    --mrp-destination-width: 0px;
+    width: 100%;
+    min-width: 0;
+    border-collapse: collapse;
+    font-size: 8pt;
+  }
+  .mrp-table thead {
+    display: table-header-group;
+    position: static;
+    color: black;
+  }
+  .mrp-table .mrp-row {
+    height: auto;
+    break-inside: avoid;
+  }
+  .mrp-table :is(th, td) {
+    white-space: normal;
+    overflow: visible;
+    overflow-wrap: anywhere;
+    padding: 1.5mm;
+    border-bottom: 0.2mm solid #aaa;
+    color: black;
+  }
+  .mrp-table tbody tr:nth-child(n),
+  .mrp-table thead {
+    background: white;
+  }
+  .mrp-table .service-part-type {
+    background: white;
+    color: black;
+    border: 0;
+    padding: 0;
+    white-space: normal;
+  }
+  .mrp-table .service-part-type::before {
+    display: none;
+  }
+  .mrp-table td[data-short='true'] {
+    color: black;
+  }
+}

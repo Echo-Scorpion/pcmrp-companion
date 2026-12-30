@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/utem-icon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PCMRP Companion Suite</title>
+  </head>
+  <body>
+    <div id="splash" style="
+      display:flex; align-items:center; justify-content:center;
+      height:100vh; background:#000000; color:#FFFFFF;
+      font-family:system-ui,sans-serif; position:fixed; inset:0; z-index:9999;
+    ">
+      <div style="text-align:center;">
+        <img src="/utem-icon.svg" alt="UTEM" style="width:80px; height:auto;" />
+        <div style="margin-top:1rem; color:#9EA7AD; font-size:0.875rem;">Loading...</div>
+      </div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

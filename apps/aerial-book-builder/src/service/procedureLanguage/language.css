@@ -1,0 +1,81 @@
+.sop-language-fields,
+.sop-language-list {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sop-language-fields .sop-translation + .sop-translation[data-start='false'] {
+  border: 0;
+  padding-top: 0;
+}
+
+.sop-language-fields .sop-translation p,
+.sop-language-list bdi {
+  white-space: pre-wrap;
+}
+
+.sop-language-fields :is(input, textarea) {
+  scroll-margin-block: 7rem;
+}
+
+.sop-language-list {
+  display: grid;
+  max-height: min(24rem, 55vh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--workspace-input-edge) var(--workspace-panel);
+  border-block: 1px solid var(--workspace-edge);
+}
+
+.lean-area .sop-language-list > * {
+  padding: 10px;
+}
+
+.sop-language-list > * + * {
+  border-top: 1px solid var(--workspace-edge);
+}
+
+.lean-area .sop-language-pair,
+.sop-language-preview {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  font-weight: 400;
+}
+
+.sop-language-preview {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.sop-language-list bdi {
+  display: block;
+}
+
+.sop-language-pair:has(:enabled) {
+  cursor: pointer;
+}
+
+.sop-language-pair:has(:enabled):is(:hover, :focus-within) {
+  background: var(--workspace-hover);
+}
+
+.sop-language-pair:has(:checked) {
+  background: var(--workspace-selected);
+  color: var(--workspace-selection-ink);
+}
+
+@container (max-width:690px) {
+  .sop-language-fields .sop-translation {
+    gap: 6px;
+  }
+  .lean-area .sop-language-pair {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .sop-language-pair > :last-child {
+    grid-column: 2;
+  }
+  .sop-language-preview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

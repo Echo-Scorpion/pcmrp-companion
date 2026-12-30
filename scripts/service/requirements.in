@@ -1,0 +1,12 @@
+# Service host and Inventory reads. Report rendering has a separate worker.
+-c ../probes/policy-service/requirements.lock
+-r ../probes/service-bridge/requirements.in
+psycopg[binary,pool]==3.3.6
+psycopg-pool==3.3.0
+pydantic==2.13.5
+dbfread==2.0.7
+orjson==3.11.7
+pypdf==6.19.0
+# Procedure and document image checks, Kanban and employee job codes run in this process.
+pillow==12.3.0
+reportlab==4.4.10

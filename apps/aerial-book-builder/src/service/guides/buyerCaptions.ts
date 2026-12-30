@@ -1,0 +1,53 @@
+export const buyerCaptions = {
+  'plan-list': [
+    'Check the planning date and source status before using the figures.',
+    'Filter to the part types you handle, such as PURCHASED.',
+    'Find the exact part in the filtered list.',
+    'Select the row for the handoff. Search by itself does not select a part.',
+    'Review the selected rows before opening Print.',
+  ],
+  quote: [
+    'Open a part in Inventory. Check its description and stock unit.',
+    'Choose Request quote for this part.',
+    'Confirm the quantity you want suppliers to price.',
+    'Choose a listed supplier and check the recipients.',
+    'Save the quote request in Companion. Arrange delivery to the supplier separately.',
+    'Keep the RFQ number so you can record replies against the same request.',
+  ],
+  'quote-cost': [
+    'Compare replies for the same seven brackets. Use the same currency and check delivery charges.',
+    'North quotes five per pack. Two packs cost 36.50 USD and supply ten brackets.',
+    'Central quotes per unit. Seven at 7.00 USD total 49.00 USD.',
+    'Compare the totals by supplier and currency. Check every included line before choosing a reply.',
+  ],
+  'po-charges': [
+    'Check which supplier and quote lines belong in this shipment.',
+    'Open the draft for that supplier.',
+    'Review order units. Changing the shipment can change its freight.',
+    'Enter the confirmed shipping amount for this order, including zero if waived.',
+    'Review any separate setup fee and save the draft while you confirm the final terms.',
+  ],
+  'po-change': [
+    'Open the current PO and check the supplier and order number.',
+    'Repeat as draft would start a separate order.',
+    'To propose a change on this order, choose Revise order.',
+    'Enter a specific reason that the approver can check.',
+    'Start the revision only after confirming the order. The proposed change will need review and approval.',
+  ],
+  'po-delivery': [
+    'This example lost the reply to a receipt. Keep the form and original details.',
+    'Compare the packing slip and quantity with the delivery. Do not post it again.',
+    'Use the help link for this specific interruption.',
+    'Read the highlighted step. Check order looks up the original result without receiving again.',
+    'Return to the open form. If a posting is waiting for confirmation, follow the separate verification instructions.',
+    'Use Check order for the lost reply. Escalate an unresolved result before any new attempt.',
+  ],
+  'freight-compare': [
+    'Open Compare invoice on the correct purchase order.',
+    'Enter the supplier’s invoice reference.',
+    'Use only the freight billed for this PO.',
+    'Match the receiver to the packing slip and part.',
+    'Here the invoice is 8.00 USD above receiver freight. Check the difference with the supplier.',
+    'Save comparison records the check. It does not change stock or pay an invoice.',
+  ],
+} as const;

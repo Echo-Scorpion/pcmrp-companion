@@ -1,0 +1,12 @@
+{
+  "archive": {
+    "action": "set_procedure_archived",
+    "fields": {
+      "procedure_id": "DEMO-GAUGE",
+      "revision": "2",
+      "expected_version": "0",
+      "archived": true,
+      "reason": "Superseded after retiring the practice bench."
+    }
+  }
+}

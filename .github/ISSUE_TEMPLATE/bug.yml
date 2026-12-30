@@ -1,0 +1,33 @@
+name: Report a reproducible problem
+description: Show the expected decision and the result you received.
+labels: [bug, needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: Use fictional records. Keep personal, operational and security details out of public issues. See the [security policy](https://github.com/Echo-Scorpion/pcmrp-companion/blob/main/SECURITY.md) for private reports.
+  - type: input
+    id: version
+    attributes:
+      label: Commit, platform and application mode
+      placeholder: Source commit, OS, desktop or service, tool versions
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps and smallest example
+      description: Include units, relevant dates, stock and constraints where applicable.
+      placeholder: Reserve five of ten frames, then plan an order for eight.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and observed results
+      placeholder: I expected three frames to build. I saw eight.
+    validations:
+      required: true
+  - type: textarea
+    id: regression
+    attributes:
+      label: Last version that worked or a suggested regression test

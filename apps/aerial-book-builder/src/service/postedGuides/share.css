@@ -1,0 +1,80 @@
+.visitor-dialog {
+  color: var(--workspace-text);
+  background: var(--workspace-canvas);
+  border: 1px solid var(--workspace-input-edge);
+  border-radius: 12px;
+  width: min(40rem, calc(100vw - 2rem));
+  padding: 0;
+  box-shadow: 0 15px 70px #0004;
+  max-height: min(54rem, 90vh);
+  overflow: auto;
+}
+.visitor-dialog::backdrop {
+  background: rgba(11, 23, 37, 0.56);
+}
+.visitor-dialog > .lean-line {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 12px 18px;
+  background: var(--workspace-field);
+  border-bottom: 1px solid var(--workspace-input-edge);
+}
+.visitor-content {
+  padding: 18px;
+  overflow-wrap: anywhere;
+}
+.visitor-content p,
+.visitor-content h4,
+.visitor-dialog h3 {
+  margin: 0;
+}
+.visitor-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  padding: 14px;
+  background: var(--workspace-field);
+  border-radius: 8px;
+  border: 1px solid var(--workspace-input-edge);
+}
+.visitor-link .lean-qr {
+  height: 8.5rem;
+  width: 8.5rem;
+  flex: none;
+}
+.visitor-link > div {
+  flex: 1 1 14rem;
+}
+.visitor-dialog label.visitor-choice {
+  display: flex;
+  align-items: start;
+  gap: 9px;
+}
+.visitor-dialog label.visitor-choice input {
+  margin: 2px 0 0;
+}
+.visitor-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10pt;
+  max-width: 130mm;
+  text-align: center;
+  margin: auto;
+  overflow-wrap: anywhere;
+  color: #000;
+  background: #fff;
+}
+.visitor-label .lean-qr {
+  display: block;
+  width: 72mm;
+  height: 72mm;
+}
+@media print {
+  .visitor-dialog,
+  .visitor-dialog::backdrop {
+    display: none !important;
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "version": "17.11",
+  "vendorBuild": "17.11-4",
+  "url": "https://get.enterprisedb.com/postgresql/postgresql-17.11-4-windows-x64-binaries.zip",
+  "archiveBytes": 379726839,
+  "archiveSha256": "B9424EE7BC60B52450FF910A3630225DF32E633F3CB29C1D126D9299D59AEA28",
+  "runtimeFiles": 1565,
+  "runtimeBytes": 141099594,
+  "runtimeInventorySha256": "4228B75A4A453D3874A3D195B9FD12F8B61519A322670F82FE634C1F8B4F37D7",
+  "provenance": "EDB Windows x64 ZIP linked by postgresql.org; retrieved over HTTPS on 2026-09-30. SHA-256 records observed bytes; it is not a vendor signature.",
+  "postgresAuthenticode": "NotSigned"
+}

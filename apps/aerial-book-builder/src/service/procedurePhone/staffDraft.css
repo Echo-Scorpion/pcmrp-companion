@@ -1,0 +1,7 @@
+.mobile-draft-qr .lean-qr {
+  width: min(100%, 280px);
+  height: auto;
+}
+.mobile-draft-qr code {
+  overflow-wrap: anywhere;
+}

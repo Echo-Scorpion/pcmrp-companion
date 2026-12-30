@@ -1,0 +1,34 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "PCMRP Companion",
+  "mainBinaryName": "PCMRP-Companion",
+  "version": "0.1.61",
+  "identifier": "com.compass.pcmrp-companion-preview",
+  "build": {
+    "features": ["companion-service-release"],
+    "beforeDevCommand": "npm run dev:companion",
+    "beforeBuildCommand": "npm run build:companion"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "PCMRP Companion",
+        "dragDropEnabled": false,
+        "width": 800,
+        "height": 600,
+        "minWidth": 480,
+        "minHeight": 320,
+        "resizable": true,
+        "fullscreen": false
+      }
+    ]
+  },
+  "bundle": {
+    "targets": ["nsis"],
+    "resources": null,
+    "windows": {
+      "webviewInstallMode": { "type": "offlineInstaller" },
+      "nsis": { "installMode": "currentUser", "installerHooks": "companion-installer.nsh" }
+    }
+  }
+}

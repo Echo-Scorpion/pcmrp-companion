@@ -1,0 +1,102 @@
+.lookup-dialog:has(.engineering-part-form .part-evidence) {
+  width: min(43rem, calc(100vw - 2rem));
+}
+.part-evidence {
+  display: grid;
+  gap: 0.65rem;
+  min-width: 0;
+  padding-block: 0.85rem;
+  border-block: 1px solid var(--workspace-edge);
+  overflow-wrap: anywhere;
+}
+.part-evidence h3,
+.part-evidence ul,
+.part-evidence p {
+  margin: 0;
+}
+.part-evidence h3 {
+  font-size: 1rem;
+}
+.part-evidence ul {
+  list-style: none;
+  padding: 0;
+  max-height: 18rem;
+  overflow: auto;
+  border: 1px solid var(--workspace-input-edge);
+  border-radius: 5px;
+}
+.part-evidence li {
+  padding: 0.55rem 0.75rem;
+}
+.part-evidence ul:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.part-evidence li + li {
+  border-top: 1px solid var(--workspace-edge);
+}
+.part-evidence li small,
+.part-evidence li span {
+  display: block;
+  color: var(--color-steel);
+}
+.part-evidence .part-evidence-check {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-top: 0.25rem;
+  font-weight: 400;
+}
+.part-evidence .part-evidence-check input[type='checkbox'] {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  padding: 0;
+}
+.part-evidence button {
+  justify-self: start;
+}
+.part-evidence-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+.part-evidence-progress button[aria-pressed='true'] {
+  font-weight: 700;
+  box-shadow: inset 0 -3px currentColor;
+}
+.part-evidence .part-evidence-check:focus-within {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+@media screen {
+  .part-evidence ul[data-remaining-only='true'] li[data-confirmed='true'] {
+    display: none;
+  }
+}
+.part-master-comparison {
+  width: 100%;
+  table-layout: fixed;
+  text-align: left;
+  border-collapse: collapse;
+}
+.part-master-comparison th,
+.part-master-comparison td {
+  padding: 0.45rem 0.25rem;
+  vertical-align: top;
+  border-bottom: 1px solid var(--workspace-edge);
+}
+@media print {
+  .part-evidence ul {
+    max-height: none;
+    overflow: visible;
+  }
+  .part-evidence li {
+    break-inside: avoid;
+  }
+  .part-evidence button {
+    display: none;
+  }
+}

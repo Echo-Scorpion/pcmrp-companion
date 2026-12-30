@@ -1,0 +1,14 @@
+{
+  "Translate procedure": "Oversett prosedyre",
+  "Translate on save": "Oversett ved lagring",
+  "Select languages for this procedure. A ready model on this device suggests wording for blank or changed fields. You review every change before saving.": "Velg språk for denne prosedyren. En modell som er klar til bruk på denne enheten, foreslår tekst for tomme eller endrede felt. Du går gjennom hver endring før du lagrer.",
+  "Review translations before saving": "Gjennomgå oversettelsene før lagring",
+  "Preparing translations…": "Forbereder oversettelser…",
+  "Current translation": "Gjeldende oversettelse",
+  "Previous source": "Forrige kildetekst",
+  "Keep this translation": "Behold denne oversettelsen",
+  "The source warning was removed. Check whether to keep the translated warning.": "Advarselen ble fjernet fra kildeteksten. Vurder om den oversatte advarselen skal beholdes.",
+  "Remove translated warning": "Fjern oversatt advarsel",
+  "Review each language. Select the wording to use, then save the updated draft. Approval is still required.": "Gå gjennom hvert språk. Velg teksten som skal brukes, og lagre det oppdaterte utkastet. Det kreves fortsatt godkjenning.",
+  "Back to draft": "Tilbake til utkastet"
+}

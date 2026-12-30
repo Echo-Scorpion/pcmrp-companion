@@ -1,0 +1,72 @@
+.workspace-assembly-name .service-part-type {
+  flex-shrink: 0;
+  font-family: var(--font-body);
+}
+.work-orders .lookup-entry > label {
+  font-weight: 650;
+  margin-bottom: 4px;
+}
+.work-orders .lookup-controls > button[type='submit']:enabled {
+  color: var(--workspace-action-ink);
+  background: var(--workspace-action);
+}
+.work-orders .lookup-controls > button[type='submit']:enabled:hover {
+  background: var(--workspace-action-hover);
+}
+.work-components {
+  font-size: 13px;
+}
+.work-components caption {
+  color: var(--workspace-muted);
+  font-weight: 600;
+}
+.work-components :is(th[data-number='true'], td.tabular-nums),
+.report-quantities :is(th, td):nth-child(n + 4),
+.report-quantities tfoot td {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.work-review article {
+  border-block-start: 1px solid var(--workspace-edge);
+  padding-block-start: 12px;
+}
+.work-review summary {
+  font-weight: 650;
+  color: var(--color-sky);
+}
+.report-selection .open-order-picker {
+  min-inline-size: 0;
+  padding-block: 4px;
+}
+.report-selection .order-identity {
+  flex-wrap: wrap;
+}
+.report-selection .order-results {
+  border-radius: var(--workspace-radius);
+  border: 1px solid var(--workspace-edge);
+  background: var(--workspace-row);
+}
+.report-selection .order-choice {
+  padding: 8px 12px;
+  font-size: 14px;
+}
+.report-selection .order-choice:hover {
+  background: var(--workspace-hover);
+}
+.report-selection .order-choice[data-selected='true'] {
+  background: var(--workspace-selected);
+}
+.open-order-picker .order-due {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.open-order-picker .order-due.text-error {
+  background: #442a2f;
+  color: #ffaba4;
+}
+.report-selection .order-number {
+  font-variant-numeric: tabular-nums;
+}
+.report-selection .order-description {
+  color: var(--workspace-muted);
+}

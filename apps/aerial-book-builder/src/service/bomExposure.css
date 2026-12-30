@@ -1,0 +1,102 @@
+.be-review {
+  display: grid;
+  gap: 0.7rem;
+  align-content: start;
+  font-size: 0.86rem;
+  min-width: 0;
+  line-height: 1.45;
+}
+.be-review > p {
+  color: var(--workspace-muted);
+}
+.be-review [role='alert'] {
+  color: inherit;
+  border-left: 0.25rem solid currentColor;
+  padding-inline: 0.5rem;
+}
+.be-review :is(fieldset, .ea-grid-scroll) {
+  min-width: 0;
+  max-width: 100%;
+}
+.be-review fieldset {
+  padding: 0.55rem;
+}
+.be-choices {
+  max-height: 12rem;
+  overflow: auto;
+}
+.be-choices label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.3rem 0.25rem;
+  cursor: pointer;
+}
+.be-choices input {
+  flex: none;
+}
+.be-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.be-metrics {
+  display: grid;
+  gap: 0.7rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+}
+.be-metrics div {
+  border-left: 0.2rem solid var(--workspace-edge);
+  padding-inline: 0.5rem;
+}
+.be-metrics strong,
+.be-review small {
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+.be-metrics strong {
+  font-size: 1rem;
+}
+.be-review small {
+  color: var(--workspace-muted);
+  font-weight: 400;
+}
+.be-review .ea-grid-scroll {
+  max-height: 18rem;
+}
+.be-review .ea-data-grid :is(th, td) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 7rem;
+  text-align: start;
+}
+.be-item {
+  padding-block: 0.6rem;
+  border-top: 1px solid var(--workspace-edge);
+  min-width: 0;
+}
+.be-costs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+  padding-block: 0.5rem;
+}
+.be-costs > div {
+  min-width: 0;
+}
+.be-costs :is(select, label) {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+.be-item :is(h4, h5) {
+  font-size: 0.9rem;
+}
+.be-item summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.be-costs p {
+  margin-block: 0.18rem;
+  font-variant-numeric: tabular-nums;
+}

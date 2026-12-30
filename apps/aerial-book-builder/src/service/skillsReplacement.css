@@ -1,0 +1,54 @@
+.skills-impact {
+  container: skills-impact / inline-size;
+}
+
+.skills-impact h3[tabindex] {
+  scroll-margin-top: 20px;
+}
+
+.skills-impact-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 14px;
+  gap: 10px 16px;
+  border-top: 1px solid var(--workspace-line);
+}
+
+.skills-impact-row:first-child {
+  border-top: none;
+}
+
+.skills-impact-row:focus-within {
+  background: var(--workspace-hover);
+}
+
+.skills-impact-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 1 1 560px;
+}
+
+.skills-impact-choice input {
+  flex: 0 0 auto;
+  margin-top: 3px;
+}
+
+.skills-impact-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 8px 16px;
+  flex: 1 1 560px;
+}
+
+.skills-impact-summary small {
+  display: block;
+}
+
+@container skills-impact (width < 680px) {
+  .skills-impact-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

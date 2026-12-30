@@ -1,0 +1,14 @@
+{
+  "Translate procedure": "Traduci procedura",
+  "Translate on save": "Traduci al salvataggio",
+  "Select languages for this procedure. A ready model on this device suggests wording for blank or changed fields. You review every change before saving.": "Scegli le lingue per questa procedura. Un modello pronto all’uso su questo dispositivo suggerisce il testo per i campi vuoti o modificati. Verifica ogni modifica prima di salvare.",
+  "Review translations before saving": "Verifica le traduzioni prima di salvare",
+  "Preparing translations…": "Preparazione delle traduzioni…",
+  "Current translation": "Traduzione attuale",
+  "Previous source": "Testo originale precedente",
+  "Keep this translation": "Mantieni questa traduzione",
+  "The source warning was removed. Check whether to keep the translated warning.": "L’avvertenza è stata rimossa dal testo originale. Verifica se mantenere l’avvertenza tradotta.",
+  "Remove translated warning": "Rimuovi avvertenza tradotta",
+  "Review each language. Select the wording to use, then save the updated draft. Approval is still required.": "Verifica ogni lingua. Scegli il testo da usare e salva la bozza aggiornata. L’approvazione è ancora necessaria.",
+  "Back to draft": "Torna alla bozza"
+}

@@ -1,0 +1,17 @@
+{
+  "version": "3.13.16",
+  "architecture": "x64",
+  "distribution": "CPython NuGet python",
+  "url": "https://api.nuget.org/v3-flatcontainer/python/3.13.16/python.3.13.16.nupkg",
+  "archiveBytes": 14817881,
+  "archiveSha256": "95FAD176338F1D6A799E45946488063F4AA61764E6CFF2F132DDEFFBF7A04C34",
+  "repositorySignatureSha256": "1F4B311D9ACC115C8DC8018B5A49E00FCE6DA8E2855F9F014CA6F34570BC482D",
+  "openssl": "3.5.9 29 Sep 2026",
+  "frozenFiles": {
+    "python313.dll": "3B29BF9FF39BED8F660F5B935F19657F7CE7F145009851741B11364F6EBCB862",
+    "_ssl.pyd": "30FF82A3EA0C675DDC99E6B14F71CA750F06E77D6653E2DA3D7D35B7EF0FC2ED",
+    "libssl-3.dll": "8957182A9C385BFD9F3F790921DE2DDC614CF91F99EDBED4E9E5446A46504E32",
+    "libcrypto-3.dll": "75495FE0E079AB00D49BE740D3C710A0B94E3F74F9648CB7CC9F768FC7F52319"
+  },
+  "provenance": "CPython's documented NuGet distribution; repository signature verified with dotnet nuget verify --all and python.exe Authenticode valid on 2026-10-01. Extracted only to local build workspace; no registry, PATH or machine installation changes."
+}

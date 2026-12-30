@@ -1,0 +1,43 @@
+.promise-report .po-grid.promise-table :is(th, td) {
+  text-align: left;
+  white-space: normal;
+  min-width: 7.25rem;
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+.promise-report .promise-table tbody th {
+  min-width: 10rem;
+}
+.promise-report .promise-table summary {
+  cursor: pointer;
+  color: var(--color-sky);
+  font-weight: 500;
+}
+.promise-report .promise-table details {
+  margin-top: 0.25rem;
+  font-size: 0.78rem;
+  max-width: 16rem;
+}
+.promise-report .delivery-totals > div {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.promise-report .delivery-totals b {
+  font-variant-numeric: tabular-nums;
+}
+.promise-report .delivery-totals button:not(:disabled) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--color-sky);
+}
+.promise-scope {
+  overflow-wrap: anywhere;
+  font-size: 0.9rem;
+}
+.promise-scope small,
+.promise-report > small {
+  display: block;
+  color: var(--workspace-muted);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}

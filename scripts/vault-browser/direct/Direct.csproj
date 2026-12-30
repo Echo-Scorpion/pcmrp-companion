@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <UseWPF>true</UseWPF>
+    <PlatformTarget>x64</PlatformTarget>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <DefineConstants>$(DefineConstants);VAULT_DIRECT</DefineConstants>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AssemblyName>UTEM.Vault.Reader</AssemblyName>
+    <Company>Utility Truck Equipment Company</Company>
+    <Product>UTEM Companion</Product>
+    <Description>Read-only Vault file and item viewer for UTEM Companion</Description>
+    <VaultClient Condition="'$(VaultClient)'==''">$(ProgramW6432)\Autodesk\Vault Client 2027\Explorer</VaultClient>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Vault Client 2027 uses the shared ASP.NET Core runtime for WCF sign-in dependencies. -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <Compile Include="..\Browser.cs;..\Details.cs;..\VaultData*.cs;..\LocalChannel.cs;..\PublisherCheck.cs;..\AutodeskLibrary.cs" Link="%(Filename)%(Extension)" />
+    <Reference Include="Autodesk.DataManagement.Client.Framework;Autodesk.DataManagement.Client.Framework.Forms;Autodesk.DataManagement.Client.Framework.Vault;Autodesk.DataManagement.Client.Framework.Vault.Forms;Autodesk.Connectivity.WebServices">
+      <HintPath>$(VaultClient)\%(Identity).dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

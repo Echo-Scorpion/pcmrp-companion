@@ -1,0 +1,28 @@
+name: Propose a workflow improvement
+description: Describe a decision a manufacturing team needs to make.
+labels: [enhancement, needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: Use fictional examples. Do not paste company records, screenshots of employees or site configuration.
+  - type: textarea
+    id: job
+    attributes:
+      label: Who needs to do what?
+      placeholder: A buyer needs to see which receipt blocks an order before placing a second order.
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: Current behavior and cost
+      description: Include a small example and explain where the workflow gets difficult.
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: How would we know it works?
+      description: Include an ordinary case, an exception and anything that must remain unchanged.
+    validations:
+      required: true

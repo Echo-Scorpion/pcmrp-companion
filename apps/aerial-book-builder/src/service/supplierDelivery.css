@@ -1,0 +1,200 @@
+.delivery-report {
+  gap: 12px;
+  container-type: inline-size;
+}
+.delivery-report .po-activity-scroll {
+  min-height: 11rem;
+}
+.delivery-report .po-row h3 {
+  overflow-wrap: anywhere;
+}
+.delivery-report .po-row > .po-actions:first-child {
+  min-width: 0;
+}
+.delivery-report .po-row .po-actions > .po-link {
+  padding-right: 12px;
+  border-right: 1px solid var(--workspace-line);
+  margin-right: 4px;
+}
+.delivery-settings {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+.delivery-settings .po-search {
+  flex: 1 1 14rem;
+}
+.po-workspace .delivery-settings label:not(.po-search, .po-check) {
+  flex-direction: row;
+  align-items: center;
+  flex: 0 1 auto;
+  white-space: nowrap;
+  gap: 7px;
+}
+.delivery-settings label input[type='date']:not([type='checkbox']) {
+  width: 9rem;
+}
+.delivery-settings .po-filters {
+  gap: 5px;
+}
+.delivery-settings .po-filters button {
+  min-height: 34px;
+}
+.delivery-totals {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+  padding: 14px 16px;
+  border-block: 1px solid var(--workspace-line);
+  background: var(--workspace-chrome);
+}
+.delivery-totals > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: auto;
+  font-size: 14px;
+  font-weight: 630;
+}
+.delivery-totals strong {
+  font-size: 28px;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+.delivery-totals b {
+  font-size: 18px;
+  font-weight: 630;
+}
+.delivery-totals button {
+  font-size: 13px;
+  color: var(--workspace-muted);
+}
+.delivery-totals button:not(:disabled):hover,
+.delivery-totals .po-link {
+  color: var(--color-sky);
+}
+.delivery-totals button:not(:disabled):hover span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.delivery-report .po-grid.delivery-groups :is(th, td):nth-child(n + 3) {
+  text-align: right;
+  min-width: 4.2rem;
+}
+.delivery-report .delivery-groups thead th {
+  white-space: normal;
+}
+.delivery-report .delivery-groups tbody th {
+  width: 28%;
+  min-width: 10rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.delivery-meter {
+  display: inline-block;
+  width: 44px;
+  height: 4px;
+  vertical-align: middle;
+  margin-left: 8px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--workspace-edge);
+}
+.delivery-meter span {
+  display: block;
+  height: 100%;
+  background: var(--color-sky);
+}
+.delivery-count {
+  min-width: 30px;
+  min-height: 30px;
+  padding: 3px;
+  border-radius: 4px;
+  margin: -3px;
+  justify-content: flex-end;
+  font-weight: 620;
+  color: var(--color-sky);
+}
+.delivery-count:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: var(--workspace-selected);
+}
+.delivery-report
+  :is([data-outcome='late'], [data-outcome='open_overdue'])
+  :is(strong, b, .delivery-count) {
+  color: var(--color-warning);
+}
+.delivery-report [data-outcome='on_time'] :is(strong, .delivery-count) {
+  color: var(--color-success);
+}
+.delivery-report .delivery-lines :is(th, td):nth-child(n + 7) {
+  text-align: right;
+}
+.delivery-report .delivery-lines tbody th small {
+  min-width: 0;
+}
+.delivery-report .delivery-lines td:nth-child(5) small {
+  white-space: normal;
+  max-width: 8rem;
+}
+.delivery-caption {
+  color: var(--workspace-muted);
+  font-size: 12px;
+}
+.delivery-caption details[open] {
+  flex-basis: 100%;
+}
+.delivery-caption summary {
+  color: var(--color-sky);
+  cursor: pointer;
+  font-weight: 550;
+}
+.delivery-caption details[open] summary svg {
+  transform: rotate(180deg);
+}
+.delivery-caption details p {
+  margin-top: 6px;
+  max-width: 96ch;
+}
+@container (max-width: 890px) {
+  .delivery-totals {
+    gap: 6px 18px;
+    padding: 10px;
+  }
+  .delivery-totals strong {
+    font-size: 23px;
+  }
+  .delivery-report .delivery-groups :is(th, td) {
+    padding: 8px 6px;
+  }
+  .delivery-settings .po-search {
+    flex-basis: 100%;
+    width: 100%;
+  }
+}
+@media print {
+  .po-report-sheet .delivery-groups thead th:nth-child(n) {
+    width: auto;
+  }
+  .po-report-sheet .delivery-groups thead th:nth-child(1) {
+    width: 24%;
+  }
+  .po-report-sheet .delivery-groups thead th:nth-child(2) {
+    width: 14%;
+  }
+  .po-report-sheet .delivery-lines thead th:nth-child(5) {
+    width: 15%;
+  }
+  .po-report-sheet :is(.delivery-groups, .delivery-lines) :is(th, td) {
+    padding: 1.4mm 1mm;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .po-report-sheet .delivery-groups :is(th, td):nth-child(n + 3),
+  .po-report-sheet .delivery-lines :is(th, td):nth-child(n + 7) {
+    text-align: right;
+  }
+}

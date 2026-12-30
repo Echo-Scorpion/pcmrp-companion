@@ -1,0 +1,186 @@
+/* Shared media tools normally inherit the desktop's workspace theme.
+   Keep this theme private to the lazily loaded staff author. */
+:root {
+  --workspace-field: #fff;
+  --workspace-canvas: #f2f5f5;
+  --workspace-text: #142f3d;
+  --workspace-muted: var(--quiet);
+  --workspace-panel: #fff;
+  --workspace-radius: 12px;
+  --workspace-action: var(--teal);
+  --workspace-action-hover: #004748;
+  --workspace-action-ink: #fff;
+  --workspace-selection-ink: #102f3b;
+  --workspace-edge: var(--stroke);
+  --workspace-line: var(--stroke);
+  --workspace-input-edge: #8babb4;
+  --workspace-gutter: 12px;
+  --workspace-hover: #e6f3f3;
+  --workspace-selected: #d5eded;
+  --workspace-chrome: #eaf0f0;
+  --workspace-shadow: 0 16px 60px #06283630;
+  --workspace-row: 46px;
+  --workspace-warning: #fff0d8;
+  --color-warning: #8c4008;
+  --color-error: #902017;
+  --color-success: var(--teal);
+  --color-sky: #075e8e;
+  --color-info: #075e8e;
+  --color-surface-2: #eaf0f0;
+}
+.mobile-stack,
+.mobile-panel,
+.mobile-file {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  min-width: 0;
+  margin: 0;
+}
+.mobile-draft fieldset.mobile-stack {
+  padding: 0;
+  border: 0;
+}
+.mobile-draft [tabindex='-1']:focus {
+  outline: none;
+}
+.mobile-panel {
+  padding: 16px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid var(--stroke);
+}
+.mobile-panel p,
+.mobile-panel h2,
+.mobile-warning {
+  white-space: pre-wrap;
+}
+.mobile-warning {
+  color: #813000;
+}
+.mobile-actions,
+.mobile-location {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.mobile-location strong {
+  flex: 1;
+  min-width: 9rem;
+}
+.mobile-actions button {
+  flex: 1 1 120px;
+}
+.mobile-panel summary {
+  cursor: pointer;
+  font-weight: 650;
+  color: var(--teal);
+}
+.mobile-panel[open] summary {
+  margin-bottom: 12px;
+}
+.mobile-panel label {
+  min-width: 0;
+}
+.mobile-draft .mobile-check,
+.lean-area .lean-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+.mobile-draft input[type='checkbox'],
+.lean-area input[type='checkbox'] {
+  width: 22px;
+  height: 22px;
+  min-height: 22px;
+  flex: none;
+  accent-color: var(--teal);
+}
+.mobile-file {
+  border-top: 1px solid var(--stroke);
+  padding-top: 12px;
+}
+.mobile-file :is(video, img) {
+  display: block;
+  width: 100%;
+  max-height: 52svh;
+  object-fit: contain;
+  background: var(--workspace-chrome);
+  border-radius: 8px;
+}
+.mobile-step-nav {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0;
+  padding: 6px 0;
+  background: var(--workspace-canvas);
+}
+.mobile-step-nav select {
+  font-weight: 650;
+}
+.mobile-draft .mobile-next {
+  position: sticky;
+  bottom: max(8px, env(safe-area-inset-bottom));
+  box-shadow: 0 2px 12px #1639462f;
+}
+.mobile-leave {
+  background: none;
+  border: 0;
+  color: var(--quiet);
+  text-decoration: underline;
+}
+.mobile-draft :is(button, input, textarea, select) {
+  scroll-margin-block: 80px;
+}
+.mobile-draft .mobile-timeline {
+  overflow: visible;
+  min-width: 0;
+}
+.mobile-guide {
+  border-left: 4px solid var(--teal);
+  padding-left: 12px;
+}
+.lean-area.media-studio .lean-heading {
+  padding-inline: 12px;
+  background: white;
+  color: inherit;
+}
+.lean-area:is(.media-studio, .mobile-timeline) :is(input, select, textarea, button) {
+  font-size: 16px;
+}
+.lean-area:is(.media-studio, .mobile-timeline) button {
+  min-height: 44px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.lean-area:is(.media-studio, .mobile-timeline) input[type='range'] {
+  padding: 0;
+}
+@media (max-width: 680px) {
+  .lean-area:is(.media-studio, .mobile-timeline) .studio-fields,
+  .mobile-timeline .video-sequence,
+  .mobile-timeline .video-range {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lean-area .lean-actions {
+    flex-wrap: wrap;
+  }
+  .lean-area :is(.lean-stack, .lean-actions, .studio-stage) {
+    min-width: 0;
+  }
+  .lean-area .studio-stage canvas {
+    max-width: 100%;
+  }
+}
+@media (max-height: 520px) {
+  .mobile-step-nav,
+  .mobile-draft .mobile-next {
+    position: static;
+  }
+}

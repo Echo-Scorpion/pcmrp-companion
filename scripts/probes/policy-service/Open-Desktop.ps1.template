@@ -1,0 +1,13 @@
+#requires -Version 5.1
+param(
+    [ValidateSet('CheckOnly','Launch','Worker')][string]$Mode='Launch',
+    [ValidateSet('default','software')][string]$Rendering='default'
+)
+$ErrorActionPreference='Stop'
+# Hashing also calls Management commands; bootstrap both from this engine.
+foreach ($module in @('Microsoft.PowerShell.Utility','Microsoft.PowerShell.Management')) {
+    Import-Module "$PSHOME\Modules\$module\$module.psd1" -ErrorAction Stop
+}
+$client=[IO.Path]::Combine($PSScriptRoot,'Start-Desktop.ps1')
+if ((Get-FileHash -LiteralPath $client -Algorithm SHA256).Hash -cne 'LAUNCHER_SHA') { throw 'Prepared launcher changed; report this before proceeding.' }
+& $client -Mode $Mode -Profile 'DESKTOP_PROFILE' -Rendering $Rendering -ManifestPath ([IO.Path]::Combine($PSScriptRoot,'package.json')) -ExpectedManifestSha256 'MANIFEST_SHA' -WrapperPath $PSCommandPath

@@ -1,0 +1,203 @@
+.media-studio.video-steps {
+  width: min(960px, 96vw);
+  overflow-wrap: anywhere;
+}
+.video-recorder {
+  border-block: 1px solid var(--workspace-line);
+  padding-block: 10px;
+}
+.video-recorder summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.video-recorder summary svg {
+  vertical-align: middle;
+  margin-inline: 6px;
+}
+.video-releases {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 12px;
+  padding-block: 12px;
+}
+.video-releases > div {
+  display: grid;
+  justify-items: start;
+  align-content: space-between;
+  gap: 8px;
+  padding: 12px;
+  background: var(--workspace-chrome);
+  border: 1px solid var(--workspace-edge);
+  border-radius: var(--workspace-radius);
+}
+.video-releases p {
+  margin: 0;
+}
+.video-origin,
+.video-seek {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.video-origin bdi {
+  font-weight: 600;
+}
+.video-find small {
+  flex: 1 1 34ch;
+}
+.video-suggestions {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 185px), 1fr));
+  margin: 0;
+  padding: 4px;
+  gap: 8px;
+  max-height: 148px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.video-suggestions li {
+  display: flex;
+  gap: 4px;
+}
+.video-suggestions button {
+  padding: 4px 8px;
+  min-width: 34px;
+}
+.video-suggestions button:first-child {
+  flex: 1;
+  justify-content: start;
+  font-variant-numeric: tabular-nums;
+}
+.video-suggestions img {
+  width: 56px;
+  height: 40px;
+  object-fit: contain;
+  background: var(--workspace-chrome);
+}
+.video-sequence {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+.video-sequence .studio-stage canvas {
+  cursor: default;
+  max-height: 32dvh;
+  touch-action: auto;
+}
+.video-sequence .studio-stage {
+  min-height: 100px;
+}
+.video-sequence .video-seek label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.video-sequence .video-seek input[type='number'] {
+  width: 7.2rem;
+}
+.video-range {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.video-track {
+  position: relative;
+  padding: 5px 7px 0;
+}
+.video-track span {
+  position: absolute;
+  height: 7px;
+  width: 2px;
+  top: 0;
+  background: var(--color-sky);
+}
+.video-track input[type='range'] {
+  padding: 0;
+  margin: 0;
+  accent-color: var(--color-sky);
+}
+.video-review {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 42dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.video-review li {
+  display: grid;
+  grid-template-columns: minmax(68px, 30%) minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--workspace-edge);
+}
+.video-review .video-thumb {
+  padding: 0;
+  cursor: zoom-in;
+}
+.video-review .video-thumb img {
+  width: 100%;
+  max-height: 130px;
+  object-fit: contain;
+  background: var(--workspace-chrome);
+}
+.video-review video {
+  grid-column: 1/-1;
+  max-height: 190px;
+}
+.video-review button {
+  padding-inline: 8px;
+}
+.video-instruction {
+  white-space: pre-wrap;
+}
+.video-enlarged {
+  max-width: 95vw;
+  max-height: 92dvh;
+  margin: auto;
+  background: var(--workspace-panel);
+  border: 1px solid var(--workspace-edge);
+  color: var(--workspace-text);
+}
+.video-enlarged::backdrop {
+  background: #000a;
+}
+.video-enlarged img {
+  display: block;
+  width: min(88vw, 1100px);
+  max-height: 72dvh;
+  object-fit: contain;
+  margin-top: 10px;
+}
+.video-sequence h3 {
+  scroll-margin-block-start: 72px;
+}
+.video-steps button.video-jump {
+  display: none;
+}
+.video-progress {
+  position: sticky;
+  bottom: 0;
+  padding: 10px;
+  background: var(--workspace-selected);
+  color: var(--workspace-selection-ink);
+}
+@container (max-width: 715px) {
+  .video-steps button.video-jump {
+    display: inline-flex;
+  }
+  .video-steps .lean-heading h2 {
+    flex-basis: auto;
+  }
+  .video-sequence {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .video-review {
+    max-height: none;
+  }
+}

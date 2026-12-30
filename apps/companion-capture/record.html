@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Companion Capture</title>
+    <link rel="stylesheet" href="record.css" />
+    <script type="module" src="record.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Companion Capture</h1>
+      <span id="state" role="status">Ready</span>
+    </header>
+    <main>
+      <section id="intro">
+        <h2 id="heading">Record a procedure</h2>
+        <p id="chooser-note">
+          Choose one tab or window. Check the preview before you start. Close private messages and
+          notifications first.
+        </p>
+        <div id="guided" hidden>
+          <p>
+            Use the practice tab where you opened this recorder. Close messages, notifications and
+            private information first. The entire visible tab will appear in the video.
+          </p>
+          <p>
+            Recognized clicks draft English instructions. Field values, typed text and page labels
+            are excluded from action notes. Visible details still appear in the video.
+          </p>
+          <label class="check"
+            ><input id="practice" type="checkbox" /> I’m using sample records and can record this
+            tab.</label
+          >
+        </div>
+        <label id="scope" class="check">
+          <input id="monitor" type="checkbox" />
+          Share an entire screen. Everything visible on that display will be included.
+        </label>
+        <button id="choose" class="primary">Choose a tab or window</button>
+        <p class="hint" id="limits">Silent by default · Up to 20 minutes or 192 MiB</p>
+      </section>
+      <section id="player" hidden>
+        <video
+          id="preview"
+          aria-label="Shared picture"
+          playsinline
+          muted
+          disablepictureinpicture
+          disableremoteplayback
+        ></video>
+        <div class="row">
+          <output id="time" aria-live="off"></output>
+          <span id="count"></span>
+        </div>
+      </section>
+      <p id="tip"></p>
+      <label class="check" id="narration" hidden
+        ><input type="checkbox" id="voice" /> Include microphone narration in both downloads. Speak
+        only about the sample task.</label
+      >
+      <section id="inputs" hidden>
+        <label>
+          Microphone
+          <select id="device">
+            <option>System default</option>
+          </select>
+        </label>
+        <button id="list" type="button">Allow and list microphones</button>
+        <p id="device-note" class="hint" role="status">
+          Listing briefly opens the default microphone to read the names. Nothing is recorded.
+        </p>
+      </section>
+      <div class="row controls">
+        <button hidden id="start" class="primary">Start recording</button>
+        <button hidden id="stop" class="stop">Stop recording</button>
+        <button hidden id="mark" class="primary">Mark next step</button>
+        <button hidden id="cancel">Cancel</button>
+      </div>
+      <p id="error" role="alert"></p>
+      <section id="review" hidden>
+        <h2>Review steps</h2>
+        <p id="auto-summary" hidden></p>
+        <p>
+          Check the video for private details. Trimming a step changes its timing only. Both
+          downloads contain the <strong>entire video</strong>.
+        </p>
+        <button id="split">Add step at playhead</button>
+        <fieldset id="markers"></fieldset>
+        <div class="row">
+          <button id="save" class="primary">Save for Companion</button>
+          <button id="raw">Save video only</button>
+        </div>
+        <p class="hint">
+          In Procedures, open a draft and choose
+          <strong>Steps from video → Import Companion capture</strong>. Select your .pcmrpcap file.
+        </p>
+      </section>
+      <p id="saved" role="status"></p>
+    </main>
+    <template id="step">
+      <article>
+        <div class="row">
+          <h3></h3>
+          <button data-action="jump">View start</button>
+          <button data-action="remove">Remove</button>
+        </div>
+        <div class="times">
+          <label>Start seconds<input name="from" type="number" min="0" step="0.001" /></label>
+          <label>End seconds<input name="to" type="number" min="0" step="0.001" /></label>
+        </div>
+        <label>Step name<input name="title" maxlength="96" dir="auto" /></label>
+        <label
+          >Instruction<textarea
+            name="caption"
+            rows="2"
+            maxlength="1200"
+            dir="auto"
+            placeholder="Describe what the operator should do."
+          ></textarea>
+        </label>
+      </article>
+    </template>
+  </body>
+</html>

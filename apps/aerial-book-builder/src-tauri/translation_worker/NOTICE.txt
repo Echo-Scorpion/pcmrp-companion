@@ -1,0 +1,33 @@
+UTEM Companion • Local language tools
+
+This component runs on the local computer. No remote model service is required.
+The software provides drafts for review. Confirm figures, units, wording and all
+technical and safety requirements before approving any instruction.
+
+English to Spanish
+Helsinki-NLP OPUS-MT en-es by the Language Technology Research Group at
+the University of Helsinki. Apache License 2.0. Source and training attribution
+https://huggingface.co/Helsinki-NLP/opus-mt-en-es
+CTranslate2 int8 conversion by CristianRojaas. CC BY 4.0
+https://huggingface.co/CristianRojaas/opus-mt-en-es-ct2-int8
+https://creativecommons.org/licenses/by/4.0/
+The converted CPU weights and tokenizers are unchanged. Companion prepares
+the input, checks the output and asks the user to review the translation.
+
+Speech
+Whisper tiny, OpenAI. MIT license. Converted by SYSTRAN for CTranslate2.
+https://github.com/openai/whisper
+https://huggingface.co/Systran/faster-whisper-tiny
+
+Writing and image suggestions
+SmolVLM-256M-Instruct by Hugging Face, Apache License 2.0.
+https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct
+Companion uses the quantized ONNX models to rank proposed text.
+
+Libraries
+Python, PyInstaller, CTranslate2, SentencePiece, ONNX Runtime, NumPy,
+Hugging Face Tokenizers, FlatBuffers, Packaging, PyYAML, Protocol Buffers
+and typing-extensions. See the notices folder for the licenses.
+The Windows build uses Microsoft C++ runtime libraries and Intel OpenMP.
+Microsoft and Intel retain their rights in those components.
+https://www.intel.com/content/www/us/en/developer/articles/license/end-user-license-agreement.html

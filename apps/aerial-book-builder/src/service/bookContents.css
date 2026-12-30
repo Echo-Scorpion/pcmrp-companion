@@ -1,0 +1,203 @@
+.service-book-contents {
+  min-width: 0;
+  color: var(--color-steel);
+}
+.service-book-contents h3 {
+  margin: 0 0 0.5rem;
+  color: var(--color-lift);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.book-caption,
+.bom-controls,
+.bom-include {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.book-caption,
+.bom-controls {
+  flex-wrap: wrap;
+}
+.book-caption {
+  justify-content: space-between;
+}
+.book-caption strong,
+.book-component {
+  font-variant-numeric: tabular-nums;
+}
+.book-caption p,
+.bom-units,
+.bom-controls {
+  font-size: 0.8125rem;
+}
+.book-caption p,
+.bom-units {
+  color: var(--workspace-muted);
+}
+.bom-units {
+  margin: 0.2rem 0 0.55rem;
+  overflow-wrap: anywhere;
+}
+.bom-controls {
+  margin: 0.4rem 0;
+}
+.bom-control {
+  border: 1px solid var(--workspace-edge);
+  border-radius: var(--workspace-radius);
+  background: var(--color-surface-2);
+  min-height: 30px;
+  padding: 0.3rem 0.62rem;
+  font-weight: 650;
+  color: var(--color-steel);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+.bom-control:hover:enabled,
+.bom-disclosure:hover {
+  background: var(--color-surface-3);
+  color: white;
+}
+.bom-control:disabled {
+  opacity: 0.5;
+}
+.bom-overflow {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--color-surface-3);
+  border-radius: 0.375rem;
+}
+.bom-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.8125rem;
+}
+.bom-table th,
+.bom-table td {
+  padding: 0.38rem 0.5rem;
+  vertical-align: middle;
+}
+.bom-table thead th {
+  background: var(--color-surface-2);
+  font-size: 0.765rem;
+  font-weight: 650;
+  color: var(--color-steel);
+  line-height: 1.25;
+}
+.bom-number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+th.bom-number {
+  text-wrap: balance;
+}
+.bom-part-row {
+  background: var(--workspace-row);
+  border-top: 1px solid var(--workspace-line);
+}
+.bom-part-row[data-depth='0'] {
+  background: var(--color-surface-1);
+}
+.bom-part-row:hover {
+  background: var(--workspace-hover);
+}
+.book-component {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  padding-inline-start: calc(var(--bom-depth) * 0.875rem);
+  font-weight: 600;
+}
+.bom-part-row:not([data-depth='0']) .book-component::before {
+  position: absolute;
+  inset-inline-start: calc((var(--bom-depth) - 0.5) * 0.875rem);
+  top: 0;
+  height: 54%;
+  width: 0.35rem;
+  border-bottom: 1px solid var(--workspace-input-edge);
+  border-inline-start: 1px solid var(--workspace-input-edge);
+  content: '';
+}
+.bom-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.bom-copy-status {
+  color: var(--color-steel);
+  font-size: 0.75rem;
+}
+.bom-disclosure,
+.bom-copy-part,
+.bom-disclosure-space {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.bom-disclosure,
+.bom-copy-part {
+  border-radius: 0.2rem;
+  color: var(--workspace-muted);
+}
+.bom-disclosure svg,
+.bom-copy-part svg,
+.bom-edit svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  flex: none;
+}
+.bom-inventory-part {
+  color: var(--color-sky);
+  border-radius: 0.15rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.bom-inventory-part:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.16rem;
+}
+.bom-copy-part:hover {
+  color: var(--color-lift);
+}
+.bom-description {
+  min-width: 9rem;
+}
+@container book-builder (max-width: 74rem) {
+  .bom-table :is(th, td) {
+    padding-inline: 0.28rem;
+  }
+  .bom-table .bom-description {
+    min-width: 6.5rem;
+    overflow-wrap: anywhere;
+  }
+}
+td.bom-number,
+.bom-lead {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.bom-short {
+  font-weight: 700;
+  color: var(--color-warning);
+}
+.bom-include {
+  width: max-content;
+  font-size: 0.75rem;
+}
+.bom-include input {
+  accent-color: var(--color-sky);
+}
+.bom-edit {
+  display: inline-flex;
+  padding: 0.25rem;
+}
+.bom-branch-message {
+  font-size: 0.8rem;
+  color: var(--workspace-muted);
+}

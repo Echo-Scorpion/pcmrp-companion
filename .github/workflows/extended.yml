@@ -1,0 +1,63 @@
+name: Extended regression checks
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: extended-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  vitest:
+    name: Full frontend unit suite
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    defaults:
+      run:
+        working-directory: apps/aerial-book-builder
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: apps/aerial-book-builder/.nvmrc
+          package-manager-cache: false
+      - run: npm ci --no-audit --no-fund
+      - run: npm run test:unit -- --maxWorkers=2
+
+  windows:
+    name: Windows script parsing and offline checks
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Parse site configuration entry points without invoking them
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $files = @(
+            'apps/aerial-book-builder/publish-updater.ps1',
+            'apps/aerial-book-builder/setup-client.ps1',
+            'scripts/probes/service-bridge/Read-BridgeHost.ps1',
+            'scripts/service/HostSourceScheduleTask.ps1',
+            'scripts/service/Invoke-ManagementBackup.ps1',
+            'scripts/service/Publish-ManagementBackup.ps1'
+          )
+          foreach ($file in $files) {
+            $errors = $null
+            $tokens = $null
+            $null = [System.Management.Automation.Language.Parser]::ParseFile(
+              (Resolve-Path -LiteralPath $file).Path, [ref]$tokens, [ref]$errors
+            )
+            if ($errors.Count) { throw $errors[0] }
+            Write-Output "Parsed $file"
+          }
+      - name: Check offline backup selection against synthetic examples
+        shell: powershell
+        run: ./scripts/service/ManagementBackupQueue.Tests.ps1

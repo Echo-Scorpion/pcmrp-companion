@@ -1,0 +1,104 @@
+.sop-draft-dialog {
+  margin: auto;
+  width: min(43rem, 96vw);
+  max-width: 96vw;
+  max-height: 92dvh;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 5rem 6rem;
+  border: 1px solid var(--workspace-edge);
+  border-radius: var(--workspace-radius);
+  background: var(--workspace-panel);
+  color: var(--workspace-text);
+  font: inherit;
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+.sop-draft-dialog::backdrop {
+  background: rgb(0 0 0 / 65%);
+}
+.sop-draft-dialog,
+.sop-draft-dialog * {
+  box-sizing: border-box;
+}
+.sop-draft-dialog > .lean-heading,
+.sop-draft-dialog > footer {
+  position: sticky;
+  z-index: 1;
+  background: var(--workspace-chrome);
+}
+.sop-draft-dialog > .lean-heading {
+  top: 0;
+}
+.sop-draft-dialog > footer {
+  bottom: 0;
+  border-top: 1px solid var(--workspace-edge);
+  padding: 12px var(--workspace-gutter);
+}
+.sop-draft-dialog > footer span {
+  flex: 1 1 12rem;
+}
+.sop-draft-body {
+  padding: var(--workspace-gutter);
+}
+.sop-draft-dialog .lean-stack {
+  grid-template-columns: minmax(0, 1fr);
+}
+.sop-draft-dialog .sop-layout-step {
+  border: 0;
+  border-top: 1px solid var(--workspace-edge);
+  margin: 0;
+  padding: 10px 0 0;
+  min-width: 0;
+}
+.sop-layout-step legend {
+  font-weight: 700;
+  padding-right: 10px;
+}
+.sop-layout-prompts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 12px;
+}
+.sop-layout-prompts > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: end;
+}
+.sop-draft-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.lean-area .sop-draft-findings button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr) auto;
+  text-align: left;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 8px;
+  border: 0;
+  border-top: 1px solid var(--workspace-line);
+  border-radius: 0;
+  background: transparent;
+  font-weight: 400;
+  white-space: normal;
+}
+.lean-area .sop-draft-findings button:is(:hover, :focus-visible) {
+  background: var(--workspace-field);
+}
+@container (max-width:31rem) {
+  .lean-area .sop-draft-findings button {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 8px;
+  }
+  .sop-draft-findings span {
+    grid-column: 1;
+  }
+  .sop-draft-findings svg {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}

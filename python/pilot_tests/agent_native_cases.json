@@ -1,0 +1,242 @@
+[
+  {
+    "query": {
+      "tool": "find_inventory",
+      "query": "WIRE"
+    },
+    "answer": {
+      "source": {
+        "generation_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "policy_revision": "7",
+        "business_date": "2026-12-25",
+        "last_load": "2026-12-25T10:00:00Z",
+        "is_stale": false,
+        "offline": false
+      },
+      "quantity_basis": "inventory units",
+      "records": {
+        "tool": "find_inventory",
+        "screen": "Inventory",
+        "items": [
+          {
+            "part_number": "WIRE-01",
+            "description": "Practice wire",
+            "part_type": "P",
+            "stock_unit": "FT",
+            "on_hand": 12.5
+          }
+        ],
+        "total": 1,
+        "truncated": false
+      }
+    }
+  },
+  {
+    "query": {
+      "tool": "part_details",
+      "part_number": "wire-01",
+      "generation_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "answer": {
+      "source": {
+        "generation_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "policy_revision": "7",
+        "business_date": "2026-12-25",
+        "last_load": "2026-12-25T10:00:00Z",
+        "is_stale": false,
+        "offline": false
+      },
+      "quantity_basis": "inventory units",
+      "records": {
+        "tool": "part_details",
+        "screen": "Inventory",
+        "part_number": "WIRE-01",
+        "description": "Practice wire",
+        "part_type": "P",
+        "stock_unit": "FT",
+        "on_hand": 12.5,
+        "available": 10.5,
+        "lead_days": 2.0,
+        "lead_source": "pcmrp"
+      }
+    }
+  },
+  {
+    "query": {
+      "tool": "explain_demand",
+      "part_number": "WIRE-01"
+    },
+    "answer": {
+      "source": {
+        "generation_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "policy_revision": "7",
+        "business_date": "2026-12-25",
+        "last_load": "2026-12-25T10:00:00Z",
+        "is_stale": false,
+        "offline": false
+      },
+      "quantity_basis": "inventory units",
+      "records": {
+        "tool": "explain_demand",
+        "screen": "Inventory · Demand",
+        "part_number": "WIRE-01",
+        "stock_unit": "FT",
+        "system_demand": 15.0,
+        "planning_eligible_on_hand": 12.5,
+        "allocated_supply": 1.0,
+        "inventory_deficit": 0.0,
+        "net_needed": 1.5,
+        "demands": [
+          {
+            "demand_id": "OR-2",
+            "need_by_date": "2026-12-27",
+            "stock_unit": "FT",
+            "quantity": 15.0,
+            "kind": "order"
+          }
+        ],
+        "total": 1,
+        "truncated": false
+      }
+    }
+  },
+  {
+    "query": {
+      "tool": "work_order_components",
+      "part_number": "LEAD-01"
+    },
+    "answer": {
+      "source": {
+        "generation_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "policy_revision": "7",
+        "business_date": "2026-12-25",
+        "last_load": "2026-12-25T10:00:00Z",
+        "is_stale": false,
+        "offline": false
+      },
+      "quantity_basis": "inventory units",
+      "records": {
+        "tool": "work_order_components",
+        "screen": "Individual Work Orders · Components",
+        "part_number": "LEAD-01",
+        "assembly_stock_unit": "EA",
+        "components": [
+          {
+            "line": 1,
+            "part_number": "WIRE-01",
+            "description": "Practice wire",
+            "stock_unit": "FT",
+            "quantity_per": 3.5,
+            "on_hand": 12.5
+          }
+        ],
+        "total": 1,
+        "truncated": false
+      }
+    }
+  },
+  {
+    "query": {
+      "tool": "find_procedures",
+      "query": "clip"
+    },
+    "answer": {
+      "source": {
+        "observed_at": "2026-12-25T10:15:00Z"
+      },
+      "records": {
+        "tool": "find_procedures",
+        "screen": "Procedures",
+        "items": [
+          {
+            "procedure_id": "INS-10",
+            "revision": "3",
+            "title": "Check clip",
+            "station": "Bench"
+          }
+        ],
+        "truncated": true
+      }
+    }
+  },
+  {
+    "query": {
+      "tool": "procedure_steps",
+      "procedure_id": "INS-10",
+      "revision": "3",
+      "start_step": 2
+    },
+    "answer": {
+      "source": {
+        "observed_at": "2026-12-25T10:15:00Z"
+      },
+      "records": {
+        "tool": "procedure_steps",
+        "screen": "Procedures",
+        "procedure_id": "INS-10",
+        "revision": "3",
+        "title": "Check clip",
+        "station": "Bench",
+        "language": "en",
+        "steps": [
+          {
+            "number": 2,
+            "title": "Inspect",
+            "instruction": "Look at the two marks.",
+            "expected": "Marks align.",
+            "warning": "Stop for a missing mark.",
+            "critical": true,
+            "has_media": true,
+            "has_check": true,
+            "has_link": false
+          }
+        ],
+        "total": 3,
+        "next_step": 3
+      }
+    }
+  },
+  {
+    "query": {
+      "tool": "skills_coverage",
+      "skill_id": "CLIP"
+    },
+    "answer": {
+      "source": {
+        "observed_at": "2026-12-25T10:15:00Z"
+      },
+      "records": {
+        "tool": "skills_coverage",
+        "screen": "Skills",
+        "skill_id": "CLIP",
+        "targets": 3,
+        "current": 2,
+        "gaps": 1
+      }
+    }
+  },
+  {
+    "query": {
+      "tool": "kanban_card",
+      "card_id": "BIN-01"
+    },
+    "answer": {
+      "source": {
+        "observed_at": "2026-12-25T10:15:00Z"
+      },
+      "records": {
+        "tool": "kanban_card",
+        "screen": "Kanban",
+        "card_id": "BIN-01",
+        "version": "5",
+        "part_number": "WIRE-01",
+        "area": "Bench",
+        "bin": "Blue",
+        "stock_unit": "FT",
+        "trigger": "1.750",
+        "refill": "7.500",
+        "needs_label": false
+      }
+    }
+  }
+]

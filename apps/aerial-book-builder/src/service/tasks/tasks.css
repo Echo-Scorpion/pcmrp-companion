@@ -1,0 +1,137 @@
+/* Track tasks lives inside Procedures and inherits the current workspace palette. */
+.task-area {
+  min-width: 0;
+  outline: none;
+}
+.task-area fieldset {
+  min-inline-size: 0;
+}
+.task-area :is(.lean-stack, .task-form, .task-facts) > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.task-area .task-form,
+.task-area .task-detail {
+  max-width: 76rem;
+  margin-inline: auto;
+}
+.task-schedule-note {
+  padding: 12px 14px;
+  background: var(--workspace-field);
+  border-left: 3px solid var(--color-sky);
+}
+.task-filters {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.task-filters button span {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.95em;
+}
+.task-applied button {
+  max-inline-size: 100%;
+  white-space: normal;
+  text-align: start;
+}
+.task-applied button span,
+.task-summary > * {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.task-applied button svg {
+  flex-shrink: 0;
+}
+.task-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+  border-top: 1px solid var(--workspace-edge);
+  padding-block-start: 12px;
+}
+.task-summary > span {
+  padding-inline-start: 12px;
+  border-inline-start: 1px solid var(--workspace-edge);
+}
+.task-area :is(button, input, select, summary, textarea):focus-visible {
+  outline: 2px solid var(--color-sky);
+  outline-offset: 2px;
+}
+.task-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--workspace-panel);
+  border: 1px solid var(--workspace-edge);
+  border-radius: var(--workspace-radius);
+}
+.task-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) 9.5rem;
+  gap: 12px;
+  align-items: center;
+  padding: 13px 14px;
+  border-left: 3px solid transparent;
+}
+.task-row + .task-row {
+  border-top: 1px solid var(--workspace-line);
+}
+.task-row:hover,
+.task-row:focus-within {
+  background: var(--workspace-hover);
+}
+.task-row > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.task-row > button {
+  justify-self: end;
+}
+.task-row[data-state='alert'] {
+  border-left-color: var(--color-warning);
+}
+.task-row[data-state='done'] {
+  border-left-color: var(--color-success);
+}
+.task-facts {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+.task-history h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.task-entry {
+  padding-block: 10px;
+  border-top: 1px solid var(--workspace-edge);
+}
+.task-entry img {
+  width: auto;
+  max-height: min(50vh, 450px);
+  max-width: 100%;
+  background: white;
+}
+.task-note {
+  white-space: pre-wrap;
+}
+@container (max-width: 860px) {
+  .task-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 8px 12px;
+  }
+  .task-row > button {
+    justify-self: start;
+  }
+}
+@container (max-width: 470px) {
+  .task-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .task-row > button {
+    width: 100%;
+  }
+}

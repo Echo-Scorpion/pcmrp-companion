@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net481</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>Pcmrp.IisBridgeTests</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <GenerateBindingRedirectsOutputType>true</GenerateBindingRedirectsOutputType>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.IdentityModel.JsonWebTokens" Version="[8.23.0]" />
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="[10.0.16]" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="[1.0.3]" PrivateAssets="All" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Configuration" />
+    <Compile Include="../Signer.cs" />
+    <Compile Include="../AssertionSigner.cs" />
+    <Compile Include="../ApiRequest.cs" />
+    <Compile Include="../../../service/gateway/ServiceRequest.cs" />
+    <Compile Include="../../policy-service/bridge/PilotRequest.cs" />
+    <Compile Include="../BackendTransport.cs" />
+    <Compile Include="../IisBridge.cs" />
+    <Compile Include="../BridgeEnrollment.cs" />
+    <Compile Include="IisBridgeTests.cs" />
+    <Compile Include="PilotIisTests.cs" />
+    <Compile Include="ServiceIisTests.cs" />
+    <Compile Include="EnrollmentTests.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,4 @@
+# Optional independent read-back for synthetic print PDFs. Windows x64, Python 3.13.
+# The Companion runtime does not import either package.
+pypdfium2==5.16.1 --hash=sha256:90e3484ee3eec10daddf2d1509e7d7bd06e845437b76941e870720633df13391
+zxing-cpp==3.2.2 --hash=sha256:54788ed1f06d6f9aedbd2bc43c3b1d49aba368248c02e3b769b4281e7b1def37

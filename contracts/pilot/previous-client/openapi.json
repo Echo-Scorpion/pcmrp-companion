@@ -1,0 +1,721 @@
+{
+  "components": {
+    "schemas": {
+      "ChangeNotice": {
+        "additionalProperties": false,
+        "properties": {
+          "cursor": {
+            "pattern": "^(0|[1-9][0-9]{0,18})$",
+            "title": "Cursor",
+            "type": "string"
+          },
+          "revision": {
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "title": "Revision",
+            "type": "string"
+          }
+        },
+        "required": [
+          "cursor",
+          "revision"
+        ],
+        "title": "ChangeNotice",
+        "type": "object"
+      },
+      "ChangePolicy": {
+        "additionalProperties": false,
+        "properties": {
+          "days": {
+            "maximum": 3650,
+            "minimum": 0,
+            "title": "Days",
+            "type": "integer"
+          },
+          "expected_revision": {
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "title": "Expected Revision",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expected_revision",
+          "days"
+        ],
+        "title": "ChangePolicy",
+        "type": "object"
+      },
+      "ErrorResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "enum": [
+              "unauthorized",
+              "forbidden",
+              "invalid",
+              "incompatible_contract",
+              "unavailable",
+              "capacity",
+              "not_found",
+              "changed_command",
+              "stale_revision",
+              "cleanup_required"
+            ],
+            "title": "Error",
+            "type": "string"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "title": "ErrorResponse",
+        "type": "object"
+      },
+      "PolicyResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "contract": {
+            "enum": [
+              "pilot-v1",
+              "pilot-v2"
+            ],
+            "title": "Contract",
+            "type": "string"
+          },
+          "instance_label": {
+            "anyOf": [
+              {
+                "const": "Isolated policy trial",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Instance Label"
+          },
+          "policy": {
+            "$ref": "#/components/schemas/PolicyView"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "enum": [
+                  "applied",
+                  "stale_revision",
+                  "changed_command"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          }
+        },
+        "required": [
+          "contract",
+          "policy"
+        ],
+        "title": "PolicyResponse",
+        "type": "object"
+      },
+      "PolicyView": {
+        "additionalProperties": false,
+        "properties": {
+          "classification": {
+            "const": "PILOT_FAB",
+            "title": "Classification",
+            "type": "string"
+          },
+          "cursor": {
+            "pattern": "^(0|[1-9][0-9]{0,18})$",
+            "title": "Cursor",
+            "type": "string"
+          },
+          "days": {
+            "maximum": 3650,
+            "minimum": 0,
+            "title": "Days",
+            "type": "integer"
+          },
+          "revision": {
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "title": "Revision",
+            "type": "string"
+          }
+        },
+        "required": [
+          "classification",
+          "days",
+          "revision",
+          "cursor"
+        ],
+        "title": "PolicyView",
+        "type": "object"
+      },
+      "PrepareReport": {
+        "additionalProperties": false,
+        "properties": {
+          "policy_revision": {
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "title": "Policy Revision",
+            "type": "string"
+          }
+        },
+        "required": [
+          "policy_revision"
+        ],
+        "title": "PrepareReport",
+        "type": "object"
+      },
+      "ReportResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "contract": {
+            "enum": [
+              "pilot-v1",
+              "pilot-v2"
+            ],
+            "title": "Contract",
+            "type": "string"
+          },
+          "report": {
+            "$ref": "#/components/schemas/ReportView"
+          }
+        },
+        "required": [
+          "contract",
+          "report"
+        ],
+        "title": "ReportResponse",
+        "type": "object"
+      },
+      "ReportView": {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "anyOf": [
+              {
+                "enum": [
+                  "worker_lost",
+                  "cleanup_unverified",
+                  "deadline_exceeded",
+                  "render_failed",
+                  "invalid_artifact"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "policy_revision": {
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "title": "Policy Revision",
+            "type": "string"
+          },
+          "report_id": {
+            "format": "uuid",
+            "title": "Report Id",
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "queued",
+              "running",
+              "completed",
+              "failed",
+              "uncertain"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "state_revision": {
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "title": "State Revision",
+            "type": "string"
+          }
+        },
+        "required": [
+          "report_id",
+          "policy_revision",
+          "state",
+          "state_revision",
+          "error"
+        ],
+        "title": "ReportView",
+        "type": "object"
+      },
+      "ResyncNotice": {
+        "additionalProperties": false,
+        "properties": {
+          "policy": {
+            "$ref": "#/components/schemas/PolicyView"
+          }
+        },
+        "required": [
+          "policy"
+        ],
+        "title": "ResyncNotice",
+        "type": "object"
+      },
+      "RetryReport": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_revision": {
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "title": "Expected Revision",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expected_revision"
+        ],
+        "title": "RetryReport",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "Isolated policy trial",
+    "version": "pilot-v2"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/events": {
+      "get": {
+        "operationId": "subscribePolicy",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-PCMRP-Contract",
+            "required": true,
+            "schema": {
+              "enum": [
+                "pilot-v1",
+                "pilot-v2"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Last-Event-ID",
+            "required": false,
+            "schema": {
+              "pattern": "^(0|[1-9][0-9]{0,18})$",
+              "title": "Cursor",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/ChangeNotice"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ResyncNotice"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Bounded SSE notices; reload canonical state after policy_changed"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "ErrorResponse"
+          }
+        },
+        "x-event-schemas": {
+          "policy_changed": {
+            "$ref": "#/components/schemas/ChangeNotice"
+          },
+          "resync": {
+            "$ref": "#/components/schemas/ResyncNotice"
+          }
+        }
+      }
+    },
+    "/policy": {
+      "get": {
+        "operationId": "readPolicy",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-PCMRP-Contract",
+            "required": true,
+            "schema": {
+              "enum": [
+                "pilot-v1",
+                "pilot-v2"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyResponse"
+                }
+              }
+            },
+            "description": "PolicyResponse"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "ErrorResponse"
+          }
+        }
+      },
+      "post": {
+        "operationId": "changePolicy",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-PCMRP-Contract",
+            "required": true,
+            "schema": {
+              "enum": [
+                "pilot-v1",
+                "pilot-v2"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-PCMRP-Command-Id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangePolicy"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyResponse"
+                }
+              }
+            },
+            "description": "PolicyResponse"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyResponse"
+                }
+              }
+            },
+            "description": "PolicyResponse"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "ErrorResponse"
+          }
+        }
+      }
+    },
+    "/reports": {
+      "post": {
+        "operationId": "prepareReport",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-PCMRP-Contract",
+            "required": true,
+            "schema": {
+              "enum": [
+                "pilot-v1",
+                "pilot-v2"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-PCMRP-Command-Id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PrepareReport"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportResponse"
+                }
+              }
+            },
+            "description": "ReportResponse"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "ErrorResponse"
+          }
+        }
+      }
+    },
+    "/reports/{report_id}": {
+      "get": {
+        "operationId": "readReport",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-PCMRP-Contract",
+            "required": true,
+            "schema": {
+              "enum": [
+                "pilot-v1",
+                "pilot-v2"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "report_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportResponse"
+                }
+              }
+            },
+            "description": "ReportResponse"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "ErrorResponse"
+          }
+        }
+      }
+    },
+    "/reports/{report_id}/artifact": {
+      "get": {
+        "operationId": "downloadReport",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-PCMRP-Contract",
+            "required": true,
+            "schema": {
+              "enum": [
+                "pilot-v1",
+                "pilot-v2"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "report_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Verified retained PDF bytes",
+            "headers": {
+              "Content-Length": {
+                "required": true,
+                "schema": {
+                  "maximum": 1048576,
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "X-PCMRP-Artifact-Pages": {
+                "required": true,
+                "schema": {
+                  "maximum": 4,
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "X-PCMRP-Artifact-Sha256": {
+                "required": true,
+                "schema": {
+                  "pattern": "^[0-9a-f]{64}$",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "ErrorResponse"
+          }
+        }
+      }
+    },
+    "/reports/{report_id}/retry": {
+      "post": {
+        "operationId": "retryReport",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-PCMRP-Contract",
+            "required": true,
+            "schema": {
+              "enum": [
+                "pilot-v1",
+                "pilot-v2"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "report_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-PCMRP-Command-Id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RetryReport"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportResponse"
+                }
+              }
+            },
+            "description": "ReportResponse"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "ErrorResponse"
+          }
+        }
+      }
+    }
+  }
+}

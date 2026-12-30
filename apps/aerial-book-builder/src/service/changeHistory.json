@@ -1,0 +1,1355 @@
+{
+  "pending": [],
+  "releases": [
+    {
+      "version": "0.1.61",
+      "date": "2026-12-25",
+      "title": "Work instructions, linked files and full tutorials",
+      "changes": [
+        {
+          "area": "Documentation",
+          "text": "Press F1 for the Handbook. Search a question or a shop term and see a worked example, the expected result and how to recover from a mistake."
+        },
+        {
+          "area": "Tutorials",
+          "text": "Find full courses for your role among 14 complete jobs and 194 short guides. The videos show the whole window. Jump to a chapter, search captions or resume a lesson."
+        },
+        {
+          "area": "Procedures",
+          "text": "Start with an existing PDF or Word manual. Bring in a folder, match each original to its instructions and review any missing or ambiguous file before saving."
+        },
+        {
+          "area": "Procedures",
+          "text": "Record short demonstrations, arrange photographs or capture a browser task with the optional extension. Trim private material before adding it to a step."
+        },
+        {
+          "area": "Procedures",
+          "text": "Choose one qualified reviewer or require everyone listed. See which drafts need you, which came back and why. Set feedback for one guide or across the library."
+        },
+        {
+          "area": "Procedures",
+          "text": "Share a standalone approval or folder with a visitor QR code. Check the access warning in your language, set a password and expiry, or revoke links. Guides that require a linked step stay private."
+        },
+        {
+          "area": "Procedures",
+          "text": "Choose which languages to update when you save. Review each suggestion against the source before accepting the change. Your existing translations stay in place until then."
+        },
+        {
+          "area": "Procedures and Kanban",
+          "text": "Use the same restricted tags on instructions and cards. Review edits to up to 500 instructions or 100 cards at a time."
+        },
+        {
+          "area": "Skills",
+          "text": "Keep a certificate with a qualification, capture the employee and trainer signatures, and see upcoming training for each person."
+        },
+        {
+          "area": "My training",
+          "text": "At a configured shared station, use a private slip to start the assigned lesson. A supervisor can replace a lost slip without changing completed training."
+        },
+        {
+          "area": "Kanban",
+          "text": "Choose between two refill emails, review recipients and check private copies before opening a draft in classic Outlook. Look up an illustration when image search is available."
+        },
+        {
+          "area": "Track tasks",
+          "text": "Choose missed-check alerts for your work or the team you supervise. Preview the next alert and see whether private delivery is connected."
+        },
+        {
+          "area": "Quick access",
+          "text": "Press Ctrl+K and type a task to open a screen or find instructions. Ctrl+Shift+K opens shortcuts, queues and record lookup in either layout."
+        },
+        {
+          "area": "Excel",
+          "text": "Use Export Excel for the usual workbook. Select Preview to check the row count, preview the data and pick columns, rows, sheets and totals before saving."
+        },
+        {
+          "area": "BOM Editor",
+          "text": "Export the first level, stop at a level you choose or include every level. Follow each component path and check quantities for your build. Filter to a branch or to lines that need review."
+        },
+        {
+          "area": "Inventory and Purchasing",
+          "text": "Export parts checked across several searches, selected shortages, one supplier’s quote or the receipts for an order. Identifiers keep their leading zeros."
+        },
+        {
+          "area": "Documents",
+          "text": "Link a SharePoint folder already synced with OneDrive. Browse and search its subfolders, preview Office files here and open the original in the installed Word, Excel or PowerPoint app."
+        },
+        {
+          "area": "Documents",
+          "text": "Start a controlled draft from a verified PDF or image. Compare revisions side by side, check the original and choose a review date. The working file stays in its folder."
+        },
+        {
+          "area": "Dynamic Forms",
+          "text": "Start with an inspection example. Fill in one check at a time or use the full form. Check previous answers, compare revisions and export the results you have permission to see."
+        },
+        {
+          "area": "Documents and Dynamic Forms",
+          "text": "Expand a drawing or inspection and press Escape to return to the list. Review a replacement before switching the version on a job."
+        },
+        {
+          "area": "Procedures",
+          "text": "Start with a layout, an existing manual or rough notes. Review suggested steps and fix missing details. Link to the exact approved drawing page."
+        },
+        {
+          "area": "Procedures",
+          "text": "Mark up photos, show good and bad examples and find stills in a demonstration. Screen recording can include your microphone when you choose it."
+        },
+        {
+          "area": "Procedures",
+          "text": "Share a draft with other supervisors and leave a handover note. Choose a review order, compare changes and see who saved each revision."
+        },
+        {
+          "area": "Procedures",
+          "text": "Find work by folder, tag or words in a step. Review a group change before saving. Set who can read, print and approve protected instructions."
+        },
+        {
+          "area": "Procedures",
+          "text": "Translate instructions and checks, compare the wording and follow linked steps without losing answers or a running timer. Scan a label, request a correction and track the reply."
+        },
+        {
+          "area": "Procedures",
+          "text": "Before approval, check affected instructions, outstanding paper copies, unfinished checks and training. Track each numbered PDF from issue through removal."
+        },
+        {
+          "area": "Track tasks",
+          "text": "Schedule one check or a repeating series. Print two-sided Kamishibai cards, scan the right date, record measurements and photo evidence, and follow a failed check through resolution."
+        },
+        {
+          "area": "Review my work",
+          "text": "See upcoming and missed checks and personal training deadlines. Open the exact task or lesson and check the result."
+        },
+        {
+          "area": "Skills",
+          "text": "Import people, build reusable groups and save named skills matrices. Compare current qualifications with the minimum each station and shift needs."
+        },
+        {
+          "area": "Skills",
+          "text": "Build courses from approved instructions. Train a group, print individual assignment slips and review each person’s answers, observations, sign-off and renewals."
+        },
+        {
+          "area": "My training",
+          "text": "Open your own assignments and examples, check your progress and retry a lesson after coaching."
+        },
+        {
+          "area": "Kanban",
+          "text": "Design cards, paired bin labels and reprints. Import and review several cards together. Control who can see each group and who can approve changes."
+        },
+        {
+          "area": "Kanban",
+          "text": "Record part of a refill and keep the remaining quantity on one request. If 12 of 20 pieces arrive, the bin still needs 8."
+        },
+        {
+          "area": "Kanban and Purchasing",
+          "text": "Check matching open orders, prepare a quote or copy a supplier inquiry for the remainder. Messages, purchase orders and stock receipts stay separate."
+        },
+        {
+          "area": "My account",
+          "text": "Choose from 21 display languages for menus, buttons and guidance. Your part numbers, saved instructions and comments stay as written."
+        },
+        {
+          "area": "My account",
+          "text": "Confirm a new email address from both inboxes. Review the consequences of removing your account before you confirm."
+        },
+        {
+          "area": "Sign in",
+          "text": "Where your company has configured browser sign-in, finish the company check in your browser and return to Companion."
+        },
+        {
+          "area": "Procedures",
+          "text": "Keep teams at different locations separate. Assign local supervisors and share a controlled instruction with another site."
+        },
+        {
+          "area": "Skills",
+          "text": "Turn a published procedure or manual into a training item. Keep the link to the exact revision and see when it needs review."
+        },
+        {
+          "area": "Skills",
+          "text": "Import a team, choose additional supervisors and track coverage by department. On configured sites, post a read-only matrix using a revocable QR code."
+        },
+        {
+          "area": "My training",
+          "text": "Open an individual course from a private link on a work device. Your Windows sign-in confirms the assignment belongs to you. A trainer can witness the result on the shared station."
+        },
+        {
+          "area": "Skills",
+          "text": "Correct the people or subjects in a group training session. Enter a reason and compare the old and new rosters without losing earlier assessments."
+        },
+        {
+          "area": "Integrations",
+          "text": "Choose up to four permitted tools per connection. Search examples for procedures, skills, courses and Kanban in Settings."
+        },
+        {
+          "area": "Getting started",
+          "text": "Find a part, select an aerial, begin a work order or open an assembly with a short example on the page. Use the same shortcuts as before."
+        },
+        {
+          "area": "Procedures",
+          "text": "Start an instruction on a staff phone. Bring in a recording or captions, check each step and finish the draft on your desktop."
+        },
+        {
+          "area": "Procedures",
+          "text": "Scan a staff code to read a PDF or Word manual. The same link opens the latest approved revision after checking your access."
+        },
+        {
+          "area": "Procedures",
+          "text": "Choose who is responsible for an instruction. Find that person’s work or change the owner of several instructions together."
+        },
+        {
+          "area": "Procedures",
+          "text": "Open or save a PDF from revision history, even when nobody printed it. New approvals keep a copy. Older entries tell you when a copy is unavailable."
+        },
+        {
+          "area": "Procedures",
+          "text": "Check which people and tasks would be affected before moving instructions between sites, archiving them or restoring them."
+        },
+        {
+          "area": "Alerts",
+          "text": "Choose which approval requests, corrections, scheduled reviews and training reminders you want by email."
+        },
+        {
+          "area": "Kanban",
+          "text": "Review the supplier and quantities before sending a refill request. Check what happened if the connection drops during a send."
+        },
+        {
+          "area": "Activity",
+          "text": "Export the selected reading and inspection history to Excel with the report filters and summary."
+        },
+        {
+          "area": "Sign in",
+          "text": "Check how you signed in and find help for a missing company account link. Administrators can see how many employees still need a link."
+        },
+        {
+          "area": "Sign in",
+          "text": "Forgot your password? On sites with private mail, use a code sent to your verified work address. Resetting your password signs you out on other devices."
+        },
+        {
+          "area": "Users",
+          "text": "Invite someone by email or review requests from approved work domains. Choose permissions before the employee sets a password."
+        },
+        {
+          "area": "Company sign-in",
+          "text": "On configured sites, administrators can check who is ready for two-step sign-in before making it required."
+        },
+        {
+          "area": "Kanban",
+          "text": "Add two instruction links to a card. Choose a print language, header colors, extra fields and a barcode for each card or bin label."
+        },
+        {
+          "area": "Procedures",
+          "text": "On a supported staff phone, dictate a step in English with the optional offline speech files. Correct the wording before adding it."
+        },
+        {
+          "area": "Procedures",
+          "text": "Choose Save with password on an approval PDF or tracked paper copy to protect the downloaded file even when it is offline."
+        },
+        {
+          "area": "Inventory",
+          "text": "Use Back to return to the parts and scroll position you were viewing, even after a long list finishes loading."
+        },
+        {
+          "area": "Procedures",
+          "text": "Keep your station location and paper review open while Companion checks your access in the background."
+        },
+        {
+          "area": "Procedures",
+          "text": "Choose the order of folders and instructions for your team."
+        },
+        {
+          "area": "Procedures",
+          "text": "Use Edit on phone to revise a saved instruction on a staff phone, then check your changes at the desk."
+        },
+        {
+          "area": "Documents",
+          "text": "Edit supported Word manuals in Companion, find matching text and save a new revision for approval."
+        },
+        {
+          "area": "Skills",
+          "text": "Match several certificates to the right employees and qualifications before saving them together."
+        },
+        {
+          "area": "Skills",
+          "text": "Review one assessment in person and collect both signatures on a paired phone or tablet."
+        },
+        {
+          "area": "My training",
+          "text": "Choose email, text message or WhatsApp and check the recipient before sharing a private assignment link."
+        },
+        {
+          "area": "My account",
+          "text": "Choose how your name and picture appear in your profile."
+        },
+        {
+          "area": "Settings",
+          "text": "Choose which procedure tags a new employee can see when you set up access."
+        },
+        {
+          "area": "Integrations",
+          "text": "Send a draft instruction for supervisor review from a connected tool without publishing it."
+        },
+        {
+          "area": "Procedures",
+          "text": "Review step suggestions from a narrated recording before adding them to an instruction."
+        },
+        {
+          "area": "Procedures",
+          "text": "Add a dictated sentence on your computer or phone and keep the existing bold or italic words."
+        },
+        {
+          "area": "Documentation",
+          "text": "Watch a full-window tutorial. Use the controls in your chosen language to find a chapter or return to the previous article. English lessons are marked."
+        },
+        {
+          "area": "Skills",
+          "text": "Hear the selected language when you read training and matrix QR labels with a screen reader."
+        },
+        {
+          "area": "Book Builder",
+          "text": "After you change a forced Work Order, review one set of warnings before building or printing the updated Book."
+        },
+        {
+          "area": "Book Builder",
+          "text": "If the printer reply goes missing, check its status without printing. Review the original printer, copies and staples before you choose to send the same request again."
+        },
+        {
+          "area": "Work Orders",
+          "text": "Keep assembly names current after a refresh. Your quantities stay in place while the rest of the list loads."
+        },
+        {
+          "area": "Skills",
+          "text": "Keep the first person in the roster when their employee ID is ID or EMPLOYEE_ID. Preview everyone before saving the matrix."
+        },
+        {
+          "area": "Production Planning",
+          "text": "Follow a component back to an order, job or shelf requirement. Read the PO and line number beside a receipt. Open Source IDs for the exact records."
+        },
+        {
+          "area": "Quotes",
+          "text": "When one supplier already has the part, the split button now explains which selection to clear before dividing the quantity."
+        },
+        {
+          "area": "Language",
+          "text": "Find orders and aerials, recover from an empty Inventory search and keep unsaved purchase order edits in your chosen menu language."
+        },
+        {
+          "area": "Receiving",
+          "text": "Open the receiving guide to see which actions are available for an inspection and when to ask Receiving for help."
+        },
+        {
+          "area": "Inventory and BOMs",
+          "text": "Find the same part in Inventory, a BOM and a saved planning snapshot even when pc/MRP adds spaces or changes capitalization."
+        },
+        {
+          "area": "Documents",
+          "text": "Use the arrow keys and Page Up or Page Down to move through a long linked folder. Narrow the list without losing keyboard focus."
+        },
+        {
+          "area": "Settings",
+          "text": "Press Escape or choose Close in My account to return to the same button in Settings. Continue with Tab from there."
+        },
+        {
+          "area": "Navigation",
+          "text": "Keep typing in the side menu as you resize the window. Settings and language options stay in reach with either side or top menus."
+        },
+        {
+          "area": "Users",
+          "text": "The Edit button and account form use the same sign-in name shown in the employee list. Windows accounts still show the domain."
+        },
+        {
+          "area": "Skills",
+          "text": "When the last person passes, Needs coaching shows the group’s progress. Choose View assignments to see the results without clearing your search."
+        },
+        {
+          "area": "Drawings",
+          "text": "Go to Settings opens the drawing folder setting. Saving a new folder refreshes the file list. Refresh keeps your selected drawing when it moves to a different row."
+        },
+        {
+          "area": "Settings",
+          "text": "The current section is underlined in high contrast. In Navigation, the name and photo button has more space around it so it is easier to distinguish from email and account removal."
+        },
+        {
+          "area": "Production Orders",
+          "text": "Return to a part you've already viewed without waiting for a slower BOM. Updated orders refresh the details. If a lookup fails, use Retry BOM without leaving the table. Shift-click follows the parts in the current view after a sort or filter."
+        },
+        {
+          "area": "Book Builder and Production Orders",
+          "text": "Print, Preview and Save PDF wait for the orders you selected. If the update fails, choose Retry selection to keep your place."
+        },
+        {
+          "area": "Part Types",
+          "text": "Drag a grip or use its arrow keys to move a type in the classic Admin panel. Each move saves as one change. Editing a description leaves other people’s new settings in place."
+        },
+        {
+          "area": "Part type choices",
+          "text": "Open the type list from a badge or the BOM row menu in the classic desktop. Type the first letters to jump to a choice. Press Enter to select it or Escape to leave it unchanged. Part numbers stay visible as you scroll across BOM quantities."
+        },
+        {
+          "area": "Book Builder",
+          "text": "On deep branches, point to a part number or focus it with Tab to read the full number, level and parent. Use Copy without leaving the tree."
+        },
+        {
+          "area": "Inventory and Book Builder",
+          "text": "Keep your current search or row when an earlier type change finishes. A refused change leaves the confirmed type visible."
+        },
+        {
+          "area": "Procedures",
+          "text": "Edit another use of the same photo without losing the cover you chose. When you replace the only copy used for the cover, the new photo takes its place."
+        },
+        {
+          "area": "Visitor links",
+          "text": "Phone instructions show approved emphasis in the chosen language. If printing is turned off, an open PDF checks that the steps are still available before showing them. A withdrawn guide closes."
+        },
+        {
+          "area": "Inventory",
+          "text": "A new search keeps your checked parts and clears the old keyboard position. Press Down to choose the first result, then Space to check it."
+        },
+        {
+          "area": "Part Types",
+          "text": "In Settings, Add and Edit take you to the first available field. Cancel returns you to the same button, even when the list scrolls sideways."
+        },
+        {
+          "area": "My training",
+          "text": "When a trainer needs to check your work, the lesson only offers another activity if you can start it. My training tells you when a renewal is due today."
+        },
+        {
+          "area": "Kanban",
+          "text": "After a missing reply, check the card, amount and unit before you verify the original save. If the count changed while you were typing, recount the bin and discard the old entry before confirming a full refill."
+        },
+        {
+          "area": "Navigation",
+          "text": "If a screen can’t open, follow the instructions in your selected language and choose Try again. Check the status of an update before sending it again."
+        },
+        {
+          "area": "Inventory",
+          "text": "A change in quantity stays highlighted for two seconds. Refreshing the same numbers keeps the original timer, and starting a new result list clears the old colors."
+        },
+        {
+          "area": "Book Builder",
+          "text": "In the earlier desktop, screen readers now announce that you can choose more than one Book section. Use the arrows to move and Space to change a choice."
+        },
+        {
+          "area": "Skills",
+          "text": "When another supervisor changes a training session, check the new dates and sign again. Your draft stays available while the assignment is unchanged."
+        },
+        {
+          "area": "Inventory and Vault",
+          "text": "Use Left and Right to move to the tab you see in that direction, even if you change the interface language while the part is open."
+        },
+        {
+          "area": "Kanban",
+          "text": "If the last request on a later page closes, Open refills shows the remaining requests with your filters still in place."
+        },
+        {
+          "area": "Handbook",
+          "text": "Search for a training code, a locked quiz or a refill that needs cancelling. See which steps you can do and when to ask a supervisor."
+        },
+        {
+          "area": "Inventory",
+          "text": "Scroll to the last part even after a short list grows. In the earlier desktop, choose Retry loading more after a failed page to continue from the first missing part."
+        },
+        {
+          "area": "Inventory",
+          "text": "When the shared service is busy, Inventory keeps your rows visible and waits before retrying."
+        },
+        {
+          "area": "Training and refills",
+          "text": "The waiting and renewal reminders follow your language. The Kanban and training tutorials show how to check the remaining work before you move on."
+        },
+        {
+          "area": "Inventory",
+          "text": "In the earlier desktop, Shift-click follows the part you picked after sorting. Changing quick filters clears the selection so hidden parts stay out of bulk edits."
+        },
+        {
+          "area": "Shop floor",
+          "text": "Switching back to a filter waits for its latest result. An earlier list or warning won’t flash back while you wait."
+        },
+        {
+          "area": "Inventory",
+          "text": "After following a part link in the earlier desktop, type a different search or clear all filters. An empty result now explains how to broaden the search."
+        },
+        {
+          "area": "Keyboard navigation",
+          "text": "Use the arrow keys to move between document and form tiles in your reading direction. In the earlier desktop, move across the top tabs and press Enter to open a page."
+        },
+        {
+          "area": "Inventory",
+          "text": "Press Ctrl+K to find another page or F1 for help while a part checkbox or an editable cell has focus."
+        },
+        {
+          "area": "Procedures",
+          "text": "In Pictures, see how many steps an instruction has and whether a change requires new training."
+        },
+        {
+          "area": "Procedures",
+          "text": "Save up to 10,000 approved instructions in one ZIP. Companion rechecks the whole selection before saving. A changed hold, a withdrawn manual or an incomplete list stops the export."
+        },
+        {
+          "area": "Skills",
+          "text": "Matrix owners can turn on a weekly email about training plans, renewals and late work. Changing procedure reminders keeps that choice. Choose Review training to open your matrices."
+        },
+        {
+          "area": "Skills",
+          "text": "Choose photos named by employee ID, such as 001.jpg. Review matches before saving. If someone added the same ID, skip that row without losing the other photos."
+        },
+        {
+          "area": "Agent connections",
+          "text": "Open an approved instruction from an assistant answer. If the revision has changed, check Procedures for the latest approval."
+        },
+        {
+          "area": "Tutorials",
+          "text": "Search for “ordering parts” to find the PO lesson and its worked example. The planning example now shows when to save a bench and how to test an earlier delivery."
+        },
+        {
+          "area": "Track tasks",
+          "text": "Supervisors can allow quick completion for a routine with no required checks. On the due date, confirm the work or start a full check to add details."
+        },
+        {
+          "area": "Procedures",
+          "text": "Choose email alerts for feedback on approved revisions you wrote. Open Review feedback to see the original instruction and reply."
+        },
+        {
+          "area": "Procedures",
+          "text": "Choose fewer or more steps from one recording. Check the words and timing before adding pictures. You can return to the previous suggestions."
+        }
+      ]
+    },
+    {
+      "version": "0.1.60",
+      "date": "2026-12-24",
+      "title": "From sales orders to the shop floor",
+      "changes": [
+        {
+          "area": "Companion",
+          "text": "Open What’s new from the version number to search changes by screen or version, even offline."
+        },
+        {
+          "area": "Sales Orders",
+          "text": "Review commitments and delivery dates before promising a shipment."
+        },
+        {
+          "area": "My Work",
+          "text": "Assign operations to employees and record time and progress."
+        },
+        {
+          "area": "Pick Lists",
+          "text": "Stage, issue and return materials from the same list."
+        },
+        {
+          "area": "Kanban",
+          "text": "Print bin cards and track refill requests."
+        },
+        {
+          "area": "Planning",
+          "text": "Compare schedules, material needs and work center capacity before adopting a plan."
+        },
+        {
+          "area": "Lead Times",
+          "text": "Compare first and final deliveries with actual build times when enough completed work is available."
+        },
+        {
+          "area": "BOM Editor",
+          "text": "Choose a build date to compare approved and preliminary revisions."
+        },
+        {
+          "area": "Copy assembly",
+          "text": "Preview shared branches and trace replacements for a serial or reusable design."
+        },
+        {
+          "area": "ECNs",
+          "text": "Follow a blocked approval to the exact component and review comments against each proposed change."
+        },
+        {
+          "area": "Book Builder",
+          "text": "Check readiness by unit, preview the checklist and see which packets Force WO adds. Warnings still let you continue."
+        },
+        {
+          "area": "Production Reports",
+          "text": "Expand assembly totals by order and compare saved reports without changing the originals."
+        },
+        {
+          "area": "Work Orders",
+          "text": "Check a printed packet against a released job and review component movements and progress."
+        },
+        {
+          "area": "Inventory",
+          "text": "Save searches and follow stock and demand by area and date."
+        },
+        {
+          "area": "Inventory",
+          "text": "Request a recount without adjusting stock."
+        },
+        {
+          "area": "Pricing",
+          "text": "Compare supplier price breaks and whole packs at the quantity you need."
+        },
+        {
+          "area": "Purchasing MRP",
+          "text": "Trace a late delivery to the affected builds in MRP or Shortages."
+        },
+        {
+          "area": "Supplier Quotes",
+          "text": "Compare replies and trace the accepted offer through the purchase order and receipt."
+        },
+        {
+          "area": "Purchase Orders",
+          "text": "Review pack pricing and the effects of changes on demand before approval."
+        },
+        {
+          "area": "Receiving",
+          "text": "Check remaining freight on split receipts, record inspections and track returns, credits and replacements."
+        },
+        {
+          "area": "Documents",
+          "text": "Control revisions of drawings, checklists and work instructions."
+        },
+        {
+          "area": "Dynamic Forms",
+          "text": "Build reusable forms and keep completed copies with a job or operation."
+        },
+        {
+          "area": "Vault",
+          "text": "Compare a file you can see in Vault with its approved Companion revision."
+        },
+        {
+          "area": "Procedures",
+          "text": "Publish work instructions for each operation."
+        },
+        {
+          "area": "Skills",
+          "text": "Review training, qualifications and upcoming renewals."
+        },
+        {
+          "area": "Agent connections",
+          "text": "Review access for read-only lookups. Each connection needs explicit authorization."
+        },
+        {
+          "area": "Help",
+          "text": "Use F1 to find task guides and jump to a matching step in a video."
+        }
+      ]
+    },
+    {
+      "version": "0.1.59",
+      "date": "2026-12-17",
+      "title": "Vault and workspace preferences",
+      "changes": [
+        {
+          "area": "Vault",
+          "text": "In the private preview, sign in with Autodesk without opening Vault Explorer. Inspect file properties, linked items and Where used."
+        },
+        {
+          "area": "Settings",
+          "text": "Choose Use Top Menus under Navigation for your sign-in."
+        }
+      ],
+      "edition": "Private preview"
+    },
+    {
+      "version": "0.1.58",
+      "date": "2026-12-16",
+      "title": "Navigation, Excel, purchasing and Help",
+      "changes": [
+        {
+          "area": "Navigation",
+          "text": "Find tasks in the side menu and check the installed version beside Companion."
+        },
+        {
+          "area": "Inventory",
+          "text": "Export reviewed lists to Excel. Start a part or BOM from a component row in Engineering."
+        },
+        {
+          "area": "Purchasing",
+          "text": "Review purchase orders and receipts, including inspection holds and returns."
+        },
+        {
+          "area": "Help",
+          "text": "Search walkthroughs and watch full-window videos without leaving your task."
+        }
+      ]
+    },
+    {
+      "version": "0.1.57",
+      "date": "2026-12-11",
+      "title": "Shared service capacity",
+      "changes": [
+        {
+          "area": "Connection",
+          "text": "Short requests can keep moving when multiple employees are working in different parts of Companion."
+        }
+      ]
+    },
+    {
+      "version": "0.1.56",
+      "date": "2026-12-10",
+      "title": "Set up a new employee",
+      "changes": [
+        {
+          "area": "Settings",
+          "text": "Set a temporary password for a new employee. They can finish setup and change their password in Companion."
+        }
+      ]
+    },
+    {
+      "version": "0.1.55",
+      "date": "2026-12-09",
+      "title": "Send approved BOM changes",
+      "changes": [
+        {
+          "area": "ECNs",
+          "text": "Track delivery of approved existing BOMs to an enabled company."
+        },
+        {
+          "area": "BOM Editor",
+          "text": "Change the part type directly in the editor."
+        }
+      ]
+    },
+    {
+      "version": "0.1.54",
+      "date": "2026-12-09",
+      "title": "Enter the replacement usage",
+      "changes": [
+        {
+          "area": "BOM Editor",
+          "text": "When changing flat stock to plate, enter the new usage per assembly directly. Each replacement can have its own quantity."
+        }
+      ]
+    },
+    {
+      "version": "0.1.53",
+      "date": "2026-12-09",
+      "title": "Review stock units and assembly changes",
+      "changes": [
+        {
+          "area": "Engineering",
+          "text": "Review changes to a part’s stock unit or its first conversion into an assembly."
+        }
+      ]
+    },
+    {
+      "version": "0.1.52",
+      "date": "2026-12-09",
+      "title": "Parts and ECNs",
+      "changes": [
+        {
+          "area": "Engineering",
+          "text": "Create preliminary parts or new BOMs. Review both in Engineering → ECNs."
+        }
+      ]
+    },
+    {
+      "version": "0.1.51",
+      "date": "2026-12-09",
+      "title": "Recover a missing release reply",
+      "changes": [
+        {
+          "area": "Engineering",
+          "text": "If the workstation misses the reply after pc/MRP saves a BOM, Companion checks the outcome before another send."
+        }
+      ]
+    },
+    {
+      "version": "0.1.50",
+      "date": "2026-12-08",
+      "title": "Check the BOM destination",
+      "changes": [
+        {
+          "area": "Engineering",
+          "text": "See the company and release availability before sending an approved BOM. Added components receive valid item numbers."
+        }
+      ]
+    },
+    {
+      "version": "0.1.49",
+      "date": "2026-12-08",
+      "title": "Review the proposed revision",
+      "changes": [
+        {
+          "area": "BOM Editor",
+          "text": "See the author and changes on saved revisions. Approvals retain the proposed assembly identity."
+        }
+      ]
+    },
+    {
+      "version": "0.1.48",
+      "date": "2026-12-08",
+      "title": "A separate approval queue",
+      "changes": [
+        {
+          "area": "Engineering",
+          "text": "Send a preliminary BOM to Proposed Changes and review it from the queue."
+        }
+      ]
+    },
+    {
+      "version": "0.1.47",
+      "date": "2026-12-08",
+      "title": "Duplicate assemblies and print reports",
+      "changes": [
+        {
+          "area": "BOM Editor",
+          "text": "Browse assemblies and duplicate a design under a new part number. Print a quantities report or save it as a PDF."
+        }
+      ]
+    },
+    {
+      "version": "0.1.46",
+      "date": "2026-12-07",
+      "title": "More reliable drag and drop",
+      "changes": [
+        {
+          "area": "BOM Editor",
+          "text": "Dragging a component keeps tracking the pointer as it moves across the row."
+        }
+      ]
+    },
+    {
+      "version": "0.1.45",
+      "date": "2026-12-07",
+      "title": "Restore the desktop window",
+      "changes": [
+        {
+          "area": "Navigation",
+          "text": "Companion recovers a usable size when reopening a window."
+        }
+      ]
+    },
+    {
+      "version": "0.1.44",
+      "date": "2026-12-07",
+      "title": "BOM row controls",
+      "changes": [
+        {
+          "area": "BOM Editor",
+          "text": "Reorder components by dragging rows inside the Windows editor."
+        }
+      ]
+    },
+    {
+      "version": "0.1.43",
+      "date": "2026-12-07",
+      "title": "Inventory search across workflows",
+      "changes": [
+        {
+          "area": "Search",
+          "text": "Join search terms with & and use advanced part lookup when choosing components or building a request."
+        }
+      ]
+    },
+    {
+      "version": "0.1.42",
+      "date": "2026-12-07",
+      "title": "BOM analysis and branches",
+      "changes": [
+        {
+          "area": "BOM Editor",
+          "text": "Trace where an assembly is used, compare quantities and review material impact before release."
+        }
+      ]
+    },
+    {
+      "version": "0.1.41",
+      "date": "2026-12-07",
+      "title": "Engineering BOM Editor",
+      "changes": [
+        {
+          "area": "Engineering",
+          "text": "Open an assembly, edit its components and save a preliminary BOM."
+        }
+      ]
+    },
+    {
+      "version": "0.1.40",
+      "date": "2026-12-04",
+      "title": "Supplier Quotes",
+      "changes": [
+        {
+          "area": "Purchasing",
+          "text": "Select suppliers for a quote request and compare replies. Opening MRP from Shortages focuses on the selected part."
+        }
+      ]
+    },
+    {
+      "version": "0.1.39",
+      "date": "2026-12-03",
+      "title": "Production Shortages",
+      "changes": [
+        {
+          "area": "Production",
+          "text": "Use Shortages to open a part in Inventory or go to the destination defined for its type."
+        },
+        {
+          "area": "Settings",
+          "text": "Choose which types appear in Purchasing MRP and Production Shortages."
+        }
+      ]
+    },
+    {
+      "version": "0.1.38",
+      "date": "2026-12-03",
+      "title": "Supplier pricing in Inventory",
+      "changes": [
+        {
+          "area": "Inventory",
+          "text": "Open Pricing in the part panel to compare saved vendor prices."
+        }
+      ]
+    },
+    {
+      "version": "0.1.37",
+      "date": "2026-12-03",
+      "title": "Choose a supplier",
+      "changes": [
+        {
+          "area": "Purchasing MRP",
+          "text": "Compare price, lead time and pack size for the selected supplier."
+        }
+      ]
+    },
+    {
+      "version": "0.1.36",
+      "date": "2026-12-03",
+      "title": "Explain make and buy quantities",
+      "changes": [
+        {
+          "area": "Purchasing MRP",
+          "text": "Inspect how stock, demand, open orders and purchasing terms affect the recommended quantity."
+        }
+      ]
+    },
+    {
+      "version": "0.1.35",
+      "date": "2026-12-01",
+      "title": "Show negative stock",
+      "changes": [
+        {
+          "area": "Purchasing MRP",
+          "text": "Negative on-hand quantities stay visible. A balance of −2 with no other demand or minimum calls for two to reach zero."
+        }
+      ]
+    },
+    {
+      "version": "0.1.34",
+      "date": "2026-12-01",
+      "title": "Stop at pc/MRP parts",
+      "changes": [
+        {
+          "area": "Planning",
+          "text": "A pc/MRP Part does not generate demand for its underlying BOM. Shelf replenishment targets the minimum."
+        }
+      ]
+    },
+    {
+      "version": "0.1.33",
+      "date": "2026-12-01",
+      "title": "Separate backlog from material demand",
+      "changes": [
+        {
+          "area": "Purchasing MRP",
+          "text": "Aerial orders stay on the backlog until they are marked as assemblies. See order demand separately from shelf replenishment."
+        }
+      ]
+    },
+    {
+      "version": "0.1.32",
+      "date": "2026-12-01",
+      "title": "Force a Work Order for one Book",
+      "changes": [
+        {
+          "area": "Book Builder",
+          "text": "Force WO includes a Work Order in this Book. The choice does not carry over to future Books."
+        }
+      ]
+    },
+    {
+      "version": "0.1.31",
+      "date": "2026-11-30",
+      "title": "Choose a Windows account",
+      "changes": [
+        {
+          "area": "Setup",
+          "text": "Use the sign-in prompt in the workstation installer to choose the account for Companion."
+        }
+      ]
+    },
+    {
+      "version": "0.1.30",
+      "date": "2026-11-24",
+      "title": "Suggestions and employee lookup",
+      "changes": [
+        {
+          "area": "Settings",
+          "text": "Find employees by name or Windows sign-in. Give employees access to send suggestions and review messages in Settings."
+        }
+      ],
+      "edition": "Internal trial"
+    },
+    {
+      "version": "0.1.29",
+      "date": "2026-11-24",
+      "title": "Employee permissions",
+      "changes": [
+        {
+          "area": "Settings",
+          "text": "Choose who can assign types, manage the type list or manage users."
+        }
+      ],
+      "edition": "Internal trial"
+    },
+    {
+      "version": "0.1.28",
+      "date": "2026-11-24",
+      "title": "Edit more components without waiting",
+      "changes": [
+        {
+          "area": "Book Builder",
+          "text": "Continue after a type change is confirmed while quantities update. Combined previews recognize more checklist descriptions."
+        }
+      ],
+      "edition": "Internal trial"
+    },
+    {
+      "version": "0.1.27",
+      "date": "2026-11-23",
+      "title": "Keep a Book open during edits",
+      "changes": [
+        {
+          "area": "Book Builder",
+          "text": "Changing a component type leaves the Book open at the same place."
+        },
+        {
+          "area": "Book Builder",
+          "text": "Use Retry preview to recover from a longer connection interruption with the same Book open."
+        }
+      ],
+      "edition": "Internal trial"
+    },
+    {
+      "version": "0.1.26",
+      "date": "2026-11-23",
+      "title": "Visible shortage search",
+      "changes": [
+        {
+          "area": "Purchasing MRP",
+          "text": "Type in the search field above the list to find a part or description without a keyboard shortcut."
+        }
+      ],
+      "edition": "Internal trial"
+    },
+    {
+      "version": "0.1.25",
+      "date": "2026-11-23",
+      "title": "Find shortages and keep editing",
+      "changes": [
+        {
+          "area": "Purchasing MRP",
+          "text": "Search every shortage with Ctrl+F. Start another part type change as soon as the previous save is confirmed."
+        },
+        {
+          "area": "Purchasing MRP",
+          "text": "Find descriptions such as S/O and move between matches with Enter or Shift+Enter."
+        }
+      ],
+      "edition": "Internal trial"
+    },
+    {
+      "version": "0.1.24",
+      "date": "2026-11-23",
+      "title": "Keep your place in Purchasing",
+      "changes": [
+        {
+          "area": "Purchasing MRP",
+          "text": "The shortage list stays in place while new quantities are calculated. Print becomes available when the plan is ready."
+        }
+      ],
+      "edition": "Internal trial"
+    },
+    {
+      "version": "0.1.23",
+      "date": "2026-11-23",
+      "title": "Return to your place",
+      "changes": [
+        {
+          "area": "Navigation",
+          "text": "Open Inventory from a part number, then use Back to return. Click a row to change the selection."
+        },
+        {
+          "area": "Engineering Drawings",
+          "text": "Open Inventory from a PDF whose filename matches a part number."
+        }
+      ],
+      "edition": "Internal trial"
+    },
+    {
+      "version": "0.1.22",
+      "date": "2026-11-23",
+      "title": "Steadier part type edits",
+      "changes": [
+        {
+          "area": "Inventory",
+          "text": "See confirmed part types while planning quantities refresh. Row shading stays consistent as you scroll."
+        }
+      ],
+      "edition": "Internal trial"
+    },
+    {
+      "version": "0.1.21",
+      "date": "2026-11-23",
+      "title": "Keep the latest order selection",
+      "changes": [
+        {
+          "area": "Book Builder",
+          "text": "Companion can wait briefly for a busy connection and finish the selected Book without creating it twice."
+        }
+      ],
+      "edition": "Internal trial"
+    },
+    {
+      "version": "0.1.20",
+      "date": "2026-11-23",
+      "title": "Large Book preparation",
+      "changes": [
+        {
+          "area": "Book Builder",
+          "text": "See the first components sooner and expand nested assemblies without leaving the review."
+        }
+      ],
+      "edition": "Internal trial"
+    },
+    {
+      "version": "0.1.18",
+      "date": "2026-11-20",
+      "title": "Select a range with Shift",
+      "changes": [
+        {
+          "area": "Inventory",
+          "text": "Shift-click to select a range, including parts across a long scrolling list."
+        },
+        {
+          "area": "Production",
+          "text": "Select ranges in Books and Work Orders. Start reading large lists while more rows load."
+        }
+      ],
+      "edition": "Internal trial"
+    },
+    {
+      "version": "0.1.17",
+      "date": "2026-11-20",
+      "title": "Separate source checks from changes",
+      "changes": [
+        {
+          "area": "Connection",
+          "text": "See the latest pc/MRP check even when the data was unchanged."
+        },
+        {
+          "area": "Book Builder",
+          "text": "Use the current part type choices when reopening older Books."
+        }
+      ],
+      "edition": "Internal trial"
+    },
+    {
+      "version": "0.1.16",
+      "date": "2026-11-20",
+      "title": "Order urgency and Book counts",
+      "changes": [
+        {
+          "area": "Book Builder",
+          "text": "Review order urgency and see how many components are included."
+        }
+      ],
+      "edition": "Internal trial"
+    },
+    {
+      "version": "0.1.15",
+      "date": "2026-11-20",
+      "title": "Edit classifications while buying",
+      "changes": [
+        {
+          "area": "Purchasing MRP",
+          "text": "Change a part type from the shortage list. Shared settings also control which types appear in reports."
+        }
+      ],
+      "edition": "Internal trial"
+    },
+    {
+      "version": "0.1.14",
+      "date": "2026-11-19",
+      "title": "Purchasing MRP",
+      "changes": [
+        {
+          "area": "Purchasing",
+          "text": "Filter shortages by part type and print the resulting list. See pack and minimum order quantities when known."
+        }
+      ],
+      "edition": "Internal trial"
+    },
+    {
+      "version": "0.1.13",
+      "date": "2026-11-19",
+      "title": "More reliable menu selection",
+      "changes": [
+        {
+          "area": "Navigation",
+          "text": "Department menus stay open when focus moves between controls."
+        }
+      ],
+      "edition": "Internal trial"
+    },
+    {
+      "version": "0.1.12",
+      "date": "2026-11-19",
+      "title": "Department menus",
+      "changes": [
+        {
+          "area": "Navigation",
+          "text": "Find Books, reports and Work Orders under Production, and drawings under Engineering."
+        }
+      ],
+      "edition": "Internal trial"
+    },
+    {
+      "version": "0.1.11",
+      "date": "2026-11-19",
+      "title": "Change several part types together",
+      "changes": [
+        {
+          "area": "Inventory",
+          "text": "Check a group of parts to assign one type. The same selection works in Books and Work Orders."
+        }
+      ],
+      "edition": "Internal trial"
+    },
+    {
+      "version": "0.1.10",
+      "date": "2026-11-19",
+      "title": "Faster component lists",
+      "changes": [
+        {
+          "area": "Work Orders",
+          "text": "Browse components before print preparation finishes."
+        },
+        {
+          "area": "Drawings",
+          "text": "Find a drawing even when the pasted number includes the PDF extension."
+        }
+      ],
+      "edition": "Internal trial"
+    },
+    {
+      "version": "0.1.9",
+      "date": "2026-11-19",
+      "title": "Automatic previews and in-app drawings",
+      "changes": [
+        {
+          "area": "Production",
+          "text": "Select an order to see its Book or Work Order preview. Change a part type in place."
+        },
+        {
+          "area": "Inventory",
+          "text": "Scroll to load more parts and view engineering drawings inside Companion."
+        }
+      ],
+      "edition": "Internal trial"
+    },
+    {
+      "version": "0.1.8",
+      "date": "2026-11-19",
+      "title": "Return to a reviewed Book",
+      "changes": [
+        {
+          "area": "Book Builder",
+          "text": "Keep the reviewed Book available while checking or recovering a part type edit."
+        }
+      ],
+      "edition": "Internal trial"
+    },
+    {
+      "version": "0.1.7",
+      "date": "2026-11-19",
+      "title": "Shared part classifications",
+      "changes": [
+        {
+          "area": "Settings",
+          "text": "Manage shared part types and choose workstation printing preferences."
+        },
+        {
+          "area": "Inventory",
+          "text": "Assign an existing type from Inventory or a Book."
+        }
+      ],
+      "edition": "Internal trial"
+    },
+    {
+      "version": "0.1.6",
+      "date": "2026-11-19",
+      "title": "Clear a Book selection",
+      "changes": [
+        {
+          "area": "Book Builder",
+          "text": "Clear the current selection without losing a saved recovery request."
+        }
+      ],
+      "edition": "Internal trial"
+    },
+    {
+      "version": "0.1.5",
+      "date": "2026-11-18",
+      "title": "Look inside an aerial",
+      "changes": [
+        {
+          "area": "Book Builder",
+          "text": "Expand subassemblies to see their components, then follow a part number to Inventory."
+        }
+      ],
+      "edition": "Internal trial"
+    },
+    {
+      "version": "0.1.4",
+      "date": "2026-11-18",
+      "title": "Consistent production quantities",
+      "changes": [
+        {
+          "area": "Production",
+          "text": "Reports and printed documents use the same shared planning quantities as the screen."
+        }
+      ]
+    },
+    {
+      "version": "0.1.3",
+      "date": "2026-11-18",
+      "title": "Automatic updates and planning",
+      "changes": [
+        {
+          "area": "Updates",
+          "text": "Enrolled workstations can receive signed updates automatically."
+        },
+        {
+          "area": "Planning",
+          "text": "Open orders share available stock. The plan includes replenishment to the minimum once per part."
+        }
+      ]
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-17",
+      "title": "Keep Inventory connected",
+      "changes": [
+        {
+          "area": "Inventory",
+          "text": "Inventory checks for changes even when all live update connections are busy."
+        }
+      ]
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-16",
+      "title": "Companion for Windows",
+      "changes": [
+        {
+          "area": "Inventory",
+          "text": "Open a shared Inventory workspace in the first Companion desktop trial."
+        }
+      ]
+    }
+  ]
+}

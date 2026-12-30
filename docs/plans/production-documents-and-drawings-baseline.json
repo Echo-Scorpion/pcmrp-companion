@@ -1,0 +1,6 @@
+{
+  "physical_printer_verification": {
+    "status": "skipped",
+    "reason": "This source baseline does not include a physical printer run. Virtual document checks do not verify print output."
+  }
+}

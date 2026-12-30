@@ -1,0 +1,1479 @@
+{
+  "components": {
+    "schemas": {
+      "AreaCommand": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_context": {
+            "$ref": "#/components/schemas/ServiceContext"
+          },
+          "expected_revision": {
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "title": "Expected Revision",
+            "type": "string"
+          },
+          "operation": {
+            "discriminator": {
+              "mapping": {
+                "approve": "#/components/schemas/ReviewCount",
+                "count": "#/components/schemas/RecordCount",
+                "dismiss": "#/components/schemas/ReviewCount",
+                "transfer": "#/components/schemas/Transfer"
+              },
+              "propertyName": "action"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Transfer"
+              },
+              {
+                "$ref": "#/components/schemas/RecordCount"
+              },
+              {
+                "$ref": "#/components/schemas/ReviewCount"
+              }
+            ],
+            "title": "Operation"
+          },
+          "part_number": {
+            "const": "PILOT-STOCK-1",
+            "title": "Part Number",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expected_revision",
+          "part_number",
+          "operation",
+          "expected_context"
+        ],
+        "title": "AreaCommand",
+        "type": "object"
+      },
+      "AreaEntry": {
+        "additionalProperties": false,
+        "properties": {
+          "actor_sid": {
+            "title": "Actor Sid",
+            "type": "string"
+          },
+          "after": {
+            "$ref": "#/components/schemas/Position"
+          },
+          "assertion_id": {
+            "title": "Assertion Id",
+            "type": "string"
+          },
+          "at": {
+            "title": "At",
+            "type": "string"
+          },
+          "before": {
+            "$ref": "#/components/schemas/Position"
+          },
+          "command_id": {
+            "title": "Command Id",
+            "type": "string"
+          },
+          "expected_revision": {
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "title": "Expected Revision",
+            "type": "string"
+          },
+          "operation": {
+            "discriminator": {
+              "mapping": {
+                "approve": "#/components/schemas/ReviewCount",
+                "count": "#/components/schemas/RecordCount",
+                "dismiss": "#/components/schemas/ReviewCount",
+                "transfer": "#/components/schemas/Transfer"
+              },
+              "propertyName": "action"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Transfer"
+              },
+              {
+                "$ref": "#/components/schemas/RecordCount"
+              },
+              {
+                "$ref": "#/components/schemas/ReviewCount"
+              }
+            ],
+            "title": "Operation"
+          },
+          "part_number": {
+            "const": "PILOT-STOCK-1",
+            "title": "Part Number",
+            "type": "string"
+          },
+          "revision": {
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "title": "Revision",
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "Operator",
+              "Administrator"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "transferred",
+              "counted",
+              "matched",
+              "adjusted",
+              "dismissed",
+              "stale_revision",
+              "insufficient_stock",
+              "area_limit",
+              "count_pending",
+              "count_conflict",
+              "unknown_count"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expected_revision",
+          "part_number",
+          "operation",
+          "command_id",
+          "assertion_id",
+          "actor_sid",
+          "role",
+          "at",
+          "revision",
+          "status",
+          "before",
+          "after"
+        ],
+        "title": "AreaEntry",
+        "type": "object"
+      },
+      "AreaOutcome": {
+        "additionalProperties": false,
+        "properties": {
+          "context": {
+            "$ref": "#/components/schemas/ServiceContext"
+          },
+          "contract": {
+            "const": "pilot-v2",
+            "title": "Contract",
+            "type": "string"
+          },
+          "entry": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AreaEntry"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "anyOf": [
+              {
+                "enum": [
+                  "transferred",
+                  "counted",
+                  "matched",
+                  "adjusted",
+                  "dismissed",
+                  "stale_revision",
+                  "insufficient_stock",
+                  "area_limit",
+                  "count_pending",
+                  "count_conflict",
+                  "unknown_count"
+                ],
+                "type": "string"
+              },
+              {
+                "const": "changed_command",
+                "type": "string"
+              }
+            ],
+            "title": "Status"
+          }
+        },
+        "required": [
+          "contract",
+          "context",
+          "status",
+          "entry"
+        ],
+        "title": "AreaOutcome",
+        "type": "object"
+      },
+      "AreaView": {
+        "additionalProperties": false,
+        "properties": {
+          "context": {
+            "$ref": "#/components/schemas/ServiceContext"
+          },
+          "contract": {
+            "const": "pilot-v2",
+            "title": "Contract",
+            "type": "string"
+          },
+          "count": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PendingCount"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "entries_checked": {
+            "title": "Entries Checked",
+            "type": "string"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/AreaEntry"
+            },
+            "maxItems": 2,
+            "title": "History",
+            "type": "array"
+          },
+          "next_before": {
+            "anyOf": [
+              {
+                "pattern": "^[1-9][0-9]{0,18}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Before"
+          },
+          "part_number": {
+            "const": "PILOT-STOCK-1",
+            "title": "Part Number",
+            "type": "string"
+          },
+          "position": {
+            "$ref": "#/components/schemas/Position"
+          },
+          "revision": {
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "title": "Revision",
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "Operator",
+              "Administrator"
+            ],
+            "title": "Role",
+            "type": "string"
+          }
+        },
+        "required": [
+          "contract",
+          "context",
+          "role",
+          "part_number",
+          "revision",
+          "position",
+          "entries_checked",
+          "history",
+          "next_before",
+          "count"
+        ],
+        "title": "AreaView",
+        "type": "object"
+      },
+      "ChangeNotice": {
+        "additionalProperties": false,
+        "properties": {
+          "cursor": {
+            "pattern": "^(0|[1-9][0-9]{0,18})$",
+            "title": "Cursor",
+            "type": "string"
+          },
+          "revision": {
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "title": "Revision",
+            "type": "string"
+          }
+        },
+        "required": [
+          "cursor",
+          "revision"
+        ],
+        "title": "ChangeNotice",
+        "type": "object"
+      },
+      "ChangePolicy": {
+        "additionalProperties": false,
+        "properties": {
+          "days": {
+            "maximum": 3650,
+            "minimum": 0,
+            "title": "Days",
+            "type": "integer"
+          },
+          "expected_context": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ServiceContext"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "expected_revision": {
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "title": "Expected Revision",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expected_revision",
+          "days"
+        ],
+        "title": "ChangePolicy",
+        "type": "object"
+      },
+      "ErrorResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "enum": [
+              "unauthorized",
+              "forbidden",
+              "invalid",
+              "incompatible_contract",
+              "unavailable",
+              "capacity",
+              "not_found",
+              "changed_command",
+              "stale_revision",
+              "cleanup_required",
+              "context_changed"
+            ],
+            "title": "Error",
+            "type": "string"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "title": "ErrorResponse",
+        "type": "object"
+      },
+      "PendingCount": {
+        "additionalProperties": false,
+        "properties": {
+          "actor_sid": {
+            "title": "Actor Sid",
+            "type": "string"
+          },
+          "area": {
+            "enum": [
+              "STORES",
+              "AREA2"
+            ],
+            "title": "Area",
+            "type": "string"
+          },
+          "at": {
+            "title": "At",
+            "type": "string"
+          },
+          "count_id": {
+            "title": "Count Id",
+            "type": "string"
+          },
+          "counted": {
+            "pattern": "^(0|[1-9][0-9]{0,6})(\\.[0-9]{1,6})?$",
+            "title": "Counted",
+            "type": "string"
+          },
+          "expected": {
+            "pattern": "^(0|[1-9][0-9]{0,6})(\\.[0-9]{1,6})?$",
+            "title": "Expected",
+            "type": "string"
+          },
+          "proposed": {
+            "$ref": "#/components/schemas/Position"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "revision": {
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "title": "Revision",
+            "type": "string"
+          },
+          "variance": {
+            "title": "Variance",
+            "type": "string"
+          }
+        },
+        "required": [
+          "count_id",
+          "revision",
+          "actor_sid",
+          "at",
+          "area",
+          "reason",
+          "expected",
+          "counted",
+          "variance",
+          "proposed"
+        ],
+        "title": "PendingCount",
+        "type": "object"
+      },
+      "PolicyResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "context": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ServiceContext"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "contract": {
+            "enum": [
+              "pilot-v1",
+              "pilot-v2"
+            ],
+            "title": "Contract",
+            "type": "string"
+          },
+          "instance_label": {
+            "anyOf": [
+              {
+                "const": "Isolated policy trial",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Instance Label"
+          },
+          "policy": {
+            "$ref": "#/components/schemas/PolicyView"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "enum": [
+                  "applied",
+                  "stale_revision",
+                  "changed_command"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          }
+        },
+        "required": [
+          "contract",
+          "policy"
+        ],
+        "title": "PolicyResponse",
+        "type": "object"
+      },
+      "PolicyView": {
+        "additionalProperties": false,
+        "properties": {
+          "classification": {
+            "const": "PILOT_FAB",
+            "title": "Classification",
+            "type": "string"
+          },
+          "cursor": {
+            "pattern": "^(0|[1-9][0-9]{0,18})$",
+            "title": "Cursor",
+            "type": "string"
+          },
+          "days": {
+            "maximum": 3650,
+            "minimum": 0,
+            "title": "Days",
+            "type": "integer"
+          },
+          "revision": {
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "title": "Revision",
+            "type": "string"
+          }
+        },
+        "required": [
+          "classification",
+          "days",
+          "revision",
+          "cursor"
+        ],
+        "title": "PolicyView",
+        "type": "object"
+      },
+      "Position": {
+        "additionalProperties": false,
+        "properties": {
+          "inspection": {
+            "pattern": "^(0|[1-9][0-9]{0,6})(\\.[0-9]{1,6})?$",
+            "title": "Inspection",
+            "type": "string"
+          },
+          "paint": {
+            "pattern": "^(0|[1-9][0-9]{0,6})(\\.[0-9]{1,6})?$",
+            "title": "Paint",
+            "type": "string"
+          },
+          "planning_available": {
+            "title": "Planning Available",
+            "type": "string"
+          },
+          "planning_eligible_on_hand": {
+            "title": "Planning Eligible On Hand",
+            "type": "string"
+          },
+          "stores": {
+            "pattern": "^(0|[1-9][0-9]{0,6})(\\.[0-9]{1,6})?$",
+            "title": "Stores",
+            "type": "string"
+          },
+          "to_make": {
+            "title": "To Make",
+            "type": "string"
+          },
+          "total_on_hand": {
+            "title": "Total On Hand",
+            "type": "string"
+          }
+        },
+        "required": [
+          "stores",
+          "paint",
+          "inspection",
+          "total_on_hand",
+          "planning_eligible_on_hand",
+          "planning_available",
+          "to_make"
+        ],
+        "title": "Position",
+        "type": "object"
+      },
+      "PrepareReport": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_context": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ServiceContext"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "policy_revision": {
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "title": "Policy Revision",
+            "type": "string"
+          }
+        },
+        "required": [
+          "policy_revision"
+        ],
+        "title": "PrepareReport",
+        "type": "object"
+      },
+      "RecordCount": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "const": "count",
+            "title": "Action",
+            "type": "string"
+          },
+          "area": {
+            "enum": [
+              "STORES",
+              "AREA2"
+            ],
+            "title": "Area",
+            "type": "string"
+          },
+          "quantity": {
+            "pattern": "^(0|[1-9][0-9]{0,6})(\\.[0-9]{1,6})?$",
+            "title": "Quantity",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 96,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason",
+          "action",
+          "area",
+          "quantity"
+        ],
+        "title": "RecordCount",
+        "type": "object"
+      },
+      "ReportResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "context": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ServiceContext"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "contract": {
+            "enum": [
+              "pilot-v1",
+              "pilot-v2"
+            ],
+            "title": "Contract",
+            "type": "string"
+          },
+          "report": {
+            "$ref": "#/components/schemas/ReportView"
+          }
+        },
+        "required": [
+          "contract",
+          "report"
+        ],
+        "title": "ReportResponse",
+        "type": "object"
+      },
+      "ReportView": {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "anyOf": [
+              {
+                "enum": [
+                  "worker_lost",
+                  "cleanup_unverified",
+                  "deadline_exceeded",
+                  "render_failed",
+                  "invalid_artifact"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "policy_revision": {
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "title": "Policy Revision",
+            "type": "string"
+          },
+          "report_id": {
+            "format": "uuid",
+            "title": "Report Id",
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "queued",
+              "running",
+              "completed",
+              "failed",
+              "uncertain"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "state_revision": {
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "title": "State Revision",
+            "type": "string"
+          }
+        },
+        "required": [
+          "report_id",
+          "policy_revision",
+          "state",
+          "state_revision",
+          "error"
+        ],
+        "title": "ReportView",
+        "type": "object"
+      },
+      "ResyncNotice": {
+        "additionalProperties": false,
+        "properties": {
+          "policy": {
+            "$ref": "#/components/schemas/PolicyView"
+          }
+        },
+        "required": [
+          "policy"
+        ],
+        "title": "ResyncNotice",
+        "type": "object"
+      },
+      "RetryReport": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_context": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ServiceContext"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "expected_revision": {
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "title": "Expected Revision",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expected_revision"
+        ],
+        "title": "RetryReport",
+        "type": "object"
+      },
+      "ReviewCount": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "approve",
+              "dismiss"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "count_id": {
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "title": "Count Id",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 96,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason",
+          "action",
+          "count_id"
+        ],
+        "title": "ReviewCount",
+        "type": "object"
+      },
+      "ServiceContext": {
+        "additionalProperties": false,
+        "properties": {
+          "actor_sid": {
+            "title": "Actor Sid",
+            "type": "string"
+          },
+          "instance_id": {
+            "format": "uuid",
+            "title": "Instance Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "instance_id",
+          "actor_sid"
+        ],
+        "title": "ServiceContext",
+        "type": "object"
+      },
+      "Transfer": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "const": "transfer",
+            "title": "Action",
+            "type": "string"
+          },
+          "destination": {
+            "enum": [
+              "STORES",
+              "AREA2"
+            ],
+            "title": "Destination",
+            "type": "string"
+          },
+          "quantity": {
+            "pattern": "^(0|[1-9][0-9]{0,6})(\\.[0-9]{1,6})?$",
+            "title": "Quantity",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 96,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "source": {
+            "enum": [
+              "STORES",
+              "AREA2"
+            ],
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason",
+          "action",
+          "source",
+          "destination",
+          "quantity"
+        ],
+        "title": "Transfer",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "Isolated policy trial",
+    "version": "pilot-v2"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/events": {
+      "get": {
+        "operationId": "subscribePolicy",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-PCMRP-Contract",
+            "required": true,
+            "schema": {
+              "enum": [
+                "pilot-v1",
+                "pilot-v2"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Last-Event-ID",
+            "required": false,
+            "schema": {
+              "pattern": "^(0|[1-9][0-9]{0,18})$",
+              "title": "Cursor",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/ChangeNotice"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ResyncNotice"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Bounded SSE notices; reload canonical state after policy_changed"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "ErrorResponse"
+          }
+        },
+        "x-event-schemas": {
+          "policy_changed": {
+            "$ref": "#/components/schemas/ChangeNotice"
+          },
+          "resync": {
+            "$ref": "#/components/schemas/ResyncNotice"
+          }
+        }
+      }
+    },
+    "/inventory-areas": {
+      "get": {
+        "operationId": "readInventoryAreas",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-PCMRP-Contract",
+            "required": true,
+            "schema": {
+              "enum": [
+                "pilot-v2"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AreaView"
+                }
+              }
+            },
+            "description": "AreaView"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "ErrorResponse"
+          }
+        }
+      },
+      "post": {
+        "operationId": "postAreaCommand",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-PCMRP-Contract",
+            "required": true,
+            "schema": {
+              "enum": [
+                "pilot-v2"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-PCMRP-Command-Id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AreaCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AreaOutcome"
+                }
+              }
+            },
+            "description": "AreaOutcome"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/AreaOutcome"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "ErrorResponse"
+          }
+        }
+      }
+    },
+    "/inventory-areas/history/{before}": {
+      "get": {
+        "operationId": "readAreaHistory",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-PCMRP-Contract",
+            "required": true,
+            "schema": {
+              "enum": [
+                "pilot-v2"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "before",
+            "required": true,
+            "schema": {
+              "pattern": "^[1-9][0-9]{0,17}$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AreaView"
+                }
+              }
+            },
+            "description": "AreaView"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "ErrorResponse"
+          }
+        }
+      }
+    },
+    "/policy": {
+      "get": {
+        "operationId": "readPolicy",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-PCMRP-Contract",
+            "required": true,
+            "schema": {
+              "enum": [
+                "pilot-v1",
+                "pilot-v2"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyResponse"
+                }
+              }
+            },
+            "description": "PolicyResponse"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "ErrorResponse"
+          }
+        }
+      },
+      "post": {
+        "operationId": "changePolicy",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-PCMRP-Contract",
+            "required": true,
+            "schema": {
+              "enum": [
+                "pilot-v1",
+                "pilot-v2"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-PCMRP-Command-Id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangePolicy"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyResponse"
+                }
+              }
+            },
+            "description": "PolicyResponse"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyResponse"
+                }
+              }
+            },
+            "description": "PolicyResponse"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "ErrorResponse"
+          }
+        }
+      }
+    },
+    "/reports": {
+      "post": {
+        "operationId": "prepareReport",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-PCMRP-Contract",
+            "required": true,
+            "schema": {
+              "enum": [
+                "pilot-v1",
+                "pilot-v2"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-PCMRP-Command-Id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PrepareReport"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportResponse"
+                }
+              }
+            },
+            "description": "ReportResponse"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "ErrorResponse"
+          }
+        }
+      }
+    },
+    "/reports/{report_id}": {
+      "get": {
+        "operationId": "readReport",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-PCMRP-Contract",
+            "required": true,
+            "schema": {
+              "enum": [
+                "pilot-v1",
+                "pilot-v2"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "report_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportResponse"
+                }
+              }
+            },
+            "description": "ReportResponse"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "ErrorResponse"
+          }
+        }
+      }
+    },
+    "/reports/{report_id}/artifact": {
+      "get": {
+        "operationId": "downloadReport",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-PCMRP-Contract",
+            "required": true,
+            "schema": {
+              "enum": [
+                "pilot-v1",
+                "pilot-v2"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "report_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Verified retained PDF bytes",
+            "headers": {
+              "Content-Length": {
+                "required": true,
+                "schema": {
+                  "maximum": 1048576,
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "X-PCMRP-Artifact-Pages": {
+                "required": true,
+                "schema": {
+                  "maximum": 4,
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "X-PCMRP-Artifact-Sha256": {
+                "required": true,
+                "schema": {
+                  "pattern": "^[0-9a-f]{64}$",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "ErrorResponse"
+          }
+        }
+      }
+    },
+    "/reports/{report_id}/retry": {
+      "post": {
+        "operationId": "retryReport",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-PCMRP-Contract",
+            "required": true,
+            "schema": {
+              "enum": [
+                "pilot-v1",
+                "pilot-v2"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "report_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-PCMRP-Command-Id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RetryReport"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportResponse"
+                }
+              }
+            },
+            "description": "ReportResponse"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "ErrorResponse"
+          }
+        }
+      }
+    }
+  }
+}

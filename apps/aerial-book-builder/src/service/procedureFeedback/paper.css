@@ -1,0 +1,26 @@
+.sop-sheet-title > div:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sop-sheet-title .sop-sheet-codes {
+  display: grid;
+  grid-template-columns: 32mm 36mm;
+  gap: 3mm;
+  align-items: start;
+  break-inside: avoid;
+}
+
+.sop-sheet-codes code {
+  display: block;
+  margin-top: 1mm;
+  font-size: 8pt;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+@media screen and (max-width: 560px) {
+  .sop-sheet-title:has(.sop-sheet-codes) {
+    flex-wrap: wrap;
+  }
+}

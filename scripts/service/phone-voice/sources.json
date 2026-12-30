@@ -1,0 +1,62 @@
+{
+  "archive": {
+    "name": "sherpa-onnx-wasm-2.0.4-vad-asr-whisper-tiny-en-silero-vad.tar.bz2",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.4/sherpa-onnx-wasm-2.0.4-vad-asr-whisper-tiny-en-silero-vad.tar.bz2",
+    "sha256": "5f47e0259837a031dbd19d4b6e160f11f0df3dd485b635975795fc1ef295ec94",
+    "size": 54268782
+  },
+  "licenses": {
+    "sherpa-onnx.txt": {
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "url": "https://raw.githubusercontent.com/k2-fsa/sherpa-onnx/v2.0.4/LICENSE"
+    },
+    "onnxruntime.txt": {
+      "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+      "url": "https://raw.githubusercontent.com/microsoft/onnxruntime/v1.28.2/LICENSE"
+    },
+    "onnxruntime-dependencies.txt": {
+      "sha256": "0e07b95f3a8d6230037707c5c4a2b554d12c4cb67369669ac255635528ffcee2",
+      "url": "https://raw.githubusercontent.com/microsoft/onnxruntime/v1.28.2/ThirdPartyNotices.txt"
+    },
+    "silero-vad.txt": {
+      "sha256": "2e63e9a38b6e8fc0c7bc37ce174caca1862870856c6daf5697cfb785e925520b",
+      "url": "https://raw.githubusercontent.com/snakers4/silero-vad/master/LICENSE"
+    },
+    "whisper.txt": {
+      "sha256": "b5d65a59060e68c4ff940e1eddfa6f94b2d68fdf58ed7f4dd57721c997e35e9d",
+      "url": "https://raw.githubusercontent.com/openai/whisper/main/LICENSE"
+    },
+    "emscripten.txt": {
+      "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86",
+      "url": "https://raw.githubusercontent.com/emscripten-core/emscripten/4.0.23/LICENSE"
+    },
+    "json.txt": {
+      "sha256": "46a65cffd1ea955132d95a8dd921640714a8d6b537d2e4e482d31145ae95b603",
+      "url": "https://raw.githubusercontent.com/nlohmann/json/v3.12.0/LICENSE.MIT"
+    },
+    "kaldi-decoder.txt": {
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "url": "https://raw.githubusercontent.com/k2-fsa/kaldi-decoder/v0.6.5/LICENSE"
+    },
+    "kissfft.txt": {
+      "sha256": "a2840585f8411be8e6826a31ef15ae65c950bd74a2437a73b013398a934ad0c6",
+      "url": "https://raw.githubusercontent.com/mborgerding/kissfft/master/COPYING"
+    },
+    "kissfft-bsd.txt": {
+      "sha256": "4d6bcab46f27d6d0c878e8305d4bdcfe040d52bf6656b9771f04c9fb9902c0ed",
+      "url": "https://raw.githubusercontent.com/mborgerding/kissfft/master/LICENSES/BSD-3-Clause"
+    },
+    "kaldi-native-fbank-1233.txt": {
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "url": "https://raw.githubusercontent.com/csukuangfj/kaldi-native-fbank/v1.23.3/LICENSE"
+    },
+    "openfst.txt": {
+      "sha256": "4300529197035fd3452350718a0b8cee984e9412c9932d7f35fcde849fc97a4b",
+      "url": "https://raw.githubusercontent.com/csukuangfj/openfst/v1.8.5-2026-11-21/COPYING"
+    },
+    "kaldifst-192.txt": {
+      "sha256": "a682d6efd1ee5dee08a8e405c233c2c198ea70ae0718129daa83ab58cfe31c5d",
+      "url": "https://raw.githubusercontent.com/k2-fsa/kaldifst/v1.9.2/LICENSE"
+    }
+  }
+}

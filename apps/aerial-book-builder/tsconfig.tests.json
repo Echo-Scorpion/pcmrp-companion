@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./tmp/tsconfig.tests.tsbuildinfo"
+  },
+  "include": ["src/**/*.test.*", "src/**/*.spec.*"],
+  "references": [
+    {
+      "path": "./tsconfig.runtime.json"
+    },
+    {
+      "path": "./tsconfig.catalog.json"
+    }
+  ]
+}

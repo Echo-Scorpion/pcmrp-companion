@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<assembly manifestVersion="1.0" xmlns="urn:schemas-microsoft-com:asm.v1">
+  <assemblyIdentity type="win32" name="PCMRPCompanion.PracticePurchaseWriter" version="1.0.0.0" processorArchitecture="x86"/>
+  <file name="vfpoledb.dll">
+    <comClass clsid="{50BAEED9-ED25-11D2-B97B-000000000000}" threadingModel="Both" progid="VFPOLEDB.1">
+      <progid>VFPOLEDB</progid>
+    </comClass>
+    <comClass clsid="{50BAEEDA-ED25-11D2-B97B-000000000000}" threadingModel="Both" progid="VFPOLEDB.ErrorLookup.1"/>
+  </file>
+</assembly>

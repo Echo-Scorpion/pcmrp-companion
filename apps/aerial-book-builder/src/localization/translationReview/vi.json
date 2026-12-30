@@ -1,0 +1,14 @@
+{
+  "Translate procedure": "Dịch quy trình",
+  "Translate on save": "Dịch khi lưu",
+  "Select languages for this procedure. A ready model on this device suggests wording for blank or changed fields. You review every change before saving.": "Chọn ngôn ngữ cho quy trình này. Mô hình đã sẵn sàng trên thiết bị sẽ gợi ý nội dung cho các trường trống hoặc đã thay đổi. Bạn sẽ xem lại từng thay đổi trước khi lưu.",
+  "Review translations before saving": "Xem lại bản dịch trước khi lưu",
+  "Preparing translations…": "Đang chuẩn bị bản dịch…",
+  "Current translation": "Bản dịch hiện tại",
+  "Previous source": "Bản gốc trước đây",
+  "Keep this translation": "Giữ bản dịch này",
+  "The source warning was removed. Check whether to keep the translated warning.": "Cảnh báo đã bị xóa khỏi bản gốc. Kiểm tra xem có cần giữ bản dịch của cảnh báo này không.",
+  "Remove translated warning": "Xóa cảnh báo đã dịch",
+  "Review each language. Select the wording to use, then save the updated draft. Approval is still required.": "Xem lại từng ngôn ngữ. Chọn nội dung cần dùng rồi lưu bản nháp đã cập nhật. Bản nháp vẫn cần được phê duyệt.",
+  "Back to draft": "Quay lại bản nháp"
+}

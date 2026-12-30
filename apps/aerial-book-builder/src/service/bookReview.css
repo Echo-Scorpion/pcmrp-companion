@@ -1,0 +1,208 @@
+.book-check {
+  margin-bottom: 0.65rem;
+  background: var(--book-panel);
+  border-block: 1px solid var(--book-border);
+  color: var(--color-lift);
+  font-size: 0.84rem;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+  min-width: 0;
+  container: book-check / inline-size;
+}
+
+.book-check-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.65rem 0.8rem;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  flex-wrap: wrap;
+  text-align: left;
+}
+
+.book-check-toggle:disabled {
+  cursor: not-allowed;
+}
+
+.book-check-toggle:enabled:hover {
+  background: var(--workspace-hover);
+}
+
+.book-check-toggle > span {
+  padding-inline-start: 0.35rem;
+  color: var(--color-steel);
+  font-weight: 500;
+}
+
+.book-check-toggle > span[data-caution='true'] {
+  color: var(--color-warning);
+}
+
+.book-check-toggle > small {
+  color: var(--book-muted);
+  margin-left: auto;
+  font-size: 0.76rem;
+  font-weight: 500;
+}
+
+.book-check-body {
+  padding: 0 1rem 0.85rem;
+}
+
+.book-check-body p {
+  margin: 0 0 0.45rem;
+  color: var(--color-steel);
+}
+
+.book-check-list {
+  max-height: min(38vh, 25rem);
+  overflow-y: auto;
+}
+
+.book-check-line {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1fr) minmax(9rem, 1fr) minmax(14rem, 2fr);
+  gap: 0.12rem 0.75rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--book-border);
+  font-variant-numeric: tabular-nums;
+}
+
+.book-check-line span {
+  display: block;
+  color: var(--color-steel);
+}
+
+@container book-check (max-width: 39rem) {
+  .book-check-line {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .book-check-toggle > span {
+    padding-left: 0;
+  }
+}
+
+.book-inspect {
+  margin-block: 0.6rem;
+  min-width: 0;
+  color: var(--color-lift);
+  font-size: 0.84rem;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+  container: book-inspect / inline-size;
+}
+
+.book-inspect-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.book-inspect-actions .book-btn {
+  flex-shrink: 1;
+}
+
+.book-inspect-panel {
+  background: var(--book-panel);
+  margin-top: 0.45rem;
+  padding: 0.8rem 1rem;
+  border-block: 1px solid var(--book-border);
+}
+
+.book-inspect-panel p {
+  color: var(--color-steel);
+  margin: 0 0 0.42rem;
+}
+
+.book-inspect-panel p.book-inspect-summary {
+  color: var(--color-lift);
+  font-size: 0.94rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.book-inspect-diff {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--book-border);
+  padding-block: 0.7rem;
+  gap: 0.45rem 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.book-inspect-diff span,
+.book-inspect-diff small {
+  display: block;
+  color: var(--color-steel);
+  font-size: 0.8rem;
+}
+
+.book-digest summary {
+  color: var(--color-sky);
+  cursor: pointer;
+}
+
+@container book-inspect (max-width: 43rem) {
+  .book-inspect .book-check-line {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .book-inspect-diff {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .book-inspect-diff > div:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.book-unit-filter {
+  display: inline-flex;
+  gap: 0.42rem;
+  align-items: center;
+  margin-block: 0.3rem 0.5rem;
+}
+
+.book-unit {
+  border-top: 1px solid var(--book-border);
+}
+
+.book-unit > summary {
+  padding: 0.6rem 0.3rem;
+  cursor: pointer;
+}
+
+.book-unit > summary:hover {
+  background: var(--workspace-hover);
+}
+
+.book-unit [data-issue='true'] {
+  color: var(--color-warning);
+}
+
+.book-unit-settings {
+  padding: 0.35rem 0.4rem 0.8rem 1.4rem;
+}
+
+.book-unit-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.5rem 1rem;
+}
+
+.book-unit-note {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block: 0.4rem 0.65rem;
+}
+
+.book-unit-note .book-field {
+  flex: 1 1 17rem;
+  min-width: 0;
+}

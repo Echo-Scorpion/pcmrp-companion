@@ -1,0 +1,200 @@
+.book-draft-layout {
+  display: grid;
+  grid-template-columns: minmax(17rem, 0.76fr) minmax(24rem, 1.24fr);
+  gap: 1rem 1.5rem;
+  margin-top: 0.9rem;
+  align-items: start;
+}
+
+.book-draft-layout .book-field {
+  font-size: 0.8rem;
+  margin-bottom: 0.65rem;
+  min-width: 0;
+}
+
+.book-draft-layout textarea {
+  resize: vertical;
+  line-height: 1.55;
+  min-height: 5rem;
+}
+
+.book-draft-sources {
+  margin: 0.5rem 0 0.85rem;
+  border: 0;
+  padding: 0;
+  max-height: 15rem;
+  min-width: 0;
+  overflow-y: auto;
+}
+
+.book-draft-sources legend {
+  font-weight: 650;
+  font-size: 0.8rem;
+  color: var(--color-steel);
+  padding: 0.15rem 0;
+}
+
+.book-draft-sources [role='group'] {
+  border-top: 1px solid var(--book-border);
+  padding-block: 0.6rem;
+}
+
+.book-draft-sources label {
+  display: block;
+}
+
+.book-draft-sources input {
+  margin-inline: 0 0.4rem;
+  vertical-align: middle;
+}
+
+.book-draft-sources details {
+  font-size: 0.79rem;
+  margin-left: 1.2rem;
+  color: var(--color-steel);
+}
+
+.book-draft-sources summary {
+  cursor: pointer;
+  color: var(--color-sky);
+}
+
+.book-sample-column {
+  min-width: 0;
+}
+
+.book-draft-full {
+  margin: auto;
+  padding: 0.65rem;
+  border: 1px solid var(--book-border);
+  background: var(--book-panel);
+  color: var(--color-lift);
+  width: min(38rem, calc(100dvw - 1rem), calc((100dvh - 5.4rem) * 8.5 / 11));
+  max-height: calc(100dvh - 1rem);
+  overflow: auto;
+}
+
+.book-draft-full::backdrop {
+  background: rgb(5 10 14 / 78%);
+}
+
+.book-draft-full .book-inspect-actions {
+  justify-content: flex-end;
+}
+
+.book-draft-full .book-sample {
+  padding: 1.1rem;
+}
+
+.book-sample {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  aspect-ratio: 8.5 / 11;
+  max-width: 36rem;
+  margin: 0.7rem auto 0;
+  background: #fff;
+  border: 1px solid #afb9c5;
+  color: #142b3f;
+  padding: clamp(0.75rem, 3cqi, 1.9rem);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.book-sample header,
+.book-sample footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #8d3a0b;
+}
+
+.book-sample h3 {
+  line-height: 1.15;
+  color: #142b3f;
+  font-size: 1.42rem;
+  font-weight: 700;
+  margin: 0.65rem 0 0.95rem;
+}
+
+.book-sample dl {
+  margin: 0 0 0.95rem;
+  padding-block: 0.5rem;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1fr;
+  gap: 0.5rem;
+  border-block: 1px solid #526c7f;
+}
+
+.book-sample dt {
+  color: #42596a;
+  font-size: 0.76rem;
+}
+
+.book-sample dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.book-sample table {
+  table-layout: fixed;
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  margin-bottom: 1rem;
+}
+
+.book-sample th,
+.book-sample td {
+  border: 1px solid #7b8997;
+  padding: 0.42rem;
+  vertical-align: top;
+}
+
+.book-sample th {
+  background: #ecf0f3;
+  font-size: 0.75rem;
+}
+
+.book-sample th:first-child {
+  width: 2.6rem;
+}
+.book-sample th:last-child {
+  width: 4.25rem;
+}
+.book-sample td {
+  height: 5.1rem;
+}
+.book-sample .book-sample-rule {
+  border-bottom: 1px solid #a5b2ba;
+  margin-top: 1.45rem;
+}
+
+.book-sample p {
+  color: #42596a;
+}
+.book-sample footer {
+  margin-top: auto;
+  padding-top: 0.7rem;
+  border-top: 1px solid #526c7f;
+}
+
+@container book-inspect (max-width: 48rem) {
+  .book-draft-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container book-inspect (max-width: 24rem) {
+  .book-sample dl {
+    grid-template-columns: 1fr;
+  }
+  .book-sample th:first-child {
+    width: 2.1rem;
+  }
+  .book-sample th:last-child {
+    width: 3.6rem;
+  }
+}

@@ -1,0 +1,74 @@
+.bdc-pickers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 0.85rem;
+}
+.bdc-picker,
+.bdc-path {
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--workspace-edge);
+  border-radius: 5px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.bdc-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: end;
+}
+.bdc-picker legend,
+.bdc-path h4 {
+  font-weight: 600;
+}
+.bdc-picker label:has(select),
+.bdc-picker label:has(input:not([type='checkbox'])) {
+  display: grid;
+  flex: 1 1 10rem;
+  min-width: 0;
+}
+.bdc-picker :is(input:not([type='checkbox']), select) {
+  min-width: 0;
+  width: 100%;
+  border: 1px solid var(--workspace-edge);
+  background-color: var(--workspace-panel);
+  border-radius: 4px;
+  min-height: 32px;
+  padding-inline: 0.5rem;
+}
+.bdc-work .bdc-table {
+  min-width: 36rem;
+  table-layout: fixed;
+}
+.bdc-table th:first-child {
+  width: 27%;
+}
+.bdc-work .bdc-table :is(td, th) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+.bdc-table .ea-link,
+.bdc-table .ea-instructions,
+.bdc-path .ea-instructions {
+  display: block;
+  margin-top: 0.3rem;
+  white-space: pre-wrap;
+}
+.bdc-path ol {
+  margin: 0.5rem 1rem;
+  list-style: decimal;
+}
+.bdc-path li {
+  padding: 0.35rem 0;
+}
+.bdc-path button[aria-pressed='true'] {
+  border-color: currentColor;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.bdc-path:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}

@@ -1,0 +1,14 @@
+{
+  "Translate procedure": "作業手順書を翻訳",
+  "Translate on save": "保存時に翻訳",
+  "Select languages for this procedure. A ready model on this device suggests wording for blank or changed fields. You review every change before saving.": "この作業手順書の言語を選択します。この端末で使用できるモデルが、空欄や変更された項目の訳文を提案します。保存前に変更点を一つずつ確認します。",
+  "Review translations before saving": "保存前に訳文を確認",
+  "Preparing translations…": "訳文を準備中…",
+  "Current translation": "現在の訳文",
+  "Previous source": "以前の原文",
+  "Keep this translation": "この訳文を維持",
+  "The source warning was removed. Check whether to keep the translated warning.": "原文から警告が削除されました。翻訳した警告を残すかどうか確認してください。",
+  "Remove translated warning": "翻訳した警告を削除",
+  "Review each language. Select the wording to use, then save the updated draft. Approval is still required.": "言語ごとに訳文を確認してください。使用する表現を選び、更新した下書きを保存します。引き続き承認が必要です。",
+  "Back to draft": "下書きに戻る"
+}

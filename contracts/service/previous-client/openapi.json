@@ -1,0 +1,2371 @@
+{
+  "components": {
+    "schemas": {
+      "Aggregates": {
+        "additionalProperties": false,
+        "properties": {
+          "allocated_supply": {
+            "title": "Allocated Supply",
+            "type": "number"
+          },
+          "area2qty": {
+            "title": "Area2Qty",
+            "type": "number"
+          },
+          "avail": {
+            "title": "Avail",
+            "type": "number"
+          },
+          "onhand": {
+            "title": "Onhand",
+            "type": "number"
+          },
+          "onorder": {
+            "title": "Onorder",
+            "type": "number"
+          },
+          "open_purchase_supply": {
+            "title": "Open Purchase Supply",
+            "type": "number"
+          },
+          "system_demand": {
+            "title": "System Demand",
+            "type": "number"
+          },
+          "to_make": {
+            "title": "To Make",
+            "type": "number"
+          }
+        },
+        "required": [
+          "onhand",
+          "onorder",
+          "avail",
+          "area2qty",
+          "system_demand",
+          "allocated_supply",
+          "open_purchase_supply",
+          "to_make"
+        ],
+        "title": "Aggregates",
+        "type": "object"
+      },
+      "ChangeResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "context": {
+            "$ref": "#/components/schemas/ServiceContext"
+          },
+          "contract": {
+            "const": "companion-v1",
+            "title": "Contract",
+            "type": "string"
+          },
+          "cursor": {
+            "pattern": "^(0|[1-9][0-9]{0,18})$",
+            "title": "Cursor",
+            "type": "string"
+          },
+          "policy_revision": {
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "title": "Policy Revision",
+            "type": "string"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "enum": [
+                  "duplicate_part",
+                  "unknown_part_type",
+                  "policy_limit"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "status": {
+            "enum": [
+              "applied",
+              "stale_revision",
+              "changed_command",
+              "invalid_change"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "contract",
+          "context",
+          "status",
+          "policy_revision",
+          "cursor",
+          "reason"
+        ],
+        "title": "ChangeResponse",
+        "type": "object"
+      },
+      "Classification": {
+        "additionalProperties": false,
+        "properties": {
+          "part_number": {
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Part Number",
+            "type": "string"
+          },
+          "ticket_type": {
+            "anyOf": [
+              {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ticket Type"
+          }
+        },
+        "required": [
+          "part_number",
+          "ticket_type"
+        ],
+        "title": "Classification",
+        "type": "object"
+      },
+      "ClassifyBody": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_context": {
+            "$ref": "#/components/schemas/ServiceContext"
+          },
+          "expected_revision": {
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "title": "Expected Revision",
+            "type": "string"
+          },
+          "parts": {
+            "items": {
+              "$ref": "#/components/schemas/Classification"
+            },
+            "maxItems": 500,
+            "minItems": 1,
+            "title": "Parts",
+            "type": "array"
+          }
+        },
+        "required": [
+          "expected_context",
+          "expected_revision",
+          "parts"
+        ],
+        "title": "ClassifyBody",
+        "type": "object"
+      },
+      "DetailResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "context": {
+            "$ref": "#/components/schemas/ServiceContext"
+          },
+          "contract": {
+            "const": "companion-v1",
+            "title": "Contract",
+            "type": "string"
+          },
+          "cursor": {
+            "pattern": "^(0|[1-9][0-9]{0,18})$",
+            "title": "Cursor",
+            "type": "string"
+          },
+          "freshness": {
+            "$ref": "#/components/schemas/Freshness"
+          },
+          "generation_id": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Generation Id",
+            "type": "string"
+          },
+          "policy_revision": {
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "title": "Policy Revision",
+            "type": "string"
+          },
+          "result": {
+            "$ref": "#/components/schemas/PlanningDetail"
+          }
+        },
+        "required": [
+          "contract",
+          "context",
+          "generation_id",
+          "policy_revision",
+          "cursor",
+          "freshness",
+          "result"
+        ],
+        "title": "DetailResponse",
+        "type": "object"
+      },
+      "ErrorResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "enum": [
+              "unauthorized",
+              "forbidden",
+              "invalid",
+              "incompatible_contract",
+              "unavailable",
+              "capacity",
+              "not_found",
+              "context_changed"
+            ],
+            "title": "Error",
+            "type": "string"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "title": "ErrorResponse",
+        "type": "object"
+      },
+      "EventNotice": {
+        "additionalProperties": false,
+        "properties": {
+          "context": {
+            "$ref": "#/components/schemas/ServiceContext"
+          },
+          "contract": {
+            "const": "companion-v1",
+            "title": "Contract",
+            "type": "string"
+          },
+          "cursor": {
+            "pattern": "^(0|[1-9][0-9]{0,18})$",
+            "title": "Cursor",
+            "type": "string"
+          },
+          "generation_id": {
+            "anyOf": [
+              {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Generation Id"
+          },
+          "kind": {
+            "enum": [
+              "source_published",
+              "policy_changed"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "policy_revision": {
+            "anyOf": [
+              {
+                "pattern": "^[1-9][0-9]{0,18}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Policy Revision"
+          }
+        },
+        "required": [
+          "cursor",
+          "kind",
+          "generation_id",
+          "policy_revision",
+          "contract",
+          "context"
+        ],
+        "title": "EventNotice",
+        "type": "object"
+      },
+      "EventView": {
+        "additionalProperties": false,
+        "properties": {
+          "cursor": {
+            "pattern": "^(0|[1-9][0-9]{0,18})$",
+            "title": "Cursor",
+            "type": "string"
+          },
+          "generation_id": {
+            "anyOf": [
+              {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Generation Id"
+          },
+          "kind": {
+            "enum": [
+              "source_published",
+              "policy_changed"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "policy_revision": {
+            "anyOf": [
+              {
+                "pattern": "^[1-9][0-9]{0,18}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Policy Revision"
+          }
+        },
+        "required": [
+          "cursor",
+          "kind",
+          "generation_id",
+          "policy_revision"
+        ],
+        "title": "EventView",
+        "type": "object"
+      },
+      "EventsResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "context": {
+            "$ref": "#/components/schemas/ServiceContext"
+          },
+          "contract": {
+            "const": "companion-v1",
+            "title": "Contract",
+            "type": "string"
+          },
+          "cursor": {
+            "pattern": "^(0|[1-9][0-9]{0,18})$",
+            "title": "Cursor",
+            "type": "string"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/EventView"
+            },
+            "title": "Events",
+            "type": "array"
+          },
+          "generation_id": {
+            "anyOf": [
+              {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Generation Id"
+          },
+          "next_cursor": {
+            "pattern": "^(0|[1-9][0-9]{0,18})$",
+            "title": "Next Cursor",
+            "type": "string"
+          },
+          "policy_revision": {
+            "anyOf": [
+              {
+                "pattern": "^[1-9][0-9]{0,18}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Policy Revision"
+          },
+          "resync": {
+            "title": "Resync",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "contract",
+          "context",
+          "cursor",
+          "next_cursor",
+          "generation_id",
+          "policy_revision",
+          "events",
+          "resync"
+        ],
+        "title": "EventsResponse",
+        "type": "object"
+      },
+      "Evidence": {
+        "additionalProperties": false,
+        "properties": {
+          "allocations": {
+            "items": {
+              "additionalProperties": {
+                "$ref": "#/components/schemas/JsonValue"
+              },
+              "type": "object"
+            },
+            "title": "Allocations",
+            "type": "array"
+          },
+          "demands": {
+            "items": {
+              "additionalProperties": {
+                "$ref": "#/components/schemas/JsonValue"
+              },
+              "type": "object"
+            },
+            "title": "Demands",
+            "type": "array"
+          },
+          "inventory_deficits": {
+            "items": {
+              "additionalProperties": {
+                "$ref": "#/components/schemas/JsonValue"
+              },
+              "type": "object"
+            },
+            "title": "Inventory Deficits",
+            "type": "array"
+          },
+          "shortages": {
+            "items": {
+              "additionalProperties": {
+                "$ref": "#/components/schemas/JsonValue"
+              },
+              "type": "object"
+            },
+            "title": "Shortages",
+            "type": "array"
+          },
+          "supply": {
+            "items": {
+              "additionalProperties": {
+                "$ref": "#/components/schemas/JsonValue"
+              },
+              "type": "object"
+            },
+            "title": "Supply",
+            "type": "array"
+          }
+        },
+        "required": [
+          "demands",
+          "supply",
+          "allocations",
+          "shortages",
+          "inventory_deficits"
+        ],
+        "title": "Evidence",
+        "type": "object"
+      },
+      "FilterPage": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                }
+              ]
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "minimum": 0,
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total"
+        ],
+        "title": "FilterPage",
+        "type": "object"
+      },
+      "FilterResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "context": {
+            "$ref": "#/components/schemas/ServiceContext"
+          },
+          "contract": {
+            "const": "companion-v1",
+            "title": "Contract",
+            "type": "string"
+          },
+          "cursor": {
+            "pattern": "^(0|[1-9][0-9]{0,18})$",
+            "title": "Cursor",
+            "type": "string"
+          },
+          "freshness": {
+            "$ref": "#/components/schemas/Freshness"
+          },
+          "generation_id": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Generation Id",
+            "type": "string"
+          },
+          "policy_revision": {
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "title": "Policy Revision",
+            "type": "string"
+          },
+          "result": {
+            "$ref": "#/components/schemas/FilterPage"
+          }
+        },
+        "required": [
+          "contract",
+          "context",
+          "generation_id",
+          "policy_revision",
+          "cursor",
+          "freshness",
+          "result"
+        ],
+        "title": "FilterResponse",
+        "type": "object"
+      },
+      "FilterValuesQuery": {
+        "additionalProperties": false,
+        "properties": {
+          "column": {
+            "enum": [
+              "partno",
+              "descript",
+              "parttype",
+              "onhand",
+              "onorder",
+              "avail",
+              "area2qty",
+              "locate",
+              "ltime",
+              "lead_days",
+              "system_demand",
+              "allocated_supply",
+              "open_purchase_supply",
+              "to_make"
+            ],
+            "title": "Column",
+            "type": "string"
+          },
+          "column_filters": {
+            "additionalProperties": {
+              "discriminator": {
+                "mapping": {
+                  "numeric": "#/components/schemas/NumericFilter",
+                  "set": "#/components/schemas/SetFilter"
+                },
+                "propertyName": "type"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/SetFilter"
+                },
+                {
+                  "$ref": "#/components/schemas/NumericFilter"
+                }
+              ]
+            },
+            "maxProperties": 14,
+            "propertyNames": {
+              "enum": [
+                "partno",
+                "descript",
+                "parttype",
+                "onhand",
+                "onorder",
+                "avail",
+                "area2qty",
+                "locate",
+                "ltime",
+                "lead_days",
+                "system_demand",
+                "allocated_supply",
+                "open_purchase_supply",
+                "to_make"
+              ]
+            },
+            "title": "Column Filters",
+            "type": "object"
+          },
+          "limit": {
+            "default": 200,
+            "maximum": 500,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "maximum": 1000000,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "quick_filter": {
+            "anyOf": [
+              {
+                "enum": [
+                  "in_stock",
+                  "out_of_stock",
+                  "obsolete"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Quick Filter"
+          },
+          "search": {
+            "anyOf": [
+              {
+                "maxLength": 256,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Search"
+          },
+          "sort_dir": {
+            "default": "asc",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "title": "Sort Dir",
+            "type": "string"
+          },
+          "sort_field": {
+            "default": "partno",
+            "enum": [
+              "partno",
+              "descript",
+              "parttype",
+              "onhand",
+              "onorder",
+              "avail",
+              "area2qty",
+              "locate",
+              "ltime",
+              "lead_days",
+              "system_demand",
+              "allocated_supply",
+              "open_purchase_supply",
+              "to_make"
+            ],
+            "title": "Sort Field",
+            "type": "string"
+          },
+          "type_filter": {
+            "anyOf": [
+              {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Type Filter"
+          }
+        },
+        "required": [
+          "column"
+        ],
+        "title": "FilterValuesQuery",
+        "type": "object"
+      },
+      "Freshness": {
+        "additionalProperties": false,
+        "properties": {
+          "is_stale": {
+            "title": "Is Stale",
+            "type": "boolean"
+          },
+          "last_load": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Load"
+          },
+          "offline": {
+            "title": "Offline",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "last_load",
+          "is_stale",
+          "offline"
+        ],
+        "title": "Freshness",
+        "type": "object"
+      },
+      "InventoryPage": {
+        "additionalProperties": false,
+        "properties": {
+          "aggregates": {
+            "$ref": "#/components/schemas/Aggregates"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/InventoryRow"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "planning": {
+            "$ref": "#/components/schemas/PlanningMetadata"
+          },
+          "total": {
+            "minimum": 0,
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "aggregates",
+          "planning"
+        ],
+        "title": "InventoryPage",
+        "type": "object"
+      },
+      "InventoryQuery": {
+        "additionalProperties": false,
+        "properties": {
+          "column_filters": {
+            "additionalProperties": {
+              "discriminator": {
+                "mapping": {
+                  "numeric": "#/components/schemas/NumericFilter",
+                  "set": "#/components/schemas/SetFilter"
+                },
+                "propertyName": "type"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/SetFilter"
+                },
+                {
+                  "$ref": "#/components/schemas/NumericFilter"
+                }
+              ]
+            },
+            "maxProperties": 14,
+            "propertyNames": {
+              "enum": [
+                "partno",
+                "descript",
+                "parttype",
+                "onhand",
+                "onorder",
+                "avail",
+                "area2qty",
+                "locate",
+                "ltime",
+                "lead_days",
+                "system_demand",
+                "allocated_supply",
+                "open_purchase_supply",
+                "to_make"
+              ]
+            },
+            "title": "Column Filters",
+            "type": "object"
+          },
+          "limit": {
+            "default": 200,
+            "maximum": 500,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "maximum": 1000000,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "quick_filter": {
+            "anyOf": [
+              {
+                "enum": [
+                  "in_stock",
+                  "out_of_stock",
+                  "obsolete"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Quick Filter"
+          },
+          "search": {
+            "anyOf": [
+              {
+                "maxLength": 256,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Search"
+          },
+          "sort_dir": {
+            "default": "asc",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "title": "Sort Dir",
+            "type": "string"
+          },
+          "sort_field": {
+            "default": "partno",
+            "enum": [
+              "partno",
+              "descript",
+              "parttype",
+              "onhand",
+              "onorder",
+              "avail",
+              "area2qty",
+              "locate",
+              "ltime",
+              "lead_days",
+              "system_demand",
+              "allocated_supply",
+              "open_purchase_supply",
+              "to_make"
+            ],
+            "title": "Sort Field",
+            "type": "string"
+          },
+          "type_filter": {
+            "anyOf": [
+              {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Type Filter"
+          }
+        },
+        "title": "InventoryQuery",
+        "type": "object"
+      },
+      "InventoryResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "context": {
+            "$ref": "#/components/schemas/ServiceContext"
+          },
+          "contract": {
+            "const": "companion-v1",
+            "title": "Contract",
+            "type": "string"
+          },
+          "cursor": {
+            "pattern": "^(0|[1-9][0-9]{0,18})$",
+            "title": "Cursor",
+            "type": "string"
+          },
+          "freshness": {
+            "$ref": "#/components/schemas/Freshness"
+          },
+          "generation_id": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Generation Id",
+            "type": "string"
+          },
+          "policy_revision": {
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "title": "Policy Revision",
+            "type": "string"
+          },
+          "result": {
+            "$ref": "#/components/schemas/InventoryPage"
+          }
+        },
+        "required": [
+          "contract",
+          "context",
+          "generation_id",
+          "policy_revision",
+          "cursor",
+          "freshness",
+          "result"
+        ],
+        "title": "InventoryResponse",
+        "type": "object"
+      },
+      "InventoryRow": {
+        "additionalProperties": false,
+        "properties": {
+          "allocated_supply": {
+            "title": "Allocated Supply",
+            "type": "number"
+          },
+          "area2qty": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Area2Qty"
+          },
+          "avail": {
+            "title": "Avail",
+            "type": "number"
+          },
+          "descript": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Descript"
+          },
+          "lead_days": {
+            "title": "Lead Days",
+            "type": "number"
+          },
+          "lead_source": {
+            "enum": [
+              "override",
+              "pcmrp",
+              "type_default",
+              "global_default"
+            ],
+            "title": "Lead Source",
+            "type": "string"
+          },
+          "locate": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Locate"
+          },
+          "ltime": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ltime"
+          },
+          "onhand": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Onhand"
+          },
+          "onorder": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Onorder"
+          },
+          "open_purchase_supply": {
+            "title": "Open Purchase Supply",
+            "type": "number"
+          },
+          "partno": {
+            "title": "Partno",
+            "type": "string"
+          },
+          "parttype": {
+            "title": "Parttype",
+            "type": "string"
+          },
+          "system_demand": {
+            "title": "System Demand",
+            "type": "number"
+          },
+          "to_make": {
+            "title": "To Make",
+            "type": "number"
+          }
+        },
+        "required": [
+          "partno",
+          "descript",
+          "parttype",
+          "onhand",
+          "onorder",
+          "avail",
+          "area2qty",
+          "locate",
+          "ltime",
+          "lead_days",
+          "lead_source",
+          "system_demand",
+          "allocated_supply",
+          "open_purchase_supply",
+          "to_make"
+        ],
+        "title": "InventoryRow",
+        "type": "object"
+      },
+      "JsonValue": {},
+      "LeadOverride": {
+        "additionalProperties": false,
+        "properties": {
+          "lead_days": {
+            "title": "Lead Days",
+            "type": "number"
+          },
+          "part_number": {
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Part Number",
+            "type": "string"
+          }
+        },
+        "required": [
+          "part_number",
+          "lead_days"
+        ],
+        "title": "LeadOverride",
+        "type": "object"
+      },
+      "NumericFilter": {
+        "additionalProperties": false,
+        "properties": {
+          "max": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Max"
+          },
+          "min": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Min"
+          },
+          "nonZero": {
+            "default": false,
+            "title": "Nonzero",
+            "type": "boolean"
+          },
+          "type": {
+            "const": "numeric",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "title": "NumericFilter",
+        "type": "object"
+      },
+      "Override": {
+        "additionalProperties": false,
+        "properties": {
+          "has_print": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Has Print"
+          },
+          "is_raw_material": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Raw Material"
+          },
+          "locate": {
+            "anyOf": [
+              {
+                "maxLength": 16384,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Locate"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "maxLength": 16384,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "part_number": {
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Part Number",
+            "type": "string"
+          },
+          "print_file": {
+            "anyOf": [
+              {
+                "maxLength": 16384,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Print File"
+          },
+          "ticket_type": {
+            "anyOf": [
+              {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ticket Type"
+          }
+        },
+        "required": [
+          "part_number",
+          "ticket_type",
+          "has_print",
+          "print_file",
+          "locate",
+          "notes",
+          "is_raw_material"
+        ],
+        "title": "Override",
+        "type": "object"
+      },
+      "PartLeadBody": {
+        "additionalProperties": false,
+        "properties": {
+          "days": {
+            "anyOf": [
+              {
+                "ge": 0,
+                "le": 3650,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Days"
+          },
+          "expected_context": {
+            "$ref": "#/components/schemas/ServiceContext"
+          },
+          "expected_revision": {
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "title": "Expected Revision",
+            "type": "string"
+          },
+          "part_number": {
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Part Number",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expected_context",
+          "expected_revision",
+          "part_number",
+          "days"
+        ],
+        "title": "PartLeadBody",
+        "type": "object"
+      },
+      "PartQuery": {
+        "additionalProperties": false,
+        "properties": {
+          "part_number": {
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Part Number",
+            "type": "string"
+          }
+        },
+        "required": [
+          "part_number"
+        ],
+        "title": "PartQuery",
+        "type": "object"
+      },
+      "PartType": {
+        "additionalProperties": false,
+        "properties": {
+          "color": {
+            "anyOf": [
+              {
+                "maxLength": 16384,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Color"
+          },
+          "default_lead_time_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Default Lead Time Days"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "maxLength": 16384,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "is_builtin": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Builtin"
+          },
+          "is_work_order": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Work Order"
+          },
+          "name": {
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "show_in_production_orders": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Show In Production Orders"
+          },
+          "show_in_shipout": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Show In Shipout"
+          },
+          "sort_order": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sort Order"
+          }
+        },
+        "required": [
+          "name",
+          "color",
+          "description",
+          "sort_order",
+          "is_work_order",
+          "is_builtin",
+          "show_in_production_orders",
+          "show_in_shipout",
+          "default_lead_time_days"
+        ],
+        "title": "PartType",
+        "type": "object"
+      },
+      "PlanningDetail": {
+        "additionalProperties": false,
+        "properties": {
+          "allocated_purchase_supply": {
+            "title": "Allocated Purchase Supply",
+            "type": "number"
+          },
+          "allocated_supply": {
+            "title": "Allocated Supply",
+            "type": "number"
+          },
+          "as_of_date": {
+            "title": "As Of Date",
+            "type": "string"
+          },
+          "authoritative_path": {
+            "const": "canonical",
+            "title": "Authoritative Path",
+            "type": "string"
+          },
+          "effective_available": {
+            "title": "Effective Available",
+            "type": "number"
+          },
+          "evidence": {
+            "$ref": "#/components/schemas/Evidence"
+          },
+          "freshness": {
+            "$ref": "#/components/schemas/Freshness"
+          },
+          "inventory_deficit": {
+            "title": "Inventory Deficit",
+            "type": "number"
+          },
+          "mode": {
+            "const": "canonical",
+            "title": "Mode",
+            "type": "string"
+          },
+          "net_needed": {
+            "title": "Net Needed",
+            "type": "number"
+          },
+          "on_hand": {
+            "title": "On Hand",
+            "type": "number"
+          },
+          "on_order": {
+            "title": "On Order",
+            "type": "number"
+          },
+          "open_purchase_supply": {
+            "title": "Open Purchase Supply",
+            "type": "number"
+          },
+          "policy_version": {
+            "title": "Policy Version",
+            "type": "string"
+          },
+          "snapshot_id": {
+            "title": "Snapshot Id",
+            "type": "string"
+          },
+          "system_demand": {
+            "title": "System Demand",
+            "type": "number"
+          },
+          "writes_permitted": {
+            "const": false,
+            "title": "Writes Permitted",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "mode",
+          "authoritative_path",
+          "writes_permitted",
+          "snapshot_id",
+          "as_of_date",
+          "policy_version",
+          "system_demand",
+          "effective_available",
+          "net_needed",
+          "on_hand",
+          "on_order",
+          "open_purchase_supply",
+          "allocated_supply",
+          "allocated_purchase_supply",
+          "inventory_deficit",
+          "evidence",
+          "freshness"
+        ],
+        "title": "PlanningDetail",
+        "type": "object"
+      },
+      "PlanningMetadata": {
+        "additionalProperties": false,
+        "properties": {
+          "as_of_date": {
+            "title": "As Of Date",
+            "type": "string"
+          },
+          "authoritative_path": {
+            "const": "canonical",
+            "title": "Authoritative Path",
+            "type": "string"
+          },
+          "mode": {
+            "const": "canonical",
+            "title": "Mode",
+            "type": "string"
+          },
+          "policy_version": {
+            "title": "Policy Version",
+            "type": "string"
+          },
+          "snapshot_id": {
+            "title": "Snapshot Id",
+            "type": "string"
+          },
+          "writes_permitted": {
+            "const": false,
+            "title": "Writes Permitted",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "mode",
+          "authoritative_path",
+          "writes_permitted",
+          "snapshot_id",
+          "as_of_date",
+          "policy_version"
+        ],
+        "title": "PlanningMetadata",
+        "type": "object"
+      },
+      "PolicyResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "context": {
+            "$ref": "#/components/schemas/ServiceContext"
+          },
+          "contract": {
+            "const": "companion-v1",
+            "title": "Contract",
+            "type": "string"
+          },
+          "cursor": {
+            "pattern": "^(0|[1-9][0-9]{0,18})$",
+            "title": "Cursor",
+            "type": "string"
+          },
+          "generation_id": {
+            "anyOf": [
+              {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Generation Id"
+          },
+          "policy_revision": {
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "title": "Policy Revision",
+            "type": "string"
+          },
+          "values": {
+            "$ref": "#/components/schemas/PolicyValues"
+          }
+        },
+        "required": [
+          "contract",
+          "context",
+          "generation_id",
+          "policy_revision",
+          "cursor",
+          "values"
+        ],
+        "title": "PolicyResponse",
+        "type": "object"
+      },
+      "PolicyValues": {
+        "additionalProperties": false,
+        "properties": {
+          "lead_overrides": {
+            "items": {
+              "$ref": "#/components/schemas/LeadOverride"
+            },
+            "maxItems": 20000,
+            "title": "Lead Overrides",
+            "type": "array"
+          },
+          "overrides": {
+            "items": {
+              "$ref": "#/components/schemas/Override"
+            },
+            "maxItems": 20000,
+            "title": "Overrides",
+            "type": "array"
+          },
+          "part_types": {
+            "items": {
+              "$ref": "#/components/schemas/PartType"
+            },
+            "maxItems": 20000,
+            "minItems": 1,
+            "title": "Part Types",
+            "type": "array"
+          }
+        },
+        "required": [
+          "overrides",
+          "part_types",
+          "lead_overrides"
+        ],
+        "title": "PolicyValues",
+        "type": "object"
+      },
+      "ServiceContext": {
+        "additionalProperties": false,
+        "properties": {
+          "actor_sid": {
+            "title": "Actor Sid",
+            "type": "string"
+          },
+          "instance_id": {
+            "format": "uuid",
+            "title": "Instance Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "instance_id",
+          "actor_sid"
+        ],
+        "title": "ServiceContext",
+        "type": "object"
+      },
+      "SetFilter": {
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "const": "set",
+            "title": "Type",
+            "type": "string"
+          },
+          "values": {
+            "items": {
+              "anyOf": [
+                {
+                  "maxLength": 256,
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                }
+              ]
+            },
+            "maxItems": 500,
+            "title": "Values",
+            "type": "array"
+          }
+        },
+        "required": [
+          "type",
+          "values"
+        ],
+        "title": "SetFilter",
+        "type": "object"
+      },
+      "TypeDefaultBody": {
+        "additionalProperties": false,
+        "properties": {
+          "days": {
+            "maximum": 3650,
+            "minimum": 0,
+            "title": "Days",
+            "type": "integer"
+          },
+          "expected_context": {
+            "$ref": "#/components/schemas/ServiceContext"
+          },
+          "expected_revision": {
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "title": "Expected Revision",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expected_context",
+          "expected_revision",
+          "name",
+          "days"
+        ],
+        "title": "TypeDefaultBody",
+        "type": "object"
+      },
+      "Usage": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "part_number": {
+            "title": "Part Number",
+            "type": "string"
+          }
+        },
+        "required": [
+          "part_number",
+          "description"
+        ],
+        "title": "Usage",
+        "type": "object"
+      },
+      "UsagePage": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Usage"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "minimum": 0,
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total"
+        ],
+        "title": "UsagePage",
+        "type": "object"
+      },
+      "UsageResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "context": {
+            "$ref": "#/components/schemas/ServiceContext"
+          },
+          "contract": {
+            "const": "companion-v1",
+            "title": "Contract",
+            "type": "string"
+          },
+          "cursor": {
+            "pattern": "^(0|[1-9][0-9]{0,18})$",
+            "title": "Cursor",
+            "type": "string"
+          },
+          "freshness": {
+            "$ref": "#/components/schemas/Freshness"
+          },
+          "generation_id": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Generation Id",
+            "type": "string"
+          },
+          "policy_revision": {
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "title": "Policy Revision",
+            "type": "string"
+          },
+          "result": {
+            "$ref": "#/components/schemas/UsagePage"
+          }
+        },
+        "required": [
+          "contract",
+          "context",
+          "generation_id",
+          "policy_revision",
+          "cursor",
+          "freshness",
+          "result"
+        ],
+        "title": "UsageResponse",
+        "type": "object"
+      },
+      "WhereUsedQuery": {
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "default": 200,
+            "maximum": 500,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "maximum": 1000000,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "part_number": {
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Part Number",
+            "type": "string"
+          }
+        },
+        "required": [
+          "part_number"
+        ],
+        "title": "WhereUsedQuery",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "PCMRP Inventory service",
+    "version": "companion-v1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/events": {
+      "get": {
+        "operationId": "subscribeInventory",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-PCMRP-Contract",
+            "required": true,
+            "schema": {
+              "const": "companion-v1",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Last-Event-ID",
+            "required": false,
+            "schema": {
+              "pattern": "^(0|[1-9][0-9]{0,18})$",
+              "title": "Cursor",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/EventNotice"
+                    },
+                    {
+                      "$ref": "#/components/schemas/EventsResponse"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Finite SSE; reload canonical state after source or policy change"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "ErrorResponse"
+          }
+        },
+        "x-event-schemas": {
+          "policy_changed": {
+            "$ref": "#/components/schemas/EventNotice"
+          },
+          "resync": {
+            "$ref": "#/components/schemas/EventsResponse"
+          },
+          "source_published": {
+            "$ref": "#/components/schemas/EventNotice"
+          }
+        }
+      }
+    },
+    "/inventory/detail": {
+      "post": {
+        "operationId": "readPartPlanning",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-PCMRP-Contract",
+            "required": true,
+            "schema": {
+              "const": "companion-v1",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartQuery"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DetailResponse"
+                }
+              }
+            },
+            "description": "DetailResponse"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "ErrorResponse"
+          }
+        }
+      }
+    },
+    "/inventory/filters": {
+      "post": {
+        "operationId": "listInventoryFilterValues",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-PCMRP-Contract",
+            "required": true,
+            "schema": {
+              "const": "companion-v1",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FilterValuesQuery"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilterResponse"
+                }
+              }
+            },
+            "description": "FilterResponse"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "ErrorResponse"
+          }
+        }
+      }
+    },
+    "/inventory/query": {
+      "post": {
+        "operationId": "queryInventory",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-PCMRP-Contract",
+            "required": true,
+            "schema": {
+              "const": "companion-v1",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InventoryQuery"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InventoryResponse"
+                }
+              }
+            },
+            "description": "InventoryResponse"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "ErrorResponse"
+          }
+        }
+      }
+    },
+    "/inventory/where-used": {
+      "post": {
+        "operationId": "readWhereUsed",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-PCMRP-Contract",
+            "required": true,
+            "schema": {
+              "const": "companion-v1",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WhereUsedQuery"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsageResponse"
+                }
+              }
+            },
+            "description": "UsageResponse"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "ErrorResponse"
+          }
+        }
+      }
+    },
+    "/policy": {
+      "get": {
+        "operationId": "readServicePolicy",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-PCMRP-Contract",
+            "required": true,
+            "schema": {
+              "const": "companion-v1",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyResponse"
+                }
+              }
+            },
+            "description": "PolicyResponse"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "ErrorResponse"
+          }
+        }
+      }
+    },
+    "/policy/classifications": {
+      "post": {
+        "operationId": "classifyParts",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-PCMRP-Contract",
+            "required": true,
+            "schema": {
+              "const": "companion-v1",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-PCMRP-Command-Id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClassifyBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChangeResponse"
+                }
+              }
+            },
+            "description": "ChangeResponse"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/ChangeResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Command conflict or changed service context"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "ErrorResponse"
+          }
+        }
+      }
+    },
+    "/policy/part-lead": {
+      "post": {
+        "operationId": "setPartLead",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-PCMRP-Contract",
+            "required": true,
+            "schema": {
+              "const": "companion-v1",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-PCMRP-Command-Id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartLeadBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChangeResponse"
+                }
+              }
+            },
+            "description": "ChangeResponse"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/ChangeResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Command conflict or changed service context"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "ErrorResponse"
+          }
+        }
+      }
+    },
+    "/policy/type-default": {
+      "post": {
+        "operationId": "changeTypeDefault",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-PCMRP-Contract",
+            "required": true,
+            "schema": {
+              "const": "companion-v1",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-PCMRP-Command-Id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TypeDefaultBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChangeResponse"
+                }
+              }
+            },
+            "description": "ChangeResponse"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/ChangeResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Command conflict or changed service context"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "ErrorResponse"
+          }
+        }
+      }
+    }
+  }
+}

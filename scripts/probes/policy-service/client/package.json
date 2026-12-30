@@ -1,0 +1,16 @@
+{
+  "name": "pcmrp-pilot-client-generation",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "node generate.mjs",
+    "check": "node check-generated.mjs"
+  },
+  "devDependencies": {
+    "@hey-api/openapi-ts": "0.99.0",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "js-yaml": "4.3.2"
+  }
+}

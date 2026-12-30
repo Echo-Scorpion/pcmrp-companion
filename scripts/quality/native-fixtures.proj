@@ -1,0 +1,53 @@
+<Project DefaultTargets="Build">
+  <!-- Match the three trees used for the Windows Python service suite.
+       Keep the full paths. The two setup hosts have the same project filename. -->
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)' == ''">Release</Configuration>
+  </PropertyGroup>
+  <ItemGroup>
+    <Service Include="../service/**/*.csproj" />
+    <Policy Include="../probes/policy-service/**/*.csproj" />
+    <Bridge Include="../probes/service-bridge/**/*.csproj" />
+    <Fixture Include="@(Service);@(Policy);@(Bridge)" />
+    <!-- Without the signer, the native interop tests would silently skip. -->
+    <Required Include="../probes/service-bridge/SignerFixture.csproj" />
+    <Required Include="../service/setup-host/SetupHost.csproj" />
+    <Required Include="../probes/policy-service/setup-host/SetupHost.csproj" />
+  </ItemGroup>
+  <Target Name="CheckTrees">
+    <Error Condition="'@(Service)' == '' or '@(Policy)' == '' or '@(Bridge)' == ''"
+           Text="Expected service, policy-service and service-bridge fixture projects." />
+    <Error Condition="'$(Configuration)' != 'Release' or '$(OutDir)$(OutputPath)$(BaseOutputPath)$(ArtifactsPath)' != ''"
+           Text="Build native fixtures in Release under each project." />
+    <Error Condition="!Exists('%(Required.FullPath)')" Text="Missing fixture %(Required.Identity)" />
+    <ItemGroup>
+      <Missing Include="@(Required->'%(FullPath)')" />
+      <Missing Remove="@(Fixture->'%(FullPath)')" />
+    </ItemGroup>
+    <Error Condition="'@(Missing)' != ''" Text="Missing fixture in traversal: @(Missing)" />
+  </Target>
+  <!-- Use -restore so generated package imports are visible during compilation. -->
+  <Target Name="Restore" DependsOnTargets="CheckTrees">
+    <MSBuild Projects="@(Fixture)" Targets="Restore" BuildInParallel="false"
+             StopOnFirstFailure="true" Properties="Configuration=$(Configuration)" />
+  </Target>
+  <Target Name="Build" DependsOnTargets="CheckTrees">
+    <MSBuild Projects="@(Fixture)" Targets="Build" BuildInParallel="false"
+             StopOnFirstFailure="true" Properties="Configuration=$(Configuration)">
+      <Output TaskParameter="TargetOutputs" ItemName="Compiled" />
+    </MSBuild>
+    <ItemGroup>
+      <Origin Include="@(Compiled->'%(MSBuildSourceProjectFile)')" />
+      <Unbuilt Include="@(Fixture->'%(FullPath)')" />
+      <Unbuilt Remove="@(Origin->'%(FullPath)')" />
+      <CompiledFile Include="@(Compiled->'%(FullPath)')" />
+    </ItemGroup>
+    <Error Condition="'@(Unbuilt)' != '' or '@(Origin->Distinct()->Count())' != '@(Fixture->Count())'
+                   or '@(CompiledFile->Distinct()->Count())' != '@(Fixture->Count())'
+                   or '@(Compiled->Count())' != '@(Fixture->Count())'"
+           Text="Expected one distinct compiled output per native fixture. Unbuilt: @(Unbuilt)" />
+    <Error Condition="'%(Compiled.RootDir)%(Compiled.Directory)' != '$([System.IO.Path]::GetDirectoryName(%(Compiled.MSBuildSourceProjectFile)))\bin\Release\net481\'"
+           Text="Unexpected native output directory for %(Compiled.Identity)." />
+    <Error Condition="!Exists('%(Compiled.FullPath)')" Text="Missing binary %(Compiled.Identity)" />
+  </Target>
+</Project>

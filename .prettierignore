@@ -1,0 +1,10 @@
+node_modules
+dist
+target
+.venv
+*.dbf
+*.cdx
+*.fpt
+*.mem
+data/
+_bmad/

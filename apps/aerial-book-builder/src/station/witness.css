@@ -1,0 +1,97 @@
+.witness .bar {
+  max-width: 48rem;
+}
+.witness .bar button {
+  min-height: 40px;
+  margin-left: auto;
+  padding: 0.35rem 0.55rem;
+}
+.witness main {
+  width: min(100%, 47rem);
+  margin: 0 auto;
+  padding: 1rem;
+}
+.witness-body {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  padding: clamp(1rem, 4vw, 2rem);
+  background: white;
+  box-shadow: 0 3px 6px #1234560e;
+  border-radius: 1rem;
+  border: 1px solid var(--stroke);
+  overflow-wrap: anywhere;
+}
+.witness-body h1 {
+  font-size: clamp(1.45rem, 4vw, 2rem);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+.witness-person {
+  background: #edf7f5;
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+  padding: 0.6rem 0.9rem;
+  display: grid;
+  gap: 0.15rem;
+}
+.witness-body fieldset {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  gap: 0.95rem;
+}
+.witness-body label:not(.check) {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+.witness-body input:not([type='checkbox']),
+.witness-body select,
+.witness-body textarea {
+  min-width: 0;
+  width: 100%;
+  font-weight: 400;
+  font-size: 1rem;
+  min-height: 44px;
+}
+.witness-body small {
+  color: #904010;
+}
+.witness-signers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.witness-body .eyebrow {
+  line-height: 1.5;
+}
+.witness-body .check {
+  padding: 0.55rem 0.65rem;
+  align-items: center;
+  margin: 0;
+}
+@media (max-width: 34rem) {
+  .witness main {
+    padding: 0.78rem;
+  }
+  .witness .bar {
+    padding: 0.6rem 0.7rem;
+    gap: 0.5rem;
+  }
+  .witness .bar b {
+    order: 0;
+    flex-basis: auto;
+    max-width: none;
+    font-size: 0.93rem;
+  }
+  .witness-signers {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .witness-body {
+    gap: 0.7rem;
+  }
+}

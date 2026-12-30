@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "composite": true,
+    "noEmit": false,
+    "emitDeclarationOnly": true,
+    "rootDir": "./src/localization",
+    "outDir": "./tmp/type-catalog",
+    "tsBuildInfoFile": "./tmp/tsconfig.catalog.tsbuildinfo"
+  },
+  "include": [
+    "src/localization/catalog.ts",
+    "src/localization/locales.ts",
+    "src/localization/**/*.json"
+  ]
+}

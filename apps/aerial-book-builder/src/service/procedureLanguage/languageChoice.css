@@ -1,0 +1,89 @@
+.sop-reading-language {
+  display: grid;
+  gap: 4px;
+  width: min(100%, 22rem);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sop-language-picker {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+}
+
+.lean-line > .sop-language-picker {
+  width: min(100%, 26rem);
+}
+
+@container (min-width: 34rem) {
+  .lean-fields > .sop-language-picker {
+    grid-column: span 2;
+  }
+}
+
+.sop-language-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5.75rem;
+  gap: 8px;
+  position: relative;
+  min-width: 0;
+}
+
+.sop-language-controls label span {
+  position: relative;
+  min-width: 0;
+}
+
+.lean-area .sop-language-controls [role='combobox'] {
+  padding-inline-end: 30px;
+  text-overflow: ellipsis;
+}
+
+.sop-language-controls svg {
+  position: absolute;
+  inset-inline-end: 8px;
+  top: calc(50% - 8px);
+  pointer-events: none;
+}
+
+.sop-language-options {
+  position: absolute;
+  z-index: 3;
+  inset-inline: 0;
+  top: calc(100% + 4px);
+  max-height: min(16rem, 40vh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--workspace-input-edge) var(--workspace-panel);
+  border: 1px solid var(--workspace-input-edge);
+  border-radius: 5px;
+  background: var(--workspace-panel);
+}
+
+.sop-language-options :is(li, p) {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  overflow-wrap: anywhere;
+}
+
+.sop-language-options li {
+  cursor: pointer;
+}
+
+.sop-language-options li[aria-disabled='true'] {
+  cursor: default;
+  color: var(--workspace-muted);
+}
+
+.sop-language-options li:hover {
+  background: var(--workspace-hover);
+}
+
+.sop-language-options li[data-active='true'] {
+  background: var(--workspace-selected);
+  color: var(--workspace-selection-ink);
+}

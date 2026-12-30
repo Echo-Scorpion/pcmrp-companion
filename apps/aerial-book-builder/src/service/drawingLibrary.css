@@ -1,0 +1,273 @@
+.workspace-drawings li {
+  border-bottom: 1px solid var(--workspace-line);
+}
+.workspace-drawings button {
+  min-height: 39px;
+}
+.workspace-drawings svg {
+  flex: none;
+  color: var(--workspace-muted);
+}
+.workspace-drawings button[aria-pressed='true'] {
+  background: var(--workspace-selected);
+  color: var(--workspace-selection-ink);
+}
+
+@media (forced-colors: active) {
+  .workspace-drawings button[aria-pressed='true'] {
+    outline: 1px solid Highlight;
+  }
+}
+.drawing-search {
+  position: relative;
+  padding: 12px var(--workspace-gutter);
+  background: var(--workspace-panel);
+  align-items: center;
+}
+.drawing-search svg {
+  position: absolute;
+  left: calc(var(--workspace-gutter) + 12px);
+  color: var(--workspace-muted);
+  pointer-events: none;
+}
+.drawing-search input {
+  padding-left: 38px;
+}
+.drawing-review-toolbar,
+.drawing-review-actions,
+.drawing-part-lookup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.drawing-review-toolbar {
+  padding: 7px var(--workspace-gutter);
+  justify-content: space-between;
+  border-bottom: 1px solid var(--workspace-edge);
+  background: var(--workspace-panel);
+  font-size: 13px;
+}
+.drawing-review-toolbar > span {
+  color: var(--workspace-muted);
+}
+.drawing-part-lookup input,
+.drawing-decision input:not([type='checkbox']) {
+  border-radius: 5px;
+  border: 1px solid var(--workspace-edge);
+  padding: 5px 8px;
+  min-width: 0;
+  background: var(--workspace-panel);
+  font: inherit;
+}
+.drawing-part-lookup input {
+  width: clamp(110px, 16vw, 250px);
+}
+.drawing-review-summary,
+.drawing-bom-review,
+.drawing-publication {
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.drawing-review-summary,
+.drawing-publication {
+  padding: 7px var(--workspace-gutter);
+  max-height: 37vh;
+  overflow: auto;
+  border-bottom: 1px solid var(--workspace-edge);
+}
+.drawing-review-summary[open] {
+  max-height: clamp(112px, 100vh - 380px, 52vh);
+}
+.drawing-published-viewer {
+  flex: 1;
+  overflow: auto;
+}
+.drawing-published-viewer .drawing-preview {
+  min-height: 145px;
+}
+.drawing-review-summary[open] ~ .drawing-library {
+  overflow: auto;
+}
+.drawing-review-summary[open] ~ .drawing-library :is(.drawing-list, .drawing-viewer) {
+  min-height: 170px;
+}
+.drawing-review-summary summary,
+.drawing-bom-review summary,
+.drawing-copy summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.drawing-review-summary > div,
+.drawing-facts {
+  display: grid;
+  gap: 4px;
+}
+.drawing-review-summary > div {
+  justify-items: start;
+  padding-top: 7px;
+}
+.drawing-decision {
+  display: grid;
+  gap: 7px;
+  max-width: 60rem;
+  border-top: 1px solid var(--workspace-edge);
+  margin-top: 5px;
+  padding: 8px 0;
+}
+.drawing-decision label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.drawing-decision input:not([type='checkbox']) {
+  flex: 1;
+}
+.drawing-copies {
+  min-height: 0;
+  overflow: auto;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.drawing-copies > p {
+  padding: 8px var(--workspace-gutter);
+}
+.drawing-copies h2,
+.drawing-copies h3,
+.drawing-publication h2,
+.drawing-decision h3 {
+  font-weight: 650;
+  font-size: 15px;
+}
+.drawing-copy {
+  display: grid;
+  gap: 8px 18px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  padding: 12px var(--workspace-gutter);
+  border-top: 1px solid var(--workspace-edge);
+  overflow-wrap: anywhere;
+}
+.drawing-copy h3 {
+  grid-column: 1/-1;
+}
+.drawing-copy h4,
+.drawing-copy details,
+.drawing-copy small {
+  font-size: 12px;
+  color: var(--workspace-muted);
+}
+.drawing-copy .workspace-button,
+.drawing-publication .workspace-button {
+  margin-top: 8px;
+}
+.drawing-review-toolbar :focus-visible,
+.drawing-copies :focus-visible,
+.drawing-review-summary :focus-visible,
+.drawing-bom-review :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+@media (max-height: 650px) {
+  .drawing-review-toolbar {
+    padding-block: 4px;
+  }
+  .drawing-search {
+    padding-block: 5px;
+  }
+}
+.drawing-library {
+  display: grid;
+  grid-template-columns: minmax(170px, 30%) minmax(0, 1fr);
+  min-height: 0;
+  flex: 1;
+}
+.drawing-list,
+.drawing-viewer,
+.drawing-preview {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+.drawing-list {
+  border-right: 1px solid var(--workspace-edge);
+}
+.drawing-list > div:last-child {
+  padding: 8px 10px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px;
+}
+.drawing-viewer > p {
+  padding: 12px;
+}
+.drawing-heading {
+  padding: 12px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--workspace-edge);
+}
+.drawing-heading h2 {
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.drawing-heading button {
+  padding: 4px 8px;
+}
+.drawing-preview {
+  flex: 1;
+  background: var(--workspace-chrome);
+}
+.drawing-preview-tools {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 5px 8px;
+  background: var(--workspace-panel);
+  border-bottom: 1px solid var(--workspace-edge);
+  font-size: 12px;
+  flex-shrink: 0;
+}
+.drawing-preview-tools button {
+  padding: 7px;
+  border-radius: var(--workspace-radius);
+  color: var(--color-steel);
+}
+.drawing-preview-tools button:hover {
+  background: var(--color-surface-3);
+}
+.drawing-preview-tools button:disabled {
+  color: var(--workspace-muted);
+  opacity: 0.75;
+}
+.drawing-sheet {
+  flex: 1;
+  overflow: auto;
+  padding: 8px;
+  scrollbar-gutter: stable;
+  min-height: 0;
+}
+.drawing-sheet canvas {
+  display: block;
+  margin-inline: auto;
+  box-shadow: var(--workspace-shadow);
+  background: white;
+}
+@media (max-width: 580px) {
+  .drawing-library {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(88px, 34%) minmax(0, 1fr);
+  }
+  .drawing-list {
+    border: 0;
+    border-bottom: 1px solid var(--workspace-edge);
+  }
+  .drawing-heading {
+    padding: 6px 10px;
+  }
+}

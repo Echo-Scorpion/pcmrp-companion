@@ -1,0 +1,84 @@
+.sop-approval-dialog.sop-copy-review {
+  width: min(66rem, calc(100% - 1.5rem));
+  padding: 0.85rem 1rem;
+}
+.sop-approval-dialog > header h3 {
+  margin: 0;
+  line-height: 1.4;
+}
+.sop-approval-dialog > header label {
+  min-width: 0;
+  max-width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.sop-approval-dialog > header select {
+  min-width: 0;
+  max-width: min(100%, 26rem);
+  text-overflow: ellipsis;
+}
+.sop-approval-dialog > header select:disabled {
+  opacity: 1;
+}
+.sop-approval-dialog > footer.lean-actions > span {
+  line-height: 1.4;
+}
+.sop-approval-dialog > .sop-copy-reader > .lean-problem,
+.sop-approval-dialog > .sop-copy-reader > .lean-note {
+  align-self: center;
+  margin: 1rem auto;
+}
+.sop-approval-dialog > .lean-note {
+  align-self: start;
+}
+.sop-audit-media figure,
+.sop-audit-document {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-height: 0;
+  width: 100%;
+}
+.sop-audit-media figure {
+  margin: 0;
+  text-align: center;
+}
+.sop-audit-media :is(img, video),
+.sop-audit-document > img {
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  object-fit: contain;
+  image-orientation: from-image;
+}
+.sop-audit-document > .lean-line,
+.sop-audit-media figcaption,
+.sop-audit-word {
+  padding: 0.5rem 0.75rem;
+}
+.sop-audit-word,
+.sop-audit-media figcaption,
+.sop-audit-document > .lean-line {
+  overflow: auto;
+}
+.sop-audit-media figcaption,
+.sop-audit-document > .lean-line {
+  max-height: 30%;
+}
+.sop-audit-document .drawing-preview {
+  flex: 1 1 0;
+}
+@media (max-width: 44rem) {
+  .sop-approval-dialog.sop-copy-review {
+    width: calc(100% - 0.75rem);
+    height: calc(100% - 0.75rem);
+    padding: 0.75rem;
+    gap: 0.5rem;
+  }
+  .sop-approval-dialog button {
+    white-space: normal;
+  }
+}

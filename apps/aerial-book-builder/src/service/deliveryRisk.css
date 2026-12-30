@@ -1,0 +1,209 @@
+.mrp-delivery-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding-block: 0.2rem;
+  color: var(--color-warning);
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+.mrp-delivery-button:is(:focus-visible, :hover) {
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+}
+.mrp-delivery-button:disabled {
+  color: var(--workspace-muted);
+}
+.mrp-quantity-dialog.mrp-delivery-dialog {
+  width: min(56rem, calc(100vw - 2rem));
+  max-height: 88vh;
+}
+.mrp-delivery-dialog header p {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+}
+.mrp-delivery-dialog tbody td {
+  font-variant-numeric: tabular-nums;
+}
+.mrp-delivery-dialog th:first-child {
+  width: 27%;
+}
+.mrp-delivery-controls,
+.mrp-delivery-pages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.6rem;
+  color: var(--workspace-muted);
+}
+.mrp-delivery-controls label {
+  display: grid;
+  gap: 0.25rem;
+  flex: 1 1 11rem;
+  min-width: 0;
+}
+.mrp-delivery-controls label:first-child {
+  flex: 2 1 18rem;
+}
+.mrp-delivery-controls :is(input, select) {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  min-height: 2.25rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--workspace-input-edge);
+  border-radius: 5px;
+  color: var(--color-lift);
+  background: var(--workspace-field);
+}
+.mrp-delivery-dialog :is(input, select, button):focus-visible {
+  outline: 2px solid var(--color-sky);
+  outline-offset: 2px;
+}
+.mrp-delivery-controls button {
+  min-height: 2.25rem;
+}
+.mrp-delivery-pages {
+  align-items: center;
+  margin-top: 0.6rem;
+  min-height: 1.7rem;
+}
+.mrp-delivery-pages output {
+  margin-right: auto;
+}
+.mrp-delivery-pages button[aria-disabled='true'] {
+  cursor: default;
+  text-decoration: none;
+  color: var(--workspace-muted);
+}
+.mrp-risk-label {
+  display: none;
+}
+.mrp-row .mrp-order-need {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mrp-quantity-recommendation .mrp-timing-warning,
+.mrp-table .mrp-row .mrp-delivery-check {
+  color: var(--color-warning);
+  font-weight: 650;
+}
+.mrp-replenishment-evidence {
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--workspace-edge);
+  margin-bottom: 0.8rem;
+}
+.mrp-replenishment-evidence :is(p, details),
+.mrp-delivery-evidence p {
+  margin-top: 0.45rem;
+  font-size: 0.8rem;
+}
+.mrp-replenishment-evidence summary {
+  cursor: pointer;
+  color: var(--color-sky);
+  font-weight: 650;
+}
+.mrp-delivery-evidence {
+  overflow-x: auto;
+}
+.mrp-delivery-evidence table {
+  min-width: 31rem;
+}
+.mrp-delivery-evidence small time {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+}
+.mrp-delivery-evidence > p.mrp-check {
+  color: var(--color-warning);
+}
+.mrp-date-lock-note {
+  margin-top: 0.8rem;
+  color: var(--workspace-muted);
+  font-size: 0.8rem;
+}
+.mrp-date-lock-note strong,
+.mrp-quantity-body small.mrp-date-lock {
+  color: var(--color-lift);
+  font-weight: 650;
+}
+.mrp-quantity-body small.mrp-date-check {
+  margin-top: 0.2rem;
+  color: var(--color-warning);
+  font-weight: 650;
+}
+.mrp-quantity-body :is(.mrp-date-lock, .mrp-date-check) {
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+@media screen and (max-width: 42rem) {
+  .mrp-delivery-dialog header,
+  .mrp-delivery-dialog .mrp-quantity-body {
+    padding: 0.75rem;
+  }
+  .mrp-delivery-dialog table,
+  .mrp-delivery-dialog tbody {
+    display: block;
+  }
+  .mrp-delivery-dialog thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .mrp-delivery-dialog tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--workspace-edge);
+    padding-block: 0.5rem;
+  }
+  .mrp-delivery-dialog tbody :is(th, td) {
+    padding: 0.25rem;
+    border-bottom: 0;
+  }
+  .mrp-delivery-dialog tbody th:first-child {
+    grid-column: 1 / -1;
+    width: auto;
+    background: var(--workspace-canvas);
+  }
+  .mrp-delivery-dialog tbody td:last-child {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+  .mrp-delivery-dialog .mrp-row-link {
+    min-height: 2rem;
+    padding-inline: 0.35rem;
+  }
+  .mrp-risk-label {
+    display: block;
+    margin-bottom: 0.15rem;
+    color: var(--workspace-muted);
+  }
+}
+@media screen and (max-height: 30rem) {
+  .mrp-delivery-dialog header {
+    position: static;
+  }
+}
+@media screen and (max-width: 36rem) {
+  .mrp-delivery-evidence table {
+    min-width: 0;
+    table-layout: fixed;
+  }
+  .mrp-delivery-evidence table :is(th, td) {
+    padding-inline: 0.2rem;
+  }
+  .mrp-delivery-evidence thead th:last-child {
+    width: 4rem;
+  }
+}
+@media print {
+  .mrp-delivery-button,
+  .mrp-row .mrp-delivery-check,
+  .mrp-row .mrp-order-need {
+    display: none !important;
+  }
+}

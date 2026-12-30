@@ -1,0 +1,342 @@
+/* Scoped to the three optional Production pages. They inherit the active service theme. */
+.lean-area {
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  container-type: inline-size;
+  background: var(--workspace-canvas);
+  color: var(--workspace-text);
+  font:
+    14px/1.45 'Segoe UI',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.lean-area :is(button, input, select, textarea) {
+  font: inherit;
+  color: inherit;
+  min-width: 0;
+  max-width: 100%;
+  background: var(--workspace-field);
+  border: 1px solid var(--workspace-input-edge);
+  border-radius: 5px;
+  padding: 7px 10px;
+}
+.lean-area :is(input, select, textarea):not([type='checkbox'], [type='radio']) {
+  width: 100%;
+}
+.lean-area textarea {
+  min-height: 5rem;
+  resize: vertical;
+}
+.lean-area input:is([type='checkbox'], [type='radio']) {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--color-sky);
+  flex: none;
+}
+.lean-area :is(input, button, textarea, select, summary, a):focus-visible {
+  outline: 2px solid var(--color-sky);
+  outline-offset: 2px;
+}
+.lean-area :is(input, select, textarea):disabled {
+  opacity: 0.75;
+}
+.lean-area button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  min-height: 34px;
+  background: var(--workspace-panel);
+  font-weight: 600;
+  padding: 6px 12px;
+  border-color: var(--workspace-edge);
+}
+.lean-area button:hover:not(:disabled) {
+  background: var(--workspace-hover);
+  border-color: var(--workspace-input-edge);
+}
+.lean-area button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.lean-area button.lean-primary {
+  color: var(--workspace-action-ink);
+  background: var(--workspace-action);
+  border-color: transparent;
+}
+.lean-area button.lean-primary:hover:not(:disabled) {
+  background: var(--workspace-action-hover);
+}
+.lean-area button[aria-pressed='true'] {
+  background: var(--workspace-selected);
+  color: var(--workspace-selection-ink);
+  border-color: var(--color-sky);
+}
+.lean-area button.lean-link {
+  background: transparent;
+  color: var(--color-sky);
+  border: 0;
+  padding: 2px 4px;
+  min-height: 26px;
+  justify-content: start;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.lean-area button.lean-link:hover:not(:disabled) {
+  text-decoration: underline;
+}
+.lean-area :is(button, label, summary) svg {
+  display: inline-block;
+  vertical-align: text-bottom;
+  flex: none;
+}
+.lean-area :is(label, legend) {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  min-width: 0;
+  font-weight: 600;
+}
+.lean-area label :is(input, textarea, select) {
+  font-weight: 400;
+}
+.lean-area label.lean-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 450;
+}
+.lean-area :is(small, .lean-muted) {
+  color: var(--workspace-muted);
+  font-size: 13px;
+}
+.lean-area small {
+  display: block;
+}
+.lean-area details {
+  min-width: 0;
+}
+.lean-area summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.lean-area details[open] > summary {
+  margin-bottom: 12px;
+}
+.lean-area :is(h2, h3, h4) {
+  margin: 0;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.lean-area h2 {
+  font-size: 21px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.lean-area h3 {
+  font-size: 17px;
+  line-height: 1.35;
+}
+.lean-area h4 {
+  font-size: 15px;
+}
+.lean-area :is(p, dd, td, th) {
+  overflow-wrap: anywhere;
+}
+.lean-area p {
+  margin: 0;
+}
+.lean-locked,
+.lean-body {
+  padding: var(--workspace-gutter);
+}
+.lean-heading,
+.lean-actions,
+.lean-toolbar,
+.lean-photo-field,
+.lean-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+.lean-heading {
+  gap: 9px;
+  border-bottom: 1px solid var(--workspace-edge);
+  background: var(--workspace-chrome);
+  padding: 13px var(--workspace-gutter);
+}
+.lean-heading h2 {
+  flex: 1 1 12rem;
+}
+.lean-toolbar {
+  align-items: end;
+  gap: 12px;
+}
+.lean-toolbar > label:not(.lean-check) {
+  flex: 1 1 10rem;
+}
+.lean-toolbar > label.lean-grow {
+  flex: 3 1 16rem;
+}
+.lean-line {
+  justify-content: space-between;
+}
+.lean-panel {
+  background: var(--workspace-panel);
+  border: 1px solid var(--workspace-edge);
+  border-radius: var(--workspace-radius);
+  padding: 16px;
+  min-width: 0;
+}
+.lean-stack {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  align-content: start;
+}
+.lean-stack.tight {
+  gap: 8px;
+}
+.lean-area .lean-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 12px;
+  align-items: end;
+}
+.lean-span {
+  grid-column: 1/-1;
+}
+.lean-area .lean-stack > .lean-problem,
+.lean-area .lean-stack > .lean-note {
+  margin: 0;
+}
+.lean-area :is(.lean-problem, .lean-note, .lean-caution, .lean-confirm) {
+  padding: 11px 14px;
+  border-left: 3px solid;
+  color: var(--color-info);
+  background: var(--workspace-selected);
+}
+.lean-area .lean-problem {
+  color: var(--color-error);
+  background: var(--workspace-warning);
+}
+.lean-area .lean-caution {
+  color: var(--color-warning);
+  background: var(--workspace-warning);
+}
+.lean-area .lean-confirm {
+  color: var(--color-success);
+  background: var(--workspace-panel);
+}
+.lean-area .lean-good {
+  color: var(--color-success);
+}
+.lean-area .lean-alert {
+  color: var(--color-warning);
+}
+.lean-area .lean-scroll {
+  max-width: 100%;
+  min-width: 0;
+  overflow: auto;
+}
+.lean-area .lean-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  background: var(--workspace-row);
+  font-size: 14px;
+}
+.lean-table :is(th, td) {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--workspace-line);
+  vertical-align: middle;
+}
+.lean-table thead th {
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--workspace-muted);
+  background: var(--color-surface-2);
+}
+.lean-table tbody tr:hover {
+  background: var(--workspace-hover);
+}
+.lean-table tbody tr[data-selected='true'] {
+  background: var(--workspace-selected);
+}
+.lean-area .lean-pager {
+  justify-content: flex-end;
+}
+.lean-photo-field {
+  align-items: end;
+}
+.lean-photo-field > label {
+  flex: 1 1 13rem;
+}
+.lean-photo-field > img {
+  width: 80px;
+  height: 64px;
+  object-fit: contain;
+  background: #fff;
+}
+.lean-qr {
+  flex: none;
+  width: 22mm;
+  height: 22mm;
+}
+.lean-preview {
+  max-width: 100%;
+  overflow: auto;
+  background: var(--workspace-field);
+  border: 1px solid var(--workspace-edge);
+  padding: 15px;
+}
+.lean-paper {
+  position: fixed;
+  left: -200vw;
+  top: 0;
+  visibility: hidden;
+  color-scheme: light;
+  font:
+    11pt/1.35 Arial,
+    sans-serif;
+  background: white;
+  color: black;
+}
+.lean-paper,
+.lean-paper * {
+  box-sizing: border-box;
+}
+@page lean-production {
+  size: letter portrait;
+  margin: 0.4in;
+}
+@media print {
+  body:has(.lean-area):not(:has(> .lean-paper)) > * {
+    display: none !important;
+  }
+  html:has(body > .lean-paper),
+  body:has(> .lean-paper) {
+    height: auto !important;
+    display: block !important;
+    overflow: visible !important;
+    background: white !important;
+    color: black !important;
+    page: lean-production !important;
+  }
+  body:has(> .lean-paper) > :not(.lean-paper) {
+    display: none !important;
+  }
+  body:has(> .lean-paper) > article.lean-paper {
+    display: block !important;
+    visibility: visible !important;
+    position: static;
+    width: auto;
+    page: lean-production;
+  }
+}

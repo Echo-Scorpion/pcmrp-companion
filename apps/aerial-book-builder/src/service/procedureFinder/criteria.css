@@ -1,0 +1,88 @@
+.lean-area .sop-find details {
+  min-width: 0;
+}
+.lean-area .sop-find summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.sop-criteria {
+  display: grid;
+  gap: 14px;
+  padding: 14px;
+  background: var(--workspace-panel);
+  border: 1px solid var(--workspace-line);
+  border-radius: 6px;
+}
+.sop-criteria-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  align-items: end;
+  gap: 10px;
+}
+.sop-criteria :is(fieldset, .sop-criteria-row) {
+  min-width: 0;
+}
+.sop-criteria fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.sop-criteria legend {
+  padding: 0;
+}
+.sop-criteria-choice {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.sop-criteria fieldset .sop-criteria-choice {
+  padding-block: 7px;
+}
+.lean-area .sop-criteria-choice label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-weight: 500;
+}
+.sop-criteria-choice small {
+  flex: 1 1 15rem;
+}
+.sop-criteria-color {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2.7rem;
+  align-items: end;
+  gap: 5px;
+}
+.lean-area .sop-criteria-color input[type='color'] {
+  height: 36px;
+  cursor: pointer;
+  padding: 2px;
+}
+.sop-finder-band {
+  display: block;
+  height: 5px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px var(--workspace-line);
+}
+.sop-catalog .sop-finder-band {
+  width: 2.5rem;
+  margin: 0 4px 3px;
+}
+.sop-finder-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 8rem;
+  gap: 6px;
+  background: var(--workspace-field);
+  color: var(--workspace-muted);
+}
+.sop-finder-preview bdi {
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}

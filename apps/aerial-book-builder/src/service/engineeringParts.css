@@ -1,0 +1,114 @@
+.engineering-parts,
+.engineering-parts-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+.engineering-parts-content {
+  padding: 0 var(--workspace-gutter) 1.25rem;
+  overflow: auto;
+}
+.engineering-part-tabs {
+  flex-wrap: wrap;
+  font-weight: 650;
+  font-size: 14px;
+  display: flex;
+  gap: 0.3rem;
+  border-bottom: 1px solid var(--color-surface-3);
+}
+.engineering-part-tabs button {
+  padding: 0.7rem 0.9rem;
+  border-bottom: 2px solid transparent;
+  color: var(--color-steel);
+}
+.engineering-part-tabs button:hover {
+  background: var(--color-surface-2);
+}
+.engineering-part-tabs button[aria-pressed='true'] {
+  border-color: var(--color-sky);
+  color: var(--color-sky);
+}
+.engineering-parts-content .lookup-scroll,
+.engineering-part-drafts {
+  flex: 1;
+  min-height: 10rem;
+}
+.engineering-parts-content .lookup-searchbar label > span:first-child {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--color-steel);
+  margin-bottom: 0.25rem;
+}
+.engineering-parts-content .lookup-criteria input,
+.engineering-parts-content .lookup-criteria select {
+  display: block;
+  max-width: 100%;
+  border: 1px solid var(--color-surface-3);
+  background: var(--workspace-field);
+  border-radius: var(--workspace-radius);
+  padding: 0.4rem 0.55rem;
+}
+.engineering-part-drafts {
+  overflow: auto;
+}
+.engineering-part-drafts th {
+  position: sticky;
+  top: 0;
+  background: var(--color-surface-2);
+}
+.engineering-part-notice {
+  margin-top: 0.65rem;
+}
+.engineering-parts-content .bom-search {
+  display: block;
+}
+.engineering-parts-content > .bom-link {
+  align-self: flex-start;
+}
+.engineering-part-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.engineering-part-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.65rem 1rem;
+}
+.engineering-part-form textarea {
+  width: 100%;
+  resize: vertical;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--color-surface-3);
+  border-radius: 4px;
+  background: var(--color-surface-1);
+  color: inherit;
+}
+.engineering-part-form label small {
+  color: var(--color-steel);
+  font-weight: 400;
+}
+.engineering-part-form footer {
+  flex-wrap: wrap;
+}
+.engineering-part-form .engineering-part-next {
+  margin: 0;
+  padding-inline-start: 0.75rem;
+  border-inline-start: 3px solid var(--workspace-input-edge);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.engineering-part-form [data-part-start]:focus-visible,
+.engineering-part-form footer button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+@media (max-height: 640px) {
+  .engineering-part-form {
+    gap: 0.5rem;
+    padding: 0.65rem;
+  }
+}

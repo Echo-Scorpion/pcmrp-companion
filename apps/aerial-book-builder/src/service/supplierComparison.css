@@ -1,0 +1,38 @@
+.mrp-catalog-fit {
+  margin-top: 0.65rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--workspace-edge);
+  border-radius: 0.4rem;
+  overflow-wrap: anywhere;
+}
+.mrp-catalog-fit li,
+.mrp-quoted-minimums li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.15rem 0.65rem;
+  flex-wrap: wrap;
+  padding-block: 0.35rem;
+}
+.mrp-catalog-fit summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.mrp-quoted-minimums {
+  margin-top: 0.55rem;
+  overflow-wrap: anywhere;
+}
+.mrp-quoted-minimums label,
+.mrp-quoted-minimums select {
+  display: block;
+  max-width: 100%;
+  margin-top: 0.35rem;
+}
+.mrp-quoted-minimums small {
+  flex-basis: 100%;
+}
+.mrp-catalog-fit p:last-child,
+.mrp-quoted-minimums p:last-child {
+  color: var(--workspace-muted);
+  margin-top: 0.4rem;
+  font-size: 0.82rem;
+}

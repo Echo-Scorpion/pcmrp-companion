@@ -1,0 +1,218 @@
+.agent-connections {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--workspace-gutter);
+  color: var(--workspace-text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.agent-content {
+  max-width: 1080px;
+  margin-inline: auto;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.agent-connections :is(h1, h2, h3, legend) {
+  font-weight: 650;
+}
+
+.agent-connections h1 {
+  font-size: 22px;
+}
+
+.agent-connections h2 {
+  font-size: 17px;
+}
+
+.agent-connections p,
+.agent-options span {
+  color: var(--workspace-muted);
+}
+
+.agent-connections p:empty {
+  display: none;
+}
+
+.agent-connections p[role='alert'],
+.agent-connections .agent-warning {
+  color: var(--color-warning);
+}
+
+.agent-line,
+.agent-code {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.agent-line {
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+}
+
+.agent-panel {
+  border: 1px solid var(--workspace-edge);
+  border-radius: var(--workspace-radius);
+  background: var(--workspace-panel);
+  padding: clamp(14px, 2vw, 24px);
+}
+
+.agent-panel > * + *,
+.agent-panel form > * + * {
+  margin-top: 12px;
+}
+
+.agent-code {
+  font-weight: 600;
+}
+
+.agent-code input {
+  min-width: 0;
+  width: min(100%, 260px);
+  padding: 7px 10px;
+  background: var(--workspace-field);
+  border: 1px solid var(--workspace-input-edge);
+  border-radius: 5px;
+  font-family: ui-monospace, monospace;
+}
+
+.agent-code input[aria-invalid='true'] {
+  border-color: var(--color-warning);
+}
+
+.agent-panel fieldset,
+.agent-history,
+.agent-panel {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.agent-submit,
+.agent-confirm {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.agent-confirm {
+  border-inline-start: 3px solid var(--color-warning);
+  padding-inline-start: 12px;
+}
+
+.agent-approval .settings-button[hidden] {
+  display: none;
+}
+
+.agent-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 8px 18px;
+  padding-block: 8px;
+}
+
+.agent-options label,
+.agent-switch {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.agent-options label {
+  border: 1px solid var(--workspace-edge);
+  border-radius: 6px;
+  padding: 10px;
+}
+
+.agent-options label:has(:checked) {
+  background: var(--workspace-selected);
+  border-color: var(--color-sky);
+}
+
+.agent-options label:has(:disabled) {
+  cursor: not-allowed;
+}
+
+.agent-options label:has(:focus-visible) {
+  outline: 2px solid var(--color-sky);
+  outline-offset: 2px;
+}
+
+.agent-options strong {
+  display: block;
+  color: var(--workspace-text);
+}
+
+.agent-connections input[type='checkbox'] {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.agent-connections :focus-visible {
+  outline: 2px solid var(--color-sky);
+  outline-offset: 3px;
+}
+
+.agent-connections .agent-allow:not(:disabled) {
+  background: var(--workspace-action);
+  color: var(--workspace-action-ink);
+}
+
+.agent-connections .agent-allow:not(:disabled):hover {
+  background: var(--workspace-action-hover);
+}
+
+.agent-approval,
+.agent-last {
+  border-top: 1px solid var(--workspace-edge);
+  padding-top: 12px;
+}
+
+.agent-last {
+  overflow-wrap: anywhere;
+}
+
+.agent-last button {
+  margin-top: 9px;
+}
+
+.agent-history table {
+  width: 100%;
+  text-align: left;
+  margin-top: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.agent-history :is(th, td) {
+  padding: 8px;
+  border-bottom: 1px solid var(--workspace-line);
+}
+
+.agent-history th {
+  background: var(--workspace-panel);
+}
+
+.agent-history summary {
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.agent-generation {
+  display: block;
+  max-width: 24ch;
+  font-family: ui-monospace, monospace;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.agent-history time {
+  white-space: nowrap;
+}

@@ -1,0 +1,54 @@
+.sop-comparison {
+  padding-top: 12px;
+  border-top: 1px solid var(--workspace-edge);
+}
+.sop-comparison .lean-line > :first-child {
+  flex: 1 1 17rem;
+  min-width: 0;
+}
+.sop-comparison .lean-line > .lean-actions {
+  gap: 16px;
+}
+.sop-comparison label.sop-comparison-language {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.sop-comparison .sop-comparison-language select {
+  flex: 1 1 7rem;
+}
+.sop-comparison .lean-table {
+  table-layout: fixed;
+}
+.sop-comparison .lean-table thead th {
+  white-space: normal;
+}
+.sop-comparison .sop-translation > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sop-comparison-list {
+  line-height: 1.7;
+}
+.sop-comparison-change {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+}
+.sop-comparison-change > h4 {
+  padding: 8px 12px;
+  border-block: 1px solid var(--workspace-line);
+  background: var(--workspace-chrome);
+}
+.sop-comparison-change .sop-step {
+  margin-top: 5px;
+}
+@container (max-width: 520px) {
+  .sop-comparison .lean-table :is(td, th) {
+    padding: 7px 5px;
+  }
+  .sop-comparison .lean-line > .lean-actions {
+    gap: 8px;
+  }
+}

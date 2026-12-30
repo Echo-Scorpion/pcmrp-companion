@@ -1,0 +1,54 @@
+.site-copy-panel {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  margin: 0;
+  border: 0;
+  padding: 18px;
+  min-inline-size: 0;
+  overflow: auto;
+  color: var(--color-lift);
+  overflow-wrap: anywhere;
+}
+.site-copy-panel :is(h3, p) {
+  margin: 5px 0 0;
+  line-height: 1.45;
+}
+.site-copy-panel :is(p, small) {
+  color: var(--color-steel);
+  font-size: 14px;
+}
+.site-copy-panel :is([role='alert'], .lean-caution) {
+  font-weight: 650;
+  color: var(--color-lift);
+}
+.site-copy-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 232px), 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+.lookup-dialog .site-copy-panel label {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.lookup-dialog .site-copy-panel .site-confirm,
+.site-copy-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.site-copy-actions {
+  justify-content: end;
+  flex-wrap: wrap;
+}
+.lookup-dialog .site-next:not(:disabled) {
+  background: var(--color-sky);
+  color: var(--workspace-bg);
+}
+.site-copy-check {
+  padding: 12px;
+  border-inline-start: 3px solid var(--color-sky);
+  background-color: var(--workspace-field);
+}

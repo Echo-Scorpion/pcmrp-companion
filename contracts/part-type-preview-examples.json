@@ -1,0 +1,158 @@
+{
+  "aerial": {
+    "prefixes": ["UTLN", "UTLI", "UVN", "UVI", "UJI", "UJN", "UTN", "UTI", "ARP", "ASC", "ASP"],
+    "structure": "part-bom",
+    "name": "Kit",
+    "sourcing": "auto",
+    "display": "KIT",
+    "method": "make"
+  },
+  "examples": [
+    {
+      "number": "BOUGHT-REF",
+      "structure": "part-bom",
+      "name": " purchased ",
+      "sourcing": "auto",
+      "display": "PURCHASED",
+      "method": "buy"
+    },
+    {
+      "number": "BOUGHT-ASSY",
+      "structure": "assembly",
+      "name": "PURCHASED",
+      "sourcing": "auto",
+      "display": "PURCHASED",
+      "method": "buy"
+    },
+    {
+      "number": "MARK-LEAF",
+      "structure": "part",
+      "name": "Decal",
+      "sourcing": "auto",
+      "display": "DECAL",
+      "method": "buy"
+    },
+    {
+      "number": "MARK-SET",
+      "structure": "part-bom",
+      "name": "DECAL",
+      "sourcing": "auto",
+      "display": "DECAL",
+      "method": "review"
+    },
+    {
+      "number": "MARK-ASSY",
+      "structure": "assembly",
+      "name": "DECAL",
+      "sourcing": "auto",
+      "display": "DECAL",
+      "method": "make"
+    },
+    {
+      "number": "MARK-PRINT",
+      "structure": "part",
+      "name": "DECAL",
+      "sourcing": "make",
+      "display": "DECAL",
+      "method": "make"
+    },
+    {
+      "number": "MARK-ORDER",
+      "structure": "assembly",
+      "name": "DECAL",
+      "sourcing": "buy",
+      "display": "DECAL",
+      "method": "buy"
+    },
+    {
+      "number": "UTLN-BOUGHT",
+      "structure": "part-bom",
+      "name": "PURCHASED",
+      "sourcing": "auto",
+      "display": "PURCHASED",
+      "method": "buy"
+    },
+    {
+      "number": "UTLI-ORDER",
+      "structure": "part-bom",
+      "name": "Kit",
+      "sourcing": "buy",
+      "display": "KIT",
+      "method": "buy"
+    },
+    {
+      "number": "UVI-LEAF",
+      "structure": "part",
+      "name": "Kit",
+      "sourcing": "auto",
+      "display": "KIT",
+      "method": "buy"
+    },
+    {
+      "number": "XUTLN-TEST",
+      "structure": "part-bom",
+      "name": "Kit",
+      "sourcing": "auto",
+      "display": "KIT",
+      "method": "review"
+    },
+    {
+      "number": "TYPE-WELD",
+      "structure": "part",
+      "name": "WELD",
+      "sourcing": "auto",
+      "display": "WELD",
+      "method": "make"
+    },
+    {
+      "number": "TYPE-FAB",
+      "structure": "part",
+      "name": "FAB",
+      "sourcing": "auto",
+      "display": "FAB",
+      "method": "make"
+    },
+    {
+      "number": "TYPE-SUB",
+      "structure": "part",
+      "name": "sub_assembly",
+      "sourcing": "auto",
+      "display": "SUB ASSEMBLY",
+      "method": "make"
+    },
+    {
+      "number": "TYPE-ASSY",
+      "structure": "part",
+      "name": "ASSEMBLY",
+      "sourcing": "auto",
+      "display": "ASSEMBLY",
+      "method": "make"
+    },
+    {
+      "number": "TYPE-EXPLICIT",
+      "structure": "part-bom",
+      "name": "FAB",
+      "sourcing": "buy",
+      "display": "FAB",
+      "method": "buy"
+    },
+    {
+      "number": "TYPE-KEPT",
+      "structure": "part",
+      "current": "Laser Cut",
+      "name": "Laser Cut",
+      "sourcing": "make",
+      "display": "Laser Cut",
+      "method": "make"
+    },
+    {
+      "number": "TYPE-RENAMED",
+      "structure": "part",
+      "current": "Labels",
+      "name": " New markings ",
+      "sourcing": "auto",
+      "display": "NEW MARKINGS",
+      "method": "buy"
+    }
+  ]
+}

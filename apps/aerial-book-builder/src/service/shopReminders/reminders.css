@@ -1,0 +1,113 @@
+.shop-reminders {
+  container-type: inline-size;
+  margin-block-start: 1rem;
+}
+.shop-reminders .lean-area {
+  overflow: visible;
+  background: transparent;
+}
+.shop-reminders section {
+  border-top: 1px solid var(--workspace-input-edge);
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+}
+.shop-reminders .reminder-line,
+.shop-reminders h3,
+.shop-reminders label,
+.shop-reminders .reminder-link {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.shop-reminders label {
+  cursor: pointer;
+}
+.shop-reminders .reminder-line {
+  justify-content: space-between;
+}
+.shop-reminders input[type='checkbox'] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--color-sky);
+}
+.shop-reminders h3 {
+  margin: 0;
+}
+.shop-reminders h3 span {
+  font-size: 0.82rem;
+  padding: 0.1rem 0.4rem;
+  background: var(--workspace-field);
+  font-variant-numeric: tabular-nums;
+  border-radius: 0.25rem;
+}
+.shop-reminders .reminder-time,
+.shop-reminders p {
+  font-size: 0.8125rem;
+  color: var(--workspace-muted, var(--color-steel));
+  font-variant-numeric: tabular-nums;
+}
+.shop-reminders ul {
+  margin: 0.4rem 0;
+  padding: 0;
+  list-style: none;
+}
+.shop-reminders li + li {
+  border-top: 1px solid var(--workspace-input-edge);
+}
+.shop-reminders li button {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr) fit-content(45%);
+  align-items: center;
+  gap: 0.6rem;
+  border: 1px solid transparent;
+  padding: 0.6rem 0.4rem;
+  white-space: normal;
+  background: transparent;
+  text-align: left;
+  font-size: 0.825rem;
+  font-weight: 400;
+  line-height: 1.45;
+}
+.shop-reminders li button:hover,
+.shop-reminders li button:focus-visible {
+  outline-offset: -2px;
+  border-color: var(--color-sky);
+  background: var(--workspace-field);
+}
+.shop-reminders li button > span {
+  display: grid;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.shop-reminders li button > span:last-child {
+  text-align: right;
+  justify-items: end;
+  gap: 0.25rem;
+}
+.shop-reminders li strong {
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+.shop-reminders li b {
+  font-weight: 600;
+}
+.shop-reminders [data-urgent='true'] {
+  color: var(--color-warning);
+}
+.shop-reminders .reminder-link {
+  font-weight: 600;
+  color: var(--workspace-link, var(--color-sky));
+}
+@container (max-width: 27rem) {
+  .shop-reminders li button {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .shop-reminders li button > span:last-child {
+    text-align: left;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+}

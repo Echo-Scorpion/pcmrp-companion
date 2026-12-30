@@ -1,0 +1,154 @@
+.lookup-dialog:has(.quote-entry) {
+  width: min(76rem, 96vw);
+  padding-bottom: 0;
+}
+.quote-offer-actions,
+.quote-entry footer,
+.quote-entry-hint,
+.quote-cost-options > div:first-child {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.quote-offer-actions {
+  margin-block: 14px;
+}
+.quote-offer-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.quote-entry {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.38;
+  color: var(--workspace-text);
+}
+.quote-entry :is(input, select, button):focus-visible,
+.quote-cost-options summary:focus-visible {
+  outline: 2px solid var(--color-sky);
+  outline-offset: 2px;
+}
+.quote-entry fieldset {
+  min-width: 0;
+  margin: 1rem 0 0.25rem;
+  padding: 0;
+  border: 0;
+}
+.quote-entry legend {
+  font-weight: 640;
+  padding-bottom: 0.5rem;
+}
+.quote-entry-fields {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1.6fr) minmax(5em, 0.7fr) minmax(10rem, 1.3fr) repeat(
+      4,
+      minmax(6rem, 1fr)
+    );
+  align-items: end;
+  gap: 0.75rem;
+}
+.quote-entry-hint {
+  margin: 0.6rem 0;
+  justify-content: space-between;
+}
+.quote-entry p,
+.quote-entry small,
+.quote-cost-options p {
+  font-size: 13px;
+  color: var(--workspace-muted);
+}
+.quote-entry small {
+  display: block;
+  font-weight: 450;
+}
+.quote-entry-grid {
+  overflow: auto;
+  border: 1px solid var(--workspace-edge);
+  border-radius: var(--workspace-radius);
+  max-height: 44vh;
+}
+.quote-entry-grid table {
+  width: 100%;
+  min-width: 59rem;
+}
+.quote-entry-grid :is(td, th) {
+  padding: 0.48rem 0.55rem;
+  text-align: left;
+  vertical-align: top;
+}
+.quote-entry-grid th[scope='row'] {
+  min-width: 11rem;
+  max-width: 17rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.quote-entry-grid thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--workspace-field);
+}
+.quote-entry-grid :is(input:not([type='checkbox']), select) {
+  padding: 6px 8px;
+  width: 100%;
+  min-width: 5rem;
+  max-width: 9.5rem;
+}
+.quote-entry-grid input[type='checkbox'] {
+  margin: 0.55rem 0.2rem;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-sky);
+}
+.quote-entry-grid td:last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+.quote-entry-grid :is(td, th):nth-child(4) {
+  min-width: 7.5rem;
+}
+.quote-entry-grid tr[data-selected='true'] :is(td, th) {
+  background: color-mix(in srgb, var(--color-sky) 7%, var(--workspace-panel));
+}
+.quote-entry footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  background: var(--workspace-panel);
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--workspace-edge);
+}
+.quote-entry footer > div {
+  flex: 1 1 15rem;
+}
+.quote-entry footer p {
+  color: var(--color-amber, var(--workspace-text));
+}
+.quote-entry .workspace-primary:enabled {
+  background: var(--color-sky);
+  border-color: var(--color-sky);
+  color: var(--color-void, #07111e);
+}
+.quote-entry .workspace-primary:enabled:hover {
+  background: color-mix(in srgb, var(--color-sky) 84%, white);
+}
+.quote-cost-options {
+  margin: 0.8rem 0;
+}
+.quote-cost-options summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+.quote-cost-options p {
+  margin-top: 0.4rem;
+}
+.quote-cost-options .quote-fields {
+  margin: 0.5rem 0;
+}
+@media (max-width: 1160px) {
+  .quote-entry-fields {
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  }
+}

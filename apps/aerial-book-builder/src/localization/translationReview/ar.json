@@ -1,0 +1,14 @@
+{
+  "Translate procedure": "ترجمة الإجراء",
+  "Translate on save": "الترجمة عند الحفظ",
+  "Select languages for this procedure. A ready model on this device suggests wording for blank or changed fields. You review every change before saving.": "اختر لغات هذا الإجراء. يقترح نموذج جاهز على هذا الجهاز صياغة للحقول الفارغة أو المعدلة. تراجع كل تغيير قبل الحفظ.",
+  "Review translations before saving": "مراجعة الترجمات قبل الحفظ",
+  "Preparing translations…": "جارٍ إعداد الترجمات…",
+  "Current translation": "الترجمة الحالية",
+  "Previous source": "النص الأصلي السابق",
+  "Keep this translation": "الإبقاء على هذه الترجمة",
+  "The source warning was removed. Check whether to keep the translated warning.": "أزيل التحذير من النص الأصلي. تحقق مما إذا كان ينبغي الإبقاء على التحذير المترجم.",
+  "Remove translated warning": "إزالة التحذير المترجم",
+  "Review each language. Select the wording to use, then save the updated draft. Approval is still required.": "راجع كل لغة. اختر الصياغة التي تريد استخدامها ثم احفظ المسودة المحدّثة. لا تزال الموافقة مطلوبة.",
+  "Back to draft": "العودة إلى المسودة"
+}

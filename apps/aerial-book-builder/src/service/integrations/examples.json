@@ -1,0 +1,61 @@
+{
+  "procedure": {
+    "action": "procedure",
+    "fields": {
+      "procedure_id": "DEMO-CHECK",
+      "title": "Inspect the practice fixture",
+      "station": "Training bench",
+      "language": "en",
+      "revision_note": "First walkthrough for review",
+      "folder": "Training",
+      "tags": ["Practice"],
+      "approvers": [],
+      "steps": [
+        {
+          "title": "Check the marks",
+          "instruction": "Compare the two blue marks on the sample.",
+          "expected": "Both marks align.",
+          "warning": "Use only the practice fixture."
+        }
+      ]
+    }
+  },
+  "profile": {
+    "action": "profile",
+    "fields": {
+      "employee_id": "DEMO-E7",
+      "employee": "Practice operator",
+      "station": "Training bench",
+      "shift": "Day"
+    }
+  },
+  "observation": {
+    "action": "observation",
+    "fields": {
+      "employee_id": "DEMO-E7",
+      "skill_id": "DEMO-ALIGN",
+      "expected_version": "9",
+      "level": 2,
+      "assessed_on": "2026-01-20",
+      "trainer": "Practice trainer",
+      "evidence": "Observed two independent checks on the sample fixture.",
+      "procedure": { "procedure_id": "DEMO-CHECK", "revision": "4" }
+    }
+  },
+  "kanban": {
+    "action": "kanban",
+    "fields": {
+      "card_id": "DEMO-BIN",
+      "part_number": "DEMO-CLIP",
+      "source_kind": "move",
+      "source": "Training stores",
+      "area": "Training bench",
+      "bin": "Rack A",
+      "stock_unit": "EA",
+      "trigger": "2",
+      "refill": "8",
+      "note": "Review the proposed location",
+      "expected_policy": "3"
+    }
+  }
+}

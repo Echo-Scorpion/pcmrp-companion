@@ -1,0 +1,86 @@
+.bor-panel,
+.bor-panel fieldset,
+.bor-panel section,
+.bor-panel label,
+.bor-record {
+  display: grid;
+  gap: 0.6rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.825rem;
+}
+.bor-panel {
+  align-content: start;
+}
+.bor-panel fieldset {
+  margin: 0.45rem 0;
+}
+.bor-panel section,
+.bor-record,
+.bor-panel li {
+  border-top: 1px solid var(--workspace-edge);
+  padding-block-start: 0.7rem;
+}
+.bor-panel label {
+  font-weight: 600;
+  gap: 0.25rem;
+}
+.bor-panel :is(h4, h5, legend) {
+  font-weight: 650;
+}
+.bor-panel h4 {
+  font-size: 0.95rem;
+}
+.bor-panel p,
+.bor-record p {
+  color: var(--workspace-muted);
+  line-height: 1.42;
+}
+.bor-panel .bor-text,
+.bor-panel .bor-path {
+  white-space: pre-wrap;
+  color: inherit;
+}
+.bor-panel :is(input, textarea, select) {
+  width: 100%;
+  min-width: 0;
+  padding: 0.4rem;
+}
+.bor-panel summary,
+.bor-summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+.bor-panel button.settings-button {
+  white-space: normal;
+  justify-self: start;
+  text-align: start;
+}
+.bor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bom-detail:has(.bor-panel) {
+  overflow: auto;
+}
+.bom-detail .inventory-detail-tabs:has(.bor-tab) {
+  flex-wrap: wrap;
+}
+.bor-review-block {
+  border-top: 1px solid var(--workspace-edge);
+  padding-block: 0.65rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.bor-review-block > summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.87rem;
+}
+.bor-review-block[open] > summary {
+  margin-bottom: 0.55rem;
+}
+.bor-review-block .ea-data-grid td {
+  white-space: pre-wrap;
+}

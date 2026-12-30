@@ -1,0 +1,7 @@
+report-host/bin/
+report-host/obj/
+client/node_modules/
+service/bin/
+service/obj/
+service-tests/bin/
+service-tests/obj/

@@ -1,0 +1,14 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Default capabilities for the Aerial Book Builder. All file I/O (snapshot DB, overrides DB, PDF generation) is handled by the Python sidecar process via stdin/stdout IPC, so no fs plugin permissions are needed for the webview. The dialog plugin covers native save dialogs for PDF export.",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:default",
+    "mcp-bridge:default",
+    "dialog:default",
+    "window-state:default"
+  ]
+}

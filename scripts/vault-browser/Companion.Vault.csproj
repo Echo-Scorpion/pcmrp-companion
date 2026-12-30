@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <UseWPF>true</UseWPF>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AssemblyName>Companion.Vault</AssemblyName>
+    <Company>Utility Truck Equipment Company</Company>
+    <Product>UTEM Companion</Product>
+    <Description>Read-only file and version browser for UTEM Companion using the current Vault Client session.</Description>
+    <VaultClient Condition="'$(VaultClient)'==''">$(ProgramW6432)\Autodesk\Vault Client 2027\Explorer</VaultClient>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Browser.cs;AutodeskLibrary.cs;Extension.cs;LocalChannel.cs;SessionReader.cs" />
+    <Compile Include="PublisherCheck.cs;Details.cs;VaultData*.cs" />
+    <Reference Include="Autodesk.Connectivity.Explorer.Extensibility;Autodesk.Connectivity.Extensibility.Framework;Autodesk.DataManagement.Client.Framework;Autodesk.DataManagement.Client.Framework.Vault;Autodesk.Connectivity.WebServices">
+      <HintPath>$(VaultClient)\%(Identity).dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <None Update="Companion.Vault.vcet.config" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="ValidateVaultInstallation" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(VaultClient)\Autodesk.Connectivity.Explorer.Extensibility.dll')" Text="Build on a workstation with Autodesk Vault Client 2027 installed." />
+  </Target>
+</Project>

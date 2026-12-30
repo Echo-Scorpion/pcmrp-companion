@@ -1,0 +1,14 @@
+{
+  "Translate procedure": "Перекласти процедуру",
+  "Translate on save": "Перекладати під час збереження",
+  "Select languages for this procedure. A ready model on this device suggests wording for blank or changed fields. You review every change before saving.": "Виберіть мови для цієї процедури. Готова до роботи модель на цьому пристрої запропонує текст для порожніх або змінених полів. Ви перевірите кожну зміну перед збереженням.",
+  "Review translations before saving": "Перевірити переклади перед збереженням",
+  "Preparing translations…": "Підготовка перекладів…",
+  "Current translation": "Поточний переклад",
+  "Previous source": "Попередній текст оригіналу",
+  "Keep this translation": "Залишити цей переклад",
+  "The source warning was removed. Check whether to keep the translated warning.": "З оригіналу вилучено попередження. Перевірте, чи слід залишити перекладене попередження.",
+  "Remove translated warning": "Вилучити перекладене попередження",
+  "Review each language. Select the wording to use, then save the updated draft. Approval is still required.": "Перевірте кожну мову. Виберіть потрібний текст і збережіть оновлену чернетку. Затвердження все ще потрібне.",
+  "Back to draft": "До чернетки"
+}

@@ -1,0 +1,83 @@
+[build-system]
+requires = ["setuptools>=75.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pcmrp-companion"
+description = "Manufacturing planning and desktop services for PCMRP Companion"
+license = {text = "Apache-2.0"}
+version = "0.1.0"
+# The Windows pythonnet printing bridge does not support the Python 3.14 ABI.
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "dbfread>=2.0.7",
+    "reportlab>=4.0",
+    "python-docx>=1.1.0",
+    "pypdf>=4.0",
+    "pythonnet>=3.0.5",
+    "pywin32>=306; sys_platform == 'win32'",
+    "psycopg[binary,pool]>=3.2",
+    "orjson>=3.9",
+]
+
+[project.optional-dependencies]
+engineering = ["mcp[cli]>=1.0,<2"]
+pilot = ["PyJWT==2.15.0", "cryptography==50.0.2", "pydantic==2.13.5", "uvicorn==0.54.0"]
+dev = [
+    "pytest>=8.0",
+    "pgtest>=1.3",
+    "pyinstaller>=6.0",
+    "ruff>=0.9",
+    "pylint>=3.3",
+]
+
+[tool.setuptools.packages.find]
+include = ["pcmrp*", "book_builder*", "mcp_server*", "kb_builder*"]
+
+[tool.setuptools.package-data]
+pcmrp = ["migrations/*.sql"]
+"book_builder.pilot" = ["migrations/*.sql", "fixtures/*.json"]
+"book_builder.service" = ["migrations/*.sql"]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = [
+    "E501",  # line too long — handled by formatter
+    "B008",  # function call in default argument — needed for FastAPI patterns
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["pcmrp", "book_builder"]
+
+[tool.pylint.main]
+max-line-length = 120
+
+[tool.pylint."messages control"]
+disable = [
+    "C0114",  # missing-module-docstring
+    "C0115",  # missing-class-docstring
+    "C0116",  # missing-function-docstring
+    "R0903",  # too-few-public-methods
+    "R0913",  # too-many-arguments
+    "W0511",  # fixme/todo comments
+]
+
+[tool.pylint.imports]
+known-third-party = ["pcmrp", "book_builder", "mcp_server"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "pilot_tests"]
+markers = ["report_source: launches the Windows Report worker from this Python checkout"]
+timeout = 30
+
+[dependency-groups]
+dev = [
+    "dbf>=0.99.11",
+    "pytest>=9.0.2",
+    "pytest-cov>=7.0.0",
+    "pytest-timeout>=2.4.0",
+]

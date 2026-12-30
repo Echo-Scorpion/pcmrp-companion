@@ -1,0 +1,115 @@
+.media-studio {
+  margin: auto;
+  padding: 0;
+  width: min(900px, 96vw);
+  max-height: 94dvh;
+  border: 1px solid var(--workspace-edge);
+  border-radius: var(--workspace-radius);
+  box-shadow: var(--workspace-shadow);
+}
+.media-studio::backdrop {
+  background: #000a;
+}
+.media-studio.studio-dictation {
+  width: min(560px, 96vw);
+}
+.studio-phrasing {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.studio-cover-picker label {
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+.studio-cover-picker select {
+  width: 100%;
+}
+.studio-cover-preview img {
+  width: min(100%, 192px);
+  height: 128px;
+  object-fit: contain;
+  background: var(--workspace-field);
+}
+.media-studio * {
+  box-sizing: border-box;
+}
+.media-studio .lean-heading {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.media-studio .lean-heading h2 {
+  flex-basis: 10rem;
+}
+@media (max-width: 480px) {
+  .media-studio .lean-heading h2 {
+    flex-basis: 100%;
+  }
+  .media-studio .lean-actions button {
+    padding-inline: 8px;
+  }
+}
+.studio-body {
+  padding: var(--workspace-gutter);
+}
+.studio-voice {
+  display: flex;
+  align-items: center;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+  padding-top: 14px;
+  border-top: 1px solid var(--workspace-line);
+}
+.studio-voice small {
+  flex: 1 1 38ch;
+  max-width: 70ch;
+}
+.studio-recording {
+  flex-wrap: wrap;
+  font-variant-numeric: tabular-nums;
+}
+.studio-recording [role='status'] {
+  font-weight: 650;
+  color: var(--color-warning);
+}
+.studio-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.studio-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  background: var(--workspace-chrome);
+  border: 1px solid var(--workspace-edge);
+}
+.studio-stage canvas,
+.studio-fields video {
+  display: block;
+  max-width: 100%;
+  max-height: 48dvh;
+  margin: auto;
+}
+.studio-stage canvas {
+  touch-action: none;
+  cursor: crosshair;
+}
+.studio-stage[data-actual='true'] {
+  display: block;
+  overflow: auto;
+  max-height: 48dvh;
+}
+.studio-stage[data-actual='true'] canvas {
+  max-width: none;
+  max-height: none;
+}
+.studio-stage:focus-visible {
+  outline: 2px solid var(--color-sky);
+  outline-offset: 2px;
+}

@@ -1,0 +1,332 @@
+.cd-dialog[open]:has(.docx-editor) {
+  width: min(1100px, 96vw);
+  height: min(940px, 94dvh);
+  max-width: calc(100vw - 20px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  gap: 0;
+  color: var(--text-primary, inherit);
+}
+.cd-dialog:has(.docx-editor) > .cd-heading {
+  padding: 14px clamp(12px, 2vw, 26px);
+  margin: 0;
+  flex: none;
+}
+.cd-dialog:has(.docx-editor) > .cd-dialog-content {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+}
+.docx-editor {
+  --docx-rule: color-mix(in srgb, currentColor 16%, transparent);
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+.docx-toolbar,
+.docx-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px clamp(12px, 2vw, 26px);
+  flex-wrap: wrap;
+}
+.docx-toolbar {
+  border-block: 1px solid var(--docx-rule);
+}
+.docx-id,
+.docx-find,
+.docx-bottom strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.docx-id {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.docx-find {
+  flex: 1 1 200px;
+  min-width: 0;
+  max-width: 400px;
+  gap: 4px;
+  border-radius: 7px;
+  border: 1px solid var(--docx-rule);
+  padding-inline: 9px 3px;
+  min-height: 36px;
+}
+.docx-find:focus-within {
+  outline: 2px solid #1495cb;
+  outline-offset: 1px;
+}
+.docx-find input[type='search'] {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  font-size: 14px;
+  border: 0;
+  outline: none;
+  background: none;
+  box-shadow: none;
+  padding: 6px 4px;
+  color: inherit;
+}
+.docx-find span {
+  font-size: 12px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.docx-find button,
+.docx-revert,
+.docx-before button {
+  background: none;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  display: inline-flex;
+  padding: 6px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.docx-find button:hover,
+.docx-revert:hover {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+.docx-toolbar [aria-pressed='true'] {
+  border-color: #32a7d4;
+  box-shadow: inset 0 0 0 1px #32a7d4;
+}
+.docx-canvas {
+  min-width: 0;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+  background: color-mix(in srgb, #6982a0 17%, transparent);
+  padding: clamp(12px, 2.3vw, 26px);
+}
+.docx-canvas > fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: block;
+  min-inline-size: 0;
+  width: 100%;
+}
+.docx-paper {
+  max-width: 850px;
+  min-height: 300px;
+  margin: 0 auto;
+  background: #fff;
+  color: #1b293b;
+  box-shadow: 0 1px 5px #15294233;
+  border-radius: 3px;
+  padding: clamp(14px, 4vw, 68px);
+  color-scheme: light;
+  line-height: 1.5;
+  font-size: 16px;
+}
+.docx-line {
+  position: relative;
+  margin-bottom: 9px;
+  min-width: 0;
+  scroll-margin-block: 20px;
+}
+.docx-line-edit {
+  display: flex;
+  align-items: flex-start;
+  position: relative;
+  min-width: 0;
+  gap: 3px;
+}
+.docx-line[data-title] {
+  font-weight: 700;
+  font-size: clamp(20px, 2.4vw, 25px);
+  color: #103c64;
+  line-height: 1.28;
+}
+.docx-paper .docx-line textarea,
+.docx-text {
+  background: transparent;
+  display: block;
+  padding: 6px 9px;
+  color: inherit;
+  font: inherit;
+  width: 100%;
+  margin: 0;
+  border: 1px solid transparent;
+  line-height: inherit;
+  box-sizing: border-box;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  min-width: 0;
+  resize: none;
+  box-shadow: none;
+  letter-spacing: normal;
+  text-align: start;
+}
+.docx-paper .docx-line textarea {
+  field-sizing: content;
+  min-height: 36px;
+  max-height: 240px;
+  overflow-y: auto;
+  border-radius: 4px;
+  border-color: #dce4ed;
+  box-shadow: none;
+  box-sizing: border-box;
+}
+.docx-line[data-focus] textarea,
+.docx-paper .docx-line textarea:focus {
+  background: #f7fcff;
+  outline: 2px solid #14799f;
+  outline-offset: 1px;
+}
+.docx-paper .docx-line[data-changed] textarea {
+  border-inline-start: 3px solid #008767;
+  background-color: #f1fcf7;
+}
+.docx-paper .docx-line textarea[aria-invalid='true'] {
+  border-color: #ae3f21;
+  background: #fff5ee;
+}
+.docx-revert {
+  color: #166650;
+  flex: none;
+  margin-top: 4px;
+}
+.docx-before {
+  font-size: 13px;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  color: #435467;
+  margin: 4px 9px;
+}
+.docx-before button {
+  color: #14604e;
+  font-size: 12px;
+  font-weight: 600;
+  min-height: 24px;
+  padding: 0;
+}
+.docx-before button:hover {
+  text-decoration: underline;
+}
+.docx-paper .docx-figure {
+  display: block;
+  max-width: min(100%, 560px);
+  max-height: 42vh;
+  height: auto;
+  object-fit: contain;
+  margin: 12px auto;
+}
+.docx-table {
+  overflow-x: auto;
+  max-width: 100%;
+  margin: 1rem 0;
+}
+.docx-table table {
+  border-collapse: collapse;
+  border: 1px solid #bbcbd9;
+  width: 100%;
+  font-size: inherit;
+  color: inherit;
+}
+.docx-table tr:nth-child(n) {
+  background: transparent;
+  color: inherit;
+}
+.docx-table td {
+  background: inherit;
+  min-width: 116px;
+  border: 1px solid #bbcbd9;
+  padding: 6px;
+  color: inherit;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.docx-table td .docx-line:last-child {
+  margin-bottom: 0;
+}
+.docx-editor .docx-bottom {
+  border-top: 1px solid var(--docx-rule);
+  align-items: center;
+  flex-wrap: nowrap;
+}
+.docx-bottom strong {
+  font-size: 14px;
+}
+.docx-bottom p {
+  font-size: 13px;
+  line-height: 1.4;
+  max-width: 650px;
+  margin: 4px 0 0;
+}
+.docx-editor .docx-bottom button {
+  white-space: nowrap;
+}
+.docx-editor > p[role='alert'] {
+  padding: 8px 16px;
+  margin: 0;
+  border-inline-start: 3px solid #e08532;
+  background: color-mix(in srgb, #f48b2d 12%, transparent);
+  font-weight: 600;
+}
+.docx-review {
+  max-height: 55vh;
+  min-height: 160px;
+  flex: auto;
+  border-radius: 8px;
+}
+@media (max-width: 670px) {
+  .docx-toolbar,
+  .docx-bottom {
+    gap: 6px;
+    padding: 8px 12px;
+  }
+  .docx-id {
+    flex-basis: 100%;
+  }
+  .docx-toolbar .docx-find {
+    max-width: none;
+    flex-basis: 120px;
+  }
+  .docx-bottom p {
+    font-size: 12px;
+  }
+  .docx-canvas {
+    padding: 8px;
+  }
+  .docx-paper {
+    padding: 12px;
+  }
+  .docx-table td {
+    min-width: 98px;
+  }
+}
+@media (max-width: 410px) {
+  .docx-toolbar > :last-child {
+    font-size: 12px;
+    padding-inline: 5px;
+  }
+  .docx-editor .docx-bottom {
+    flex-wrap: wrap;
+  }
+  .docx-editor .docx-bottom button {
+    margin-inline-start: auto;
+  }
+}

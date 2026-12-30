@@ -1,0 +1,270 @@
+.lookup-entry {
+  min-width: 0;
+  max-width: 100%;
+}
+.lookup-entry > label,
+.lookup-dialog label,
+.lookup-criteria legend {
+  display: block;
+  color: var(--color-steel);
+  font-size: 13px;
+  font-weight: 600;
+}
+.lookup-controls,
+.lookup-searchbar,
+.lookup-dialog > header,
+.lookup-dialog > footer {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+.lookup-controls {
+  flex-wrap: wrap;
+}
+.lookup-controls input,
+.lookup-dialog input,
+.lookup-dialog select {
+  min-width: 0;
+  padding: 7px 10px;
+  border-radius: var(--workspace-radius);
+  border: 1px solid var(--workspace-input-edge);
+  background: var(--workspace-field);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-lift);
+  accent-color: var(--color-sky);
+}
+.lookup-controls input {
+  width: 10rem;
+  flex: 1 1 7rem;
+  min-height: 36px;
+}
+.lookup-controls button,
+.lookup-dialog button,
+.lookup-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 11px;
+  border: 1px solid var(--workspace-edge);
+  border-radius: var(--workspace-radius);
+  background: var(--color-surface-2);
+  font-size: 13px;
+  font-weight: 650;
+  color: inherit;
+  cursor: pointer;
+}
+.lookup-controls button:enabled:hover,
+.lookup-dialog button:enabled:hover,
+.lookup-trigger:enabled:hover {
+  background: var(--color-surface-3);
+  border-color: var(--workspace-muted);
+}
+.lookup-controls button:disabled,
+.lookup-dialog button:disabled {
+  color: var(--color-off);
+  cursor: not-allowed;
+  background: var(--workspace-panel);
+}
+.lookup-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(60rem, 96vw);
+  max-height: 90vh;
+  overflow: auto;
+  padding: clamp(14px, 2vw, 22px);
+  border-radius: 11px;
+  border: 1px solid var(--workspace-input-edge);
+  color: var(--color-lift);
+  background: var(--workspace-panel);
+  box-shadow: var(--workspace-shadow);
+  font-size: 14px;
+  overscroll-behavior: contain;
+}
+.lookup-dialog::backdrop {
+  background: #02070dc2;
+}
+.lookup-dialog > header,
+.lookup-dialog > footer {
+  justify-content: space-between;
+}
+.lookup-dialog > header {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--workspace-edge);
+}
+.lookup-dialog > header button {
+  border-color: transparent;
+  background: transparent;
+  padding: 7px;
+}
+.lookup-dialog header h2 {
+  font-size: 1.2rem;
+  font-weight: 650;
+}
+.lookup-searchbar {
+  align-items: end;
+  flex-wrap: wrap;
+  margin: 1rem 0 0.5rem;
+}
+.lookup-searchbar label {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+.inventory-saved-searches {
+  margin: 0.6rem 0 0.9rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--workspace-edge);
+  border-radius: var(--workspace-radius);
+  font-size: 0.8125rem;
+}
+.inventory-saved-searches summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.inventory-saved-searches p {
+  margin-top: 0.4rem;
+  overflow-wrap: anywhere;
+}
+.inventory-saved-searches .lookup-searchbar {
+  margin: 0.4rem 0 0;
+}
+.lookup-dialog label > input,
+.lookup-dialog label > select {
+  display: block;
+  width: 100%;
+  margin: 0.2rem 0;
+}
+.lookup-criteria {
+  display: flex;
+  align-items: start;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  margin: 0.65rem 0 1rem;
+}
+.lookup-criteria > label,
+.lookup-criteria > fieldset {
+  flex: 1 1 8rem;
+  min-width: 0;
+}
+.lookup-criteria fieldset {
+  display: flex;
+  gap: 0.35rem;
+}
+.lookup-criteria fieldset label {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.72rem;
+}
+.lookup-status {
+  min-height: 1.5rem;
+  color: var(--color-steel);
+  font-size: 0.8rem;
+}
+.lookup-scroll {
+  --lookup-grid: minmax(7rem, 1.15fr) minmax(10rem, 3fr) minmax(7.5rem, 1.25fr)
+    minmax(4.25rem, 0.65fr);
+  --lookup-min-width: 34rem;
+  background: var(--workspace-row);
+  height: clamp(9rem, 48vh, 32rem);
+  overflow: auto;
+  scrollbar-gutter: stable;
+  border-radius: 4px;
+  border: 1px solid var(--workspace-edge);
+}
+.lookup-scroll[data-multiple='true'] {
+  --lookup-grid: 1.25rem minmax(7rem, 1.15fr) minmax(10rem, 3fr) minmax(7.5rem, 1.25fr)
+    minmax(4.25rem, 0.65fr);
+  --lookup-min-width: 36rem;
+}
+.lookup-rows,
+.lookup-columns {
+  min-width: var(--lookup-min-width);
+}
+.lookup-rows {
+  position: relative;
+}
+.lookup-row,
+.lookup-columns {
+  display: grid;
+  grid-template-columns: var(--lookup-grid);
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0 0.6rem;
+}
+.lookup-row[data-stripe='1'] {
+  background: var(--workspace-stripe);
+}
+.lookup-row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-bottom: 1px solid var(--workspace-edge);
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+.lookup-row > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lookup-row > *:last-child,
+.lookup-columns > *:last-child {
+  text-align: right;
+}
+.lookup-row:hover,
+.lookup-scroll:focus .lookup-row[data-active='true'] {
+  background: var(--workspace-hover);
+}
+.lookup-row[aria-selected='true'] {
+  background: var(--workspace-selected);
+}
+.lookup-scroll:focus-visible .lookup-row[data-active='true'] {
+  outline: 2px solid var(--color-sky);
+  outline-offset: -2px;
+}
+.lookup-selection-box {
+  display: inline-grid;
+  place-items: center;
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid var(--color-steel);
+  border-radius: 3px;
+  color: var(--color-lift);
+}
+.lookup-row[aria-selected='true'] .lookup-selection-box {
+  border-color: var(--color-lift);
+  background: var(--color-lift);
+  color: var(--workspace-chrome);
+}
+.lookup-quantity {
+  font-variant-numeric: tabular-nums;
+}
+.lookup-row[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: default;
+}
+.lookup-row strong {
+  color: var(--color-sky);
+  font-variant-numeric: tabular-nums;
+}
+.lookup-columns {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  border-bottom: 1px solid var(--color-surface-3);
+  min-height: 2rem;
+  color: var(--color-steel);
+  font-size: 0.78rem;
+  background: var(--color-surface-2);
+  font-weight: 600;
+}
+.lookup-dialog footer {
+  margin-top: 0.8rem;
+}
+.lookup-dialog > footer {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-surface-3);
+}

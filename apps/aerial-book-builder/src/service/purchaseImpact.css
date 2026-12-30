@@ -1,0 +1,32 @@
+.lookup-dialog:has(> .po-impact) {
+  max-width: min(96vw, 43rem);
+}
+
+.po-impact,
+.po-impact-decision {
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.po-impact-decision,
+.po-impact-lines {
+  display: grid;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.po-impact-lines section {
+  padding-block: 10px;
+  border-block: 1px solid var(--workspace-line);
+}
+
+.po-impact-demand {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 16px;
+  padding-top: 6px;
+}
+
+.po-impact-demand span:first-child {
+  flex: 1 1 14rem;
+}

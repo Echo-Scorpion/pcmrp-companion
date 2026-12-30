@@ -1,0 +1,63 @@
+.sop-linked-step {
+  padding-top: 12px;
+  border-top: 1px solid var(--workspace-line);
+}
+.sop-linked-step,
+.sop-reference {
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+.sop-linked-step > .lean-line {
+  font-size: 15px;
+}
+.sop-reference {
+  min-width: 0;
+  scroll-margin-block: 12px;
+  font-size: 15px;
+  padding: 16px;
+  border-radius: var(--workspace-radius);
+  background: var(--workspace-canvas);
+  color: var(--workspace-text);
+}
+.sop-reference:focus-visible {
+  outline: 2px solid var(--color-sky);
+  outline-offset: 2px;
+}
+.sop-reference .lean-line > div {
+  min-width: 0;
+}
+.sop-reference .lean-line > label {
+  max-width: 100%;
+}
+.sop-reference-step {
+  padding-top: 14px;
+  border-top: 1px solid var(--workspace-edge);
+  min-width: 0;
+}
+.sop-reference-screen {
+  width: 100vw;
+  height: 100dvh;
+  max-width: 100vw;
+  max-height: 100dvh;
+  box-sizing: border-box;
+  margin: 0;
+  border: 0;
+  padding: var(--workspace-gutter);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--workspace-canvas);
+  color: var(--workspace-text);
+  font: inherit;
+  container-type: inline-size;
+}
+.sop-reference-screen > .sop-reference {
+  max-width: 76rem;
+  margin: 0 auto;
+  background: var(--workspace-panel);
+}
+@media print {
+  .sop-linked-step,
+  .sop-reference-screen {
+    display: none;
+  }
+}

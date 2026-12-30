@@ -1,0 +1,1790 @@
+[
+  {
+    "steps": [
+      "01.01"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/procedureCaptureCases.ts",
+    "case": "Capture · one gallery selection per step or all files on the current step @unattended"
+  },
+  {
+    "steps": [
+      "01.01"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/procedureCaptureCases.ts",
+    "case": "Capture · reuse the camera for a short video timeline and discard a second preview @unattended"
+  },
+  {
+    "steps": [
+      "01.02",
+      "01.06"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/procedureAuthorCases.ts",
+    "case": "Procedure author · rich text, four details, good and bad photos, critical and time controls through review @unattended"
+  },
+  {
+    "steps": [
+      "01.03",
+      "X43"
+    ],
+    "test": "apps/aerial-book-builder/tests/on-device/practice.browser.mjs",
+    "case": "A recorded demonstration becomes timed words, stills and a selected silent clip"
+  },
+  {
+    "steps": [
+      "01.04"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/procedureAuthorCases.ts",
+    "case": "Procedure author · drag with the mouse, insert between translated steps and save the new order @unattended"
+  },
+  {
+    "steps": [
+      "01.05"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/procedureAuthorCases.ts",
+    "case": "Procedure author · text-only choices, numbered guidance and written answers remain bilingual @unattended"
+  },
+  {
+    "steps": [
+      "01.07",
+      "07.05",
+      "07.06",
+      "07.07"
+    ],
+    "test": "python/pilot_tests/test_sop_service.py",
+    "case": "test_record_scope_timing_stop_proof_assignment_filters_and_hold_resolution"
+  },
+  {
+    "steps": [
+      "01.08",
+      "01.09",
+      "07.08"
+    ],
+    "test": "python/pilot_tests/test_sop_insights.py",
+    "case": "test_signed_timing_uses_unit_count_and_exact_revision_after_a_replacement"
+  },
+  {
+    "steps": [
+      "01.10"
+    ],
+    "test": "python/pilot_tests/test_sop_staff_manual.py",
+    "case": "test_word_revision_changes_only_reviewed_text_and_updates_the_same_staff_link"
+  },
+  {
+    "steps": [
+      "01.10"
+    ],
+    "test": "python/pilot_tests/test_sop_staff_manual.py",
+    "case": "test_unchanging_staff_reference_requires_fresh_approval_and_current_original"
+  },
+  {
+    "steps": [
+      "01.11"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/procedureManualCases.ts",
+    "case": "Manual import · reversed TSV originals cross two groups without uploading an unreadable file @unattended"
+  },
+  {
+    "steps": [
+      "01.12",
+      "X04"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/procedureBulkCases.ts",
+    "case": "Procedure bulk · 500 reviewed revisions, a missing reply at 250 and a later hold @unattended"
+  },
+  {
+    "steps": [
+      "01.12"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/procedureBulkCases.ts",
+    "case": "Procedure bulk · replace an accountable owner without changing tags or reviewers @unattended"
+  },
+  {
+    "steps": [
+      "01.13"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/procedureManualCases.ts",
+    "case": "Manual export · save complete ZIP checks every folder, language and published original twice @unattended"
+  },
+  {
+    "steps": [
+      "01.13"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/procedureManualCases.ts",
+    "case": "Manual export · a superseded controlled original cancels the ZIP after destination review @unattended"
+  },
+  {
+    "steps": [
+      "01.13"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/procedureManualCases.ts",
+    "case": "Manual export · a stop warning on the first instruction during the last read cancels the staged ZIP @unattended"
+  },
+  {
+    "steps": [
+      "01.13"
+    ],
+    "test": "python/pilot_tests/test_sop_sources.py",
+    "case": "test_archive_snapshot_distinguishes_original_grants_and_exact_authorized_membership"
+  },
+  {
+    "steps": [
+      "01.13"
+    ],
+    "test": "apps/aerial-book-builder/src/service/procedureLibrary/archive.test.ts",
+    "case": "counts every approved page and admits exactly 10,000 to ZIP without truncating 10,001"
+  },
+  {
+    "steps": [
+      "01.13"
+    ],
+    "test": "apps/aerial-book-builder/src/service/procedureLibrary/archive.test.ts",
+    "case": "cancels the complete ZIP if the final membership or the promised continuation differs"
+  },
+  {
+    "steps": [
+      "01.13"
+    ],
+    "test": "apps/aerial-book-builder/src/service/procedureLibrary/archive.test.ts",
+    "case": "finishes ten thousand approvals with one final decision and respects the file budget"
+  },
+  {
+    "steps": [
+      "01.14"
+    ],
+    "test": "apps/aerial-book-builder/src/service/instructionPaper.test.ts",
+    "case": "prints the approved mark and repeatable identity on a cover and both step groups, never a batch logo"
+  },
+  {
+    "steps": [
+      "01.15",
+      "04.05",
+      "11.02"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/sopCases.ts",
+    "case": "SOP · keyboard editing, one-photo approval and bilingual batch paper @unattended"
+  },
+  {
+    "steps": [
+      "01.16"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/procedurePaperCases.ts",
+    "case": "Procedure paper · ${label} steps per page with long bilingual warnings and expanded images @unattended"
+  },
+  {
+    "steps": [
+      "01.17"
+    ],
+    "test": "python/pilot_tests/test_sop_full_images.py",
+    "case": "test_expanded_photos_keep_phone_orientation_every_corner_and_caption"
+  },
+  {
+    "steps": [
+      "01.17"
+    ],
+    "test": "python/pilot_tests/test_sop_full_images.py",
+    "case": "test_editable_copy_keeps_rotated_photo_upright_without_phone_metadata"
+  },
+  {
+    "steps": [
+      "02.01",
+      "02.02"
+    ],
+    "test": "apps/aerial-book-builder/src/procedureMobile/mobile.browser.mjs",
+    "case": "Staff procedure · virtual camera records a silent clip and a photograph for the same step"
+  },
+  {
+    "steps": [
+      "02.03"
+    ],
+    "test": "apps/aerial-book-builder/tests/on-device/phoneEnglish.browser.mjs",
+    "case": "Phone dictation · approved English speech stays offline through review and correction"
+  },
+  {
+    "steps": [
+      "02.04",
+      "14.04"
+    ],
+    "test": "apps/aerial-book-builder/src/service/procedureMediaStudio/extension.browser.mjs",
+    "case": "Chromium selects a real practice tab and the editor accepts its two saved steps"
+  },
+  {
+    "steps": [
+      "02.04",
+      "14.04"
+    ],
+    "test": "apps/aerial-book-builder/src/service/procedureMediaStudio/extension.browser.mjs",
+    "case": "guided practice clicks draft private, editable instructions and an optional redacted copy"
+  },
+  {
+    "steps": [
+      "02.05"
+    ],
+    "test": "apps/aerial-book-builder/src/capture/capture.browser.mjs",
+    "case": "Staff phone · synthetic camera, local dictation, inline replay and a lost response"
+  },
+  {
+    "steps": [
+      "03.01",
+      "X07"
+    ],
+    "test": "apps/aerial-book-builder/tests/on-device/practice.browser.mjs",
+    "case": "The author chooses an actual rewrite and a separate reason tied to the example photo"
+  },
+  {
+    "steps": [
+      "03.02",
+      "06.08"
+    ],
+    "test": "python/pilot_tests/test_sop_thumbnail.py",
+    "case": "test_manual_preview_follows_image_after_reorder_and_revalidates_its_bytes"
+  },
+  {
+    "steps": [
+      "03.03"
+    ],
+    "test": "python/pilot_tests/test_agent_access.py",
+    "case": "test_recovering_a_lost_revocation_receipt_cannot_touch_a_replacement_or_another_employee"
+  },
+  {
+    "steps": [
+      "03.03"
+    ],
+    "test": "python/pilot_tests/test_agent_native.py",
+    "case": "test_real_stdio_process_observes_both_approval_sets_and_stops_on_revocation"
+  },
+  {
+    "steps": [
+      "03.03"
+    ],
+    "test": "python/pilot_tests/test_agent_read_properties.py",
+    "case": "test_agent_authority_is_intersected_at_reservation_and_again_before_release"
+  },
+  {
+    "steps": [
+      "03.03"
+    ],
+    "test": "python/pilot_tests/test_agent_shop_properties.py",
+    "case": "test_all_tool_subsets_require_independent_shop_and_output_grants"
+  },
+  {
+    "steps": [
+      "04.01",
+      "05.02",
+      "05.03"
+    ],
+    "test": "python/pilot_tests/test_sop_publication.py",
+    "case": "test_scanner_tracks_only_approved_versions_and_preserves_date_raised"
+  },
+  {
+    "steps": [
+      "04.02"
+    ],
+    "test": "python/pilot_tests/test_posted_guides.py",
+    "case": "test_latest_release_only_and_replacement_cut_off_old_addresses"
+  },
+  {
+    "steps": [
+      "04.03"
+    ],
+    "test": "apps/aerial-book-builder/src/posted/posted.browser.mjs",
+    "case": "phone steps, exact language, checked illustrations and revision replacement"
+  },
+  {
+    "steps": [
+      "04.04"
+    ],
+    "test": "python/pilot_tests/test_posted_guides.py",
+    "case": "test_password_validates_for_both_links_and_session_is_scoped_and_revocable"
+  },
+  {
+    "steps": [
+      "04.06"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/procedurePaperCases.ts",
+    "case": "Station QR paper · an open card rechecks approval, print permission and library holds @unattended"
+  },
+  {
+    "steps": [
+      "04.07"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/procedureApprovalPdfCases.ts",
+    "case": "Approval PDF · open a signed revision without issuing paper and save the exact chosen language and part @unattended"
+  },
+  {
+    "steps": [
+      "04.07"
+    ],
+    "test": "python/pilot_tests/test_sop_approval_pdfs.py",
+    "case": "test_only_the_final_reviewer_freezes_all_languages_once_and_preserves_history"
+  },
+  {
+    "steps": [
+      "05.01",
+      "05.09"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/procedureAuthorCases.ts",
+    "case": "Procedure author · permanent reference, translated step movement and measurement bounds on a new draft @unattended"
+  },
+  {
+    "steps": [
+      "05.04",
+      "X01"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/procedureComparisonCases.ts",
+    "case": "Revision changes · match moved steps, changed limits and translations before review @unattended"
+  },
+  {
+    "steps": [
+      "05.05",
+      "X03"
+    ],
+    "test": "python/pilot_tests/test_sop_approval_options.py",
+    "case": "test_one_authorized_alternate_releases_once_and_access_loss_is_live"
+  },
+  {
+    "steps": [
+      "05.05"
+    ],
+    "test": "python/pilot_tests/test_sop_approval_options.py",
+    "case": "test_all_plus_any_requires_distinct_signatures_and_preserves_the_saved_pool"
+  },
+  {
+    "steps": [
+      "05.06",
+      "15.09"
+    ],
+    "test": "python/pilot_tests/test_kanban_work.py",
+    "case": "test_optional_independent_review_keeps_the_floor_on_the_last_release"
+  },
+  {
+    "steps": [
+      "05.07"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/procedureFinderCases.ts",
+    "case": "Procedure finder · distinguish a due edition, my partial review and the final approval @unattended"
+  },
+  {
+    "steps": [
+      "05.08"
+    ],
+    "test": "python/pilot_tests/test_sop_publication.py",
+    "case": "test_link_pause_binds_preview_to_approved_links_and_open_work"
+  },
+  {
+    "steps": [
+      "05.10"
+    ],
+    "test": "apps/aerial-book-builder/src/service/instructionPaper.test.ts",
+    "case": "shows the original date and the selected revision dates on screen and on approved sheets"
+  },
+  {
+    "steps": [
+      "05.10"
+    ],
+    "test": "apps/aerial-book-builder/src/service/instructionPaper.test.ts",
+    "case": "keeps signer decisions in the authorized review while the sheet shows counts and UTC dates"
+  },
+  {
+    "steps": [
+      "06.01"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/procedureLibraryCases.ts",
+    "case": "Approved folders · move into a nested folder from List and Pictures through the same review @unattended"
+  },
+  {
+    "steps": [
+      "06.02"
+    ],
+    "test": "python/pilot_tests/test_sop_access.py",
+    "case": "test_only_admin_can_preview_or_change_rules_and_saved_decision_is_bound_to_scope"
+  },
+  {
+    "steps": [
+      "06.02"
+    ],
+    "test": "python/pilot_tests/test_sop_access.py",
+    "case": "test_covered_folder_closes_media_qr_replay_and_approved_parent_without_hiding_other_folders"
+  },
+  {
+    "steps": [
+      "06.03"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/sharedTagCases.ts",
+    "case": "Shared tags · protect one group in both areas, choose eligible readers and tag a card @unattended"
+  },
+  {
+    "steps": [
+      "06.04",
+      "15.10"
+    ],
+    "test": "python/pilot_tests/test_shared_tag_service.py",
+    "case": "test_shared_members_apply_before_scans_refill_history_counts_replay_and_filtering"
+  },
+  {
+    "steps": [
+      "06.05",
+      "06.06"
+    ],
+    "test": "python/pilot_tests/test_sop_finder.py",
+    "case": "test_find_exact_revision_by_creator_writer_date_step_and_print_header"
+  },
+  {
+    "steps": [
+      "06.05",
+      "06.06"
+    ],
+    "test": "python/pilot_tests/test_sop_finder.py",
+    "case": "test_match_beyond_page_one_and_reject_ambiguous_filters"
+  },
+  {
+    "steps": [
+      "06.07",
+      "06.08"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/procedureFinderCases.ts",
+    "case": "Procedure finder · combine revision, steps, types and color before changing layouts @unattended"
+  },
+  {
+    "steps": [
+      "06.07"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/procedureFinderCases.ts",
+    "case": "Procedure finder · transfer an approved parent folder to Pictures without losing its filters @unattended"
+  },
+  {
+    "steps": [
+      "06.08"
+    ],
+    "test": "python/pilot_tests/test_sop_thumbnail.py",
+    "case": "test_automatic_preview_skips_bad_examples_and_does_not_change_legacy_receipts"
+  },
+  {
+    "steps": [
+      "06.08"
+    ],
+    "test": "apps/aerial-book-builder/src/service/sopFinder.test.ts",
+    "case": "keeps step counts and approved training rules independent of the picture"
+  },
+  {
+    "steps": [
+      "06.08"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/procedureFinderCases.ts",
+    "case": "Procedure finder · a card without a photo keeps its step count and training impact at both widths @unattended"
+  },
+  {
+    "steps": [
+      "07.01",
+      "07.02",
+      "07.03",
+      "07.05",
+      "07.06",
+      "07.07",
+      "07.08",
+      "07.09",
+      "07.11",
+      "13.01",
+      "13.02"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/procedureInsightsCases.ts",
+    "case": "Activity audit · run history, failures and missed checks share one verified Excel and CSV selection @unattended"
+  },
+  {
+    "steps": [
+      "07.02",
+      "07.03",
+      "07.04"
+    ],
+    "test": "python/pilot_tests/test_sop_rules.py",
+    "case": "test_critical_steps_require_an_objective_test_and_complete_translated_fields"
+  },
+  {
+    "steps": [
+      "07.02",
+      "07.03",
+      "07.04",
+      "X10"
+    ],
+    "test": "python/pilot_tests/test_sop_rules.py",
+    "case": "test_choice_confirmation_and_photo_proof_are_checked_against_the_exact_step"
+  },
+  {
+    "steps": [
+      "07.10"
+    ],
+    "test": "python/pilot_tests/test_lean_tasks.py",
+    "case": "test_approved_picker_assign_once_lookup_and_explicit_run"
+  },
+  {
+    "steps": [
+      "07.10"
+    ],
+    "test": "python/pilot_tests/test_lean_tasks.py",
+    "case": "test_misses_survive_closed_days_and_stop_preserves_history"
+  },
+  {
+    "steps": [
+      "07.11"
+    ],
+    "test": "python/pilot_tests/test_sop_insights.py",
+    "case": "test_explicit_history_pages_and_bounded_selection_are_available_only_on_the_requested_read"
+  },
+  {
+    "steps": [
+      "07.11"
+    ],
+    "test": "python/pilot_tests/test_sop_insights.py",
+    "case": "test_signed_snapshot_keeps_failures_and_misses_separate_after_resolution"
+  },
+  {
+    "steps": [
+      "08.01"
+    ],
+    "test": "python/pilot_tests/test_sop_feedback_policy.py",
+    "case": "test_an_old_sheet_or_an_open_form_cannot_submit_feedback_after_switch_off"
+  },
+  {
+    "steps": [
+      "08.02"
+    ],
+    "test": "python/pilot_tests/test_sop_feedback.py",
+    "case": "test_changing_the_future_default_preserves_drafts_and_batch_rechecks_its_total"
+  },
+  {
+    "steps": [
+      "08.03"
+    ],
+    "test": "python/pilot_tests/test_sop_service.py",
+    "case": "test_request_assignment_linked_revision_and_private_response"
+  },
+  {
+    "steps": [
+      "09.01"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/accountProfileCases.ts",
+    "case": "Account profile · review invitation and retry an interrupted reply without a second invitation @unattended"
+  },
+  {
+    "steps": [
+      "09.01"
+    ],
+    "test": "python/pilot_tests/test_account_entry.py",
+    "case": "test_direct_invitation_and_private_password_recovery_end_previous_sessions"
+  },
+  {
+    "steps": [
+      "09.02"
+    ],
+    "test": "python/pilot_tests/test_lean_service.py",
+    "case": "test_private_drafts_two_reviews_pinned_checks_holds_and_feedback"
+  },
+  {
+    "steps": [
+      "09.03",
+      "16.05",
+      "16.14"
+    ],
+    "test": "python/pilot_tests/test_skills_groups.py",
+    "case": "test_individual_observations_include_a_record_only_trainee_and_keep_pinned_results"
+  },
+  {
+    "steps": [
+      "09.04"
+    ],
+    "test": "python/pilot_tests/test_sop_sites.py",
+    "case": "test_local_history_tags_links_and_direct_reads_cannot_cross_sites"
+  },
+  {
+    "steps": [
+      "09.04"
+    ],
+    "test": "python/pilot_tests/test_sop_sites.py",
+    "case": "test_site_groups_and_reviewers_are_local_and_active_sessions_follow_new_restrictions"
+  },
+  {
+    "steps": [
+      "10.01",
+      "10.02",
+      "X27"
+    ],
+    "test": "python/pilot_tests/test_identity_broker_service.py",
+    "case": "test_owned_service_refuses_an_incomplete_broker_then_admits_the_exact_operator"
+  },
+  {
+    "steps": [
+      "10.01"
+    ],
+    "test": "python/pilot_tests/test_identity_readiness_service.py",
+    "case": "test_signed_sign_in_read_is_self_only_closed_and_never_changes_default_profile"
+  },
+  {
+    "steps": [
+      "10.01"
+    ],
+    "test": "python/pilot_tests/test_identity_readiness_service.py",
+    "case": "test_signed_profile_distinguishes_company_password_and_windows_without_admin_totals_for_a_manager"
+  },
+  {
+    "steps": [
+      "10.02"
+    ],
+    "test": "python/pilot_tests/test_identity_activation.py",
+    "case": "test_all_current_people_must_prove_mfa_and_this_administrator_session_must_be_fresh"
+  },
+  {
+    "steps": [
+      "10.02"
+    ],
+    "test": "python/pilot_tests/test_identity_service.py",
+    "case": "test_required_mfa_blocks_older_clients_kiosks_and_password_substitution"
+  },
+  {
+    "steps": [
+      "10.04"
+    ],
+    "test": "python/pilot_tests/test_account_profile.py",
+    "case": "test_replacement_requires_both_inboxes_and_a_new_challenge_invalidates_the_old"
+  },
+  {
+    "steps": [
+      "10.05"
+    ],
+    "test": "python/pilot_tests/test_account_profile.py",
+    "case": "test_removed_windows_account_retains_audit_without_reactivation_or_directory_change"
+  },
+  {
+    "steps": [
+      "10.05"
+    ],
+    "test": "python/pilot_tests/test_account_profile.py",
+    "case": "test_managed_removal_revokes_every_session_and_prevents_reset"
+  },
+  {
+    "steps": [
+      "11.01"
+    ],
+    "test": "apps/aerial-book-builder/tests/on-device/practice.browser.mjs",
+    "case": "The author must verify translated instructions and warnings individually"
+  },
+  {
+    "steps": [
+      "11.01"
+    ],
+    "test": "python/pilot_tests/test_sop_auto_translation.py",
+    "case": "test_approved_source_stays_live_while_a_new_language_and_changed_warning_await_review"
+  },
+  {
+    "steps": [
+      "11.02"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/procedureLibraryCases.ts",
+    "case": "Instruction language · remember Spanish only when available in this approval @unattended"
+  },
+  {
+    "steps": [
+      "11.03"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/interfaceLanguageCases.ts",
+    "case": "Interface language · all 21 choices switch signed navigation in place and preserve literal work @unattended"
+  },
+  {
+    "steps": [
+      "11.03"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/interfaceLanguageCases.ts",
+    "case": "Interface language · two employees can share a computer without adopting the other signed preference @unattended"
+  },
+  {
+    "steps": [
+      "12.01"
+    ],
+    "test": "apps/aerial-book-builder/src/service/instructionPaper.test.ts",
+    "case": "offers colors and layout for a print run and requires a draft to change identity or card instructions"
+  },
+  {
+    "steps": [
+      "12.02"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/procedurePaperCases.ts",
+    "case": "Procedure paper · review a custom mark and print both sides of a station QR card @unattended"
+  },
+  {
+    "steps": [
+      "12.03"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/procedureBrandCases.ts",
+    "case": "Procedure company mark · new drafts inherit a reviewed mark and edits are preserved @unattended"
+  },
+  {
+    "steps": [
+      "12.04",
+      "15.03",
+      "15.11"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/kanbanFloorCases.ts",
+    "case": "Kanban floor · all four exact cut sizes, scannable labels and remembered batch paper @unattended"
+  },
+  {
+    "steps": [
+      "12.05"
+    ],
+    "test": "python/pilot_tests/test_kanban_work.py",
+    "case": "test_versioned_print_queue_records_reprints_without_claiming_a_dialog_printed"
+  },
+  {
+    "steps": [
+      "14.01",
+      "X18"
+    ],
+    "test": "python/pilot_tests/test_trusted_integrations.py",
+    "case": "test_first_proposal_stays_in_review_and_cannot_be_rewritten_by_retry"
+  },
+  {
+    "steps": [
+      "14.01",
+      "X18"
+    ],
+    "test": "python/pilot_tests/test_trusted_integrations.py",
+    "case": "test_card_submission_cannot_publish_on_a_changed_policy_or_leak_to_the_floor"
+  },
+  {
+    "steps": [
+      "14.01"
+    ],
+    "test": "python/pilot_tests/test_trusted_integrations.py",
+    "case": "test_course_assignment_example_binds_the_preview_and_retries_one_assignment_without_a_pass"
+  },
+  {
+    "steps": [
+      "14.01"
+    ],
+    "test": "python/pilot_tests/test_trusted_integrations.py",
+    "case": "test_structure_examples_need_approval_and_signed_history_distinguishes_a_read_from_a_run"
+  },
+  {
+    "steps": [
+      "14.02"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/integrationSettingsCases.ts",
+    "case": "Integration API · read the reference and all four proposed changes without giving access @unattended"
+  },
+  {
+    "steps": [
+      "14.03"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/integrationSettingsCases.ts",
+    "case": "Agent instructions · ${tool} opens the selected release and Back ends access @unattended"
+  },
+  {
+    "steps": [
+      "14.03"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/integrationSettingsCases.ts",
+    "case": "Agent instructions · ${state} access clears the answer before opening @unattended"
+  },
+  {
+    "steps": [
+      "14.03"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/integrationSettingsCases.ts",
+    "case": "Agent instructions · no stale contents for ${reason} @unattended"
+  },
+  {
+    "steps": [
+      "14.03"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/integrationSettingsCases.ts",
+    "case": "Agent instructions · refreshing a link after a new approval clears the previous steps @unattended"
+  },
+  {
+    "steps": [
+      "14.03"
+    ],
+    "test": "python/pilot_tests/test_agent_shop.py",
+    "case": "test_open_from_assistant_checks_an_exact_approval_for_readers_without_disclosing_private_holds"
+  },
+  {
+    "steps": [
+      "15.01"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/kanbanFloorCases.ts",
+    "case": "Kanban floor · design a Buy card, switch templates and print two private Standard back actions @unattended"
+  },
+  {
+    "steps": [
+      "15.02",
+      "15.05"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/kanbanFloorCases.ts",
+    "case": "Kanban floor · versioned write-on purchase fields, freight and private supplier scan @unattended"
+  },
+  {
+    "steps": [
+      "15.04"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/kanbanCases.ts",
+    "case": "Kanban · design a card with a local photo, reuse it and check the printed pull and bin @unattended"
+  },
+  {
+    "steps": [
+      "15.05",
+      "X22"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/kanbanFloorCases.ts",
+    "case": "Kanban floor · mixed case Code 128 fits both bin labels with scannable refill codes @unattended"
+  },
+  {
+    "steps": [
+      "15.06",
+      "X23"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/kanbanFloorCases.ts",
+    "case": "Kanban floor · a second SOP scan verifies the second link before opening the approved instructions @unattended"
+  },
+  {
+    "steps": [
+      "15.06"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/kanbanFloorCases.ts",
+    "case": "Kanban floor · a procedure label checks the card again and opens the current approval @unattended"
+  },
+  {
+    "steps": [
+      "15.07"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/kanbanFloorCases.ts",
+    "case": "Kanban floor · first and second bin placement, print history and a page boundary revision comparison @unattended"
+  },
+  {
+    "steps": [
+      "15.08",
+      "X04"
+    ],
+    "test": "python/pilot_tests/test_kanban_floor.py",
+    "case": "test_all_hundred_released_cards_keep_new_supplier_units_and_locations_after_reopening"
+  },
+  {
+    "steps": [
+      "15.12"
+    ],
+    "test": "python/pilot_tests/test_kanban_floor.py",
+    "case": "test_each_print_and_placement_tracks_its_bin_version_and_receipt"
+  },
+  {
+    "steps": [
+      "15.13"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/kanbanImageCases.ts",
+    "case": "Kanban image · deliberate keywords only and saved source survive release @unattended"
+  },
+  {
+    "steps": [
+      "15.13"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/kanbanImageCases.ts",
+    "case": "Kanban image · changed policy blocks attaching and preserves unsaved fields @unattended"
+  },
+  {
+    "steps": [
+      "15.14"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/kanbanInquiryCases.ts",
+    "case": "Kanban reorder · scan, review private copies and open one unsent draft only after confirmation @unattended"
+  },
+  {
+    "steps": [
+      "15.14"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/kanbanInquiryCases.ts",
+    "case": "Kanban inquiry · review an 8 EA inquiry and copy only the chosen field with a private BCC @unattended"
+  },
+  {
+    "steps": [
+      "16.01",
+      "16.02"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/skillsMatrixSetupCases.ts",
+    "case": "Skills progress · custom matrix terms stay with their levels after a rename @skills-walkthrough"
+  },
+  {
+    "steps": [
+      "16.03",
+      "16.15"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/skillsMatrixCases.ts",
+    "case": "Skills handoff · read the displayed QR, require a staff trainer and refresh the same posted matrix @skills-walkthrough"
+  },
+  {
+    "steps": [
+      "16.04",
+      "16.11",
+      "16.12",
+      "16.17",
+      "16.18",
+      "16.19"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/skillsJourneyCases.ts",
+    "case": "Skills journey · compare department goals and dated renewals to the dashboard and activity workbooks @skills-walkthrough"
+  },
+  {
+    "steps": [
+      "16.06"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/skillsEvidenceCases.ts",
+    "case": "Skills evidence · find an employee by department, reveal a portrait and review a training item @skills-walkthrough"
+  },
+  {
+    "steps": [
+      "16.07"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/skillsImportPortraitCases.ts",
+    "case": "Skills people · review local ID matches, save one batch and reopen only the chosen portraits @unattended"
+  },
+  {
+    "steps": [
+      "16.07"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/skillsImportPortraitCases.ts",
+    "case": "Skills people · rejected files stay out of a reviewed batch and a conflict preserves the preview @unattended"
+  },
+  {
+    "steps": [
+      "16.07"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/skillsImportPortraitCases.ts",
+    "case": "Skills people · a signed portrait batch survives reopening and a conflicting second row rolls back the first @skills-walkthrough"
+  },
+  {
+    "steps": [
+      "16.07"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/skillsMatrixSetupCases.ts",
+    "case": "Skills setup · add people from CSV without a partial roster save @skills-walkthrough"
+  },
+  {
+    "steps": [
+      "16.07"
+    ],
+    "test": "python/pilot_tests/test_skills_evidence.py",
+    "case": "test_portrait_import_matches_exact_ids_once_and_rolls_back_every_record_on_conflict"
+  },
+  {
+    "steps": [
+      "16.07"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/skillsImportPortraitCases.ts",
+    "case": "Skills people · editing or cancelling during a local read cannot move a photo to a reused ID @unattended"
+  },
+  {
+    "steps": [
+      "16.08"
+    ],
+    "test": "python/pilot_tests/test_skills_matrix.py",
+    "case": "test_matrix_only_people_share_reverification_checks_and_code_reuse_cannot_transfer_a_result"
+  },
+  {
+    "steps": [
+      "16.09"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/skillsEvidenceCases.ts",
+    "case": "Skills evidence · scan a private matrix label, witness a certificate and verify the original @skills-walkthrough"
+  },
+  {
+    "steps": [
+      "16.10"
+    ],
+    "test": "python/pilot_tests/test_skills_evidence.py",
+    "case": "test_certificate_is_verified_then_committed_once_with_two_signatures_and_downloaded_by_record"
+  },
+  {
+    "steps": [
+      "16.13"
+    ],
+    "test": "apps/aerial-book-builder/src/station/station.browser.mjs",
+    "case": "trainer sign-off verifies the exact person, retains both names on a lost reply and clears on exit"
+  },
+  {
+    "steps": [
+      "16.16"
+    ],
+    "test": "python/pilot_tests/test_skills_evidence.py",
+    "case": "test_archiving_and_restoring_a_record_keeps_private_details_without_reissuing_removed_photos"
+  },
+  {
+    "steps": [
+      "16.18",
+      "17.06"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/skillsJourneyCases.ts",
+    "case": "Skills journey · a matrix-only procedure becomes one item and a changed class list stops both dated slips @skills-walkthrough"
+  },
+  {
+    "steps": [
+      "16.18"
+    ],
+    "test": "python/pilot_tests/test_skills_weekly.py",
+    "case": "test_weekly_counts_only_current_owners_with_live_supervision"
+  },
+  {
+    "steps": [
+      "16.18"
+    ],
+    "test": "python/pilot_tests/test_skills_weekly.py",
+    "case": "test_weekly_counts_today_through_day_six_and_keeps_overdue_renewals_visible"
+  },
+  {
+    "steps": [
+      "16.18"
+    ],
+    "test": "python/pilot_tests/test_skills_weekly.py",
+    "case": "test_weekly_uses_each_matrix_level_and_booking_before_counting_distinct_pairs"
+  },
+  {
+    "steps": [
+      "16.18"
+    ],
+    "test": "python/pilot_tests/test_task_topic_service.py",
+    "case": "test_owner_weekly_uses_current_authority_and_deduplicates_one_scheduled_mail"
+  },
+  {
+    "steps": [
+      "16.18"
+    ],
+    "test": "python/pilot_tests/test_task_topic_service.py",
+    "case": "test_owner_digest_rechecks_before_handoff"
+  },
+  {
+    "steps": [
+      "16.18"
+    ],
+    "test": "python/pilot_tests/test_task_topic_service.py",
+    "case": "test_weekly_retry_after_missing_reply_uses_the_same_receipt_and_excludes_other_matrices"
+  },
+  {
+    "steps": [
+      "16.18"
+    ],
+    "test": "python/pilot_tests/test_task_topic_service.py",
+    "case": "test_weekly_queue_survives_only_continuous_consent_across_unrelated_preference_edits"
+  },
+  {
+    "steps": [
+      "16.18"
+    ],
+    "test": "python/pilot_tests/test_task_topic_service.py",
+    "case": "test_weekly_rechecks_the_same_delivery_when_a_mixed_notice_changes_before_submission"
+  },
+  {
+    "steps": [
+      "16.18"
+    ],
+    "test": "python/pilot_tests/test_task_topic_service.py",
+    "case": "test_oversized_weekly_dashboard_never_blocks_opt_out_or_a_procedure_alert"
+  },
+  {
+    "steps": [
+      "16.18"
+    ],
+    "test": "python/pilot_tests/test_skills_evidence.py",
+    "case": "test_account_analytics_count_real_records_once_across_overlapping_matrices"
+  },
+  {
+    "steps": [
+      "16.18"
+    ],
+    "test": "python/pilot_tests/test_task_topic_service.py",
+    "case": "test_owner_summary_does_not_mail_an_empty_week_or_disrupt_other_preferences"
+  },
+  {
+    "steps": [
+      "16.19",
+      "X15"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/skillsJourneyCases.ts",
+    "case": "Skills journey · two activities in one signed session keep four separate observations and proofs @skills-walkthrough"
+  },
+  {
+    "steps": [
+      "16.20"
+    ],
+    "test": "python/pilot_tests/test_skills_matrix.py",
+    "case": "test_training_items_include_unassigned_approved_matrix_skills_until_archived_or_merged_with_a_target"
+  },
+  {
+    "steps": [
+      "16.21"
+    ],
+    "test": "python/pilot_tests/test_skills_matrix.py",
+    "case": "test_edit_copy_archive_preserve_history_and_only_ever_read_personal_evidence"
+  },
+  {
+    "steps": [
+      "17.01"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/skillsProgressCases.ts",
+    "case": "Skills progress · preserve course timing, terms, section order and lesson checks @skills-walkthrough"
+  },
+  {
+    "steps": [
+      "17.02"
+    ],
+    "test": "python/pilot_tests/test_skills_course_progress.py",
+    "case": "test_issued_sections_scoring_and_signed_record_follow_the_learner_and_original_course"
+  },
+  {
+    "steps": [
+      "17.03"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/skillsJourneyCases.ts",
+    "case": "Skills journey · review five local quiz proposals, stop a changed approval, then edit, remove and save @skills-walkthrough"
+  },
+  {
+    "steps": [
+      "17.03"
+    ],
+    "test": "apps/aerial-book-builder/tests/on-device/practice.browser.mjs",
+    "case": "Five suggested questions cite the procedure and require selection against its current revision"
+  },
+  {
+    "steps": [
+      "17.04"
+    ],
+    "test": "python/pilot_tests/test_skills_training.py",
+    "case": "test_a_supervisor_cannot_verify_their_own_training_or_use_a_stale_quiz"
+  },
+  {
+    "steps": [
+      "17.04"
+    ],
+    "test": "python/pilot_tests/test_skills_training.py",
+    "case": "test_trainee_photo_can_be_required_without_a_signature_and_follows_the_original_course"
+  },
+  {
+    "steps": [
+      "17.04"
+    ],
+    "test": "python/pilot_tests/test_skills_training.py",
+    "case": "test_photo_signature_score_review_and_lost_reply_survive_with_no_private_spill"
+  },
+  {
+    "steps": [
+      "17.05"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/skillsJourneyCases.ts",
+    "case": "Skills journey · a private retry keeps the missed score with the trainer and the successful result with the learner @skills-walkthrough"
+  },
+  {
+    "steps": [
+      "17.07",
+      "X34"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/skillsStationCases.ts",
+    "case": "Training station · offer a separate link for one learner and reject a stale copy @unattended"
+  },
+  {
+    "steps": [
+      "17.07",
+      "X34"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/skillsStationCases.ts",
+    "case": "Skills handoff · follow the copied personal link, submit one signed activity and block revoked access @skills-walkthrough"
+  },
+  {
+    "steps": [
+      "17.08"
+    ],
+    "test": "python/pilot_tests/test_skills_station.py",
+    "case": "test_guest_attempts_follow_the_real_quiz_and_approval_path"
+  },
+  {
+    "steps": [
+      "17.08"
+    ],
+    "test": "python/pilot_tests/test_skills_station.py",
+    "case": "test_each_station_learner_keeps_only_their_own_activity_when_a_reply_arrives_late"
+  },
+  {
+    "steps": [
+      "17.09"
+    ],
+    "test": "apps/aerial-book-builder/src/station/station.browser.mjs",
+    "case": "signed training browser · QR, linked instruction, dropped reply, exact replay and next learner"
+  },
+  {
+    "steps": [
+      "17.09"
+    ],
+    "test": "apps/aerial-book-builder/src/station/station.browser.mjs",
+    "case": "signed training browser · a late completion cannot sign out or credit the next learner"
+  },
+  {
+    "steps": [
+      "17.10",
+      "17.11"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/skillsProgressCases.ts",
+    "case": "Skills progress · trace one assessed revision by person and by course without losing filters @skills-walkthrough"
+  },
+  {
+    "steps": [
+      "17.10",
+      "17.11"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/skillsProgressCases.ts",
+    "case": "Skills progress · reach both views by keyboard and clear open evidence on access loss @skills-walkthrough"
+  },
+  {
+    "steps": [
+      "18.01"
+    ],
+    "test": "python/pilot_tests/test_handheld_iis.py",
+    "case": "test_visitor_guides_and_public_skills_boards_have_only_their_two_read_handlers"
+  },
+  {
+    "steps": [
+      "18.01"
+    ],
+    "test": "python/pilot_tests/test_previous_companion_upgrade.py",
+    "case": "test_interrupted_upgrade_old_and_new_clients_and_restore"
+  },
+  {
+    "steps": [
+      "18.01"
+    ],
+    "test": "python/pilot_tests/test_self_hosted_instructions.py",
+    "case": "test_self_hosted_instruction_card_and_training_reopen_after_restart"
+  },
+  {
+    "steps": [
+      "X02"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/procedureHandoffCases.ts",
+    "case": "Share a draft · choose colleagues and a review order, then locate the saved handover @unattended"
+  },
+  {
+    "steps": [
+      "X02"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/procedureHandoffCases.ts",
+    "case": "Share a draft · a colleague opens the latest draft from Shared with me and waits their turn @unattended"
+  },
+  {
+    "steps": [
+      "X03"
+    ],
+    "test": "python/pilot_tests/test_sop_approval_options.py",
+    "case": "test_new_tag_rule_rechecks_older_draft_and_return_note_is_addressed_to_author"
+  },
+  {
+    "steps": [
+      "X05"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/procedurePublicationCases.ts",
+    "case": "Procedure publication · stable scan and exact linked reading keep the original work and language @unattended"
+  },
+  {
+    "steps": [
+      "X06"
+    ],
+    "test": "apps/aerial-book-builder/src/service/procedureMediaStudio/browser.mjs",
+    "case": "keyboard placement, crop, undo and redo produce a labeled, highlighted arrow in the copy"
+  },
+  {
+    "steps": [
+      "X06"
+    ],
+    "test": "apps/aerial-book-builder/src/service/procedureMediaStudio/browser.mjs",
+    "case": "a trimmed silent clip is readable by the service and redacted throughout playback"
+  },
+  {
+    "steps": [
+      "X08"
+    ],
+    "test": "apps/aerial-book-builder/tests/on-device/practice.browser.mjs",
+    "case": "A dictated step stays local until the author selects a wording"
+  },
+  {
+    "steps": [
+      "X09"
+    ],
+    "test": "python/pilot_tests/test_sop_cover.py",
+    "case": "test_saved_cover_keeps_authored_sections_and_exact_excerpts_without_changing_old_receipts"
+  },
+  {
+    "steps": [
+      "X09"
+    ],
+    "test": "python/pilot_tests/test_sop_cover.py",
+    "case": "test_word_keeps_identity_and_hold_on_each_letter_page_and_uses_only_saved_sections"
+  },
+  {
+    "steps": [
+      "X09"
+    ],
+    "test": "python/pilot_tests/test_sop_cover.py",
+    "case": "test_all_seven_approved_sections_remain_editable_in_word_in_the_saved_order"
+  },
+  {
+    "steps": [
+      "X10"
+    ],
+    "test": "python/pilot_tests/test_lean_tasks.py",
+    "case": "test_stop_at_a_failed_inspection_requires_its_step_photo_and_keeps_comments"
+  },
+  {
+    "steps": [
+      "X11"
+    ],
+    "test": "python/pilot_tests/test_lean_tasks.py",
+    "case": "test_private_task_alerts_retry_same_key_and_drop_a_closed_check"
+  },
+  {
+    "steps": [
+      "X11"
+    ],
+    "test": "python/pilot_tests/test_private_mail.py",
+    "case": "test_bounded_retry_preserves_message_id_and_lost_ack_never_replays"
+  },
+  {
+    "steps": [
+      "X11"
+    ],
+    "test": "python/pilot_tests/test_private_mail.py",
+    "case": "test_task_relay_requires_current_consent"
+  },
+  {
+    "steps": [
+      "X12"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/procedureFeedbackCases.ts",
+    "case": "Procedure feedback · scan approved paper, answer the earlier revision and clear lost access @unattended"
+  },
+  {
+    "steps": [
+      "X12"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/procedureLibraryCases.ts",
+    "case": "Approved folders · request label opens the missing-instruction form without a revision @unattended"
+  },
+  {
+    "steps": [
+      "X13"
+    ],
+    "test": "python/pilot_tests/test_posted_guides.py",
+    "case": "test_folder_never_adds_private_or_moved_content_and_reader_rules_win"
+  },
+  {
+    "steps": [
+      "X14"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/kanbanInquiryCases.ts",
+    "case": "Kanban reorder · scan stays passive, consent authorizes one company request and a separate status read @unattended"
+  },
+  {
+    "steps": [
+      "X14"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/kanbanInquiryCases.ts",
+    "case": "Kanban reorder · changed supply requires fresh consent and an interrupted company request only permits status checks @unattended"
+  },
+  {
+    "steps": [
+      "X14"
+    ],
+    "test": "python/pilot_tests/test_kanban_reorder_mail.py",
+    "case": "test_handoff_checks_exact_receipt_once_and_never_retries_or_logs"
+  },
+  {
+    "steps": [
+      "X14"
+    ],
+    "test": "python/pilot_tests/test_kanban_reorder_mail.py",
+    "case": "test_unapproved_destination_including_private_copy_blocks_the_whole_handoff",
+    "variants": 3
+  },
+  {
+    "steps": [
+      "X16"
+    ],
+    "test": "python/pilot_tests/test_skills_items.py",
+    "case": "test_managed_document_keeps_original_and_requires_current_files_and_sign_ins"
+  },
+  {
+    "steps": [
+      "X17"
+    ],
+    "test": "python/pilot_tests/test_sop_site_delegation.py",
+    "case": "test_manager_must_already_supervise_and_central_reader_pool_is_distinct_and_bounded"
+  },
+  {
+    "steps": [
+      "X17"
+    ],
+    "test": "python/pilot_tests/test_sop_site_delegation.py",
+    "case": "test_nomination_gives_no_access_and_one_site_manager_cannot_manage_a_supervised_peer"
+  },
+  {
+    "steps": [
+      "X18"
+    ],
+    "test": "python/pilot_tests/test_trusted_integrations.py",
+    "case": "test_profile_creates_no_sign_in_and_observation_requires_a_live_approved_revision"
+  },
+  {
+    "steps": [
+      "X18"
+    ],
+    "test": "python/pilot_tests/test_trusted_integrations.py",
+    "case": "test_course_and_item_examples_are_supervised_and_restore_preserves_the_exact_edition"
+  },
+  {
+    "steps": [
+      "X19"
+    ],
+    "test": "apps/aerial-book-builder/src/station/station.browser.mjs",
+    "case": "signed training browser · mobile entry, idle timeout, revoked station and changing tabs"
+  },
+  {
+    "steps": [
+      "X20"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/guidePlayback.ts",
+    "case": "Play every packaged walkthrough and seek its actual chapters @record-guide"
+  },
+  {
+    "steps": [
+      "X20"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/guidePlayback.ts",
+    "case": "Play core guides without disclosing pilot lessons after access loss @record-guide"
+  },
+  {
+    "steps": [
+      "X21"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/procedureSaveTranslationCases.ts",
+    "case": "Procedure translation on save · compare two warnings before one private revision @unattended"
+  },
+  {
+    "steps": [
+      "X21"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/procedureSaveTranslationCases.ts",
+    "case": "Procedure translation on save · recover one unavailable model without losing another correction @unattended"
+  },
+  {
+    "steps": [
+      "X24"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/kanbanFloorCases.ts",
+    "case": "Kanban floor · second email QR selects only its recipients without printing or sending private details @unattended"
+  },
+  {
+    "steps": [
+      "X25"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/kanbanFloorCases.ts",
+    "case": "Kanban floor · custom fields, readable header ink and independent print language in the live proof @unattended"
+  },
+  {
+    "steps": [
+      "X25"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/kanbanFloorCases.ts",
+    "case": "Kanban floor · released Spanish pull card keeps custom captions, both values and the refill code @unattended"
+  },
+  {
+    "steps": [
+      "X26"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/accountProfileCases.ts",
+    "case": "Account profile · staged MFA requires recent checks and explicit consent and recovers a missed reply @unattended"
+  },
+  {
+    "steps": [
+      "X28"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/workEntryCases.ts",
+    "case": "Employee access · a verified request, grant review and lost reply stay together @unattended"
+  },
+  {
+    "steps": [
+      "X29"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/workEntryCases.ts",
+    "case": "Employee access · request, invitation and recovery work without forwarding private fields @unattended"
+  },
+  {
+    "steps": [
+      "X29"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/workEntryCases.ts",
+    "case": "Employee access · correct an expired recovery code on the same screen without keeping private fields @unattended"
+  },
+  {
+    "steps": [
+      "X30"
+    ],
+    "test": "python/pilot_tests/test_sop_mobile_edit.py",
+    "case": "test_desktop_video_is_revised_from_the_phone_and_recovered_by_both_devices"
+  },
+  {
+    "steps": [
+      "X30"
+    ],
+    "test": "python/pilot_tests/test_sop_mobile_edit.py",
+    "case": "test_concurrent_phone_and_desktop_edits_never_overwrite_each_other"
+  },
+  {
+    "steps": [
+      "X31"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/wordRevisionCases.ts",
+    "case": "Word revision · retain the image, table, styled runs and original through review @unattended"
+  },
+  {
+    "steps": [
+      "X31"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/wordRevisionCases.ts",
+    "case": "Word revision · a changed original blocks use of the edited copy @unattended"
+  },
+  {
+    "steps": [
+      "X32"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/procedureOrderCases.ts",
+    "case": "Procedure team order · keyboard, drag, nested promotion and refreshed release details @unattended"
+  },
+  {
+    "steps": [
+      "X32"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/procedureOrderCases.ts",
+    "case": "Procedure team order · conflict keeps both original branches and exposes refresh @unattended"
+  },
+  {
+    "steps": [
+      "X33"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/skillsCertificateCases.ts",
+    "case": "Skills certificate batch · review same-name records, preview and retry only an unresolved PDF @skills-walkthrough"
+  },
+  {
+    "steps": [
+      "X33"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/skillsCertificateCases.ts",
+    "case": "Skills certificate batch · a missed receipt resumes the original mapping and verifies bytes without a third write @skills-walkthrough"
+  },
+  {
+    "steps": [
+      "X35"
+    ],
+    "test": "apps/aerial-book-builder/tests/on-device/phoneEnglish.browser.mjs",
+    "case": "Phone video · camera narration and imported audio become reviewed offline steps"
+  },
+  {
+    "steps": [
+      "X36"
+    ],
+    "test": "apps/aerial-book-builder/tests/on-device/longCapture.browser.mjs",
+    "case": "A full 20-minute Companion Capture becomes timed editable narration on this device"
+  },
+  {
+    "steps": [
+      "X37"
+    ],
+    "test": "python/pilot_tests/test_entry_procedure_access.py",
+    "case": "test_admin_invites_limited_pilot_reader_replays_confirmation_and_corrects_their_scope"
+  },
+  {
+    "steps": [
+      "X38"
+    ],
+    "test": "python/pilot_tests/test_account_profile_appearance.py",
+    "case": "test_private_appearance_is_optional_isolated_and_omitted_from_old_requests"
+  },
+  {
+    "steps": [
+      "X39"
+    ],
+    "test": "python/pilot_tests/test_sop_password_output.py",
+    "case": "test_independent_offline_reader_shows_the_same_marks_illustrations_and_text"
+  },
+  {
+    "steps": [
+      "X40"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/skillsWitnessCases.ts",
+    "case": "Skills witness · both people draw on a private phone and reopen one assessment @skills-walkthrough"
+  },
+  {
+    "steps": [
+      "X40"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/skillsWitnessCases.ts",
+    "case": "Skills witness · both people draw on a private tablet and reopen one assessment @skills-walkthrough"
+  },
+  {
+    "steps": [
+      "X40"
+    ],
+    "test": "python/pilot_tests/test_skills_witness.py",
+    "case": "test_one_observation_survives_missed_replies_with_both_marks"
+  },
+  {
+    "steps": [
+      "X40"
+    ],
+    "test": "python/pilot_tests/test_skills_witness.py",
+    "case": "test_cancel_expiry_permission_and_newer_grade_prevent_delivery_and_commit"
+  },
+  {
+    "steps": [
+      "X41"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/taskCases.ts",
+    "case": "Track tasks · quick completion from assignment through signed history by keyboard @unattended"
+  },
+  {
+    "steps": [
+      "X41"
+    ],
+    "test": "python/pilot_tests/test_task_quick_completion.py",
+    "case": "test_quick_completion_keeps_one_signed_run_and_date_after_a_lost_reply"
+  },
+  {
+    "steps": [
+      "X41"
+    ],
+    "test": "python/pilot_tests/test_task_quick_completion.py",
+    "case": "test_quick_completion_never_replaces_questions_evidence_or_an_open_run"
+  },
+  {
+    "steps": [
+      "X41"
+    ],
+    "test": "python/pilot_tests/test_task_quick_completion.py",
+    "case": "test_quick_completion_rechecks_holds_deadlines_and_the_current_approval"
+  },
+  {
+    "steps": [
+      "X41"
+    ],
+    "test": "python/pilot_tests/test_task_quick_completion.py",
+    "case": "test_quick_completion_rejects_a_clock_rollback_before_the_station_day"
+  },
+  {
+    "steps": [
+      "X41"
+    ],
+    "test": "python/pilot_tests/test_task_quick_completion.py",
+    "case": "test_quick_completion_rechecks_the_exact_blocked_dispatch_step"
+  },
+  {
+    "steps": [
+      "X41"
+    ],
+    "test": "python/pilot_tests/test_task_quick_completion.py",
+    "case": "test_quick_completion_keeps_the_previous_calendar_reader_working"
+  },
+  {
+    "steps": [
+      "X41"
+    ],
+    "test": "python/pilot_tests/test_task_quick_completion.py",
+    "case": "test_upgrade_never_opts_in_an_existing_assignment"
+  },
+  {
+    "steps": [
+      "X41"
+    ],
+    "test": "python/pilot_tests/test_task_quick_completion.py",
+    "case": "test_existing_task_schema_adds_quick_completion_once_without_mutable_history"
+  },
+  {
+    "steps": [
+      "X42"
+    ],
+    "test": "apps/aerial-book-builder/tests/e2e/taskAlertCases.ts",
+    "case": "Private reminders · author follows open feedback to the printed revision and resolves it @unattended"
+  },
+  {
+    "steps": [
+      "X42"
+    ],
+    "test": "python/pilot_tests/test_feedback_alerts.py",
+    "case": "test_feedback_inbox_matches_the_author_and_keeps_employee_history_separate"
+  },
+  {
+    "steps": [
+      "X42"
+    ],
+    "test": "python/pilot_tests/test_feedback_alerts.py",
+    "case": "test_feedback_follows_printed_revision_author_once_even_after_lost_receipt"
+  },
+  {
+    "steps": [
+      "X42"
+    ],
+    "test": "python/pilot_tests/test_feedback_alerts.py",
+    "case": "test_feedback_rechecks_before_handoff"
+  },
+  {
+    "steps": [
+      "X42"
+    ],
+    "test": "python/pilot_tests/test_feedback_alerts.py",
+    "case": "test_old_desktop_topic_arrays_and_saves_keep_independent_author_consent"
+  },
+  {
+    "steps": [
+      "X42"
+    ],
+    "test": "python/pilot_tests/test_feedback_alerts.py",
+    "case": "test_feedback_upgrade_keeps_old_subscriptions_and_requires_both_guards"
+  },
+  {
+    "steps": [
+      "X42"
+    ],
+    "test": "python/pilot_tests/test_feedback_alerts.py",
+    "case": "test_feedback_losing_work_access_removes_the_indicator_report_and_queued_notice"
+  },
+  {
+    "steps": [
+      "X43"
+    ],
+    "test": "apps/aerial-book-builder/src/service/procedureMediaStudio/sequence.browser.mjs",
+    "case": "reviews more or fewer steps from the same corrected captions and retries a stopped preview"
+  },
+  {
+    "steps": [
+      "X43"
+    ],
+    "test": "apps/aerial-book-builder/src/service/procedureMediaStudio/sequence.browser.mjs",
+    "case": "regroups silent scene changes without rescanning or assuming an action"
+  },
+  {
+    "steps": [
+      "X43"
+    ],
+    "test": "apps/aerial-book-builder/src/service/procedureMediaStudio/sequence.browser.mjs",
+    "case": "a removed interval stays out of edited pictures and clips through another review"
+  },
+  {
+    "steps": [
+      "X43"
+    ],
+    "test": "apps/aerial-book-builder/src/service/procedureMediaStudio/sequence.browser.mjs",
+    "case": "removing the final suggestion also drops its previously prepared preview"
+  },
+  {
+    "steps": [
+      "X43"
+    ],
+    "test": "apps/aerial-book-builder/src/service/procedureMediaStudio/sequence.browser.mjs",
+    "case": "the final free slot allows a single frame but cannot fit a scene comparison"
+  }
+]

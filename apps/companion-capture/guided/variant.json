@@ -1,0 +1,8 @@
+{
+  "name": "Companion Capture · Guided tab",
+  "description": "Draft local instructions from a selected practice tab. Optional narration. Review the entire video before saving.",
+  "action": {
+    "default_title": "Open guided capture for this practice tab"
+  },
+  "permissions": ["activeTab", "scripting", "tabCapture"]
+}

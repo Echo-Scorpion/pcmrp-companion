@@ -1,0 +1,102 @@
+.inventory-prices h3 {
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.inventory-price-asof,
+.inventory-price-vendor .supplier-price-source,
+.inventory-price-vendor header span {
+  color: var(--workspace-muted);
+  font-size: 0.75rem;
+}
+
+.inventory-price-asof,
+.inventory-price-vendor .supplier-price-source {
+  margin-top: 0.3rem;
+}
+
+.inventory-price-vendor {
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--workspace-edge);
+}
+
+.inventory-price-vendor header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.2rem 0.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.inventory-price-vendor h4 {
+  font-size: 0.875rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.inventory-price-vendor table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.inventory-price-vendor :is(th, td) {
+  padding: 0.32rem 0.38rem;
+  text-align: left;
+  border-bottom: 1px solid var(--workspace-edge);
+}
+
+.inventory-price-vendor thead {
+  color: var(--color-steel);
+  background: var(--color-surface-2);
+}
+
+.inventory-price-vendor tbody th {
+  font-weight: 550;
+}
+
+.inventory-price-vendor tbody tr:nth-child(even) {
+  background: var(--workspace-row);
+}
+.inventory-price-vendor :is(th, td):last-child {
+  text-align: right;
+}
+
+.inventory-price-warning,
+.inventory-price-error {
+  color: var(--color-warning);
+  margin-block: 0.55rem;
+}
+
+.inventory-price-error button {
+  color: var(--color-sky);
+  text-decoration: underline;
+}
+
+.inventory-price-probe,
+.inventory-price-estimate {
+  border: 1px solid var(--workspace-edge);
+  border-radius: var(--workspace-radius);
+  margin-top: 0.6rem;
+  padding: 0.65rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.inventory-price-probe input {
+  display: block;
+  margin: 0.25rem 0;
+  padding: 0.35rem;
+  width: 100%;
+  border-radius: var(--workspace-radius);
+  border: 1px solid var(--workspace-input-edge);
+  background: var(--workspace-field);
+}
+.inventory-price-estimate {
+  border-left: 3px solid var(--color-sky);
+  background: var(--color-surface-2);
+}

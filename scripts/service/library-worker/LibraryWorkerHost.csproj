@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net481</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>Pcmrp.LibraryWorkerHost</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="[1.0.3]" PrivateAssets="All" />
+    <Reference Include="System.Web.Extensions" />
+    <Compile Include="../../probes/service-bridge/service/OwnedWorker.cs" />
+    <Compile Include="../../probes/service-bridge/service/HostFiles.cs" />
+    <Compile Include="../../probes/service-bridge/service/FiniteWorker.cs" />
+    <Compile Include="LibraryWorkerHost.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,184 @@
+.po-receiving-guide summary {
+  cursor: pointer;
+  width: fit-content;
+  max-width: 100%;
+  padding-block: 5px;
+}
+.po-receiving-guide summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+.po-receiving-guide dl {
+  display: grid;
+  grid-template-columns: minmax(6rem, 26%) minmax(0, 1fr);
+  gap: 7px 12px;
+  margin: 4px 0 10px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.po-receiving-guide dt {
+  font-weight: 600;
+}
+.po-receiving-guide dd {
+  margin: 0;
+}
+@media (max-width: 540px) {
+  .po-receiving-guide dl {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .po-receiving-guide dd {
+    margin-bottom: 6px;
+  }
+}
+.po-freight {
+  display: grid;
+  min-width: 0;
+  gap: 10px;
+  padding-block: 12px;
+  border-block: 1px solid var(--workspace-line);
+}
+.po-freight .po-row {
+  justify-content: space-between;
+  align-items: baseline;
+}
+.po-freight .po-row:has(label) {
+  align-items: end;
+}
+.po-freight .po-row label {
+  flex: 1 1 9rem;
+}
+.po-freight-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(7.25rem, 100%), 1fr));
+  gap: 10px;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.po-freight-facts dt {
+  font-size: 0.8125rem;
+  color: var(--workspace-muted);
+}
+.po-freight-facts dd {
+  font-weight: 550;
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+}
+.po-bill {
+  border-top: 1px solid var(--workspace-line);
+  padding-top: 10px;
+}
+.po-bill > div {
+  min-width: 0;
+  flex: 1 1 13rem;
+}
+.po-bill-receivers {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+}
+.po-bill-receivers legend {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.po-bill-receivers > div {
+  max-height: min(28vh, 15rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2px;
+}
+.po-modal .po-bill-receivers .po-check {
+  padding: 8px 7px;
+  cursor: pointer;
+  border-top: 1px solid var(--workspace-line);
+  font-size: 14px;
+  color: var(--workspace-text);
+}
+.po-bill-receivers .po-check > span {
+  flex: 1 1 9rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.po-bill-receivers .po-check:has(input:checked),
+.po-bill-receivers .po-check:hover {
+  background: var(--workspace-canvas);
+}
+.po-modal:is(.po-receive-form, .po-invoice-form),
+.po-entry-fields {
+  gap: 12px;
+  min-height: 0;
+}
+.po-entry-fields {
+  display: flex;
+  flex-direction: column;
+}
+.po-modal:is(.po-receive-form, .po-invoice-form) .po-check input[type='checkbox'] {
+  flex: none;
+}
+.po-modal.po-receive-form .po-check {
+  flex-wrap: nowrap;
+}
+.po-receive-form .po-actions .po-destination {
+  flex: 1 1 9rem;
+  min-width: 0;
+}
+.po-modal .po-bill-receivers .po-check {
+  flex-wrap: wrap;
+}
+/* The footer occupies its own space. Keyboard focus must never move behind a button. */
+@media (min-height: 410px) and (min-width: 420px) {
+  .lookup-dialog[open]:has(> :is(.po-receive-form, .po-invoice-form)) {
+    display: flex;
+    flex-direction: column;
+  }
+  .po-entry-fields {
+    padding: 5px;
+    margin: -5px;
+    overflow: auto;
+    scroll-padding: 8px;
+  }
+  .po-entry-fields > * {
+    flex-shrink: 0;
+  }
+  .po-entry-fields .po-bill-receivers > div {
+    max-height: none;
+  }
+}
+
+@media (min-width: 650px) and (max-height: 600px) {
+  .lookup-dialog[open]:has(> .po-modal:is(.po-receive-form, .po-invoice-form)) {
+    max-width: min(96vw, 45rem);
+    max-height: calc(100dvh - 20px);
+    padding-block: 10px;
+  }
+  .lookup-dialog:has(> :is(.po-receive-form, .po-invoice-form)) > header {
+    padding-bottom: 6px;
+  }
+  .po-modal:is(.po-receive-form, .po-invoice-form) {
+    padding-top: 8px;
+    gap: 8px;
+  }
+  .po-entry-fields,
+  .po-modal .po-freight {
+    gap: 7px;
+  }
+  .po-modal .po-freight {
+    padding-block: 7px;
+  }
+  .po-invoice-form > .po-freight,
+  .po-bill-receivers .po-check > span,
+  .po-entry-fields > div:first-child {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 12px;
+    flex-wrap: wrap;
+  }
+  .po-modal .po-bill-receivers .po-check {
+    padding-block: 6px;
+  }
+  .po-invoice-form > .po-freight .po-row {
+    gap: 8px;
+  }
+}

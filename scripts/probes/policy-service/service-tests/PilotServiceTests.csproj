@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net481</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>Pcmrp.PilotServiceTests</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="[1.0.3]" PrivateAssets="All" />
+    <Reference Include="System.Web.Extensions" />
+    <Compile Include="../../service-bridge/service/OwnedWorker.cs" />
+    <Compile Include="../../service-bridge/service/WorkerLaunch.cs" />
+    <Compile Include="../../service-bridge/service/HostFiles.cs" />
+    <Compile Include="../database/DatabaseRuntime.cs" />
+    <Compile Include="../../service-bridge/service/ServiceDefinition.cs" />
+    <Compile Include="../../service-bridge/service/HostDeadline.cs" />
+    <Compile Include="../../service-bridge/service/ServiceRuntime.cs" />
+    <Compile Include="../../service-bridge/service/IServiceRuntime.cs" />
+    <Compile Include="PilotServiceTests.cs" />
+    <Compile Include="HostFilesTests.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,44 @@
+{
+  "insert": {
+    "action": "edit_steps",
+    "fields": {
+      "procedure_id": "DEMO-CHECK",
+      "expected_revision": "4",
+      "revision_note": "Show both practice marks before recording the result.",
+      "edit": {
+        "operation": "insert",
+        "position": 2,
+        "step": {
+          "title": "Compare marks",
+          "instruction": "Compare the practice marks on the fixture.",
+          "expected": "Both marks line up."
+        }
+      }
+    }
+  },
+  "move": {
+    "action": "edit_steps",
+    "fields": {
+      "procedure_id": "DEMO-LABEL",
+      "expected_revision": "1",
+      "revision_note": "Put the label check first.",
+      "edit": {
+        "operation": "move",
+        "from": 2,
+        "to": 1
+      }
+    }
+  },
+  "remove": {
+    "action": "edit_steps",
+    "fields": {
+      "procedure_id": "DEMO-TRAY",
+      "expected_revision": "3",
+      "revision_note": "Remove the duplicate storage instruction.",
+      "edit": {
+        "operation": "remove",
+        "position": 2
+      }
+    }
+  }
+}

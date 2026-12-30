@@ -1,0 +1,48 @@
+.ecn-question,
+.ecn-corrections,
+.ecn-resolution {
+  display: grid;
+  min-width: 0;
+  gap: 0.55rem;
+  overflow-wrap: anywhere;
+}
+.ecn-corrections > div,
+.ecn-question {
+  padding: 0.7rem;
+  border: 1px solid var(--workspace-edge);
+  border-radius: 5px;
+}
+.ecn-corrections p {
+  margin: 0.35rem 0;
+  white-space: pre-wrap;
+}
+.ecn-corrections small {
+  color: var(--workspace-muted);
+}
+.ecn-question select,
+.ecn-resolution textarea {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  background: var(--workspace-field);
+  color: var(--workspace-text);
+  border: 1px solid var(--workspace-input-edge);
+  border-radius: 4px;
+  padding: 0.4rem;
+}
+.ecn-question label {
+  min-width: 0;
+}
+.ecn-question button,
+.ecn-resolution button {
+  justify-self: start;
+}
+@media print {
+  .ecn-resolution,
+  .brq-return {
+    display: none;
+  }
+  .ecn-corrections > div {
+    break-inside: avoid;
+  }
+}
