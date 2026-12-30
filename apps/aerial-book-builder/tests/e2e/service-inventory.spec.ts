@@ -51,6 +51,7 @@ import './orderReprintCases';
 import './receiptPrintCases';
 import './shopPrintCases';
 import './sopCases';
+import './salesAddressCases';
 import './procedureLibraryCases';
 import './procedureOrderCases';
 import './procedureFinderCases';

@@ -2,6 +2,25 @@
   "pending": [],
   "releases": [
     {
+      "version": "0.1.70",
+      "date": "2026-12-30",
+      "title": "Sales orders and customer accounts",
+      "changes": [
+        {
+          "area": "Sales Orders",
+          "text": "Search open imported orders and orders created here in one register, then filter by source or status."
+        },
+        {
+          "area": "Customers",
+          "text": "Search imported customers, create accounts here and save additional contacts and delivery addresses."
+        },
+        {
+          "area": "Sales Orders",
+          "text": "Choose a customer, billing address, shipping destination and contact for a draft and review replacements before applying them."
+        }
+      ]
+    },
+    {
       "version": "0.1.69",
       "date": "2026-12-30",
       "title": "Procedures and BOM instructions",

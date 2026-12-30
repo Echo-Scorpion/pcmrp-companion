@@ -17651,6 +17651,10 @@
               "sales_limit",
               "sales_no_change",
               "sales_report_changed",
+              "customer_duplicate",
+              "customer_stale",
+              "customer_invalid",
+              "customer_unavailable",
               "stale_publication",
               "stale_document_type",
               "duplicate_label",
@@ -19398,6 +19402,67 @@
           "choices"
         ],
         "title": "ImportReview",
+        "type": "object"
+      },
+      "ImportedSalesOrder": {
+        "additionalProperties": false,
+        "properties": {
+          "customer": {
+            "title": "Customer",
+            "type": "string"
+          },
+          "customer_po": {
+            "title": "Customer Po",
+            "type": "string"
+          },
+          "due_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due On"
+          },
+          "line_count": {
+            "title": "Line Count",
+            "type": "integer"
+          },
+          "order_number": {
+            "title": "Order Number",
+            "type": "string"
+          },
+          "ordered_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ordered On"
+          },
+          "status": {
+            "const": "open",
+            "default": "open",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "order_number",
+          "ordered_on",
+          "customer",
+          "customer_po",
+          "line_count",
+          "due_on"
+        ],
+        "title": "ImportedSalesOrder",
         "type": "object"
       },
       "IndividualBomNode": {
@@ -47920,6 +47985,442 @@
         "title": "SalesCopy",
         "type": "object"
       },
+      "SalesCustomerAddress": {
+        "additionalProperties": false,
+        "properties": {
+          "address": {
+            "maxLength": 1024,
+            "minLength": 1,
+            "title": "Address",
+            "type": "string"
+          },
+          "label": {
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Label",
+            "type": "string"
+          },
+          "purpose": {
+            "enum": [
+              "main",
+              "billing",
+              "shipping",
+              "both"
+            ],
+            "title": "Purpose",
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "purpose",
+          "address"
+        ],
+        "title": "SalesCustomerAddress",
+        "type": "object"
+      },
+      "SalesCustomerContact": {
+        "additionalProperties": false,
+        "properties": {
+          "email": {
+            "maxLength": 256,
+            "title": "Email",
+            "type": "string"
+          },
+          "fax": {
+            "maxLength": 256,
+            "title": "Fax",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "phone": {
+            "maxLength": 256,
+            "title": "Phone",
+            "type": "string"
+          },
+          "role": {
+            "maxLength": 256,
+            "title": "Role",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "role",
+          "email",
+          "phone",
+          "fax"
+        ],
+        "title": "SalesCustomerContact",
+        "type": "object"
+      },
+      "SalesCustomerHeader": {
+        "additionalProperties": false,
+        "properties": {
+          "account_number": {
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Account Number",
+            "type": "string"
+          },
+          "customer": {
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Customer",
+            "type": "string"
+          },
+          "ship_via": {
+            "maxLength": 256,
+            "title": "Ship Via",
+            "type": "string"
+          },
+          "terms": {
+            "maxLength": 256,
+            "title": "Terms",
+            "type": "string"
+          }
+        },
+        "required": [
+          "account_number",
+          "customer",
+          "terms",
+          "ship_via"
+        ],
+        "title": "SalesCustomerHeader",
+        "type": "object"
+      },
+      "SalesCustomerPage": {
+        "additionalProperties": false,
+        "properties": {
+          "captured_at": {
+            "title": "Captured At",
+            "type": "string"
+          },
+          "context": {
+            "$ref": "#/components/schemas/ServiceContext"
+          },
+          "contract": {
+            "const": "companion-v1",
+            "title": "Contract",
+            "type": "string"
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SalesCustomerProfile"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "generation_id": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Generation Id",
+            "type": "string"
+          },
+          "import_available": {
+            "title": "Import Available",
+            "type": "boolean"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SalesCustomerSummary"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_account": {
+            "title": "Next Account",
+            "type": "string"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "contract",
+          "context",
+          "generation_id",
+          "captured_at",
+          "import_available",
+          "total",
+          "next_account",
+          "items",
+          "detail"
+        ],
+        "title": "SalesCustomerPage",
+        "type": "object"
+      },
+      "SalesCustomerProfile": {
+        "additionalProperties": false,
+        "properties": {
+          "account_number": {
+            "title": "Account Number",
+            "type": "string"
+          },
+          "address_count": {
+            "title": "Address Count",
+            "type": "integer"
+          },
+          "addresses": {
+            "items": {
+              "$ref": "#/components/schemas/SalesCustomerAddress"
+            },
+            "title": "Addresses",
+            "type": "array"
+          },
+          "changed_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Changed At"
+          },
+          "changed_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Changed By"
+          },
+          "contact_count": {
+            "title": "Contact Count",
+            "type": "integer"
+          },
+          "contacts": {
+            "items": {
+              "$ref": "#/components/schemas/SalesCustomerContact"
+            },
+            "title": "Contacts",
+            "type": "array"
+          },
+          "customer": {
+            "title": "Customer",
+            "type": "string"
+          },
+          "customer_id": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Customer Id",
+            "type": "string"
+          },
+          "main_address": {
+            "title": "Main Address",
+            "type": "string"
+          },
+          "origin": {
+            "enum": [
+              "imported",
+              "companion"
+            ],
+            "title": "Origin",
+            "type": "string"
+          },
+          "primary_contact": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SalesCustomerContact"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "revision": {
+            "anyOf": [
+              {
+                "const": "0",
+                "type": "string"
+              },
+              {
+                "pattern": "^[1-9][0-9]{0,18}$",
+                "type": "string"
+              }
+            ],
+            "title": "Revision"
+          },
+          "ship_via": {
+            "title": "Ship Via",
+            "type": "string"
+          },
+          "terms": {
+            "title": "Terms",
+            "type": "string"
+          },
+          "warning": {
+            "title": "Warning",
+            "type": "string"
+          }
+        },
+        "required": [
+          "customer_id",
+          "revision",
+          "origin",
+          "account_number",
+          "customer",
+          "warning",
+          "address_count",
+          "contact_count",
+          "terms",
+          "ship_via",
+          "main_address",
+          "primary_contact",
+          "contacts",
+          "addresses",
+          "changed_at",
+          "changed_by"
+        ],
+        "title": "SalesCustomerProfile",
+        "type": "object"
+      },
+      "SalesCustomerQuery": {
+        "additionalProperties": false,
+        "properties": {
+          "customer_id": {
+            "anyOf": [
+              {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Customer Id"
+          },
+          "limit": {
+            "default": 40,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "maximum": 1000000,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "query": {
+            "default": "",
+            "maxLength": 256,
+            "title": "Query",
+            "type": "string"
+          }
+        },
+        "title": "SalesCustomerQuery",
+        "type": "object"
+      },
+      "SalesCustomerReceipt": {
+        "additionalProperties": false,
+        "properties": {
+          "context": {
+            "$ref": "#/components/schemas/ServiceContext"
+          },
+          "contract": {
+            "const": "companion-v1",
+            "title": "Contract",
+            "type": "string"
+          },
+          "customer_id": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Customer Id",
+            "type": "string"
+          },
+          "revision": {
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "title": "Revision",
+            "type": "string"
+          }
+        },
+        "required": [
+          "contract",
+          "context",
+          "customer_id",
+          "revision"
+        ],
+        "title": "SalesCustomerReceipt",
+        "type": "object"
+      },
+      "SalesCustomerSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "account_number": {
+            "title": "Account Number",
+            "type": "string"
+          },
+          "address_count": {
+            "title": "Address Count",
+            "type": "integer"
+          },
+          "contact_count": {
+            "title": "Contact Count",
+            "type": "integer"
+          },
+          "customer": {
+            "title": "Customer",
+            "type": "string"
+          },
+          "customer_id": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Customer Id",
+            "type": "string"
+          },
+          "origin": {
+            "enum": [
+              "imported",
+              "companion"
+            ],
+            "title": "Origin",
+            "type": "string"
+          },
+          "revision": {
+            "anyOf": [
+              {
+                "const": "0",
+                "type": "string"
+              },
+              {
+                "pattern": "^[1-9][0-9]{0,18}$",
+                "type": "string"
+              }
+            ],
+            "title": "Revision"
+          },
+          "warning": {
+            "title": "Warning",
+            "type": "string"
+          }
+        },
+        "required": [
+          "customer_id",
+          "revision",
+          "origin",
+          "account_number",
+          "customer",
+          "warning",
+          "address_count",
+          "contact_count"
+        ],
+        "title": "SalesCustomerSummary",
+        "type": "object"
+      },
       "SalesDelivery": {
         "additionalProperties": false,
         "properties": {
@@ -48972,6 +49473,112 @@
           "status"
         ],
         "title": "SalesReceipt",
+        "type": "object"
+      },
+      "SalesRegisterPage": {
+        "additionalProperties": false,
+        "properties": {
+          "captured_at": {
+            "title": "Captured At",
+            "type": "string"
+          },
+          "context": {
+            "$ref": "#/components/schemas/ServiceContext"
+          },
+          "contract": {
+            "const": "companion-v1",
+            "title": "Contract",
+            "type": "string"
+          },
+          "generation_id": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Generation Id",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/SalesSummary"
+                },
+                {
+                  "$ref": "#/components/schemas/ImportedSalesOrder"
+                }
+              ]
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "contract",
+          "context",
+          "generation_id",
+          "captured_at",
+          "total",
+          "items"
+        ],
+        "title": "SalesRegisterPage",
+        "type": "object"
+      },
+      "SalesRegisterQuery": {
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "default": 40,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "maximum": 1000000,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "origin": {
+            "default": "all",
+            "enum": [
+              "all",
+              "companion",
+              "imported"
+            ],
+            "title": "Origin",
+            "type": "string"
+          },
+          "query": {
+            "default": "",
+            "maxLength": 256,
+            "title": "Query",
+            "type": "string"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "enum": [
+                  "draft",
+                  "open",
+                  "held",
+                  "fulfilled",
+                  "cancelled"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          }
+        },
+        "title": "SalesRegisterQuery",
         "type": "object"
       },
       "SalesReportGroup": {
@@ -50308,6 +50915,81 @@
           "lines"
         ],
         "title": "SavePurchaseDraft",
+        "type": "object"
+      },
+      "SaveSalesCustomer": {
+        "additionalProperties": false,
+        "properties": {
+          "addresses": {
+            "items": {
+              "$ref": "#/components/schemas/SalesCustomerAddress"
+            },
+            "maxItems": 50,
+            "title": "Addresses",
+            "type": "array"
+          },
+          "contacts": {
+            "items": {
+              "$ref": "#/components/schemas/SalesCustomerContact"
+            },
+            "maxItems": 50,
+            "title": "Contacts",
+            "type": "array"
+          },
+          "customer_id": {
+            "anyOf": [
+              {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customer Id"
+          },
+          "expected_context": {
+            "$ref": "#/components/schemas/ServiceContext"
+          },
+          "expected_generation": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Expected Generation",
+            "type": "string"
+          },
+          "expected_revision": {
+            "anyOf": [
+              {
+                "const": "0",
+                "type": "string"
+              },
+              {
+                "pattern": "^[1-9][0-9]{0,18}$",
+                "type": "string"
+              }
+            ],
+            "title": "Expected Revision"
+          },
+          "header": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SalesCustomerHeader"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "header",
+          "contacts",
+          "addresses",
+          "expected_context",
+          "expected_generation",
+          "customer_id",
+          "expected_revision"
+        ],
+        "title": "SaveSalesCustomer",
         "type": "object"
       },
       "SaveSkillTarget": {
@@ -86839,6 +87521,64 @@
         }
       }
     },
+    "/sales/customers": {
+      "post": {
+        "operationId": "searchSalesCustomers",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-PCMRP-Contract",
+            "required": true,
+            "schema": {
+              "const": "companion-v1",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SalesCustomerQuery"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SalesCustomerPage"
+                }
+              }
+            },
+            "description": "SalesCustomerPage"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "ErrorResponse"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "ErrorResponse"
+          }
+        }
+      }
+    },
     "/sales/detail": {
       "post": {
         "operationId": "getCompanionSale",
@@ -86935,6 +87675,64 @@
         }
       }
     },
+    "/sales/orders": {
+      "post": {
+        "operationId": "searchSalesOrders",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-PCMRP-Contract",
+            "required": true,
+            "schema": {
+              "const": "companion-v1",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SalesRegisterQuery"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SalesRegisterPage"
+                }
+              }
+            },
+            "description": "SalesRegisterPage"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "ErrorResponse"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "ErrorResponse"
+          }
+        }
+      }
+    },
     "/sales/parts": {
       "post": {
         "operationId": "searchSalesParts",
@@ -87017,6 +87815,73 @@
               }
             },
             "description": "SalesReportPage"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "ErrorResponse"
+          }
+        }
+      }
+    },
+    "/sales/save-customer": {
+      "post": {
+        "operationId": "saveSalesCustomer",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-PCMRP-Contract",
+            "required": true,
+            "schema": {
+              "const": "companion-v1",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-PCMRP-Command-Id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveSalesCustomer"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SalesCustomerReceipt"
+                }
+              }
+            },
+            "description": "SalesCustomerReceipt"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "ErrorResponse"
           },
           "default": {
             "content": {

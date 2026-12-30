@@ -431,7 +431,7 @@ export function optionalSystemsCases() {
     const search = menu.getByLabel('Find a page', { exact: true });
     await search.fill('Sales Orders');
     await search.press('Enter');
-    await expect(page.getByRole('region', { name: 'Open pc/MRP lines' })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Sales order list' })).toBeVisible();
     await page.keyboard.press('F1');
     const help = page.getByRole('dialog', { name: 'Documentation & Tutorials' });
     const pages = help.getByRole('combobox', { name: 'Filter guides by page' });
@@ -554,7 +554,7 @@ export function optionalSystemsCases() {
     await work.click();
     await expect(page.getByLabel('Traveler ID', { exact: true })).toBeVisible();
     await sales.click();
-    await expect(page.getByRole('region', { name: 'Open pc/MRP lines' })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Sales order list' })).toBeVisible();
     await page.evaluate(() => {
       window.__pilotSettings!.settings = [];
       window.__pilotSettings!.revision = '2';

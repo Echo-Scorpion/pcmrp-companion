@@ -19,6 +19,9 @@ import {
 } from './salesState';
 import {
   salesChange,
+  salesCustomers,
+  salesOrders,
+  saveCustomer,
   salesDetail,
   salesList,
   salesParts,
@@ -499,4 +502,58 @@ it('never claims a vanished inquiry page contains the final row and offers a way
   );
   expect(retry).toContain('Try again');
   expect(reset).toContain('Clear filters');
+});
+
+it('sends address searches and mixed orders through the named bridge and retries a lost customer receipt exactly', async () => {
+  const generation_id = seller.generation;
+  call.mockResolvedValue(reply({ ...envelope, generation_id, items: [], detail: null, total: 0 }));
+  await salesCustomers(seller, { query: 'River' }, signal);
+  await salesOrders(seller, { origin: 'all' }, signal);
+  const write = {
+    expected_context: context,
+    expected_generation: generation_id,
+    expected_revision: '0',
+    customer_id: null,
+    header: { customer: 'North', account_number: 'C-000001', ship_via: '', terms: '' },
+    addresses: [],
+    contacts: [],
+  };
+  call.mockResolvedValueOnce(reply({ error: 'capacity' }, 503));
+  await expect(saveCustomer(seller, write, signal)).rejects.toMatchObject({ uncertain: true });
+  call.mockResolvedValueOnce(reply({ ...envelope, customer_id: 'a'.repeat(64), revision: '1' }));
+  await expect(saveCustomer(seller, write, signal)).resolves.toMatchObject({ revision: '1' });
+  expect(call.mock.calls.map(([, r]) => r?.path)).toEqual([
+    '/sales/customers',
+    '/sales/orders',
+    '/sales/save-customer',
+    '/sales/save-customer',
+  ]);
+  expect(call.mock.calls[2][1]?.commandId).toBeTruthy();
+  expect(call.mock.calls[2]).toEqual(call.mock.calls[3]);
+});
+it('rejects stale or mismatched customer details and receipts', async () => {
+  const customer_id = 'a'.repeat(64),
+    generation_id = seller.generation;
+  call.mockResolvedValueOnce(reply({ ...envelope, generation_id: 'c'.repeat(64) }));
+  await expect(salesCustomers(seller, {}, signal)).rejects.toThrow(/changed/);
+  call.mockResolvedValueOnce(
+    reply({ ...envelope, generation_id, detail: { customer_id: 'd'.repeat(64) } }),
+  );
+  await expect(salesCustomers(seller, { customer_id }, signal)).rejects.toThrow(/customer/i);
+  call.mockResolvedValueOnce(reply({ ...envelope, customer_id, revision: '5' }));
+  await expect(
+    saveCustomer(
+      seller,
+      {
+        expected_context: context,
+        expected_generation: generation_id,
+        expected_revision: '1',
+        customer_id,
+        header: null,
+        contacts: [],
+        addresses: [],
+      },
+      signal,
+    ),
+  ).rejects.toMatchObject({ uncertain: true });
 });

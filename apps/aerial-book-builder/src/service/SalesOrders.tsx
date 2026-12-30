@@ -6,7 +6,9 @@ import type { InventorySession } from './inventorySession';
 import type { SalesDetail, SalesReceipt } from './generated/types.gen';
 import { UserAccessContext } from './userAccess';
 import { LookupDialog } from './LookupDialog';
-import { SalesRegister, SalesSourceRegister } from './SalesRegister';
+import { SalesDirectory } from './salesDirectory/Directory';
+import type { CustomerFields } from './salesDirectory/selection';
+import { SalesRegister } from './SalesRegister';
 import SalesRecord from './SalesRecord';
 import SalesEditor from './SalesEditor';
 import SalesReports from './SalesReports';
@@ -15,10 +17,10 @@ import type { SalesSession } from './salesClient';
 import type { SalesIntent } from './salesState';
 import './salesOrders.css';
 
-type Tab = 'source' | 'orders' | 'reports';
+type Tab = 'customers' | 'orders' | 'reports';
 const tabs = [
-  ['source', 'pc/MRP lookup'],
-  ['orders', 'Companion orders'],
+  ['orders', 'Orders'],
+  ['customers', 'Customers'],
   ['reports', 'Reports'],
 ] as const;
 
@@ -31,9 +33,9 @@ function SalesWorkspace({
   seller: SalesSession;
   onHelp?: () => void;
 }) {
-  const [tab, setTab] = useState<Tab>('source');
+  const [tab, setTab] = useState<Tab>('orders');
   const [orderId, setOrderId] = useState<string>();
-  const [editing, setEditing] = useState<{ original?: SalesDetail }>();
+  const [editing, setEditing] = useState<{ original?: SalesDetail; customer?: CustomerFields }>();
   const [intent, setIntent] = useState<SalesIntent>();
   const [help, setHelp] = useState(false);
   const [refresh, setRefresh] = useState(0);
@@ -123,6 +125,7 @@ function SalesWorkspace({
           seller={seller}
           active={active}
           original={editing.original}
+          customer={editing.customer}
           back={() => setEditing(undefined)}
           propose={setIntent}
         />
@@ -141,15 +144,22 @@ function SalesWorkspace({
         />
       ) : null}
       <div className="sales-register" hidden={!listing}>
-        {tab === 'source' ? (
-          <SalesSourceRegister
-            key={seller.generation}
+        {tab === 'customers' ? (
+          <SalesDirectory
             seller={listingSeller}
             active={active && listing}
-            propose={setIntent}
+            start={(customer) => {
+              setNotice('');
+              setEditing({ customer });
+            }}
           />
         ) : tab === 'orders' ? (
-          <SalesRegister active={active && listing} seller={listingSeller} open={open} />
+          <SalesRegister
+            active={active && listing}
+            seller={listingSeller}
+            open={open}
+            propose={setIntent}
+          />
         ) : (
           <SalesReports
             seller={listingSeller}
@@ -178,8 +188,10 @@ function SalesWorkspace({
           <div className="sales-modal">
             <h3>Find or start an order</h3>
             <p>
-              Search pc/MRP for an open order, then select the lines to copy. You can also start a
-              blank draft or duplicate a Companion order. The original stays unchanged.
+              Search Orders by customer, PO, part or serial. Open an imported order to copy open
+              lines into a new draft. Use Customers to add accounts, contacts and destinations.
+              Choose Find customer in a draft to copy a billing address, shipping address and
+              contact. Saved orders keep their own copies.
             </p>
             <h3>Review a commitment</h3>
             <p>

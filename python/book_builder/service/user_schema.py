@@ -49,6 +49,7 @@ from .purchase_preparation_schema import create_preparation_extension, verify_pr
 from .purchase_schema import create_purchase_extension, verify_purchase_extension
 from .quote_schema import create_quote_extension, index_quote_receipts, install_quote_review, verify_quote_extension
 from .recount_schema import install_recounts, verify_recounts
+from .sales_directory_schema import install_directory, verify_directory
 from .sales_schema import create_sales_extension, verify_sales_extension
 from .schedule_schema import create_schedule_extension, verify_schedule_extension
 from .skills_board_schema import install_boards, verify_boards
@@ -170,6 +171,7 @@ def create_users_extension(connection, runtime_role):
     install_lot_trace(connection, runtime_role)
     create_dispatch_extension(connection, runtime_role)
     create_sales_extension(connection, runtime_role)
+    install_directory(connection, runtime_role)
     create_lean_extension(connection, runtime_role)
     create_sop_extension(connection, runtime_role)
     install_sop_rules(connection, runtime_role)
@@ -244,6 +246,7 @@ def verify_users_extension(connection):
     verify_review_extension(connection)
     verify_dispatch_extension(connection)
     verify_sales_extension(connection)
+    verify_directory(connection)
     verify_lean_extension(connection)
     verify_sop_extension(connection)
     verify_sop_rules(connection)
@@ -418,6 +421,7 @@ def install_users_schema(
             ]
             if not sales:
                 create_sales_extension(connection, runtime_role)
+            added_directory = install_directory(connection, runtime_role)
             lean = connection.execute("SELECT to_regclass('companion_service.lean_schema') AS name").fetchone()["name"]
             if not lean:
                 create_lean_extension(connection, runtime_role)
@@ -513,6 +517,7 @@ def install_users_schema(
                 not added_trace,
                 dispatch,
                 sales,
+                not added_directory,
                 lean,
                 sop,
                 not added_sop_rules,

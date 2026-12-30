@@ -392,6 +392,7 @@ static partial class IisBridgeTests
             "POST /quotes/list", "POST /quotes/detail", "POST /quotes/create", "POST /quotes/create-batch", "POST /quotes/reply", "POST /quotes/reply-batch",
             "POST /purchase-orders/list", "POST /purchase-orders/detail", "POST /purchase-orders/report", "POST /purchase-orders/save", "POST /purchase-orders/command",
             "POST /purchase-orders/promise-score",
+            "POST /sales/orders", "POST /sales/customers", "POST /sales/save-customer",
             "POST /sales/source", "POST /sales/parts", "POST /sales/list", "POST /sales/detail", "POST /sales/report", "POST /sales/change",
             "POST /lead-times/query", "POST /lead-times/history", "POST /lead-times/review",
             "POST /inventory/filters", "POST /inventory/where-used", "POST /policy/classifications",
@@ -486,6 +487,7 @@ static partial class IisBridgeTests
                 || parts[1] == "/purchase-orders/save" || parts[1] == "/purchase-orders/command"
                 || parts[1] == "/operations/binder-check"
                 || parts[1] == "/sales/change"
+                || parts[1] == "/sales/save-customer"
                 || parts[1] == "/picking/command"
                 || parts[1] == "/lead-times/review"
                 || parts[1] == "/work-orders/bom" || parts[1] == "/work-orders/prepare" || parts[1] == "/work-orders/generate"

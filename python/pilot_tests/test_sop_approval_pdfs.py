@@ -206,6 +206,8 @@ def test_prior_approval_remains_valid_without_synthesizing_a_file(lean, monkeypa
 def test_database_restore_preserves_the_approval_signature_bytes_and_append_only_rights(
     lean,  # noqa: F811
     crew,  # noqa: F811
+    users,  # noqa: F811
+    operations,  # noqa: F811
     policy_instance,
     local_postgres,
 ):
@@ -219,6 +221,14 @@ def test_database_restore_preserves_the_approval_signature_bytes_and_append_only
     text = b"Fixture note\n" * 20000
     document_change = upload(request, text, "text/plain")
     assert request("/documents/approve", **document_change)[0] == 200
+    # The same restore must include the signed customer history, not just the order snapshots.
+    from pilot_tests.test_sales_customers_service import CONTACT, DOCK, HEADER, find, write
+
+    enable("sales")
+    send, _, _ = users
+    generation = find(send)["generation_id"]
+    status, customer = write(operations, send, generation)
+    assert status == 200
     restored = "approval_restore_" + uuid4().hex
     connection = conninfo_to_dict(local_postgres.conninfo)
     env = local_postgres.environment | {
@@ -255,6 +265,15 @@ def test_database_restore_preserves_the_approval_signature_bytes_and_append_only
             ) as copied:
                 copied.execute(sql.SQL("SET ROLE {}").format(sql.Identifier(source["user"])))
                 user_schema.verify_users_extension(copied)
+                entry = copied.execute(
+                    "SELECT actor_sid, generation_id, additions FROM companion_service.sales_customer_revisions "
+                    "WHERE customer_id=%s AND revision=1",
+                    (customer["customer_id"],),
+                ).fetchone()
+                assert entry["actor_sid"] == OPERATOR.sid and entry["generation_id"] == generation
+                assert entry["additions"] == {"header": HEADER, "contacts": [CONTACT], "addresses": [DOCK]}
+                with pytest.raises(psycopg.errors.InsufficientPrivilege), copied.transaction():
+                    copied.execute("DELETE FROM companion_service.sales_customer_revisions")
                 parts = copied.execute(
                     "SELECT p.content FROM companion_service.controlled_parts p "
                     "JOIN companion_service.controlled_files f USING(stream_id) "
