@@ -21,6 +21,10 @@ The runtime name `production` identifies a code path. Do not use that string to 
 
 A planner selects a demand and asks when it can finish. The comparison and the decision to save it take separate paths.
 
+[![The React workspace reaches Python through the Windows host. Planning reads a verified snapshot. A separate command records a decision in PostgreSQL.](../assets/service-path.svg)](../assets/service-path.svg)
+
+The diagram follows the service runtime. The top row traces the preview request. The bottom left shows where the planning inputs come from. The return value travels back through the same native boundary. See the [contract guide](../../contracts/README.md#trace-a-scheduling-preview) for request and response types.
+
 1. **Select the demand.** [ProductionPlanning.tsx](../../apps/aerial-book-builder/src/service/ProductionPlanning.tsx) manages the workspace. [scheduleClient.ts](../../apps/aerial-book-builder/src/service/scheduleClient.ts) sends the draft, expected context, source generation and policy revision for a preview. It checks the returned generation, policy and selected demands.
 2. **Cross the desktop boundary.** The [service transport](../../apps/aerial-book-builder/src/service/transport.ts) connects the generated client to [native routing](../../apps/aerial-book-builder/src-tauri/src/remote.rs). The [OpenAPI description](../../contracts/service/openapi.json) and [Python scheduling API](../../python/book_builder/service/schedule_api.py) describe the request and response shapes.
 3. **Allocate material.** [Production Planning](../../python/pcmrp/production_planning.py) works from a snapshot and records the stock and receipt allocations behind each requirement. This is where the five available frames in the example count against the order.
@@ -38,10 +42,10 @@ A planner selects a demand and asks when it can finish. The comparison and the d
 | Original desktop snapshot and preferences | The local desktop and sidecar | Local state is separate from service history. Copying a desktop cache cannot recreate a service deployment. |
 | Example inputs | Test fixtures | The first-run checks use static TypeScript values and an in-memory Python test database. |
 
-Read-only planning does not imply that every business workflow is read-only. A separate engineering release can send a reviewed bill of materials to a configured native writer, then check the result with an independent read. Neither of the [starter checks](getting-started.md) invokes that workflow.
+Planning is read-only. A separate engineering release can send a reviewed bill of materials to a configured native writer, then check the result with an independent read. None of the [starter checks](getting-started.md) invokes that workflow.
 
 ## Choosing a development environment
 
-A source-only environment can work on the React components, planning rules and focused tests using fictional data. It can review desktop code without exercising the native host. Windows-specific signing, printing, device integration and installation require their own checks on an appropriate machine.
+A source-only environment can work on the React components, planning rules and [portable request tests](../../crates/pilot-client/README.md) using fictional data. Before native work, identify the [desktop product](../../apps/aerial-book-builder/README.md#identify-the-desktop-build) and [service worker](../../scripts/service/README.md#follow-a-request). Windows-specific signing, printing, device integration and installation require their own checks on an appropriate machine.
 
 Keep deployment configuration and real business records outside contributor workspaces. The service contract, test inputs and expected results give developers a way to collaborate without sharing a live environment.

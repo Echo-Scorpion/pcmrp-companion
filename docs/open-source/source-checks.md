@@ -2,13 +2,15 @@
 
 [Project overview](../../README.md) · [Testing](testing.md) · [Release guide](releases.md)
 
-[Source checks](../../.github/workflows/checks.yml) runs for changes to the main branch and pull requests. Each job uses a clean GitHub-hosted runner with a read-only repository token. The jobs do not publish packages, sign builds or connect to a factory.
+The [source workflow](../../.github/workflows/checks.yml) runs on pushes to `main`, pull requests targeting `main` and manual dispatch. A push to a topic branch alone does not trigger it. Each job uses a clean GitHub-hosted runner with a read-only repository token. The jobs do not publish packages, sign builds or connect to a factory. Check the commit shown on the [workflow run](https://github.com/Echo-Scorpion/pcmrp-companion/actions/workflows/checks.yml) before citing a result.
 
 | Job | What it checks |
 | --- | --- |
-| Assembly example and source boundaries | Compares component lists, checks selected distribution files, verifies the workflow register and tests how the recorder handles incomplete evidence. |
-| Planning interface and frontend build | Installs the npm lockfile on Node 24, checks release notes, runs focused planning and guide tests, lints and builds the web interface. |
-| Planning engine | Uses Python 3.13 and the uv lockfile for material allocation and work-center scheduling cases. |
+| Assembly example and source boundaries | Checks [assembly differences](assemblies.md), [accounting totals](reconciliation.md), notices, tracked paths, the workflow register, offline Windows build selection and [synthetic receipt dates](../../scripts/service/README.md#test-receipt-dates-and-recovery-selection) outside UTC. |
+| Markdown, links and API reference | Lints Markdown, tests the page list, checks local links and builds the [handbook](documentation.md) with operation and model references. |
+| Generated clients and native request rules | Compares both generated TypeScript clients with OpenAPI and runs the [Rust library tests](../../contracts/README.md#native-request-rules). |
+| Planning interface and frontend build | Installs the app lockfile on Node 24, bundles retained compatibility clients, checks desktop history, runs focused planning and guide tests, lints, builds and [replays the walkthrough](getting-started.md#replay-the-walkthrough) in Chromium. |
+| Planning engine on Python 3.13 | Runs the order example, [checks both schema exports](../../contracts/README.md#runtime-models-and-admission) and tests materials, schedules, links, reviews, admission and isolated recovery selection. |
 
 [Extended regression checks](../../.github/workflows/extended.yml) can be started separately. It runs the full frontend unit suite on Linux and offline script checks on Windows. These checks do not qualify an installer.
 
@@ -18,12 +20,26 @@ From a Git checkout, with Python 3.13 or newer, run the following.
 
 ```sh
 python -B scripts/quality/public_source.py
+python -B scripts/bom_analysis.py --compare A01 A02
+python -B scripts/reconcile_example.py
 python -B scripts/quality/check_gemba_coverage.py
 cd scripts/quality
 python -B -m unittest -v test_gemba_coverage test_workflow_mobile
 ```
 
-In a downloaded source archive, the Git index check is skipped. The [assembly comparison](assemblies.md) still works without Git. See [Getting started](getting-started.md) for the interface and planning examples.
+In a downloaded source archive, the Git index check is skipped. The standalone examples still work. A checkout is required for the handbook. See [Getting started](getting-started.md) for the interface and planning examples.
+
+The distribution test catches selected file names such as local databases, logs, credentials and build directories. It cannot recognize confidential values in an otherwise allowed file. Review the actual diff, screenshots and metadata before pushing.
+
+## Diagnose a failed job
+
+| First failure | Follow-up |
+| --- | --- |
+| A blocked path | Keep the input outside the index. Replace it with a fictional case or reviewed example. If sensitive content was shared, follow [Security](../../SECURITY.md). |
+| An unresolved page or heading | Check path case, the relative link, the target heading and whether Git tracks the new file. Rebuild the [handbook](documentation.md). |
+| Schema or generated code differs | [Check the model and each generator](../../contracts/README.md) in order. Review the intentional change before replacing any output. |
+| Browser expectations differ | Compare the fictional quantities, dates and rendered labels with the [worked order](planning.md). Inspect the local test screenshot before updating an expectation. |
+| A release note is missing | Check the [desktop history instructions](../agents/changelog.md). Explain the actual change to the person who will use the feature. |
 
 ## Read the workflow register
 

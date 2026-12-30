@@ -1,0 +1,20 @@
+changelog:
+  categories:
+    - title: Fixes
+      labels: [bug]
+    - title: Planning and inventory
+      labels: [planning]
+    - title: Engineering and documents
+      labels: [engineering]
+    - title: Windows integration
+      labels: [windows]
+    - title: Documentation and examples
+      labels: [documentation]
+    - title: Tests and verification
+      labels: [verification]
+    - title: Improvements
+      labels: [enhancement]
+    - title: Dependencies
+      labels: [dependencies]
+    - title: Other changes
+      labels: ["*"]

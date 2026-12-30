@@ -1,0 +1,27 @@
+name: Improve documentation
+description: Point out an unclear step, incorrect example or missing guide.
+labels: [documentation, needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: Use public links and fictional examples. Omit private paths, screen captures, company records and credentials.
+  - type: input
+    id: location
+    attributes:
+      label: Page, heading and revision
+      placeholder: Getting started, Run the planner, commit or source tag
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: What were you trying to do?
+      description: Identify the first unclear instruction or unexpected result. Include tool versions for a failing command.
+      placeholder: I changed the receipt date and expected the number of seals to change too.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What would help?
+      description: Suggest wording, a missing example or a way to check the correction.

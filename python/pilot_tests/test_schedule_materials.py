@@ -1,14 +1,11 @@
 """End-to-end scenario runs on an isolated, synthetic Production Planning owner."""
 
-import sqlite3
-from contextlib import nullcontext
 from datetime import date
 from itertools import permutations
 
 import pytest
 
-from book_builder.production_planning_service import ProductionPlanning
-from book_builder.service.schedule_capacity import InvalidSchedule, WorkCalendar
+from book_builder.service.schedule_capacity import InvalidSchedule
 from book_builder.service.schedule_links import ApprovedLead, Component, LinkedInputs, ReleasedJob, SalesDemand
 from book_builder.service.schedule_materials import run_schedule
 from book_builder.service.schedule_values import (
@@ -18,92 +15,14 @@ from book_builder.service.schedule_values import (
     ScheduleRequest,
     ScheduleSearch,
 )
-from pcmrp.planning_inputs import CompanionPlanningInputs, PlanningConfiguration
+from examples.plan_order import frame, order_terms, owner, sale, scope
 from pcmrp.production_planning import PurchaseSupplySnapshot
-from pcmrp.purchase_sizing import PartOrderTerms
-
-
-class Source:
-    def __init__(self, parts, orders, bom):
-        self.parts, self.orders, self.bom = parts, orders, bom
-
-    def planning_read(self):
-        return nullcontext()
-
-    def cache_token(self):
-        return ("disposable",)
-
-    def get_all_parts(self):
-        return self.parts
-
-    def get_all_bom_rows(self):
-        return self.bom
-
-    def get_open_sales_orders(self):
-        return self.orders
-
-    def get_snapshot_time(self):
-        return "2027-01-04T08:00:00Z"
-
-
-def owner(parts, orders, bom=(), purchases=(), overrides=()):
-    config = PlanningConfiguration(
-        {},
-        ({"name": "ASSEMBLY", "default_lead_time_days": 3}, {"name": "PURCHASED", "default_lead_time_days": 4}),
-        overrides,
-    )
-    return ProductionPlanning(
-        snapshot_reader=Source(parts, orders, bom),
-        inputs=CompanionPlanningInputs(configuration=config, schedule_orders=(), purchase_orders=()),
-        as_of=date(2027, 1, 4),
-        source_purchase_supply=purchases,
-        retain_book_lines=True,
-    )
 
 
 @pytest.fixture
 def sealed():
-    connection = sqlite3.connect(":memory:")
-    PartOrderTerms.seal(
-        connection,
-        [
-            PartOrderTerms.from_source(n, dict(UNIT="EA", POUNIT="EA"), set())
-            for n in ("FRAME", "SEAL", "COVER", "MOTOR", "UTLN100")
-        ],
-    )
-    connection.execute("PRAGMA query_only = ON")
-    try:
+    with order_terms(("FRAME", "SEAL", "COVER", "MOTOR", "UTLN100")) as connection:
         yield connection
-    finally:
-        connection.close()
-
-
-def sale(order="100", part="FRAME", quantity=8, due="2027-01-06"):
-    return dict(SONO=order, PARTNO=part, QTYORD=quantity, DATEREQ=due)
-
-
-def frame(arrival="2027-01-08"):
-    return owner(
-        [
-            dict(PARTNO="FRAME", PART_ASSY="A", RAW_PARTTYPE="ASSEMBLY", ONHAND=10, MINQTY=5, LTIME=7),
-            dict(PARTNO="SEAL", PART_ASSY="P", RAW_PARTTYPE="PURCHASED", ONORDER=6),
-        ],
-        [sale()],
-        (("FRAME", "SEAL", 2, "01", "", None, None),),
-        (PurchaseSupplySnapshot("po:1", "SEAL", 9, 3, arrival, "PARTIAL"),),
-        ({"part_number": "FRAME", "lead_days": 2},),
-    )
-
-
-def scope(**updates):
-    return ScheduleDraft.model_validate(
-        {
-            "demand_ids": ("demand:100:FRAME:1",),
-            "calendars": (WorkCalendar(name="Bench", owner="Floor", capacity=1),),
-            "rules": (PartRule(part_number="FRAME", center="Bench"),),
-        }
-        | updates
-    )
 
 
 def test_shelf_is_reserved_once_and_late_supply_delays_the_job_without_a_second_buy(sealed):

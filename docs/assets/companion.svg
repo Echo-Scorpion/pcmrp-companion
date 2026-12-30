@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-labelledby="title">
+  <title id="title">Companion assembly frame</title>
+  <rect width="48" height="48" rx="11" fill="#102938"/>
+  <path d="m5 22 19 9 19-9v6l-19 9-19-9z" fill="#388f91"/>
+  <path d="m5 22 19-9 19 9-19 9zM15 22l9 4 9-4-9-4z" fill-rule="evenodd" fill="#8ee4d3"/>
+  <path d="m24 31 19-9v6l-19 9z" fill="#56bca9"/>
+  <g fill="#ffb86d">
+    <ellipse cx="12" cy="15" rx="4" ry="2.5"/>
+    <ellipse cx="36" cy="15" rx="4" ry="2.5"/>
+  </g>
+</svg>

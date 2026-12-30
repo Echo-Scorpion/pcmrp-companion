@@ -1,0 +1,44 @@
+/* Keep the order diagram's teal readable on both page backgrounds. */
+body[data-md-color-scheme="default"] {
+  --md-typeset-a-color: #08645d;
+  --md-accent-fg-color: #075952;
+  --md-accent-fg-color--transparent: #e0f3ee;
+  --md-primary-fg-color: #08645d;
+}
+
+body[data-md-color-scheme="slate"] {
+  --md-typeset-a-color: #87e1d2;
+  --md-accent-fg-color: #9deedd;
+  --md-accent-fg-color--transparent: #183c3c;
+  --md-primary-fg-color: #87e1d2;
+}
+
+.md-grid {
+  max-width: 66rem;
+}
+
+.md-typeset h1 {
+  margin-bottom: 0.75em;
+}
+
+.md-typeset :is(h1, h2, h3, summary) {
+  overflow-wrap: anywhere;
+}
+
+.md-typeset a {
+  text-underline-offset: 0.18em;
+}
+
+.md-typeset img {
+  height: auto;
+}
+
+.md-typeset img[src$=".png"] {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.4rem;
+}
+
+.md-typeset details pre {
+  max-height: 55vh;
+  overflow: auto;
+}

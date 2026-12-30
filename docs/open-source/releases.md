@@ -4,6 +4,15 @@
 
 Track three facts separately. A source revision identifies the code. A packaged desktop version identifies a build. Installation in a particular environment has its own record. A release note or Git tag alone cannot establish that an installation took place.
 
+## Prepare a source preview
+
+1. Review [Unreleased](../../CHANGELOG.md#unreleased) against the commits since the previous public tag. Record user impact, compatibility, migration needs and any change to the distributed examples or license notices.
+2. Follow [Source checks](source-checks.md) on the candidate revision. From a clean checkout, run the documented first command and compare the output. Also check the standalone examples from a source archive, where a Git index is unavailable.
+3. For the release commit, move the reviewed entry under its exact source tag and date, then start a fresh Unreleased section. Identify the resulting commit in the release notes. Preserve published tags.
+4. GitHub can draft a pull request list using the [release categories](../../.github/release.yml). Review the labels and fill in the user impact and evidence below. The configuration neither tags a commit nor publishes a release.
+
+A change confined to guides, examples, tests and repository tooling needs no desktop version increment. For a trial, follow [Trials and promotion](#trials-and-promotion) before distributing a desktop candidate.
+
 ## Trials and promotion
 
 Treat a request for a **trial** as a request for a **complete release candidate**. Use a **laptop-only preview** only when explicitly requested. Label that experiment in the handoff and keep it isolated. To promote it later, first qualify a complete candidate, including the service.

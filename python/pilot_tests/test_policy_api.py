@@ -1,6 +1,7 @@
 """Typed operations keep compatibility and authorization at the service seam."""
 
 import json
+from pathlib import Path
 from uuid import uuid4
 
 import pytest
@@ -66,6 +67,8 @@ def test_openapi_comes_from_the_runtime_models():
     from book_builder.pilot.api import openapi
 
     specification = openapi()
+    artifact = Path(__file__).parents[2] / "contracts/pilot/openapi.json"
+    assert json.loads(artifact.read_text(encoding="utf-8")) == specification
     assert specification["openapi"] == "3.1.0"
     assert specification["paths"]["/policy"]["post"]["operationId"] == "changePolicy"
     models = specification["components"]["schemas"]

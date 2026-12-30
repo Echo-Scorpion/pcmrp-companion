@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 356" width="1200" height="356" role="img" aria-labelledby="title desc">
+  <title id="title">Order 100 requires eight lift frames</title>
+  <desc id="desc">Five frames come from stock. Building the other three takes six seals. The seals are due three days after they are needed.</desc>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M0 40V0H40" fill="none" stroke="#305062" stroke-width="1"/>
+      <circle r="1.7" fill="#41647a"/>
+    </pattern>
+    <linearGradient id="paper">
+      <stop stop-color="#10212e"/>
+      <stop offset="1" stop-color="#142f40"/>
+    </linearGradient>
+    <linearGradient id="face" x2=".65" y2="1">
+      <stop stop-color="#436779"/>
+      <stop offset="1" stop-color="#244253"/>
+    </linearGradient>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+      <rect width="8" height="8" fill="#493426"/>
+      <path d="M0 0V8" stroke="#ffb86d" stroke-width="4"/>
+    </pattern>
+    <g id="seal" stroke="#ffc07d" stroke-width="1.8">
+      <path d="M-21 0v7a21 10 0 0 0 42 0V0" fill="#b96129"/>
+      <ellipse rx="21" ry="10" fill="#ef9653"/>
+      <ellipse rx="14" ry="6.4" fill="#132b3a"/>
+      <path d="M-13 2q13 -6 26 0" fill="none"/>
+    </g>
+    <g id="bore" fill="#102330" stroke="#b8d5df" stroke-width="1.4">
+      <ellipse rx="17" ry="8"/>
+      <path d="M-15 3q15 -8 30 0" fill="none"/>
+    </g>
+    <g id="mark" stroke="#78a2b6" stroke-width="1.4">
+      <path d="M-6 0H6M0 -6V6"/>
+    </g>
+  </defs>
+  <rect width="1200" height="356" rx="18" fill="url(#paper)"/>
+  <path d="M675 0H1182Q1200 0 1200 18V338Q1200 356 1182 356H510Z" fill="url(#grid)" opacity=".68"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="48" y="57" fill="#8ee4d3" font-size="18" font-weight="600" letter-spacing="2.4">ORDER 100  /  JAN 2027</text>
+    <text x="46" y="119" fill="#f3fafc" font-size="45" textLength="511" lengthAdjust="spacingAndGlyphs" letter-spacing="-1.4" font-weight="700">8 frames due Wednesday</text>
+    <g fill="#63d3bd">
+      <rect x="48" y="156" width="54" height="30" rx="5"/>
+      <rect x="112" y="156" width="54" height="30" rx="5"/>
+      <rect x="176" y="156" width="54" height="30" rx="5"/>
+      <rect x="240" y="156" width="54" height="30" rx="5"/>
+      <rect x="304" y="156" width="54" height="30" rx="5"/>
+    </g>
+    <g fill="url(#hatch)" stroke="#ffb86d" stroke-width="2">
+      <rect x="372" y="157" width="52" height="28" rx="4"/>
+      <rect x="436" y="157" width="52" height="28" rx="4"/>
+      <rect x="500" y="157" width="52" height="28" rx="4"/>
+    </g>
+    <g font-size="24" font-weight="600">
+      <text x="48" y="226" fill="#8ee4d3">5 from stock</text>
+      <text x="370" y="226" fill="#ffc68a">3 to build</text>
+    </g>
+    <path d="M48 257H552" stroke="#3c5868"/>
+    <text x="48" y="304" fill="#f3fafc" font-size="23" font-weight="500">6 seals on order · 3 days late</text>
+  </g>
+  <!-- An illustrative frame and two seals, projected onto an isometric grid. -->
+  <g fill="none" stroke="#678ea2" stroke-width="1.25" stroke-dasharray="6 5">
+    <path d="M594 134L992 314M594 184L946 25M772 35L1168 214M792 324L1167 155"/>
+  </g>
+  <use href="#mark" x="635" y="56"/>
+  <use href="#mark" x="1154" y="56"/>
+  <use href="#mark" x="635" y="301"/>
+  <use href="#mark" x="1154" y="301"/>
+  <g stroke="#b2d5e0" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M632 186L952 330V295L632 151Z" fill="#1c394c"/>
+    <path d="M952 295L1112 223V258L952 330Z" fill="#284f61"/>
+    <g transform="matrix(1 .45 -1 .45 792 79)">
+      <path fill="url(#face)" fill-rule="evenodd" d="M0 0H320V160H0Z M29 28V132H100V28Z M123 28V132H197V28Z M220 28V132H291V28Z"/>
+      <g fill="#102533" stroke="#96bdcd">
+        <path d="M29 28H100V132H29Z M123 28H197V132H123Z M220 28H291V132H220Z"/>
+        <path fill="#2a4e60" d="M29 28H100V67H68V132H29Z M123 28H197V67H162V132H123Z M220 28H291V67H259V132H220Z"/>
+        <path d="M29 28L68 67M123 28L162 67M220 28L259 67"/>
+      </g>
+      <path d="M8 8H312V152H8Z" fill="none" stroke="#8fb6c7" stroke-width="1"/>
+    </g>
+    <path d="M633 179L952 323L1112 251" fill="none" stroke="#6494a9"/>
+  </g>
+  <use href="#bore" x="665" y="151"/>
+  <use href="#bore" x="952" y="280"/>
+  <use href="#bore" x="792" y="94"/>
+  <use href="#bore" x="1079" y="223"/>
+  <g stroke="#ffc07d" stroke-dasharray="4 5" stroke-width="1.6">
+    <path d="M792 45V96M1079 134V223"/>
+  </g>
+  <use href="#seal" x="792" y="42"/>
+  <use href="#seal" x="1079" y="130"/>
+  <g stroke="#8ce4d5" stroke-width="1.5" fill="none">
+    <path d="M1092 118L1112 96H1153M813 254L765 297H706"/>
+    <circle cx="813" cy="254" r="3" fill="#8ce4d5"/>
+  </g>
+  <g fill="#c2efe9" font-family="ui-monospace, monospace" font-weight="600" font-size="17" letter-spacing="1">
+    <text x="1153" y="85" text-anchor="end">2 SEALS</text>
+    <text x="754" y="287" text-anchor="end">FRAME</text>
+  </g>
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 480" width="1160" height="480" role="img" aria-labelledby="title desc">
+  <title id="title">A schedule preview and a saved decision</title>
+  <desc id="desc">React sends a request through the Tauri host to the Python service. A separate capture supplies a verified snapshot of the original PCMRP tables. Planning reads the snapshot. Only a separate command records a decision in Companion's PostgreSQL history.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 32V0H32" stroke="#294656" fill="none"/>
+    </pattern>
+    <marker id="arrow" markerWidth="7" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 0 7 4 0 8Z" fill="#90e5d3"/>
+    </marker>
+    <marker id="save" markerWidth="7" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 0 7 4 0 8Z" fill="#ffc082"/>
+    </marker>
+  </defs>
+  <rect width="1160" height="480" rx="20" fill="#102634"/>
+  <rect width="1160" height="480" rx="20" fill="url(#grid)"/>
+  <g stroke="#90e5d3" stroke-width="3" fill="none" marker-end="url(#arrow)">
+    <path d="M337 136H408"/>
+    <path d="M720 136H802"/>
+    <path d="M337 357H408"/>
+    <path d="M720 357H765V193H802"/>
+  </g>
+  <path d="M965 215V299" stroke="#ffc082" stroke-width="3" marker-end="url(#save)"/>
+  <g fill="#183746" stroke="#74bdb5" stroke-width="1.5">
+    <rect x="33" y="73" width="304" height="142" rx="12"/>
+    <rect x="416" y="73" width="304" height="142" rx="12"/>
+    <rect x="810" y="73" width="317" height="142" rx="12"/>
+    <rect x="33" y="305" width="304" height="142" rx="12"/>
+    <rect x="416" y="305" width="304" height="142" rx="12"/>
+    <rect x="810" y="305" width="317" height="142" rx="12" stroke="#ffc082" fill="#3c3430"/>
+  </g>
+  <g font-family="system-ui, sans-serif">
+    <g fill="#90e5d3" font-size="17" font-weight="650" letter-spacing="2">
+      <text x="34" y="46">PREVIEW REQUEST</text>
+      <text x="34" y="279">SOURCE DATA</text>
+      <text x="57" y="110">REACT</text>
+      <text x="440" y="110">TAURI · WINDOWS</text>
+      <text x="834" y="110">PYTHON</text>
+      <text x="57" y="342">PCMRP</text>
+      <text x="440" y="342">PUBLISHED VIEW</text>
+      <text x="834" y="342" fill="#ffc082">POSTGRESQL</text>
+    </g>
+    <g fill="#f6fbfc" font-size="27" font-weight="650" letter-spacing="-.6">
+      <text x="57" y="151">Planning screen</text>
+      <text x="440" y="151">Native host</text>
+      <text x="834" y="151">Planning service</text>
+      <text x="57" y="383">Original tables</text>
+      <text x="440" y="383">Verified snapshot</text>
+      <text x="834" y="383">Decision history</text>
+    </g>
+    <g fill="#c2dce7" font-size="19">
+      <text x="57" y="187">Select order and draft</text>
+      <text x="440" y="187">Route the typed request</text>
+      <text x="834" y="187">Allocate stock and time</text>
+      <text x="57" y="419">Read during capture</text>
+      <text x="440" y="419">Read by generation</text>
+      <text x="834" y="419" fill="#ffdfbd">Record a new revision</text>
+    </g>
+    <rect x="826" y="239" width="278" height="36" rx="18" fill="#ffc082"/>
+    <text x="965" y="264" text-anchor="middle" fill="#402c17" font-weight="650" font-size="19">Separate save command</text>
+  </g>
+</svg>

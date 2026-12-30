@@ -1,0 +1,16 @@
+# Request review on changes to trust boundaries and distribution. Required
+# approvals, if any, are controlled separately by repository rules.
+/.github/                                      @Echo-Scorpion
+/SECURITY.md                                   @Echo-Scorpion
+/LICENSE                                       @Echo-Scorpion
+/NOTICE                                        @Echo-Scorpion
+/contracts/                                    @Echo-Scorpion
+/crates/pilot-client/                          @Echo-Scorpion
+/apps/aerial-book-builder/src-tauri/           @Echo-Scorpion
+/python/book_builder/*/admission.py            @Echo-Scorpion
+/python/book_builder/*/migrations/             @Echo-Scorpion
+/python/pcmrp/migrations/                      @Echo-Scorpion
+/scripts/bom-writer/                           @Echo-Scorpion
+/scripts/purchase-writer/                      @Echo-Scorpion
+/scripts/release/                              @Echo-Scorpion
+/scripts/service/                              @Echo-Scorpion

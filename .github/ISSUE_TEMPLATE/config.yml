@@ -3,6 +3,9 @@ contact_links:
   - name: Report a security concern privately
     url: https://github.com/Echo-Scorpion/pcmrp-companion/security/advisories/new
     about: Describe sensitive behavior to maintainers in private.
+  - name: Get help with a source checkout
+    url: https://github.com/Echo-Scorpion/pcmrp-companion/blob/main/SUPPORT.md
+    about: Find setup advice and learn what to include in a public report.
   - name: Run the worked planning example
     url: https://github.com/Echo-Scorpion/pcmrp-companion/blob/main/docs/open-source/getting-started.md
     about: Check a scheduling decision in a clean checkout.
