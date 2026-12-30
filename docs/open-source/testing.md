@@ -48,6 +48,7 @@ For changed calculations, include the evidence behind the answer. A final total 
 | Does the built UI still show the evidence? | [Replay the browser walkthrough](getting-started.md#replay-the-walkthrough). It uses synthetic responses at the native boundary. Run the engine checks separately for calculation changes. |
 | Will generated clients agree with the models? | Follow [API compatibility](../../contracts/README.md#check-a-change), including the portable native library check. |
 | Are the links and examples current? | Run the [source checks](source-checks.md#reproduce-the-quick-source-checks) and [handbook build](documentation.md). |
+| Can a retry recognize earlier work? | Check [receipt dates and recovery selection](../../scripts/service/README.md#test-receipt-dates-and-recovery-selection) with temporary files. Test both sides of local midnight. |
 
 ## Wider checks
 

@@ -23,7 +23,8 @@ Read [Architecture](open-source/architecture.md) to identify the active runtime.
 | Area | Entry point | Follow it to |
 | --- | --- | --- |
 | Desktop | [App guide](../apps/aerial-book-builder/README.md) and [startup](../apps/aerial-book-builder/src/main.tsx) | [Service workspace](../apps/aerial-book-builder/src/service/ServiceApp.tsx) or [original desktop](../apps/aerial-book-builder/src/App.tsx) |
-| Windows transport | [Tauri routing](../apps/aerial-book-builder/src-tauri/src/remote.rs) | [Native request rules](../crates/pilot-client/src/lib.rs) and [service bridge](../scripts/probes/service-bridge/README.md) |
+| Windows transport | [Tauri routing](../apps/aerial-book-builder/src-tauri/src/remote.rs) | [Native client](../crates/pilot-client/README.md) and [service bridge](../scripts/probes/service-bridge/README.md) |
+| Windows workers | [Service and fixture guide](../scripts/service/README.md) | [Recovery selection](../scripts/service/README.md#test-receipt-dates-and-recovery-selection) and [offline compilation](../scripts/service/README.md#prepare-windows-fixtures) |
 | Service and pilot APIs | [Contract guide](../contracts/README.md) | [Service routes](../python/book_builder/service/api.py) and [client generation](../scripts/probes/policy-service/README.md) |
 | Planning | [Python guide](../python/README.md) and [manufacturing rules](../python/pcmrp/README.md) | [Material timing](../python/book_builder/service/schedule_materials.py) and [finite capacity](../python/book_builder/service/schedule_capacity.py) |
 | Source and saved work | [Source publication](../python/book_builder/service/source_publication.py) | [Scenario history](../python/book_builder/service/schedule_repository.py) and [recovery tests](../python/tests/failure_modes/README.md) |

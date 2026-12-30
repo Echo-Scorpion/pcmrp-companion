@@ -54,6 +54,8 @@ nav:
   - Development:
       - Architecture: docs/open-source/architecture.md
       - Desktop: apps/aerial-book-builder/README.md
+      - Native client: crates/pilot-client/README.md
+      - Windows service: scripts/service/README.md
       - Python: python/README.md
       - Manufacturing rules: python/pcmrp/README.md
       - Local model tools: python/mcp_server/README.md

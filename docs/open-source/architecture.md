@@ -46,6 +46,6 @@ Planning is read-only. A separate engineering release can send a reviewed bill o
 
 ## Choosing a development environment
 
-A source-only environment can work on the React components, planning rules and focused tests using fictional data. It can review desktop code without exercising the native host. Windows-specific signing, printing, device integration and installation require their own checks on an appropriate machine.
+A source-only environment can work on the React components, planning rules and [portable request tests](../../crates/pilot-client/README.md) using fictional data. Before native work, identify the [desktop product](../../apps/aerial-book-builder/README.md#identify-the-desktop-build) and [service worker](../../scripts/service/README.md#follow-a-request). Windows-specific signing, printing, device integration and installation require their own checks on an appropriate machine.
 
 Keep deployment configuration and real business records outside contributor workspaces. The service contract, test inputs and expected results give developers a way to collaborate without sharing a live environment.

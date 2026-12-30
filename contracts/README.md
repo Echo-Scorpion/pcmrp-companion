@@ -55,6 +55,8 @@ The [pilot and service generators](../scripts/probes/policy-service/README.md) u
 
 ### Native request rules
 
+Use the [single portable case](../crates/pilot-client/README.md#run-one-portable-check) to start. On Linux the following command runs the portable library suite. Windows builds include additional platform-specific tests.
+
 ```sh
 cargo test --locked --lib --manifest-path crates/pilot-client/Cargo.toml
 ```
