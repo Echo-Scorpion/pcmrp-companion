@@ -11,7 +11,19 @@ Track three facts separately. A source revision identifies the code. A packaged 
 3. For the release commit, move the reviewed entry under its exact source tag and date, then start a fresh Unreleased section. Identify the resulting commit in the release notes. Preserve published tags.
 4. GitHub can draft a pull request list using the [release categories](../../.github/release.yml). Review the labels and fill in the user impact and evidence below. The configuration neither tags a commit nor publishes a release.
 
-A change confined to guides, examples, tests and repository tooling needs no desktop version increment. The following desktop steps apply when preparing an application build.
+A change confined to guides, examples, tests and repository tooling needs no desktop version increment. For a trial, follow [Trials and promotion](#trials-and-promotion) before distributing a desktop candidate.
+
+## Trials and promotion
+
+Treat a request for a **trial** as a request for a **complete release candidate**. Use a **laptop-only preview** only when explicitly requested. Label that experiment in the handoff and keep it isolated. To promote it later, first qualify a complete candidate, including the service.
+
+1. **Freeze the scope in development.** Record the issue, PR, branch, full tested and merged commits, included changes and deferred fixes. Verify the merge result if it differs. Return portable checks and skips, affected workflows, client and service compatibility, contract and schema changes, recovery instructions and remaining Windows checks. Keep later development separate.
+2. **Check the upgrade before offering a trial.** The Windows operator verifies the retained signed stable record and compares the service manifests, dependency locks and file lists. For an unchanged service, pin its version and digest, prove compatibility and leave it in place. For replacements, verify that the supported updater accepts the exact changes. New or removed files, changed dependencies or unsupported replacements need a reviewed upgrade and rollback procedure. Never edit a manifest to force acceptance.
+3. **Prepare the pair once.** Follow [desktop preparation](#prepare-a-desktop-candidate). Verify the four SHA-256 values in the private signed candidate record against the installer, desktop executable, service archive and independently reviewed service manifest. Retain publisher verification and separate helper and offline resource checks. A different payload requires a new candidate and renewed checks.
+4. **Rehearse on an approved isolated Windows target.** Use disposable data. Exercise clean setup, the direct upgrade from stable, old and new clients, sign-in, saved work, settings, offline updates, affected devices, interrupted migration and retry. Time a full restore and rollback and reopen saved work on the previous version. Account for work created after backup. Record failures, skips and operator observations separately. A missing required check blocks promotion.
+5. **Request a separate production decision.** The operator presents the exact tested pair, evidence, intended destination, window, recovery owner and stop conditions. After approval, verify the backup and check the signed stable feed and installed service manifest against the rehearsed baseline. Stop on drift. Apply any rehearsed service change first and verify health and existing clients before publishing the workstation update. Verify the signed feed, downloaded installer, shared setup and a workstation. Keep payload hashes identical across channels even when the signed channel records differ.
+
+Keep operational records private. At each handoff, state the mode, pinned revision, service upgrade route, evidence, remaining checks and next owner. If a check fails, hold distribution and return a minimal fictional example to development. Passing source checks or approving a trial never grants production access.
 
 ## Describe the change while it is fresh
 
