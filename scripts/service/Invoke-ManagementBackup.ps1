@@ -81,8 +81,10 @@ function Test-NightlyBaseCaptured([IO.DirectoryInfo]$Directory, $Configuration, 
     foreach ($ready in $Directory.EnumerateFiles("$($Configuration.namespace)-base-*.ready.json")) {
         if ($ready.LastWriteTimeUtc -lt $LocalDate.Date.ToUniversalTime()) { continue }
         $base=Get-Content -LiteralPath $ready.FullName -Raw | ConvertFrom-Json
+        # Windows PowerShell returns an ISO string. PowerShell 7 may return a
+        # DateTime whose UTC kind would be lost by converting it back to text.
         if ($base.kind -ceq 'base' -and $base.systemIdentifier -ceq $Configuration.system_identifier -and
-            [datetimeoffset]::Parse($base.createdUtc).LocalDateTime.Date -eq $LocalDate.Date) { return $true }
+            ([datetimeoffset]$base.createdUtc).LocalDateTime.Date -eq $LocalDate.Date) { return $true }
     }
     return $false
 }
@@ -159,7 +161,7 @@ try {
         if ($applicationFailed) { throw 'The application snapshot failed validation. WAL delivery ran without advancing the application recovery point.' }
         if (Get-PendingBackupReceipts $work $configuration.namespace $kinds | Where-Object {
             $source = Get-Content -Raw -LiteralPath $_.FullName | ConvertFrom-Json
-            [DateTimeOffset]::Parse($source.createdUtc) -lt [DateTimeOffset]::UtcNow.AddMinutes(-15)
+            [DateTimeOffset]$source.createdUtc -lt [DateTimeOffset]::UtcNow.AddMinutes(-15)
         } | Select-Object -First 1) {
             throw 'The backup backlog exceeded the 15-minute delivery target before this run completed.'
         }

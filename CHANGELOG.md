@@ -8,8 +8,9 @@ This history follows public source tags. The [desktop’s What’s new file](app
 - Browse the [documentation map](docs/README.md), build a local searchable handbook and trace a service request from its contract to its consumer.
 - Check the [accounting example](docs/open-source/reconciliation.md) with four fictional documents and a replay.
 - Review changes with [expanded source checks](docs/open-source/source-checks.md), issue forms and [contributor guidance](CONTRIBUTING.md).
+- Preserve UTC receipt times when PowerShell reads a typed JSON date. The [offline queue check](scripts/service/ManagementBackupQueue.Tests.ps1) covers the local capture date and overdue delivery detection.
 
-These changes affect the source distribution and development tools. They require no desktop upgrade, service migration or data conversion.
+These changes require no desktop upgrade, service migration or data conversion. Validate the queue check in the intended Windows runtime before considering an operator-managed rollout.
 
 ## [v0.1.61-source.1](https://github.com/Echo-Scorpion/pcmrp-companion/tree/v0.1.61-source.1) · 2026-12-30
 

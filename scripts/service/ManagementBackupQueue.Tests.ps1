@@ -67,6 +67,23 @@ try {
     $base.createdUtc=[datetimeoffset]::new($localDate.AddHours(1)).ToString('o')
     [IO.File]::WriteAllText($basePath,($base|ConvertTo-Json))
     if (!(Test-NightlyBaseCaptured $sandbox $configuration $localDate)) { throw 'An existing capture would be duplicated' }
+
+    # A receipt written after midnight may describe yesterday's capture. Both
+    # UTC representations must give the same day on either side of midnight.
+    $midnight=[datetime]::new(2027,1,6,0,0,0,[DateTimeKind]::Local)
+    $rollover=@{namespace='rollover';system_identifier='fixture-cluster'}
+    $receipt=Join-Path $sandbox.FullName 'rollover-base-nightly.ready.json'
+    foreach ($minutes in -1,1) {
+        $utc=$midnight.AddMinutes($minutes).ToUniversalTime()
+        foreach ($stamp in $utc.ToString('o'),([datetimeoffset]$utc).ToString('o')) {
+            $base.createdUtc=$stamp
+            [IO.File]::WriteAllText($receipt,($base|ConvertTo-Json))
+            [IO.File]::SetLastWriteTimeUtc($receipt,$midnight.AddHours(2).ToUniversalTime())
+            $captured=Test-NightlyBaseCaptured $sandbox $rollover $midnight
+            if ($captured -ne ($minutes -gt 0)) { throw "Wrong capture day for $stamp at local midnight" }
+        }
+    }
+
     $configuration=@{namespace='delivery'}
     $kinds=@('wal','app')
     $check=$ast.Find({param($node) $node -is [Management.Automation.Language.IfStatementAst] -and
