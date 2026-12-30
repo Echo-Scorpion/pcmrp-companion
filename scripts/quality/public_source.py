@@ -1,15 +1,62 @@
-"""Check the source distribution and the de-identified assembly example offline."""
+"""Check the distribution, sample assemblies and fictional handoff offline."""
 
-from pathlib import Path, PurePosixPath
 import hashlib
 import json
 import subprocess
 import sys
 import unittest
+from dataclasses import replace
+from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 from bom_analysis import EXAMPLE, difference, groups  # noqa: E402
+from reconcile_example import CORRECTION, CREDIT, HANDOFF, INVOICE, RECEIPT, review  # noqa: E402
+
+
+def local_input(name):
+    """Check portable paths even on a case-sensitive runner or after git add -f."""
+    path = PurePosixPath(name.casefold())
+    blocked = {
+        ".agents",
+        ".claude",
+        ".codex",
+        ".opencode",
+        "_bmad",
+        "qa-screenshots",
+        "node_modules",
+        ".venv",
+        ".pytest_cache",
+        "__pycache__",
+        "coverage",
+    }
+    suffixes = {
+        ".dbf",
+        ".cdx",
+        ".fpt",
+        ".pfx",
+        ".key",
+        ".pem",
+        ".log",
+        ".p12",
+        ".cer",
+        ".bak",
+        ".db",
+        ".sqlite",
+        ".sqlite3",
+    }
+    return (
+        path.parts[0] in {"data", "private", "local-data", "work", "tmp"}
+        or bool(blocked.intersection(path.parts))
+        or path.suffix in suffixes
+        or any(
+            path.name.endswith(db + extra)
+            for db in (".db", ".sqlite", ".sqlite3")
+            for extra in ("-wal", "-shm", "-journal")
+        )
+        or (path.name.startswith(".env") and path.name != ".env.example")
+        or path.name in {".coverage", "test_output.txt", "agents.local.md"}
+    )
 
 
 class Assemblies(unittest.TestCase):
@@ -32,7 +79,45 @@ class Assemblies(unittest.TestCase):
         self.assertEqual(difference(rows["C"], rows["A"]), [])
 
 
+class Handoff(unittest.TestCase):
+    def test_guide_matches_document_totals_and_replay(self):
+        guide = (ROOT / "docs/open-source/reconciliation.md").read_text(encoding="utf-8")
+        output = review(HANDOFF)
+        self.assertIn(f"```text\n{output}\n```", guide)
+        self.assertIn("SC-12 replay ignored", output)
+        self.assertEqual(output.splitlines()[-2:], ["PO-47/1 total USD 8.25", "SHIP-52/1 total USD 19.99"])
+        self.assertEqual(review(HANDOFF[:-1]), output.replace("SC-12 replay ignored\n", ""))
+
+    def test_reused_reference_with_a_changed_quantity_stops_review(self):
+        with self.assertRaisesRegex(ValueError, "Conflicting copy of SC-12"):
+            review((*HANDOFF, replace(CREDIT, units=-2)))
+
+    def test_missing_or_mismatched_original_stops_review(self):
+        for lines in [(CORRECTION,), (RECEIPT, INVOICE, replace(CORRECTION, adjusts="R-11"))]:
+            with self.subTest(lines=lines), self.assertRaisesRegex(ValueError, "Check original"):
+                review(lines)
+
+
 class Distribution(unittest.TestCase):
+    def test_local_file_patterns_are_case_insensitive(self):
+        for name in (
+            "data/part.json",
+            "app/.ENV.local",
+            "site.CER",
+            "doc.db",
+            "folder/store.SQLite3-wal",
+            "snapshot.sqlite-shm",
+            "copy.BAK",
+            "tmp/walkthrough.png",
+            "Data/part.DBF",
+            "out/section.pfx",
+        ):
+            with self.subTest(name=name):
+                self.assertTrue(local_input(name))
+        for name in (".env.example", "docs/README.md", "docs/assets/receipt.png", "python/pcmrp/db.py"):
+            with self.subTest(name=name):
+                self.assertFalse(local_input(name))
+
     def test_license_and_included_notices(self):
         self.assertEqual(
             hashlib.sha256((ROOT / "LICENSE").read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
@@ -57,22 +142,9 @@ class Distribution(unittest.TestCase):
     @unittest.skipUnless((ROOT / ".git").exists(), "Index check requires a Git checkout")
     def test_private_inputs_are_untracked(self):
         raw = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT)
-        names = [PurePosixPath(name) for name in raw.decode().split("\0") if name]
-        self.assertIn(PurePosixPath("README.md"), names)
-        blocked = {
-            ".agents", ".claude", ".codex", ".opencode", "_bmad", "qa-screenshots",
-            "node_modules", ".venv", ".pytest_cache", "__pycache__", "coverage",
-        }
-        invalid = []
-        for path in names:
-            if (
-                path.parts[0].lower() in {"data", "private", "local-data", "work"}
-                or blocked.intersection(part.lower() for part in path.parts)
-                or path.suffix.lower() in {".dbf", ".cdx", ".fpt", ".pfx", ".key", ".pem", ".log", ".sqlite", ".p12"}
-                or (path.name.startswith(".env") and path.name != ".env.example")
-                or path.name in {".coverage", "test_output.txt"}
-            ):
-                invalid.append(path.as_posix())
+        names = [name for name in raw.decode().split("\0") if name]
+        self.assertIn("README.md", names)
+        invalid = [name for name in names if local_input(name)]
         self.assertEqual(invalid, [], "Review local inputs before including them in source.")
 
 
