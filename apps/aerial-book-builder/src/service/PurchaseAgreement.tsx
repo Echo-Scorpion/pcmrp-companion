@@ -226,7 +226,10 @@ export function PurchaseAgreement(view: OrderPanelProps) {
               const original = doc.lines.find((item) => item.part_number === line.part_number)!;
               return (
                 <tr key={line.part_number}>
-                  <th scope="row">{line.part_number}</th>
+                  <th scope="row">
+                    {line.part_number}
+                    <small>{original.description}</small>
+                  </th>
                   <td>
                     {original.stock_quantity} {original.stock_unit}
                   </td>

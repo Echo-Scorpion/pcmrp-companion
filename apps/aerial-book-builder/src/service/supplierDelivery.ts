@@ -52,6 +52,7 @@ export function deliveryWorkbook(
   query: BuyerReportQuery,
   snapshot: BuyerReportResponse,
 ): ExcelWorkbook {
+  const descriptions = 'lines' in rows && rows.lines.some((item) => item.inventory_description);
   const performance = snapshot.result.performance;
   if (
     !performance ||
@@ -112,6 +113,7 @@ export function deliveryWorkbook(
               'PO status',
               'PO date',
               'Date review',
+              ...(descriptions ? ['Inventory description'] : []),
             ],
             rows: rows.lines.map((r) => [
               r.supplier_id,
@@ -129,6 +131,7 @@ export function deliveryWorkbook(
               r.status,
               r.order_date,
               purchaseDateReview(r),
+              ...(descriptions ? [r.inventory_description ?? null] : []),
             ]),
           },
       {

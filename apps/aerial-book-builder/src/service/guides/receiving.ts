@@ -308,7 +308,7 @@ export const receiving: Guide[] = [
     steps: [
       [
         'Check the source',
-        'Open **Purchasing → Purchase orders → Buyer report**. Check the pc/MRP snapshot date. Use **Orders** to follow Companion drafts and approvals that have not reached the source.',
+        'Open **Purchasing → Purchase orders → Buyer report**. Check the pc/MRP snapshot date. Use **Orders** for Companion drafts and approvals. To find an older order, enter its PO number in Orders and choose **Search PO history**. This opens **History**, including closed lines in the snapshot.',
       ],
       [
         'Choose the question',

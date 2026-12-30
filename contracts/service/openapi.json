@@ -37089,6 +37089,18 @@
             "default": null,
             "title": "Freight"
           },
+          "inventory_description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Inventory Description"
+          },
           "item_number": {
             "title": "Item Number",
             "type": "string"

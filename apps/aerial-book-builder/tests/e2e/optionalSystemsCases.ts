@@ -30,6 +30,24 @@ const workflowFor = (page: Page, name: string) =>
   page.getByRole('navigation', { name: 'Workflows' }).getByRole('button', { name, exact: true });
 
 export function optionalSystemsCases() {
+  test(
+    'Lead Times explains an unverified last receipt next to the excluded line @systems @unattended',
+    { annotation: { type: 'purchasing-enabled' } },
+    async ({ page }) => {
+      await pilotFor(page, ['lead-times']);
+      await registerTimingFixture(page);
+      await page.goto('/');
+      await openServiceWorkflow(page, 'Lead Times');
+      const area = page.getByRole('region', { name: 'Lead Times', exact: true });
+      await area.getByRole('button', { name: 'pc/MRP history' }).click();
+      const source = area.getByRole('region', { name: 'pc/MRP source lines' });
+      await expect(source.getByText('Why are received orders excluded?')).toBeVisible();
+      await expect(source.getByText('Usability unverified')).toBeVisible();
+      await expect(source.getByRole('row').filter({ hasText: '000730' })).toContainText('9 days');
+      await page.screenshot({ path: test.info().outputPath('lead-history.png') });
+    },
+  );
+
   test('My Work recovers one operation 10 quantity report after a lost reply, an operation 20 switch attempt and reload @systems @unattended', async ({
     page,
   }) => {

@@ -11,8 +11,8 @@ from tests.test_source_generation import prepare, source_files, write_table
 from tests.test_supplier_terms import ADDRESS, relationship
 
 
-def purchase_source(root, *, recorded_vendor="Tool Supply"):
-    data = source_files(root / "core")
+def purchase_source(root, *, recorded_vendor="Tool Supply", closed_part="COMP"):
+    data = source_files(root / "core", root_description="Practice frame")
     extra = root / "history"
     extra.mkdir()
     base = {
@@ -50,7 +50,7 @@ def purchase_source(root, *, recorded_vendor="Tool Supply"):
         "CONFIRMED L; FREIGHT N(6,2); DISCOUNT N(6,2); TAXR N(8,4)",
         [
             base,
-            base | {"PONO": "000005", "COMPLETE": "Y", "QTYREC": 9},
+            base | {"PONO": "000005", "PARTNO": closed_part, "COMPLETE": "Y", "QTYREC": 9},
             base | {"PONO": "000009", "DLRYDATE": "", "QTYREC": 0, "REJQTY": 0, "CONTRACT": ""},
             base | {"PONO": "000002", "PARTNO": "NONINVENTORY"},
         ],
@@ -167,3 +167,17 @@ def test_unpaired_vendor_files_do_not_change_capture_membership_silently(tmp_pat
     data.pop("PARTVEND.DBF")
     with pytest.raises(CaptureError):
         prepare(tmp_path / "generation", data)
+
+
+def test_history_includes_snapshot_description_for_closed_parts_without_reopening_supply(tmp_path):
+    sealed = prepare(tmp_path / "generation", purchase_source(tmp_path, closed_part="UTLN-TEST"))
+    with _view(sealed) as view:
+        query = {"scope": "history", "limit": 10, "offset": 0, "search": ""}
+        lines = view.read("buyer_report", query)["result"]["items"]
+        closed = next(line for line in lines if line["po_number"] == "000005")
+        assert closed["inventory_description"] == "Practice frame"
+        assert closed["status"] == "closed" and closed["stock_open"] == "0"
+        assert all(not line.get("inventory_description") for line in lines if line != closed)
+        assert "PRIVATE" not in json.dumps(lines)
+        assert view.read("buyer_report", query | {"search": "000005"})["result"]["items"] == [closed]
+        assert view.read("buyer_report", query | {"scope": "open", "search": "000005"})["result"]["items"] == []

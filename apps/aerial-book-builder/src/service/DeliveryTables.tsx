@@ -140,6 +140,11 @@ export function DeliveryLines({
               ) : (
                 line.part_number || '—'
               )}
+              {line.inventory_description && (
+                <small className="po-inventory-description">
+                  Inventory · {line.inventory_description}
+                </small>
+              )}
             </td>
             <td data-outcome={line.outcome}>
               <strong>{line.outcome ? outcomes[line.outcome] : '—'}</strong>

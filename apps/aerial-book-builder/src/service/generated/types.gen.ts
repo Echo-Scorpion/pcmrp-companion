@@ -17674,6 +17674,10 @@ export type PurchaseActivity = {
      */
     freight?: string | null;
     /**
+     * Inventory Description
+     */
+    inventory_description?: string | null;
+    /**
      * Item Number
      */
     item_number: string;

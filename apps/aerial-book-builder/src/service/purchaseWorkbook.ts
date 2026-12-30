@@ -449,6 +449,7 @@ export function activityWorkbook(
       next: string | null;
     }
   >();
+  const descriptions = items.some((item) => item.inventory_description);
   for (const item of items) {
     const key = JSON.stringify([item.supplier_id, item.supplier_name]);
     const group = groups.get(key) ?? {
@@ -508,6 +509,7 @@ export function activityWorkbook(
           'Discount %',
           'Tax %',
           'Date review',
+          ...(descriptions ? ['Inventory description'] : []),
         ],
         rows: items.map((line) => [
           line.po_number,
@@ -539,6 +541,7 @@ export function activityWorkbook(
           excelDecimal(line.discount_percent),
           excelDecimal(line.tax_percent),
           purchaseDateReview(line),
+          ...(descriptions ? [line.inventory_description ?? null] : []),
         ]),
       },
       {

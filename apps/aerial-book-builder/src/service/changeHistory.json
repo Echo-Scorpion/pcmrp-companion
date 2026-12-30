@@ -2,6 +2,25 @@
   "pending": [],
   "releases": [
     {
+      "version": "0.1.63",
+      "date": "2026-12-30",
+      "title": "Find older purchase orders and explain shortages",
+      "changes": [
+        {
+          "area": "Purchase orders",
+          "text": "Use Search PO history to find open and closed lines in the snapshot. See inventory descriptions beside part numbers and in the report workbook."
+        },
+        {
+          "area": "Purchasing MRP",
+          "text": "Open Why this quantity to see how a negative balance on a part or its parent contributes to shelf demand."
+        },
+        {
+          "area": "Lead Times",
+          "text": "See why a last receipt date alone cannot confirm when stock was ready for production."
+        }
+      ]
+    },
+    {
       "version": "0.1.62",
       "date": "2026-12-30",
       "title": "Find components and arrange Excel columns",
