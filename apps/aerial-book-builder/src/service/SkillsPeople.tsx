@@ -1,3 +1,4 @@
+import { DocumentInput } from './controlledMedia/DocumentInput';
 import { SharedTagField } from './sharedTags/SharedTagField';
 import { formatUi, issueText } from './interfaceLanguage/issue';
 import { useUiText } from './interfaceLanguage';
@@ -367,27 +368,24 @@ function PeopleImport({ owner, done, people }: EditorProps & { people: SkillsPro
       <pre className="skills-sample">
         {'Employee ID,Name,Station,Shift\nE-18,Jules Vale,Bay 4,Day'}
       </pre>
-      <label>
-        {t('Choose a CSV or tab-separated file')}
-        <input
-          type="file"
-          accept=".csv,.tsv,.txt"
-          onChange={(e) => {
-            const file = e.target.files?.[0];
-            e.target.value = '';
-            if (!file) return;
-            // A new list invalidates even an in-flight photo match, including on read failure.
-            preview([]);
-            setError('');
-            task.clearError();
-            if (file.size > 256 * 1024) {
-              setError(t('Choose a file smaller than 256 KB.'));
-              return;
-            }
-            void task.run(() => file.text(), update);
-          }}
-        />
-      </label>
+      <DocumentInput
+        label={t('Choose a CSV or tab-separated file')}
+        accept=".csv,.tsv,.txt"
+        onChange={(e) => {
+          const file = e.target.files?.[0];
+          e.target.value = '';
+          if (!file) return;
+          // A new list invalidates even an in-flight photo match, including on read failure.
+          preview([]);
+          setError('');
+          task.clearError();
+          if (file.size > 256 * 1024) {
+            setError(t('Choose a file smaller than 256 KB.'));
+            return;
+          }
+          void task.run(() => file.text(), update);
+        }}
+      />
       <label>
         {t('Paste people')}
         <textarea

@@ -200,8 +200,12 @@ def test_prior_approval_remains_valid_without_synthesizing_a_file(lean, monkeypa
     assert call(ROUTE, procedure_id="INS-10", revision="2", file=SPANISH)[0] == 200
 
 
+# Allow both bounded 60-second tools and database cleanup to finish. Interrupting
+# DROP DATABASE mid-checkpoint can race the next fixture's cleanup on a busy host.
+@pytest.mark.timeout(180, func_only=True)
 def test_database_restore_preserves_the_approval_signature_bytes_and_append_only_rights(
     lean,  # noqa: F811
+    crew,  # noqa: F811
     policy_instance,
     local_postgres,
 ):
@@ -209,6 +213,12 @@ def test_database_restore_preserves_the_approval_signature_bytes_and_append_only
     enable("procedures")
     publish(call)
     original = call(ROUTE, **FIRST, file=SPANISH)[1]
+    # Segmented document originals must survive the same owner backup and restore.
+    request, _, _ = crew
+    enable("documents")
+    text = b"Fixture note\n" * 20000
+    document_change = upload(request, text, "text/plain")
+    assert request("/documents/approve", **document_change)[0] == 200
     restored = "approval_restore_" + uuid4().hex
     connection = conninfo_to_dict(local_postgres.conninfo)
     env = local_postgres.environment | {
@@ -245,6 +255,15 @@ def test_database_restore_preserves_the_approval_signature_bytes_and_append_only
             ) as copied:
                 copied.execute(sql.SQL("SET ROLE {}").format(sql.Identifier(source["user"])))
                 user_schema.verify_users_extension(copied)
+                parts = copied.execute(
+                    "SELECT p.content FROM companion_service.controlled_parts p "
+                    "JOIN companion_service.controlled_files f USING(stream_id) "
+                    "WHERE f.sha256=%s ORDER BY p.position",
+                    (document_change["sha256"],),
+                ).fetchall()
+                assert len(parts) == 2 and b"".join(row["content"] for row in parts) == text
+                with pytest.raises(psycopg.errors.InsufficientPrivilege), copied.transaction():
+                    copied.execute("DELETE FROM companion_service.controlled_parts")
                 row = copied.execute(
                     "SELECT r.actor_sid,r.outcome,r.reviewed_at,p.bytes,p.sha256,p.source_sha256 "
                     "FROM companion_service.sop_approval_pdfs p JOIN companion_service.lean_reviews r "

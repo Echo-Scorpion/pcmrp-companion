@@ -65,6 +65,7 @@ export type LibrarySummary = {
   next_code?: string | null;
   folder_browse?: boolean;
   allow_blank_reason?: boolean;
+  media_uploads?: boolean;
   total: number;
   counts: Record<string, number>;
   folders: string[];

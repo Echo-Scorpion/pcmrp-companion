@@ -7,6 +7,7 @@ import { LeanLoading, LeanProblem } from './LeanShared';
 import { useLeanData } from './leanHooks';
 import type { LeanOwner } from './leanClient';
 import { matchesSource, sourceAt } from './instructionSourceTools';
+import { inlineLimit } from './controlledMedia/formats';
 import { wordMime } from './procedureManuals/manual';
 import type { DrawingReadingPosition } from './DrawingPreview';
 import './controlled.css';
@@ -120,6 +121,7 @@ export default function InstructionSourcePreview(props: Props) {
             encoded={original.encoded}
             title={title}
             type={original.file.media_type}
+            blob={original.blob}
             onPageRendered={displayed}
           />
         )}
@@ -142,6 +144,15 @@ export default function InstructionSourcePreview(props: Props) {
           </div>
           {props.allowManual &&
             p.kind === 'sop' &&
+            pdf &&
+            original.file.byte_length > inlineLimit && (
+              <p className="lean-note">
+                {t('Staff manuals can be up to 8 MiB. You can link a page for supervisors.')}
+              </p>
+            )}
+          {props.allowManual &&
+            p.kind === 'sop' &&
+            original.file.byte_length <= inlineLimit &&
             (pdf || original.file.media_type === wordMime) && (
               <div className="lean-note lean-stack tight">
                 <p>

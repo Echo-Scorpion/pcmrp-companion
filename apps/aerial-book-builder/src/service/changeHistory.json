@@ -2,6 +2,21 @@
   "pending": [],
   "releases": [
     {
+      "version": "0.1.68",
+      "date": "2026-12-30",
+      "title": "Documents, video and Excel previews",
+      "changes": [
+        {
+          "area": "Documents",
+          "text": "Upload MP4, MOV and WebM videos in resumable parts and preview Excel workbooks, text files, subtitles and videos."
+        },
+        {
+          "area": "File selection",
+          "text": "Choose From Documents to copy an approved revision into a compatible file field when you have Documents access."
+        }
+      ]
+    },
+    {
       "version": "0.1.67",
       "date": "2026-12-30",
       "title": "Document filing and form navigation",

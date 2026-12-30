@@ -52,7 +52,7 @@ export const documentsLessons = [
       ],
       [
         'Choose an authorized file',
-        'Use Approved file to select the original. The example uses DW-26-A.pdf. The limit is 8 MiB. Use a flat PDF of up to 64 pages or one PNG or JPEG of up to 16 megapixels. If validation fails, ask Engineering for a clean export without encryption, links or attachments.',
+        'Choose a file from this device or use From Documents to copy an approved revision. This example uses DW-26-A.pdf. You can also preview Excel values, text or a video. If a transfer stops, choose the same file and retry. Check the allowed formats and sizes beside Approved file.',
       ],
       [
         'Review the revision',

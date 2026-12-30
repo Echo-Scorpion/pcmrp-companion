@@ -1,3 +1,4 @@
+import { DocumentInput } from '../controlledMedia/DocumentInput';
 import { issueText } from '../interfaceLanguage/issue';
 import { useUiText } from '../interfaceLanguage';
 import { useId, useLayoutEffect, useRef, useState } from 'react';
@@ -199,18 +200,15 @@ export default function SourcePicker({ open, openCapture, onPhoto, videoOnly = f
       {!videoOnly && (
         <p>{t('Only the copy you attach goes to the procedure. Your original stays unchanged.')}</p>
       )}
-      <label>
-        {videoOnly ? t('Local demonstration') : t('Local file')}
-        <input
-          type="file"
-          accept={videoOnly ? 'video/webm,video/mp4' : 'image/jpeg,image/png,video/webm,video/mp4'}
-          onChange={(event) => {
-            const file = event.target.files?.[0];
-            event.target.value = '';
-            if (file) open(file);
-          }}
-        />
-      </label>
+      <DocumentInput
+        label={videoOnly ? t('Local demonstration') : t('Local file')}
+        accept={videoOnly ? 'video/webm,video/mp4' : 'image/jpeg,image/png,video/webm,video/mp4'}
+        onChange={(event) => {
+          const file = event.target.files?.[0];
+          event.target.value = '';
+          if (file) open(file);
+        }}
+      />
       {videoOnly && openCapture && (
         <>
           <label>

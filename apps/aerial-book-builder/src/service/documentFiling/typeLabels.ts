@@ -1,4 +1,8 @@
 export const typeLabels = {
+  'Staff manuals can be up to 8 MiB. You can link a page for supervisors.':
+    'Los manuales para el personal admiten hasta 8 MiB. Puede vincular una página para supervisores.',
+  'From Documents': 'Desde Documentos',
+  'Opening Documents…': 'Abriendo Documentos…',
   'Document types': 'Tipos de documentos',
   'Name the types people can select when approving a document. Earlier approvals keep the name used at the time.':
     'Asigne nombres a los tipos disponibles al aprobar un documento. Las aprobaciones anteriores conservan el nombre original.',

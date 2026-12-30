@@ -10,7 +10,15 @@ from uuid import UUID
 
 from book_builder.bridge_assertions import Rejected
 
-from .controlled_values import CHUNK_BYTES, MAX_ORIGINAL, WORD_MIME, ControlledConflict, ControlledFile
+from .controlled_values import (
+    CHUNK_BYTES,
+    MAX_DOCUMENT,
+    TEXT_TYPES,
+    WORD_MIME,
+    XLSX_MIME,
+    ControlledConflict,
+    ControlledFile,
+)
 
 # Avoid tying up interactive service workers on concurrent decodes. Parsing
 # happens outside the state lock, with no connection or filesystem handle held.
@@ -116,7 +124,7 @@ def _image(data, media_type):
 
 def validate_original(file, content):
     if (
-        not 1 <= len(content) <= MAX_ORIGINAL
+        not 1 <= len(content) <= MAX_DOCUMENT
         or len(content) != file.byte_length
         or sha256(content).hexdigest() != file.sha256
     ):
@@ -124,6 +132,17 @@ def validate_original(file, content):
     if not _DECODER.acquire(blocking=False):
         raise ControlledConflict("upload_limit")
     try:
+        if file.media_type in TEXT_TYPES:
+            text = content.decode("utf-8-sig")
+            if not text.strip() or re.search(r"[\x00-\x08\x0b\x0e-\x1f\x7f]", text):
+                raise ValueError
+            if file.media_type == "text/vtt" and not text.startswith("WEBVTT"):
+                raise ValueError
+            return 1
+        if file.media_type == XLSX_MIME:
+            from .controlled_sheets import validate_workbook
+
+            return validate_workbook(content, _image)
         if file.media_type == WORD_MIME:
             from .controlled_word import validate_word
 
@@ -140,7 +159,7 @@ def _file(row):
     return ControlledFile(sha256=row["file_sha256"], byte_length=row["byte_length"], media_type=row["media_type"])
 
 
-def _chunk(upload):
+def chunk_bytes(upload):
     try:
         content = base64.b64decode(upload.data_base64, validate=True)
     except ValueError as error:
@@ -161,7 +180,7 @@ def candidate(connection, sid, upload):
     data = b"".join(row["content"] for row in prefix)
     if len(data) != upload.offset or any(_file(row) != upload.file for row in prefix):
         raise ControlledConflict("upload_changed")
-    return data + _chunk(upload)
+    return data + chunk_bytes(upload)
 
 
 def stage_chunk(connection, sid, upload):
@@ -170,7 +189,7 @@ def stage_chunk(connection, sid, upload):
 
         if not has_word_intake(connection):
             raise ControlledConflict("invalid_original")
-    content = _chunk(upload)
+    content = chunk_bytes(upload)
     connection.execute(
         "DELETE FROM companion_service.controlled_chunks c USING companion_service.controlled_chunks first_chunk "
         "WHERE first_chunk.position=0 AND first_chunk.received_at < now() - interval '1 day' "
@@ -228,7 +247,7 @@ def retain(connection, sid, change, verified):
     if file != same_file or current != content:
         raise ControlledConflict("upload_changed")
     connection.execute(
-        "INSERT INTO companion_service.controlled_files VALUES (%s,%s) ON CONFLICT (sha256) DO NOTHING",
+        "INSERT INTO companion_service.controlled_files(sha256,content) VALUES (%s,%s) ON CONFLICT (sha256) DO NOTHING",
         (file.sha256, content),
     )
     connection.execute(

@@ -11,7 +11,9 @@ from pydantic import AfterValidator, Field, StringConstraints, model_validator
 from .api_contract import Cursor, Digest, Revision, ServiceContext
 from .policy_values import Model
 
-MAX_ORIGINAL = 8 * 1024 * 1024
+MAX_ORIGINAL = 8 * 1024 * 1024  # Historical originals and Skills evidence
+MAX_DOCUMENT = 32 * 1024 * 1024
+MAX_TRANSFER = (1 << 53) - 1  # Exact byte offsets across JavaScript and PostgreSQL
 CHUNK_BYTES = 180 * 1024
 PAGE_SIZE = 30
 ControlledError = Literal[
@@ -31,7 +33,25 @@ ControlledError = Literal[
 ]
 WORD_MIME = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 CertificateType = Literal["application/pdf", "image/png", "image/jpeg"]
-MediaType = CertificateType | Literal["application/vnd.openxmlformats-officedocument.wordprocessingml.document"]
+XLSX_MIME = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+VIDEO_TYPES = ("video/mp4", "video/webm", "video/quicktime")
+TEXT_TYPES = ("text/plain", "text/csv", "text/tab-separated-values", "text/vtt", "application/x-subrip")
+MediaType = (
+    CertificateType
+    | Literal[
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "video/mp4",
+        "video/webm",
+        "video/quicktime",
+        "text/plain",
+        "text/csv",
+        "text/tab-separated-values",
+        "text/vtt",
+        "application/x-subrip",
+    ]
+)
+TransferOffset = Annotated[int, Field(ge=0, lt=MAX_TRANSFER, multiple_of=CHUNK_BYTES)]
 Kind = Literal["drawing", "sop", "checklist", "form"]
 System = Literal["documents", "forms"]
 Stage = Literal["draft", "complete", "correct"]
@@ -241,6 +261,7 @@ class ControlledQuery(ControlledRequest):
     scope: ControlledScope = ControlledScope()
     kind: Kind | None = None
     type_id: DocumentTypeId | None = None
+    media_types: Annotated[tuple[MediaType, ...], Field(max_length=16)] = ()
     folder_search: Annotated[
         str, StringConstraints(strip_whitespace=True, max_length=60), AfterValidator(_single_line)
     ] = ""
@@ -295,20 +316,33 @@ class ControlledSelection(ControlledRequest):
 
 class ControlledFile(Model):
     sha256: Digest
-    byte_length: Annotated[int, Field(ge=1, le=MAX_ORIGINAL)]
+    byte_length: Annotated[int, Field(ge=1, le=MAX_TRANSFER)]
     media_type: MediaType
+
+    @model_validator(mode="after")
+    def bounded_parser(self):
+        if self.media_type == WORD_MIME and self.byte_length > MAX_ORIGINAL:
+            raise ValueError("The manual exceeds the Word import limit")
+        if self.media_type not in VIDEO_TYPES and self.byte_length > MAX_DOCUMENT:
+            raise ValueError("The document exceeds the decoder limit")
+        return self
+
+    @property
+    def streamed(self):
+        return self.byte_length > MAX_ORIGINAL or self.media_type in (*VIDEO_TYPES, *TEXT_TYPES, XLSX_MIME)
 
 
 class CertificateFile(ControlledFile):
     """Evidence uses only the original image and PDF formats."""
 
+    byte_length: Annotated[int, Field(ge=1, le=MAX_ORIGINAL)]
     media_type: CertificateType
 
 
 class ControlledUpload(ControlledRequest):
     upload_id: Identifier
     file: ControlledFile
-    offset: Annotated[int, Field(ge=0, lt=MAX_ORIGINAL, multiple_of=CHUNK_BYTES)]
+    offset: TransferOffset
     data_base64: Annotated[str, Field(min_length=4, max_length=CHUNK_BYTES * 4 // 3)]
 
 
@@ -386,6 +420,7 @@ class ControlledPin(ControlledVersion):
 
 class ControlledContentQuery(ControlledVersion):
     sha256: Digest
+    offset: TransferOffset | None = None
 
 
 class ControlledSubmission(ControlledRequest):
@@ -510,6 +545,7 @@ class ControlledSummary(Model):
     next_code: Code | None = Field(default=None, exclude_if=lambda value: value is None)
     folder_browse: bool = True
     allow_blank_reason: bool = False
+    media_uploads: bool = False
     total: int
     counts: dict[str, int]
     folders: tuple[Folder, ...]
@@ -537,6 +573,7 @@ class ControlledDetail(ControlledEnvelope, ControlledItem):
 
 
 class ControlledContent(ControlledEnvelope):
+    offset: TransferOffset | None = Field(default=None, exclude_if=lambda value: value is None)
     file: ControlledFile
     code: Code
     revision: Revision
@@ -546,6 +583,7 @@ class ControlledContent(ControlledEnvelope):
 class ControlledUploadReceipt(ControlledEnvelope):
     upload_id: Identifier
     received: int
+    resume_at: int | None = Field(default=None, exclude_if=lambda value: value is None)
 
 
 class ControlledReceipt(ControlledEnvelope):

@@ -4796,6 +4796,10 @@ export type ControlledContent = {
     data_base64: string;
     file: ControlledFile;
     /**
+     * Offset
+     */
+    offset?: number | null;
+    /**
      * Revision
      */
     revision: string;
@@ -4810,6 +4814,10 @@ export type ControlledContentQuery = {
      */
     code: string;
     expected_context: ServiceContext;
+    /**
+     * Offset
+     */
+    offset?: number | null;
     /**
      * Revision
      */
@@ -5021,7 +5029,7 @@ export type ControlledFile = {
     /**
      * Media Type
      */
-    media_type: 'application/pdf' | 'image/png' | 'image/jpeg' | 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+    media_type: 'application/pdf' | 'image/png' | 'image/jpeg' | 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' | 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' | 'video/mp4' | 'video/webm' | 'video/quicktime' | 'text/plain' | 'text/csv' | 'text/tab-separated-values' | 'text/vtt' | 'application/x-subrip';
     /**
      * Sha256
      */
@@ -5266,6 +5274,10 @@ export type ControlledQuery = {
      */
     kind?: 'drawing' | 'sop' | 'checklist' | 'form' | null;
     /**
+     * Media Types
+     */
+    media_types?: Array<'application/pdf' | 'image/png' | 'image/jpeg' | 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' | 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' | 'video/mp4' | 'video/webm' | 'video/quicktime' | 'text/plain' | 'text/csv' | 'text/tab-separated-values' | 'text/vtt' | 'application/x-subrip'>;
+    /**
      * Offset
      */
     offset?: number;
@@ -5462,6 +5474,10 @@ export type ControlledSummary = {
      */
     folders: Array<string>;
     /**
+     * Media Uploads
+     */
+    media_uploads?: boolean;
+    /**
      * More Folders
      */
     more_folders: boolean;
@@ -5520,6 +5536,10 @@ export type ControlledUploadReceipt = {
      * Received
      */
     received: number;
+    /**
+     * Resume At
+     */
+    resume_at?: number | null;
     /**
      * Upload Id
      */

@@ -20,6 +20,7 @@ from .bom_access import create_bom_access, verify_bom_access
 from .bom_schema import create_bom_extension, verify_bom_extension
 from .bom_workflow_schema import create_workspace, verify_workspace
 from .company_catalog_schema import install_company_catalog, verify_company_catalog
+from .controlled_media_schema import install_media, verify_media
 from .controlled_schema import create_controlled_extension, install_word_intake, verify_controlled_extension
 from .database import EnrollmentMismatch, ServiceRuntimeDatabase, schema_digest
 from .dispatch_schema import create_dispatch_extension, verify_dispatch_extension
@@ -150,6 +151,7 @@ def create_users_extension(connection, runtime_role):
     create_systems_extension(connection, runtime_role)
     install_company_catalog(connection, runtime_role)
     create_controlled_extension(connection, runtime_role)
+    install_media(connection, runtime_role)
     create_agent_extension(connection, runtime_role)
     create_suggestions_extension(connection, runtime_role)
     create_personal_settings(connection, runtime_role)
@@ -223,6 +225,7 @@ def verify_users_extension(connection):
     verify_systems_extension(connection)
     verify_company_catalog(connection)
     verify_controlled_extension(connection)
+    verify_media(connection)
     verify_agent_extension(connection)
     verify_suggestions_extension(connection)
     # A previous database remains usable until its owner installs the additive extension.
@@ -331,6 +334,7 @@ def install_users_schema(
             if not controlled:
                 create_controlled_extension(connection, runtime_role)
             added_word = install_word_intake(connection)
+            added_media = install_media(connection, runtime_role)
             agents = connection.execute(
                 "SELECT to_regclass('companion_service.agent_access_schema') AS name"
             ).fetchone()["name"]
@@ -488,6 +492,7 @@ def install_users_schema(
                 not added_company_catalog,
                 controlled,
                 not added_word,
+                not added_media,
                 agents,
                 not added_agent_tools,
                 suggestions,

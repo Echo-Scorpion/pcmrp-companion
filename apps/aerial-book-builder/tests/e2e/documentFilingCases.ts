@@ -171,3 +171,34 @@ test('Document filing · a taken suggestion keeps the file for review under a fr
   await expect(form.getByText(/DOC-000030 · Rev A/)).toBeVisible();
   expect(race.uploads).toBe(1);
 });
+
+test('Document filing · late numbering never inserts characters under the caret @unattended', async ({
+  page,
+}) => {
+  const desk = await deskFixture(page);
+  await expect(button(desk, 'Preview original')).toBeVisible();
+  await page.evaluate(() => {
+    const service = window as unknown as {
+      __documentLesson: (path: string, raw: string, id?: string) => Promise<unknown>;
+    };
+    const original = service.__documentLesson;
+    const ready = new Promise<void>((resolve) =>
+      window.addEventListener('number-ready', () => resolve(), { once: true }),
+    );
+    service.__documentLesson = async (...args) => {
+      if (args[0] === '/documents/list') await ready;
+      return original(...args);
+    };
+  });
+  await button(desk, 'New document').click();
+  const form = desk.getByRole('form', { name: 'Document approval' });
+  const number = form.getByLabel('Document number *', { exact: true });
+  await number.focus();
+  await expect(number).toHaveValue('');
+  await page.evaluate(() => window.dispatchEvent(new Event('number-ready')));
+  await expect(button(form, 'Use next number')).toBeVisible();
+  await number.pressSequentially('DW-24');
+  await expect(number).toHaveValue('DW-24');
+  await button(form, 'Use next number').click();
+  await expect(number).toHaveValue('DOC-000029');
+});

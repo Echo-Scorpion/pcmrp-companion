@@ -1,3 +1,4 @@
+import { DocumentInput } from '../controlledMedia/DocumentInput';
 import { useUiText } from '../interfaceLanguage';
 import { useId, useLayoutEffect, useRef, useState } from 'react';
 import { Camera, Image, ScanQrCode } from 'lucide-react';
@@ -148,10 +149,9 @@ function ScanDialog({ target, onCode, close }: Props & { close: () => void }) {
               >
                 <Image size={17} aria-hidden /> {t('Choose photo')}
               </button>
-              <input
+              <DocumentInput
                 ref={input}
                 hidden
-                type="file"
                 aria-label={t('QR photo')}
                 accept="image/png,image/jpeg"
                 onChange={(event) => {

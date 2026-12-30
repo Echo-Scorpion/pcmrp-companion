@@ -5,9 +5,10 @@ import json
 from hashlib import sha256
 from uuid import UUID
 
-from . import controlled_library
+from . import controlled_library, controlled_streams
 from .api_contract import DocumentNotFound
 from .controlled_values import (
+    CHUNK_BYTES,
     PAGE_SIZE,
     ControlledActor,
     ControlledCard,
@@ -195,10 +196,19 @@ def content(connection, envelope, query):
     if not row:
         raise DocumentNotFound
     file, original = definition(row).file, row["content"]
-    if file.sha256 != query.sha256 or sha256(original).hexdigest() != file.sha256 or len(original) != file.byte_length:
+    if file.sha256 != query.sha256:
         raise StoreConflict("Managed original does not match its approved revision")
+    if original is None:
+        original = controlled_streams.read_part(connection, file, query.offset)
+    elif sha256(original).hexdigest() != file.sha256 or len(original) != file.byte_length:
+        raise StoreConflict("Managed original does not match its approved revision")
+    elif query.offset is not None:
+        if query.offset >= file.byte_length:
+            raise DocumentNotFound
+        original = original[query.offset : query.offset + CHUNK_BYTES]
     return ControlledContent(
         **envelope,
+        offset=query.offset,
         code=query.code,
         revision=query.revision,
         file=file,

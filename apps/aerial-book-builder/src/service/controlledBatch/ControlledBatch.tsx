@@ -1,3 +1,5 @@
+import { DocumentInput } from '../controlledMedia/DocumentInput';
+import { acceptDocuments, streamed } from '../controlledMedia/formats';
 import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { FilePlus2, X } from 'lucide-react';
 import {
@@ -63,7 +65,9 @@ export function ControlledBatch({ client, editBom, setDirty, setLocked, close, m
   const [active, setActive] = useState('');
   const [review, setReview] = useState(false);
   const [progress, setProgress] = useState('');
-  const { busy, run, setError, error } = useControlledTask();
+  const { busy, run, setError, error, cancel } = useControlledTask();
+  const [transferring, setTransferring] = useState(false);
+  const media = library?.summary?.media_uploads;
   const header = useRef<HTMLHeadingElement>(null);
   const focus = useRef<HTMLHeadingElement>(null);
   const currentFiles = rows.filter((row) => !row.receipt && !row.pending);
@@ -115,6 +119,7 @@ export function ControlledBatch({ client, editBom, setDirty, setLocked, close, m
       setError('Choose up to eight files in total. Remove a file or start a new group.');
       return;
     }
+    setTransferring(true);
     setProgress('Reading selected files…');
     void run(async (signal) => {
       const drafts = files.map((file) => draftFor(file.name));
@@ -140,7 +145,14 @@ export function ControlledBatch({ client, editBom, setDirty, setLocked, close, m
           draft,
         };
         try {
-          item.intake = await prepareIntake(file);
+          item.intake = await prepareIntake(file, signal, (percent) =>
+            setProgress('Checking ' + file.name + ' · ' + percent + '%'),
+          );
+          if (streamed(item.intake.file) && !media) {
+            item.intake = undefined;
+            item.selected = false;
+            item.invalid = 'Update the Documents service and storage to use this file.';
+          }
         } catch (problem) {
           item.selected = false;
           item.invalid = messageFor(problem);
@@ -152,6 +164,7 @@ export function ControlledBatch({ client, editBom, setDirty, setLocked, close, m
   }
 
   function check() {
+    setTransferring(true);
     setProgress('Checking revision history…');
     void run((signal) =>
       checkFiles(client, rows, signal, update, (item, percent) =>
@@ -163,6 +176,7 @@ export function ControlledBatch({ client, editBom, setDirty, setLocked, close, m
   function submit() {
     if (locked || !ready || !review) return;
     setReview(false);
+    setTransferring(false);
     setProgress('Rechecking the selection…');
     void run((signal) =>
       approveFiles(client, rows, editBom, signal, (item) => {
@@ -174,6 +188,7 @@ export function ControlledBatch({ client, editBom, setDirty, setLocked, close, m
   }
 
   function retry(item: Row) {
+    setTransferring(false);
     setProgress('Checking ' + item.name + '…');
     void run((signal) => recover(client, item, signal, update));
   }
@@ -223,7 +238,16 @@ export function ControlledBatch({ client, editBom, setDirty, setLocked, close, m
         </button>
       </div>
       {error && <p role="alert">{error}</p>}
-      {busy && <p role="status">{progress}</p>}
+      {busy && (
+        <p role="status">
+          {progress}{' '}
+          {transferring && (
+            <button type="button" className="workspace-button" onClick={cancel}>
+              Cancel transfer
+            </button>
+          )}
+        </p>
+      )}
       {waiting && !busy && (
         <section className="cd-warning cd-stack" aria-label="Approval interrupted">
           <h3>
@@ -273,27 +297,28 @@ export function ControlledBatch({ client, editBom, setDirty, setLocked, close, m
         <>
           {!manuals && !waiting && rows.length < 8 && (
             <div className="cd-heading">
-              <label>
-                <span className="cd-actions">
-                  <FilePlus2 size={17} />
-                  Choose files
-                </span>
-                <input
-                  type="file"
-                  multiple
-                  accept="application/pdf,image/jpeg,image/png,.docx"
-                  disabled={locked}
-                  onChange={(event) => {
-                    const files = Array.from(event.currentTarget.files ?? []);
-                    event.currentTarget.value = '';
-                    add(files);
-                  }}
-                />
-              </label>
+              <DocumentInput
+                label={
+                  <span className="cd-actions">
+                    <FilePlus2 size={17} />
+                    Choose files
+                  </span>
+                }
+                multiple
+                accept={media ? acceptDocuments : 'application/pdf,image/jpeg,image/png,.docx'}
+                disabled={locked}
+                onChange={(event) => {
+                  const files = Array.from(event.currentTarget.files ?? []);
+                  event.currentTarget.value = '';
+                  add(files);
+                }}
+              />
               <p className="cd-muted">
-                Up to eight PDFs, PNGs, JPEGs or DOCX manuals for SOPs · 8 MiB each. Word text
-                previews allow up to 300 paragraphs of 4,096 characters each without fields, macros
-                or external links. Choose PDF for pictures or page layout.
+                {media
+                  ? 'Up to eight videos, Excel files (.xlsx), text files, PDFs, images or DOCX manuals. Videos transfer in parts. DOCX manuals can be up to 8 MiB. Other files can be up to 32 MiB each. '
+                  : 'Up to eight PDFs, PNGs, JPEGs or DOCX manuals for SOPs · 8 MiB each. '}
+                Word text previews allow up to 300 paragraphs of 4,096 characters each without
+                fields, macros or external links. Choose PDF for pictures or page layout.
               </p>
             </div>
           )}

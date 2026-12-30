@@ -64,6 +64,7 @@ import './skillsReplacementCases';
 import './skillsProgressCases';
 import './controlledBatchCases';
 import './documentFilingCases';
+import './documentMediaCases';
 import './wordRevisionCases';
 import './procedureFormattingCases';
 import { procedureInsightsCases } from './procedureInsightsCases';

@@ -54,13 +54,13 @@ def offer(key):
 
 def _text(encoded):
     """Optional reading aid for a validated DOCX. Never interpret fields, links or HTML."""
-    from .controlled_word import DOCUMENT, MAIN, _tree
+    from .controlled_word import DOCUMENT, MAIN, xml_tree
 
     try:
         with ZipFile(BytesIO(b64decode(encoded, validate=True))) as package:
             if package.getinfo(MAIN).file_size > 8 * 1024 * 1024:
                 return None
-            tree = _tree(package.read(MAIN))
+            tree = xml_tree(package.read(MAIN))
     except (KeyError, ValueError, BadZipFile, SyntaxError):
         return None
     result = []

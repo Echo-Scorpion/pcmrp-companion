@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { libraryIndex, menuKey } from './workspaceMenuKeys';
 import type { ControlledRights } from './ControlledAccess';
-import { wordMime } from './procedureManuals/manual';
+import { fileTypes } from './controlledMedia/formats';
 import type { ControlledDesk } from './ControlledVisit';
 import { ControlledDetailView } from './ControlledDetailView';
 import { PublicationStatus } from './ControlledFacts';
@@ -123,10 +123,7 @@ function Row({
             card &&
             (p.kind === 'form'
               ? ' · ' + card.field_count + (card.field_count === 1 ? ' field' : ' fields')
-              : ' · ' +
-                (card.file?.media_type === wordMime
-                  ? 'DOCX'
-                  : card.file?.media_type.split('/')[1].toUpperCase()))}
+              : ' · ' + (card.file ? fileTypes[card.file.media_type][0].toUpperCase() : ''))}
           {' · '}
           <time dateTime={date.at} title={new Date(date.at).toLocaleString()}>
             {new Date(date.at).toLocaleDateString()}

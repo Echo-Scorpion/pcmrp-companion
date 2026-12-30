@@ -9686,6 +9686,21 @@
           "file": {
             "$ref": "#/components/schemas/ControlledFile"
           },
+          "offset": {
+            "anyOf": [
+              {
+                "exclusiveMaximum": 9007199254740991,
+                "minimum": 0,
+                "multipleOf": 184320,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Offset"
+          },
           "revision": {
             "pattern": "^[1-9][0-9]{0,18}$",
             "title": "Revision",
@@ -9713,6 +9728,21 @@
           },
           "expected_context": {
             "$ref": "#/components/schemas/ServiceContext"
+          },
+          "offset": {
+            "anyOf": [
+              {
+                "exclusiveMaximum": 9007199254740991,
+                "minimum": 0,
+                "multipleOf": 184320,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Offset"
           },
           "revision": {
             "pattern": "^[1-9][0-9]{0,18}$",
@@ -10222,7 +10252,7 @@
         "additionalProperties": false,
         "properties": {
           "byte_length": {
-            "maximum": 8388608,
+            "maximum": 9007199254740991,
             "minimum": 1,
             "title": "Byte Length",
             "type": "integer"
@@ -10238,7 +10268,18 @@
                 "type": "string"
               },
               {
-                "const": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                "enum": [
+                  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                  "video/mp4",
+                  "video/webm",
+                  "video/quicktime",
+                  "text/plain",
+                  "text/csv",
+                  "text/tab-separated-values",
+                  "text/vtt",
+                  "application/x-subrip"
+                ],
                 "type": "string"
               }
             ],
@@ -10810,6 +10851,39 @@
             "default": null,
             "title": "Kind"
           },
+          "media_types": {
+            "default": [],
+            "items": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "application/pdf",
+                    "image/png",
+                    "image/jpeg"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "enum": [
+                    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    "video/mp4",
+                    "video/webm",
+                    "video/quicktime",
+                    "text/plain",
+                    "text/csv",
+                    "text/tab-separated-values",
+                    "text/vtt",
+                    "application/x-subrip"
+                  ],
+                  "type": "string"
+                }
+              ]
+            },
+            "maxItems": 16,
+            "title": "Media Types",
+            "type": "array"
+          },
           "offset": {
             "default": 0,
             "maximum": 2147483647,
@@ -11316,6 +11390,11 @@
             "title": "Folders",
             "type": "array"
           },
+          "media_uploads": {
+            "default": false,
+            "title": "Media Uploads",
+            "type": "boolean"
+          },
           "more_folders": {
             "title": "More Folders",
             "type": "boolean"
@@ -11383,7 +11462,7 @@
             "$ref": "#/components/schemas/ControlledFile"
           },
           "offset": {
-            "exclusiveMaximum": 8388608,
+            "exclusiveMaximum": 9007199254740991,
             "minimum": 0,
             "multipleOf": 184320,
             "title": "Offset",
@@ -11419,6 +11498,18 @@
           "received": {
             "title": "Received",
             "type": "integer"
+          },
+          "resume_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Resume At"
           },
           "upload_id": {
             "format": "uuid",

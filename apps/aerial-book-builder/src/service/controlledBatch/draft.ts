@@ -33,7 +33,7 @@ export function draftFor(name: string): Draft {
   const stem = name
     .split(/[\\/]/)
     .at(-1)!
-    .replace(/\.(pdf|png|jpe?g|docx)$/i, '')
+    .replace(/\.(pdf|png|jpe?g|docx|xlsx|csv|tsv|txt|srt|vtt|mp4|m4v|mov|webm)$/i, '')
     .trim();
   const marked = stem.match(revision);
   const base = stem

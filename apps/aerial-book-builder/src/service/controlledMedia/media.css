@@ -1,0 +1,89 @@
+.cd-media-page,
+.cd-video {
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid var(--workspace-line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.cd-video video {
+  display: block;
+  width: 100%;
+  max-height: 60vh;
+  background: #121923;
+}
+.cd-media-page > header {
+  display: flex;
+  gap: 0.65rem;
+  padding: 0.8rem;
+  flex-wrap: wrap;
+  align-items: center;
+  background: var(--workspace-selected);
+  color: var(--workspace-selection-ink);
+}
+.cd-media-page > header label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-left: auto;
+  gap: 0.6rem;
+}
+.cd-media-page > header select {
+  width: auto;
+  max-width: min(44vw, 22rem);
+}
+.cd-media-page > p,
+.cd-video > p {
+  padding: 0.65rem 0.9rem;
+  margin: 0;
+}
+.cd-media-page pre,
+.cd-sheet-scroll {
+  max-height: 48vh;
+  overflow: auto;
+  margin: 0;
+}
+.cd-media-page pre {
+  padding: 1rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.cd-media-page .cd-sheet-scroll table {
+  min-width: 100%;
+  width: max-content;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  table-layout: auto;
+}
+.cd-sheet-scroll :is(td, th) {
+  border-right: 1px solid var(--workspace-line);
+  border-bottom: 1px solid var(--workspace-line);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 0.4rem 0.8rem;
+  max-width: 26rem;
+  text-align: left;
+}
+.cd-sheet-scroll th {
+  background: var(--workspace-selected);
+  color: var(--workspace-selection-ink);
+  position: sticky;
+  z-index: 1;
+}
+.cd-sheet-scroll thead th {
+  top: 0;
+  text-align: center;
+}
+.cd-sheet-scroll th:first-child {
+  left: 0;
+  min-width: 2.5rem;
+  text-align: right;
+}
+.cd-sheet-scroll thead th:first-child {
+  z-index: 2;
+}
+.cd-sheet-scroll td {
+  min-width: 7rem;
+}

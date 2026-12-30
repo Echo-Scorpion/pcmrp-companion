@@ -257,3 +257,15 @@ def test_archive_snapshot_distinguishes_original_grants_and_exact_authorized_mem
     assert request("/documents/withdraw", code="WELD", revision="1", reason="Withdraw test manual")[0] == 200
     assert call("procedures", show="approved", directory=True, archive_check="all")[0] == 409
     check(plain, [1])
+
+
+@pytest.mark.parametrize("size,state", [(8 * 1024 * 1024, "current"), (8 * 1024 * 1024 + 1, "unavailable")])
+def test_staff_manual_must_fit_the_restricted_reader_while_page_links_remain_usable(size, state):
+    db = Mock()
+    db.execute.return_value = [_row(kind="sop", media_type="application/pdf", byte_length=size)]
+    access = SimpleNamespace(supervised=["procedures"], enabled=["documents"])
+    for manual, expected in ((False, "current"), (True, state)):
+        result = sop_sources.for_read(
+            db, _content(SOURCE | {"page": 1} | ({"manual": True} if manual else {})), None, access
+        )
+        assert result["source_status"][0].state == expected

@@ -2,6 +2,7 @@
 
 from psycopg.types.json import Jsonb
 
+from .controlled_media_schema import has_media
 from .controlled_values import ControlledSummary
 
 _FACET_LIMIT = 100
@@ -80,6 +81,9 @@ def conditions(system, query):
         if value is not None:
             filters.append(f"{column}=%s")
             params.append(value)
+    if query.media_types:
+        filters.append("(p.definition #>> '{file,media_type}')=ANY(%s)")
+        params.append(list(query.media_types))
     if query.tag:
         filters.append(f"({_TAGS}) ? %s")
         params.append(query.tag)
@@ -177,6 +181,7 @@ def summary(connection, system, query, source, params):
     return ControlledSummary(
         next_code=next_document_number(connection) if system == "documents" else None,
         allow_blank_reason=system == "documents",
+        media_uploads=system == "documents" and has_media(connection),
         total=counts[query.state or query.status],
         counts=counts,
         folders=tuple(names["folders"][:_FACET_LIMIT]),

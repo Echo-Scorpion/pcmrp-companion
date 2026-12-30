@@ -35,6 +35,7 @@ export function Preview({
     <OriginalPreview
       context={context}
       encoded={encoded}
+      blob={intake.blob}
       type={intake.file.media_type}
       title={name}
       onPageRendered={onPageRendered}

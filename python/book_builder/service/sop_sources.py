@@ -4,7 +4,7 @@ import json
 from hashlib import sha256
 from itertools import batched
 
-from .controlled_values import WORD_MIME
+from .controlled_values import MAX_ORIGINAL, WORD_MIME
 from .lean_procedures import SaveProcedure
 from .lean_values import LeanConflict, stored
 from .sop_values import SopDocumentSource, SopSourceStatus
@@ -68,6 +68,7 @@ def _status(db, sources):
         """
         SELECT p.code,p.revision,p.kind,p.file_sha256,p.definition#>>'{file,sha256}' AS digest,
                p.definition#>>'{file,media_type}' AS media_type,
+               (p.definition#>>'{file,byte_length}')::bigint AS byte_length,
                (p.definition->>'pages')::integer AS pages, w.revision IS NOT NULL AS withdrawn,
                latest.revision AS latest, stop.revision IS NOT NULL AS stopped
         FROM unnest(%s::text[],%s::bigint[]) wanted(code,revision)
@@ -92,7 +93,11 @@ def _status(db, sources):
             or source.sha256 != row["digest"]
             or source.page > (row["pages"] or 0)
             or source.manual
-            and (row["kind"] != "sop" or row["media_type"] not in {"application/pdf", WORD_MIME})
+            and (
+                row["kind"] != "sop"
+                or row["media_type"] not in {"application/pdf", WORD_MIME}
+                or not 0 < (row["byte_length"] or 0) <= MAX_ORIGINAL
+            )
         ):
             state = "unavailable"
         elif row["withdrawn"]:

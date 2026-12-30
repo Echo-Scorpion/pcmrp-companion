@@ -29,6 +29,7 @@
     "test:e2e:p1": "playwright test --grep \"\\[P0\\]|\\[P1\\]\""
   },
   "dependencies": {
+    "@noble/hashes": "2.0.1",
     "@tailwindcss/vite": "^4.1.18",
     "@tanstack/react-virtual": "^3.13.18",
     "@tauri-apps/api": "^2.10.1",
