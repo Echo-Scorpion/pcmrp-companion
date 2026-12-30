@@ -16,6 +16,7 @@ import type {
   EcnQueueItem,
   PartDetailResult,
   PartMasterFields,
+  PartEcn,
   ServiceContext,
 } from './generated/types.gen';
 
@@ -270,42 +271,7 @@ export function PartEcnReview({
           </dl>
           <h3>Reason for change</h3>
           <p className="brq-reason">{draft.reason}</p>
-          <div className="brq-diff">
-            <h3>Part changes</h3>
-            {draft.before && draft.before.part_kind !== draft.proposed.part_kind && (
-              <p role="note">
-                {draft.proposed.part_kind === 'A'
-                  ? 'Material planning can use this item’s BOM after release.'
-                  : 'Material planning will stop expanding this item’s BOM after release. The BOM stays on file.'}
-              </p>
-            )}
-            {draft.before && draft.before.unit !== draft.proposed.unit && (
-              <p role="note">
-                The stock unit changes how quantities are interpreted. Existing stock balances and
-                transaction quantities keep their recorded numbers.
-              </p>
-            )}
-            <table>
-              <thead>
-                <tr>
-                  <th>Field</th>
-                  <th>Before</th>
-                  <th>Proposed</th>
-                </tr>
-              </thead>
-              <tbody>
-                {(Object.keys(fields) as (keyof PartMasterFields)[])
-                  .filter((key) => (draft.before?.[key] ?? '') !== (draft.proposed[key] ?? ''))
-                  .map((key) => (
-                    <tr key={key}>
-                      <th scope="row">{fields[key]}</th>
-                      <td>{value(key, draft.before?.[key])}</td>
-                      <td>{value(key, draft.proposed[key])}</td>
-                    </tr>
-                  ))}
-              </tbody>
-            </table>
-          </div>
+          <PartChanges draft={draft} />
           {draft.rebased_from && (
             <PriorPartReview key={draft.rebased_from} authority={authority} draft={draft} />
           )}
@@ -396,5 +362,46 @@ export function PartEcnReview({
         </>
       )}
     </>
+  );
+}
+
+export function PartChanges({ draft }: { draft: PartEcn }) {
+  return (
+    <div className="brq-diff">
+      <h3>Part changes</h3>
+      {draft.before && draft.before.part_kind !== draft.proposed.part_kind && (
+        <p role="note">
+          {draft.proposed.part_kind === 'A'
+            ? 'Material planning can use this item’s BOM after release.'
+            : 'Material planning will stop expanding this item’s BOM after release. The BOM stays on file.'}
+        </p>
+      )}
+      {draft.before && draft.before.unit !== draft.proposed.unit && (
+        <p role="note">
+          The stock unit changes how quantities are interpreted. Existing stock balances and
+          transaction quantities keep their recorded numbers.
+        </p>
+      )}
+      <table>
+        <thead>
+          <tr>
+            <th>Field</th>
+            <th>Before</th>
+            <th>Proposed</th>
+          </tr>
+        </thead>
+        <tbody>
+          {(Object.keys(fields) as (keyof PartMasterFields)[])
+            .filter((key) => (draft.before?.[key] ?? '') !== (draft.proposed[key] ?? ''))
+            .map((key) => (
+              <tr key={key}>
+                <th scope="row">{fields[key]}</th>
+                <td>{value(key, draft.before?.[key])}</td>
+                <td>{value(key, draft.proposed[key])}</td>
+              </tr>
+            ))}
+        </tbody>
+      </table>
+    </div>
   );
 }

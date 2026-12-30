@@ -142,7 +142,21 @@ def _copy_items(db, *, include_approved):
             )
 
 
-def read_ecn_queue(db, query, reader):
+def queue_activity(db):
+    """The rows and their marker share one repeatable-read snapshot. No clock ordering assumption."""
+    from .bom_editor import _digest
+
+    # Reviews, corrections and copy decisions append events. Preliminary saves can change waiting rows.
+    values = db.execute(
+        """SELECT active_generation::text AS generation, policy_revision,
+                  (SELECT count(*) FROM companion_service.bom_workspace_events) AS events,
+                  (SELECT count(*) FROM companion_service.preliminary_bom_revisions) AS drafts
+             FROM companion_service.state WHERE singleton"""
+    ).fetchone()
+    return _digest(values | {"day": planning_as_of_date()})
+
+
+def read_ecn_queue(db, query, reader=None):
     items = []
     if query.kind in ("all", "bom"):
         items.extend(_bom_items(db, query))
@@ -184,6 +198,8 @@ def read_ecn_queue(db, query, reader):
         attach_captures(db, page)
     return dict(
         action="ecn_queue",
+        supports_batch=True,
+        activity=queue_activity(db),
         rows=page,
         total=len(matches),
         submitted_count=counts["submitted"],

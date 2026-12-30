@@ -1490,6 +1490,20 @@ export type ApproveDrawing = {
 };
 
 /**
+ * ApproveEcns
+ */
+export type ApproveEcns = {
+    /**
+     * Action
+     */
+    action: 'approve_ecns';
+    /**
+     * Approvals
+     */
+    approvals: Array<BatchBom | BatchPart | BatchCopy>;
+};
+
+/**
  * ApprovedLead
  */
 export type ApprovedLead = {
@@ -1684,6 +1698,104 @@ export type AuthorFeedbackPreview = {
      * Enabled
      */
     enabled: boolean;
+};
+
+/**
+ * BatchBom
+ */
+export type BatchBom = {
+    /**
+     * Action
+     */
+    action: 'approve';
+    /**
+     * Effective Date
+     */
+    effective_date: string;
+    /**
+     * Expected Revision
+     */
+    expected_revision: number;
+    /**
+     * Parent Part Number
+     */
+    parent_part_number: string;
+    /**
+     * Reason
+     */
+    reason: string;
+    /**
+     * Serial Scope
+     */
+    serial_scope?: string;
+    /**
+     * Source Fingerprint
+     */
+    source_fingerprint: string;
+    /**
+     * Source Revision
+     */
+    source_revision: string;
+    /**
+     * Submission Id
+     */
+    submission_id: string;
+};
+
+/**
+ * BatchCopy
+ */
+export type BatchCopy = {
+    /**
+     * Action
+     */
+    action: 'approve_copy';
+    /**
+     * Content Hash
+     */
+    content_hash: string;
+    /**
+     * Expected Revision
+     */
+    expected_revision: number;
+    /**
+     * Proposal Id
+     */
+    proposal_id: string;
+    /**
+     * Reason
+     */
+    reason: string;
+    /**
+     * Submission Id
+     */
+    submission_id: string;
+};
+
+/**
+ * BatchPart
+ */
+export type BatchPart = {
+    /**
+     * Action
+     */
+    action: 'approve_part';
+    /**
+     * Expected Revision
+     */
+    expected_revision: number;
+    /**
+     * Part Number
+     */
+    part_number: string;
+    /**
+     * Proposal Id
+     */
+    proposal_id: string;
+    /**
+     * Reason
+     */
+    reason: string;
 };
 
 /**
@@ -2328,6 +2440,10 @@ export type BomCommandReceipt = {
      * Action
      */
     action: string;
+    /**
+     * Approval Ids
+     */
+    approval_ids?: Array<string> | null;
     number_offer?: BomNumberOffer | null;
     /**
      * Operation Id
@@ -2341,6 +2457,10 @@ export type BomCommandReceipt = {
      * Proposal Id
      */
     proposal_id?: string | null;
+    /**
+     * Queued Boms
+     */
+    queued_boms?: Array<string> | null;
     /**
      * Revision
      */
@@ -7956,6 +8076,20 @@ export type DuplicateBom = {
 };
 
 /**
+ * EcnActivity
+ */
+export type EcnActivity = {
+    /**
+     * Action
+     */
+    action: 'ecn_activity';
+    /**
+     * Activity
+     */
+    activity: string;
+};
+
+/**
  * EcnCorrection
  */
 export type EcnCorrection = {
@@ -8134,6 +8268,10 @@ export type EcnQueuePage = {
      */
     action: 'ecn_queue';
     /**
+     * Activity
+     */
+    activity?: string | null;
+    /**
      * Approved Count
      */
     approved_count: number;
@@ -8149,6 +8287,10 @@ export type EcnQueuePage = {
      * Submitted Count
      */
     submitted_count: number;
+    /**
+     * Supports Batch
+     */
+    supports_batch?: boolean;
     /**
      * Total
      */
@@ -19506,6 +19648,16 @@ export type ReadDrawingReview = {
      * Published Only
      */
     published_only?: boolean;
+};
+
+/**
+ * ReadEcnActivity
+ */
+export type ReadEcnActivity = {
+    /**
+     * Action
+     */
+    action: 'ecn_activity';
 };
 
 /**
@@ -34237,6 +34389,8 @@ export type WorkspaceCommand = {
     } & ResolveCorrection) | ({
         action: 'approve' | 'recall_bom' | 'release' | 'retire_bom' | 'submit' | 'verify';
     } & ReviewBom) | ({
+        action: 'approve_ecns';
+    } & ApproveEcns) | ({
         action: 'recall_part' | 'request_part' | 'retire_part';
     } & ManageBomIdentity) | ({
         action: 'offer_number';
@@ -34322,6 +34476,8 @@ export type WorkspaceQuery = {
     } & ReadCopy) | ({
         action: 'ecn_queue';
     } & ReadEcnQueue) | ({
+        action: 'ecn_activity';
+    } & ReadEcnActivity) | ({
         action: 'history';
     } & ReadBomHistory) | ({
         action: 'compare';
@@ -34395,6 +34551,8 @@ export type WorkspaceReadResponse = {
     } & CopyPage) | ({
         action: 'ecn_queue';
     } & EcnQueuePage) | ({
+        action: 'ecn_activity';
+    } & EcnActivity) | ({
         action: 'history';
     } & BomHistoryPage) | ({
         action: 'compare';

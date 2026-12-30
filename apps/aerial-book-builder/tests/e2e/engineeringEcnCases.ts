@@ -198,7 +198,13 @@ for (const scenario of ['overlap', 'occupied', 'uncertain'] as const) {
 }
 type Scenario = 'verified' | 'other_operation' | 'other_proposal';
 
-async function ecnService(page: Page, scenario: Scenario) {
+async function ecnService(
+  page: Page,
+  scenario: Scenario,
+  live?: 'approve' | 'stale' | 'lost' | 'paged',
+) {
+  let sequence = 1;
+  let paused = false;
   const commands: WorkspaceCommand['command'][] = [];
   const queries: ReadEcnQueue[] = [];
   let writes = 0,
@@ -235,6 +241,8 @@ async function ecnService(page: Page, scenario: Scenario) {
     status: 'submitted',
     proposal_id: bomId,
     description: 'Fixture mount BOM',
+    effective_date: '2026-12-09',
+    serial_scope: '',
     reason: 'Shop instruction',
     submitted_at: when,
     submitted_by: 'Shop engineer',
@@ -251,6 +259,9 @@ async function ecnService(page: Page, scenario: Scenario) {
   await fixture(page, 3, undefined, (path, body) => {
     if (path.endsWith('/workspace')) {
       const { query: q } = JSON.parse(body) as WorkspaceQuery;
+      if (q.action === 'ecn_activity' && paused) return lost;
+      if (q.action === 'ecn_activity')
+        return reply({ action: q.action, activity: String(sequence).padStart(64, '0') });
       if (q.action === 'ecn_queue') {
         queries.push(q);
         const part: EcnQueueItem = {
@@ -268,6 +279,26 @@ async function ecnService(page: Page, scenario: Scenario) {
           submitted_by: 'Engineer',
           verified_at: draft.verified_at,
         };
+        if (live === 'paged') {
+          if (q.offset === 80) sequence = 2;
+          const others = Array.from({ length: 81 }, (_, i) => ({
+            ...part,
+            part_number: 'TEST-' + (1000 + i),
+            proposal_id: 'dddddddd-1111-4111-8111-' + String(i + 1).padStart(12, '0'),
+          }));
+          const all = sequence === 1 ? [part, ...others] : others;
+          const start = q.offset ?? 0;
+          return reply({
+            action: q.action,
+            total: all.length,
+            supports_batch: true,
+            activity: String(sequence).padStart(64, '0'),
+            rows: all.slice(start, start + (q.limit ?? 80)),
+            submitted_count: all.length,
+            approved_count: sequence - 1,
+            verified_count: 0,
+          });
+        }
         const all = [part, bom, historic].filter(
           (r) => q.kind === 'all' || !q.kind || r.kind === q.kind,
         );
@@ -275,6 +306,7 @@ async function ecnService(page: Page, scenario: Scenario) {
         return reply({
           action: q.action,
           total: matches.length,
+          ...(live && { supports_batch: true, activity: String(sequence).padStart(64, '0') }),
           rows: matches,
           submitted_count: all.filter((r) => r.status === 'submitted').length,
           approved_count: all.filter((r) => r.status === 'approved').length,
@@ -349,6 +381,20 @@ async function ecnService(page: Page, scenario: Scenario) {
     if (!path.endsWith('/command')) return;
     const { command: c } = JSON.parse(body) as WorkspaceCommand;
     commands.push(c);
+    if (c.action === 'approve_ecns') {
+      if (live === 'lost') return lost;
+      draft = { ...draft, status: 'approved' };
+      sequence++;
+      if (live === 'stale') return { status: 409, data: { error: 'invalid_bom_transition' } };
+      bom.status = 'approved';
+      return reply({
+        action: c.action,
+        parents: ['00045', 'FAB-001'],
+        status: 'approved',
+        approval_ids: [partId, bomId],
+        queued_boms: ['FAB-001'],
+      });
+    }
     expect(c).toMatchObject({
       part_number: draft.part_number,
       proposal_id: partId,
@@ -372,7 +418,18 @@ async function ecnService(page: Page, scenario: Scenario) {
   });
   await openEditor(page);
   await openServiceWorkflow(page, 'ECNs');
-  return { commands, queries, reads: () => confirmationReads };
+  return {
+    commands,
+    queries,
+    reads: () => confirmationReads,
+    pauseUpdates: (pause: boolean) => {
+      paused = pause;
+    },
+    elsewhere: () => {
+      draft = { ...draft, status: 'approved' };
+      sequence++;
+    },
+  };
 }
 
 test('ECN waiting shows role and age then opens the blocking proposal without submitting the parent @unattended', async ({
@@ -708,3 +765,107 @@ for (const scenario of ['verified', 'other_operation', 'other_proposal'] as cons
     expect(commands.map((c) => c.action)).toEqual(['approve_part', 'release_part']);
   });
 }
+
+test('Live ECNs drop a decision made elsewhere without switching the open approval @unattended', async ({
+  page,
+}) => {
+  const { commands, elsewhere } = await ecnService(page, 'verified', 'approve');
+  const select = page.getByRole('checkbox', { name: /Select part 00045/ });
+  await select.check();
+  await expect(page.getByRole('article').getByText('Move plates to welding')).toBeVisible();
+  elsewhere();
+  await expect(select).toHaveCount(0, { timeout: 10000 });
+  await expect(page.getByText(/no longer awaiting approval/)).toBeVisible();
+  await expect(page.getByRole('article')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /Review selected/ })).toBeDisabled();
+  await expect(page.getByRole('checkbox', { name: /Select BOM FAB-001/ })).toBeVisible();
+  expect(commands).toEqual([]);
+});
+
+for (const outcome of ['approve', 'stale', 'lost'] as const) {
+  test(`ECN batch reviews the exact selected changes and handles ${outcome} @unattended`, async ({
+    page,
+  }) => {
+    const { commands } = await ecnService(page, 'verified', outcome);
+    await page.getByRole('button', { name: 'Select loaded' }).click();
+    const open = page.getByRole('button', { name: 'Review selected (2)' });
+    await open.click();
+    const dialog = page.getByRole('dialog', { name: 'Review selected ECNs' });
+    await expect(dialog.getByText('Move plates to welding')).toBeVisible();
+    await expect(dialog.getByText('Shop instruction')).toBeVisible();
+    await expect(dialog.getByText(/automatic delivery/)).toBeVisible();
+    await dialog.getByText('Show proposed changes').first().click();
+    await expect(dialog.getByText(/stock unit changes how/)).toBeVisible();
+    await dialog.getByRole('button', { name: 'Cancel' }).click();
+    expect(commands).toEqual([]);
+    await open.click();
+    const confirm = dialog.getByRole('button', { name: 'Approve 2 ECNs' });
+    await expect(confirm).toBeEnabled();
+    if (outcome === 'approve')
+      await page.screenshot({ path: test.info().outputPath('ecn-batch.png') });
+    await confirm.click();
+    if (outcome === 'approve') {
+      await expect(
+        page.getByText('Approved 2 ECNs. Requested automatic delivery for FAB-001.'),
+      ).toBeVisible();
+      await expect(page.getByText('No changes awaiting approval.')).toBeVisible();
+    } else if (outcome === 'stale') {
+      await expect(page.getByText(/No ECNs were approved by this request/)).toBeVisible();
+      await expect(page.getByRole('checkbox', { name: /Select part 00045/ })).toHaveCount(0);
+    } else {
+      await expect(page.getByText(/Approval could not be confirmed/)).toBeVisible();
+    }
+    expect(commands).toHaveLength(1);
+    expect(commands[0]).toMatchObject({
+      action: 'approve_ecns',
+      approvals: [
+        { action: 'approve_part', part_number: '00045', proposal_id: partId, expected_revision: 3 },
+        {
+          action: 'approve',
+          parent_part_number: 'FAB-001',
+          source_revision: 'B',
+          expected_revision: 4,
+          submission_id: bomId,
+          effective_date: '2026-12-09',
+          source_fingerprint: digest,
+        },
+      ],
+    });
+  });
+}
+
+test('Live ECNs block stale decisions and restore review when the queue reconnects @unattended', async ({
+  page,
+}) => {
+  const { commands, pauseUpdates } = await ecnService(page, 'verified', 'approve');
+  const select = page.getByRole('checkbox', { name: /Select part 00045/ });
+  await select.check();
+  const open = page.getByRole('button', { name: 'Review selected (1)' });
+  await open.click();
+  const dialog = page.getByRole('dialog', { name: 'Review selected ECNs' });
+  await expect(dialog.getByRole('button', { name: 'Approve 1 ECN' })).toBeEnabled();
+  pauseUpdates(true);
+  await expect(page.getByText(/Live updates paused/)).toBeVisible();
+  await expect(dialog).toHaveCount(0);
+  await expect(open).toBeDisabled();
+  pauseUpdates(false);
+  await expect(open).toBeEnabled();
+  await page.getByRole('combobox', { name: 'ECN record type' }).selectOption('bom');
+  await expect(page.getByRole('button', { name: 'Review selected (0)' })).toBeDisabled();
+  expect(commands).toEqual([]);
+});
+
+test('Live ECNs replace the loaded prefix if another reviewer acts between pages @unattended', async ({
+  page,
+}) => {
+  const { queries, commands } = await ecnService(page, 'verified', 'paged');
+  const selected = page.getByRole('checkbox', { name: /Select part 00045/ });
+  await selected.check();
+  await page.getByRole('checkbox', { name: /Select part TEST-1078/ }).scrollIntoViewIfNeeded();
+  await expect(page.getByRole('checkbox', { name: /Select part TEST-1080/ })).toHaveCount(1);
+  await expect(selected).toHaveCount(0);
+  await expect(page.getByRole('checkbox', { name: /Select part TEST/ })).toHaveCount(81);
+  await expect(page.getByRole('button', { name: 'Review selected (0)' })).toBeDisabled();
+  expect(queries.map((q) => q.offset)).toEqual(expect.arrayContaining([0, 80]));
+  expect(commands).toEqual([]);
+});

@@ -1,6 +1,6 @@
 import { useCurrentShortcut } from './workspaceShortcuts';
 import { WorkspaceVisitContext } from './workspaceVisit';
-import { useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { useContext, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 import { useSessionWork } from './sessionWork';
 import { ArrowUpRight, ClipboardList, RefreshCw, Search } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
@@ -28,6 +28,14 @@ import type {
   ReviewQueueDetail,
   ReviewQueueEntry,
 } from './generated/types.gen';
+import { EcnBatchReview } from './EcnBatchReview';
+import {
+  maxApprovals,
+  canSelectEcn,
+  ecnKind,
+  selectionProblem,
+  type BatchAuthority,
+} from './ecnBatch';
 import './bomReviewQueue.css';
 
 type Stage = NonNullable<ReadEcnQueue['stage']>;
@@ -63,6 +71,92 @@ function bomRow(entry: ReviewQueueEntry): EcnQueueItem {
     part_number: entry.parent_part_number,
     proposal_id: entry.submission_id,
   };
+}
+
+type QueueFilters = Required<Pick<ReadEcnQueue, 'stage' | 'kind' | 'order' | 'query'>>;
+async function queueSlice(
+  authority: BatchAuthority,
+  filters: QueueFilters,
+  offset: number,
+  limit: number,
+  signal: AbortSignal,
+): Promise<{ data: EcnQueuePage; isLegacy: boolean }> {
+  const { stage, kind, query, order } = filters;
+  const original = { action: 'ecn_queue' as const, stage, kind, query, offset, limit };
+  try {
+    if (stage !== 'verified') {
+      try {
+        return {
+          data: await readBomWorkspace(
+            authority,
+            { ...original, order, include_dependencies: stage === 'submitted' },
+            signal,
+          ),
+          isLegacy: false,
+        };
+      } catch (e) {
+        if (!(e instanceof BomCatalogUnavailable)) throw e;
+      }
+    }
+    return { data: await readBomWorkspace(authority, original, signal), isLegacy: false };
+  } catch (e) {
+    if (!(e instanceof BomCatalogUnavailable)) throw e;
+    if (stage === 'verified' || kind === 'part' || kind === 'copy')
+      return {
+        data: {
+          action: 'ecn_queue',
+          rows: [],
+          total: 0,
+          submitted_count: 0,
+          approved_count: 0,
+          verified_count: 0,
+        },
+        isLegacy: true,
+      };
+    const old = await readBomWorkspace(
+      authority,
+      { action: 'review_queue', stage, query, offset, limit },
+      signal,
+    );
+    return {
+      data: { ...old, action: 'ecn_queue', rows: old.rows.map(bomRow), verified_count: 0 },
+      isLegacy: true,
+    };
+  }
+}
+
+// Never stitch a later page to a prefix from a different snapshot.
+async function loadQueue(
+  authority: BatchAuthority,
+  filters: QueueFilters,
+  count: number,
+  signal: AbortSignal,
+  previous?: EcnQueuePage,
+) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const prefix =
+      attempt === 0 && previous?.activity && previous.rows.length < count ? previous : undefined;
+    const items = [...(prefix?.rows ?? [])];
+    let marker = prefix?.activity;
+    while (items.length < count) {
+      const page = await queueSlice(
+        authority,
+        filters,
+        items.length,
+        Math.min(count - items.length, 200),
+        signal,
+      );
+      const { data } = page;
+      if (items.length && marker !== data.activity) break;
+      marker = data.activity;
+      items.push(...data.rows);
+      if (!data.rows.length || items.length >= data.total || items.length >= count) {
+        const entries = new Map(items.map((r) => [identity(r), r]));
+        return { ...page, data: { ...data, rows: [...entries.values()] } };
+      }
+    }
+  }
+  throw new Error('The queue changed while loading. Refresh to review the latest proposals.');
 }
 
 function PracticeHandoff() {
@@ -290,58 +384,62 @@ function ReviewWorkspace({
         : undefined,
     series = chosen?.source_revision,
     version = chosen?.revision;
+  const [selection, setSelection] = useState<{ key: string; ids: string[] }>({ key: '', ids: [] });
+  const [reviewing, setReviewing] = useState<EcnQueueItem[]>();
+  const [stale, setStale] = useState('');
+  const selectable =
+    allowed && !legacy && stage === 'submitted' && !!page?.supports_batch && !listError;
+  const candidates = selectable ? (rows ?? []).filter(canSelectEcn) : [];
+  const checkedIds = selection.key === listKey ? selection.ids : [];
+  const selectedRows = candidates.filter((r) => checkedIds.includes(identity(r)));
+  const problem = selectionProblem(selectedRows);
+  function check(items: EcnQueueItem[]) {
+    setSelection({ key: listKey, ids: items.map(identity) });
+  }
+  const currentPage = useEffectEvent(() => page);
+  const acceptPage = useEffectEvent(
+    (data: EcnQueuePage, oldPage: EcnQueuePage | undefined, isLegacy: boolean) => {
+      if (oldPage && oldPage !== page) return;
+      setStale('');
+      setFailure(null);
+      setLegacy(isLegacy);
+      if (stage === 'submitted' && oldPage) {
+        const fresh = new Set(data.rows.filter(canSelectEcn).map(identity));
+        const keep = selectedRows.filter((r) => fresh.has(identity(r)));
+        const gone =
+          chosen?.status === 'submitted' &&
+          !data.rows.some((r) => identity(r) === identity(chosen)) &&
+          (oldPage.rows.includes(chosen) || data.rows.length === data.total);
+        if (gone || keep.length < selectedRows.length || (!data.supports_batch && reviewing)) {
+          check(keep);
+          setReviewing(undefined);
+          if (gone) {
+            setLink(undefined);
+            setLinked(undefined);
+            setSelected(identity(chosen));
+          }
+          setNotice(
+            (gone ? chosen.part_number : 'A selected ECN') +
+              ' is no longer awaiting approval in this list. Review the remaining proposals.',
+          );
+        }
+      }
+      setList({ key: listKey, data });
+    },
+  );
+  const filters = useMemo(
+    () => ({ stage, kind, query: query.trim(), order }),
+    [stage, kind, query, order],
+  );
   useEffect(() => {
     if (!active) return;
     const controller = new AbortController();
     const timer = window.setTimeout(
       () => {
-        const filters = { stage, kind, query: query.trim(), offset, limit: pageSize };
-        const original = { action: 'ecn_queue' as const, ...filters };
-        const request =
-          stage === 'verified'
-            ? original
-            : { ...original, order, include_dependencies: stage === 'submitted' };
-        void readBomWorkspace(authority, request, controller.signal)
-          .catch((e: unknown) => {
-            if (!(e instanceof BomCatalogUnavailable) || request === original) throw e;
-            return readBomWorkspace(authority, original, controller.signal);
-          })
-          .then((data) => {
-            if (!controller.signal.aborted) setLegacy(false);
-            return data;
-          })
-          .catch(async (e: unknown) => {
-            if (!(e instanceof BomCatalogUnavailable)) throw e;
-            if (!controller.signal.aborted) setLegacy(true);
-            if (stage === 'verified' || kind === 'part' || kind === 'copy')
-              return {
-                action: 'ecn_queue' as const,
-                rows: [],
-                total: 0,
-                submitted_count: 0,
-                approved_count: 0,
-                verified_count: 0,
-              };
-            const old = await readBomWorkspace(
-              authority,
-              { action: 'review_queue', stage, query: query.trim(), offset, limit: pageSize },
-              controller.signal,
-            );
-            return {
-              ...old,
-              action: 'ecn_queue' as const,
-              rows: old.rows.map(bomRow),
-              verified_count: 0,
-            };
-          })
-          .then((data) => {
-            if (controller.signal.aborted) return;
-            setFailure(null);
-            setList((old) => {
-              const prefix = old?.key === listKey && offset ? old.data.rows.slice(0, offset) : [];
-              const entries = new Map([...prefix, ...data.rows].map((r) => [identity(r), r]));
-              return { key: listKey, data: { ...data, rows: [...entries.values()] } };
-            });
+        const old = currentPage();
+        void loadQueue(authority, filters, offset + pageSize, controller.signal, old)
+          .then(({ data, isLegacy }) => {
+            if (!controller.signal.aborted) acceptPage(data, old, isLegacy);
           })
           .catch((e) => {
             if (!controller.signal.aborted)
@@ -352,13 +450,72 @@ function ReviewWorkspace({
               });
           });
       },
-      offset || !query.trim() ? 0 : 100,
+      offset || !filters.query ? 0 : 100,
     );
     return () => {
       window.clearTimeout(timer);
       controller.abort();
     };
-  }, [active, authority, kind, listKey, offset, query, stage, order]);
+  }, [active, authority, filters, listKey, offset]);
+  useEffect(() => {
+    if (
+      !active ||
+      busy ||
+      stage !== 'submitted' ||
+      !page ||
+      listError ||
+      (offset >= page.rows.length && offset > 0 && page.total > page.rows.length)
+    )
+      return;
+    const controller = new AbortController();
+    const { signal } = controller;
+    let timer: number | undefined,
+      running = false;
+    async function checkQueue() {
+      if (signal.aborted || running || document.hidden || !page) return;
+      running = true;
+      window.clearTimeout(timer);
+      try {
+        if (page.activity) {
+          const marker = await readBomWorkspace(authority, { action: 'ecn_activity' }, signal);
+          if (marker.activity === page.activity) {
+            if (!signal.aborted) setStale('');
+            return;
+          }
+        }
+        const { data, isLegacy } = await loadQueue(
+          authority,
+          filters,
+          Math.max(pageSize, page.rows.length),
+          signal,
+        );
+        if (!signal.aborted) acceptPage(data, page, isLegacy);
+      } catch (e) {
+        if (!signal.aborted && !(e instanceof WorkspaceAccessChanged)) {
+          setStale('Live updates paused. Refresh the queue before approving changes.');
+          setReviewing(undefined);
+        }
+      } finally {
+        running = false;
+        if (!signal.aborted) schedule();
+      }
+    }
+    function schedule() {
+      timer = window.setTimeout(() => void checkQueue(), page?.activity ? 2000 : 10000);
+    }
+    function resume() {
+      if (!document.hidden) void checkQueue();
+    }
+    document.addEventListener('visibilitychange', resume);
+    window.addEventListener('focus', resume);
+    schedule();
+    return () => {
+      controller.abort();
+      window.clearTimeout(timer);
+      document.removeEventListener('visibilitychange', resume);
+      window.removeEventListener('focus', resume);
+    };
+  }, [active, busy, stage, page, authority, filters, listError, offset]);
   useEffect(() => {
     if (!active || !listEnd.current || !page || page.rows.length >= page.total || listError || busy)
       return;
@@ -481,10 +638,15 @@ function ReviewWorkspace({
     };
   }, [active, busy, authority, proposal, detailKey]);
   function refresh() {
+    setStale('');
+    setReviewing(undefined);
+    check([]);
     setOffset(0);
     setEpoch((n) => n + 1);
   }
   function selectStage(next: Stage) {
+    check([]);
+    setStale('');
     setLink(undefined);
     setStage(next);
     setOffset(0);
@@ -592,12 +754,63 @@ function ReviewWorkspace({
                 onChange={(e) => {
                   setLink(undefined);
                   setQuery(e.target.value);
+                  check([]);
+                  setStale('');
                   setOffset(0);
                   setSelected(undefined);
                 }}
               />
             </label>
           </div>
+          {stale && (
+            <p className="brq-notice" role="alert">
+              {stale}
+            </p>
+          )}
+          {selectable && (
+            <div className="brq-batch">
+              <button
+                className="settings-button"
+                disabled={busy || !!stale || !candidates.length || candidates.length > maxApprovals}
+                onClick={() => check(candidates)}
+              >
+                Select loaded
+              </button>
+              <button
+                className="settings-button"
+                disabled={busy || !selectedRows.length}
+                onClick={() => check([])}
+              >
+                Clear selection
+              </button>
+              <span>
+                {problem ||
+                  (candidates.length > maxApprovals
+                    ? 'Select up to 200 individual ECNs.'
+                    : candidates.length + ' available to select')}
+              </span>
+              <button
+                className="workspace-primary"
+                disabled={busy || !!stale || !!problem || !selectedRows.length}
+                onClick={() => setReviewing(selectedRows)}
+              >
+                Review selected ({selectedRows.length})
+              </button>
+            </div>
+          )}
+          {selectable && reviewing && (
+            <EcnBatchReview
+              rows={reviewing}
+              authority={authority}
+              assignTypes={hasPermission(owner, access, 'assign_part_types')}
+              onBusy={setBusy}
+              onClose={() => setReviewing(undefined)}
+              onFinish={(message) => {
+                actionFinished(message);
+                onChanged();
+              }}
+            />
+          )}
           {!!page?.waiting_count && (
             <p className="brq-notice">
               {page.waiting_count} waiting on components · Preliminary BOMs are listed separately
@@ -621,51 +834,85 @@ function ReviewWorkspace({
           <div className="brq-columns">
             <div className="brq-list" aria-label="Proposals" ref={listScroll}>
               {rows?.map((row) => (
-                <button
-                  type="button"
-                  key={identity(row)}
-                  className="brq-item"
-                  disabled={busy}
-                  aria-pressed={chosen === row}
-                  onClick={() => {
-                    setLink(undefined);
-                    setSelected(identity(row));
-                    setNotice('');
-                  }}
-                >
-                  <span className="brq-row-top">
-                    <strong>{row.part_number}</strong>
-                    <span>
-                      {row.kind === 'bom' ? 'BOM' : row.kind === 'copy' ? 'Assembly copy' : 'Part'}{' '}
-                      · {revisionName(row.revision_label)}
+                <div className="brq-choice" key={identity(row)}>
+                  {selectable && canSelectEcn(row) && (
+                    <label>
+                      <input
+                        type="checkbox"
+                        aria-label={
+                          'Select ' +
+                          ecnKind(row) +
+                          ' ' +
+                          row.part_number +
+                          ' ' +
+                          revisionName(row.revision_label)
+                        }
+                        checked={checkedIds.includes(identity(row))}
+                        disabled={
+                          busy ||
+                          !!stale ||
+                          (!checkedIds.includes(identity(row)) &&
+                            selectedRows.length >= maxApprovals)
+                        }
+                        onChange={(e) =>
+                          check(
+                            e.target.checked
+                              ? [...selectedRows, row]
+                              : selectedRows.filter((r) => r !== row),
+                          )
+                        }
+                      />
+                    </label>
+                  )}
+                  <button
+                    type="button"
+                    className="brq-item"
+                    disabled={busy}
+                    aria-pressed={chosen === row}
+                    onClick={() => {
+                      setLink(undefined);
+                      setSelected(identity(row));
+                      setNotice('');
+                    }}
+                  >
+                    <span className="brq-row-top">
+                      <strong>{row.part_number}</strong>
+                      <span>
+                        {row.kind === 'bom'
+                          ? 'BOM'
+                          : row.kind === 'copy'
+                            ? 'Assembly copy'
+                            : 'Part'}{' '}
+                        · {revisionName(row.revision_label)}
+                      </span>
                     </span>
-                  </span>
-                  <span>{row.description}</span>
-                  {row.kind === 'copy' && (
-                    <small>
-                      {row.serial_scope ? 'Serial ' + row.serial_scope : 'Reusable design'}
-                      {row.status === 'verified' && ' · Released to pc/MRP practice'}
-                      {row.status === 'approved' && ' · Approved in Companion'}
-                    </small>
-                  )}
-                  {row.status === 'preliminary' ? (
-                    <small>
-                      Waiting on {row.dependencies?.map((d) => d.part_number).join(', ')}
-                    </small>
-                  ) : (
-                    <small>
-                      {row.submitted_by} · {when(row.submitted_at)}
-                    </small>
-                  )}
-                  <EcnWaiting row={row} observedAt={page?.observed_at} />
-                  {row.status === 'verified' && (
-                    <small>
-                      {row.planning_capture
-                        ? 'First plan · ' + row.planning_capture.planning_as_of
-                        : 'Awaiting matching planning capture'}
-                    </small>
-                  )}
-                </button>
+                    <span>{row.description}</span>
+                    {row.kind === 'copy' && (
+                      <small>
+                        {row.serial_scope ? 'Serial ' + row.serial_scope : 'Reusable design'}
+                        {row.status === 'verified' && ' · Released to pc/MRP practice'}
+                        {row.status === 'approved' && ' · Approved in Companion'}
+                      </small>
+                    )}
+                    {row.status === 'preliminary' ? (
+                      <small>
+                        Waiting on {row.dependencies?.map((d) => d.part_number).join(', ')}
+                      </small>
+                    ) : (
+                      <small>
+                        {row.submitted_by} · {when(row.submitted_at)}
+                      </small>
+                    )}
+                    <EcnWaiting row={row} observedAt={page?.observed_at} />
+                    {row.status === 'verified' && (
+                      <small>
+                        {row.planning_capture
+                          ? 'First plan · ' + row.planning_capture.planning_as_of
+                          : 'Awaiting matching planning capture'}
+                      </small>
+                    )}
+                  </button>
+                </div>
               ))}
               <div ref={listEnd} />
               {!rows?.length && !listError && (
@@ -688,7 +935,11 @@ function ReviewWorkspace({
               <p role="alert">The linked proposal is no longer available for review. {linkError}</p>
             )}
             {chosen && (
-              <article className="brq-detail" aria-label="Selected proposal">
+              <article
+                className="brq-detail"
+                aria-label="Selected proposal"
+                inert={!!stale || !!listError}
+              >
                 <div className="brq-reading" key={'reading:' + detailKey}>
                   <header className="brq-part">
                     <div>

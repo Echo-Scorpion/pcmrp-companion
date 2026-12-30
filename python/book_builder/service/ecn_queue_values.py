@@ -4,6 +4,7 @@ from typing import Annotated, Literal
 
 from pydantic import Field
 
+from .api_contract import Digest
 from .ecn_correction_values import EcnCorrection
 from .policy_values import Model, PartNumber
 
@@ -71,7 +72,17 @@ class EcnQueueItem(Model):
     verified_at: str | None = None
 
 
+class ReadEcnActivity(Model):
+    action: Literal["ecn_activity"]
+
+
+class EcnActivity(ReadEcnActivity):
+    activity: Digest
+
+
 class EcnQueuePage(Model):
+    activity: Digest | None = None
+    supports_batch: bool = False
     action: Literal["ecn_queue"]
     rows: tuple[EcnQueueItem, ...]
     total: int

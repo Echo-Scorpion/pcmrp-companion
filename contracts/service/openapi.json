@@ -2657,6 +2657,49 @@
         "title": "ApproveDrawing",
         "type": "object"
       },
+      "ApproveEcns": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "const": "approve_ecns",
+            "title": "Action",
+            "type": "string"
+          },
+          "approvals": {
+            "items": {
+              "discriminator": {
+                "mapping": {
+                  "approve": "#/components/schemas/BatchBom",
+                  "approve_copy": "#/components/schemas/BatchCopy",
+                  "approve_part": "#/components/schemas/BatchPart"
+                },
+                "propertyName": "action"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/BatchBom"
+                },
+                {
+                  "$ref": "#/components/schemas/BatchPart"
+                },
+                {
+                  "$ref": "#/components/schemas/BatchCopy"
+                }
+              ]
+            },
+            "maxItems": 200,
+            "minItems": 1,
+            "title": "Approvals",
+            "type": "array"
+          }
+        },
+        "required": [
+          "action",
+          "approvals"
+        ],
+        "title": "ApproveEcns",
+        "type": "object"
+      },
       "ApprovedLead": {
         "additionalProperties": false,
         "properties": {
@@ -3124,6 +3167,164 @@
           "count"
         ],
         "title": "AuthorFeedbackPreview",
+        "type": "object"
+      },
+      "BatchBom": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "const": "approve",
+            "title": "Action",
+            "type": "string"
+          },
+          "effective_date": {
+            "format": "date",
+            "title": "Effective Date",
+            "type": "string"
+          },
+          "expected_revision": {
+            "maximum": 2147483646,
+            "minimum": 0,
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "parent_part_number": {
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Parent Part Number",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Reason",
+            "type": "string"
+          },
+          "serial_scope": {
+            "default": "",
+            "maxLength": 256,
+            "title": "Serial Scope",
+            "type": "string"
+          },
+          "source_fingerprint": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Source Fingerprint",
+            "type": "string"
+          },
+          "source_revision": {
+            "maxLength": 256,
+            "title": "Source Revision",
+            "type": "string"
+          },
+          "submission_id": {
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "title": "Submission Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "parent_part_number",
+          "source_revision",
+          "action",
+          "expected_revision",
+          "source_fingerprint",
+          "reason",
+          "effective_date",
+          "submission_id"
+        ],
+        "title": "BatchBom",
+        "type": "object"
+      },
+      "BatchCopy": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "const": "approve_copy",
+            "title": "Action",
+            "type": "string"
+          },
+          "content_hash": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Content Hash",
+            "type": "string"
+          },
+          "expected_revision": {
+            "maximum": 2147483646,
+            "minimum": 0,
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "proposal_id": {
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "title": "Proposal Id",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Reason",
+            "type": "string"
+          },
+          "submission_id": {
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "title": "Submission Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "proposal_id",
+          "expected_revision",
+          "content_hash",
+          "submission_id",
+          "reason"
+        ],
+        "title": "BatchCopy",
+        "type": "object"
+      },
+      "BatchPart": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "const": "approve_part",
+            "title": "Action",
+            "type": "string"
+          },
+          "expected_revision": {
+            "maximum": 2147483646,
+            "minimum": 0,
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "part_number": {
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Part Number",
+            "type": "string"
+          },
+          "proposal_id": {
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "title": "Proposal Id",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "part_number",
+          "expected_revision",
+          "reason",
+          "proposal_id"
+        ],
+        "title": "BatchPart",
         "type": "object"
       },
       "BinderEntry": {
@@ -4466,6 +4667,22 @@
             "title": "Action",
             "type": "string"
           },
+          "approval_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Approval Ids"
+          },
           "number_offer": {
             "anyOf": [
               {
@@ -4507,6 +4724,23 @@
             ],
             "default": null,
             "title": "Proposal Id"
+          },
+          "queued_boms": {
+            "anyOf": [
+              {
+                "items": {
+                  "maxLength": 256,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Queued Boms"
           },
           "revision": {
             "anyOf": [
@@ -15957,6 +16191,27 @@
         "title": "DuplicateBom",
         "type": "object"
       },
+      "EcnActivity": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "const": "ecn_activity",
+            "title": "Action",
+            "type": "string"
+          },
+          "activity": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Activity",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "activity"
+        ],
+        "title": "EcnActivity",
+        "type": "object"
+      },
       "EcnCorrection": {
         "additionalProperties": false,
         "properties": {
@@ -16337,6 +16592,19 @@
             "title": "Action",
             "type": "string"
           },
+          "activity": {
+            "anyOf": [
+              {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Activity"
+          },
           "approved_count": {
             "title": "Approved Count",
             "type": "integer"
@@ -16363,6 +16631,11 @@
           "submitted_count": {
             "title": "Submitted Count",
             "type": "integer"
+          },
+          "supports_batch": {
+            "default": false,
+            "title": "Supports Batch",
+            "type": "boolean"
           },
           "total": {
             "title": "Total",
@@ -41468,6 +41741,21 @@
           "part_number"
         ],
         "title": "ReadDrawingReview",
+        "type": "object"
+      },
+      "ReadEcnActivity": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "const": "ecn_activity",
+            "title": "Action",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "title": "ReadEcnActivity",
         "type": "object"
       },
       "ReadEcnQueue": {
@@ -72298,6 +72586,7 @@
                 "approve": "#/components/schemas/ReviewBom",
                 "approve_copy": "#/components/schemas/ReviewCopy",
                 "approve_drawing": "#/components/schemas/ApproveDrawing",
+                "approve_ecns": "#/components/schemas/ApproveEcns",
                 "approve_part": "#/components/schemas/ReviewPart",
                 "approve_substitute": "#/components/schemas/DecideSubstitute",
                 "clone": "#/components/schemas/CloneBomBranch",
@@ -72379,6 +72668,9 @@
               },
               {
                 "$ref": "#/components/schemas/ReviewBom"
+              },
+              {
+                "$ref": "#/components/schemas/ApproveEcns"
               },
               {
                 "$ref": "#/components/schemas/ManageBomIdentity"
@@ -72494,6 +72786,7 @@
                 "discover": "#/components/schemas/DiscoverBoms",
                 "drawing_copies": "#/components/schemas/ReadDrawingCopies",
                 "drawing_review": "#/components/schemas/ReadDrawingReview",
+                "ecn_activity": "#/components/schemas/ReadEcnActivity",
                 "ecn_queue": "#/components/schemas/ReadEcnQueue",
                 "history": "#/components/schemas/ReadBomHistory",
                 "import_preview": "#/components/schemas/PreviewBomImport",
@@ -72541,6 +72834,9 @@
               },
               {
                 "$ref": "#/components/schemas/ReadEcnQueue"
+              },
+              {
+                "$ref": "#/components/schemas/ReadEcnActivity"
               },
               {
                 "$ref": "#/components/schemas/ReadBomHistory"
@@ -72638,6 +72934,7 @@
                 "discover": "#/components/schemas/BomCatalogPage",
                 "drawing_copies": "#/components/schemas/DrawingCopiesResult",
                 "drawing_review": "#/components/schemas/DrawingReviewResult",
+                "ecn_activity": "#/components/schemas/EcnActivity",
                 "ecn_queue": "#/components/schemas/EcnQueuePage",
                 "history": "#/components/schemas/BomHistoryPage",
                 "import_preview": "#/components/schemas/BomImportPreview",
@@ -72685,6 +72982,9 @@
               },
               {
                 "$ref": "#/components/schemas/EcnQueuePage"
+              },
+              {
+                "$ref": "#/components/schemas/EcnActivity"
               },
               {
                 "$ref": "#/components/schemas/BomHistoryPage"

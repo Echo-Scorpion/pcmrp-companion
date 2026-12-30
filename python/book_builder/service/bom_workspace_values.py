@@ -58,9 +58,10 @@ from .drawing_review_values import (
     WithdrawDrawing,
 )
 from .ecn_correction_values import CorrectionOccurrence, EcnCorrection, ResolveCorrection, ReturnBom
-from .ecn_queue_values import EcnQueuePage, PlanningCapture, ReadEcnQueue
+from .ecn_queue_values import EcnActivity, EcnQueuePage, PlanningCapture, ReadEcnActivity, ReadEcnQueue
 from .part_ecn_values import (
     CreateBom,
+    EcnId,
     PartDetail,
     PartDetailResult,
     PartEcns,
@@ -253,6 +254,43 @@ class ReviewBom(BomIdentity):
 NumberOfferId = Annotated[str, Field(pattern=r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")]
 
 
+class BatchBom(ReviewBom):
+    action: Literal["approve"]
+    submission_id: EcnId
+
+
+class BatchPart(ReviewPart):
+    action: Literal["approve_part"]
+    proposal_id: EcnId
+
+
+class BatchCopy(ReviewCopy):
+    action: Literal["approve_copy"]
+
+
+class ApproveEcns(Model):
+    action: Literal["approve_ecns"]
+    approvals: Annotated[
+        tuple[Annotated[BatchBom | BatchPart | BatchCopy, Field(discriminator="action")], ...],
+        Field(min_length=1, max_length=200),
+    ]
+
+    @model_validator(mode="after")
+    def distinct_decisions(self):
+        targets = set()
+        for item in self.approvals:
+            if isinstance(item, BatchCopy):
+                key = ("copy", item.proposal_id)
+            elif isinstance(item, BatchPart):
+                key = ("part", item.part_number)
+            else:
+                key = ("bom", item.parent_part_number)
+            if key in targets:
+                raise ValueError("Select only one revision of each proposal")
+            targets.add(key)
+        return self
+
+
 class ReadNumberRule(Model):
     action: Literal["number_rule"]
     origin_role: NumberRole
@@ -358,6 +396,7 @@ class WorkspaceQuery(Model):
         | ListCopies
         | ReadCopy
         | ReadEcnQueue
+        | ReadEcnActivity
         | ReadBomHistory
         | CompareBom
         | CompareDesigns
@@ -399,6 +438,7 @@ class WorkspaceCommand(Model):
         | ReturnBom
         | ResolveCorrection
         | ReviewBom
+        | ApproveEcns
         | ManageBomIdentity
         | OfferBomNumber
         | CloneBomBranch
@@ -636,6 +676,8 @@ class ProposalPage(Model):
 
 
 class BomCommandReceipt(Model):
+    approval_ids: tuple[EcnId, ...] | None = Field(default=None, exclude_if=lambda value: value is None)
+    queued_boms: tuple[PartNumber, ...] | None = Field(default=None, exclude_if=lambda value: value is None)
     number_offer: BomNumberOffer | None = None
     revision_label: str = ""
     revision: int | None = None
@@ -660,6 +702,7 @@ class WorkspaceReadResponse(Model):
         | CopyDetail
         | CopyPage
         | EcnQueuePage
+        | EcnActivity
         | BomHistoryPage
         | ComparisonPage
         | DesignComparison

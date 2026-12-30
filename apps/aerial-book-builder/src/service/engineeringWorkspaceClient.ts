@@ -16,6 +16,7 @@ type Authority = { context: ServiceContext; onAccessLost: () => void };
 type Query = WorkspaceQuery['query'];
 type Command = WorkspaceCommand['command'];
 const headers = { 'X-PCMRP-Contract': 'companion-v1' } as const;
+export class BatchApprovalRejected extends Error {}
 export class WorkspaceAccessChanged extends Error {}
 export class BomNumberInUse extends Error {}
 
@@ -403,6 +404,16 @@ export async function changeBomWorkspace(
     throw new DirectReleaseError(
       'unavailable',
       'Your account does not have permission to release this BOM.',
+    );
+  if (
+    command.action === 'approve_ecns' &&
+    reply.response &&
+    [400, 409, 413, 422].includes(reply.response.status) &&
+    reply.error?.error !== 'context_changed' &&
+    reply.error?.error !== 'changed_command'
+  )
+    throw new BatchApprovalRejected(
+      'No ECNs were approved by this request. A proposal changed or is ineligible. Review the refreshed queue.',
     );
   const result = checked(
     authority,

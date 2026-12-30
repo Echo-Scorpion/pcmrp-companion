@@ -2,6 +2,21 @@
   "pending": [],
   "releases": [
     {
+      "version": "0.1.65",
+      "date": "2026-12-30",
+      "title": "Review several ECNs together",
+      "changes": [
+        {
+          "area": "ECNs",
+          "text": "Awaiting approval updates as other reviewers work and prevents conflicting decisions from being recorded twice."
+        },
+        {
+          "area": "ECNs",
+          "text": "Select multiple changes and review them together before approval, with automatic delivery for eligible BOMs."
+        }
+      ]
+    },
+    {
       "version": "0.1.64",
       "date": "2026-12-30",
       "title": "Review suggestions and finish employee setup",

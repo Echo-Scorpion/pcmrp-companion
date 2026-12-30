@@ -989,6 +989,30 @@ def workspace_change(db, reader, state, actor, q, *, number_rule=None):
     return change_proposal(db, reader, actor, q)
 
 
+def approve_ecns(db, editor, reader, state, actor, batch):
+    """Caller holds the service write lock. A failed decision rolls back every event and delivery request."""
+    from .bom_routine_delivery import request_delivery
+
+    identities, numbers = [], []
+    for item in batch.approvals:
+        # The discriminated input permits only approvals. Reuse the individual decisions' source,
+        # permission, submission, supersession and correction checks under the same state lock.
+        decision = workspace_change(db, reader, state, actor, item)
+        if decision["status"] != "approved" or decision["revision"] != item.expected_revision:
+            reject(409, "invalid_bom_transition")
+        identities.append(item.proposal_id if item.action == "approve_part" else item.submission_id)
+        numbers.extend(decision["parents"])
+    if len(set(identities)) != len(identities):
+        reject(409, "invalid_bom_transition")
+    # No direct writes. The existing routine policy alone decides whether an approved BOM is queued.
+    queued = [
+        item.parent_part_number
+        for item in batch.approvals
+        if item.action == "approve" and request_delivery(db, editor, actor, item)
+    ]
+    return receipt("approve_ecns", "approved", numbers, approval_ids=identities, queued_boms=queued)
+
+
 def execute_workspace(editor, actor, context, request):
     from .bom_analysis import analysis
     from .bom_analysis_values import ANALYSIS_ROUTES
@@ -1027,6 +1051,7 @@ def execute_workspace(editor, actor, context, request):
                 "release_part",
                 *DRAWING_WRITES,
                 "approve_part",
+                "approve_ecns",
                 "return_bom",
                 "resolve_correction",
                 "return_part",
@@ -1062,6 +1087,11 @@ def execute_workspace(editor, actor, context, request):
     destination = (None, None)
     with editor.store.transaction() as db:
         authorize(db, actor)
+        if request.path == "/engineering/bom/workspace" and q.action == "ecn_activity":
+            from .engineering_ecn_queue import queue_activity
+
+            editor.store.state(db)
+            return 200, envelope | {"result": {"action": q.action, "activity": queue_activity(db)}}
         if request.path == "/engineering/bom/workspace" and q.action in {
             "part_detail",
             "review_detail",
@@ -1161,6 +1191,7 @@ def execute_workspace(editor, actor, context, request):
             "save_copy",
             "submit_copy",
             "approve_copy",
+            "approve_ecns",
         }:
             _ = reader.master_units
         try:
@@ -1226,13 +1257,14 @@ def execute_workspace(editor, actor, context, request):
                         state = state | {
                             "verified_at": verified_at if verified_at and verified_at <= datetime.now(UTC) else None
                         }
-                    result = (
-                        decide(db, reader, actor, q, evidence)
-                        if drawing
-                        else workspace_change(
+                    if drawing:
+                        result = decide(db, reader, actor, q, evidence)
+                    elif q.action == "approve_ecns":
+                        result = approve_ecns(db, editor, reader, state, actor, q)
+                    else:
+                        result = workspace_change(
                             db, reader, state, actor, q, number_rule=getattr(editor, "number_rule", None)
                         )
-                    )
                     if q.action == "approve":
                         from .bom_routine_delivery import request_delivery
 
