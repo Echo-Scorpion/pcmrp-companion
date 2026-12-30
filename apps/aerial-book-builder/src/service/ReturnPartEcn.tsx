@@ -1,3 +1,4 @@
+import { nextPartRevision } from './partReviewState';
 import { useEffect, useRef, useState } from 'react';
 import { canonicalUuid } from '../lib/remoteProtocol';
 import { changeBomWorkspace } from './engineeringWorkspaceClient';
@@ -77,7 +78,8 @@ export function ReturnPartEcn({
               saved.status !== 'preliminary' ||
               saved.parents.length !== 1 ||
               saved.parents[0] !== number ||
-              saved.revision !== (needsNumber ? 1 : draft.revision + 1) ||
+              saved.revision !==
+                (needsNumber ? nextPartRevision(0, saved.declined_through) : draft.revision + 1) ||
               !canonicalUuid(saved.proposal_id) ||
               saved.proposal_id === draft.proposal_id
             )

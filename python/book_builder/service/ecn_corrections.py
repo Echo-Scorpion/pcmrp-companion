@@ -120,11 +120,11 @@ def bom_corrections(db, saved):
         """SELECT action,revision,details->'corrections' AS corrections
              FROM companion_service.bom_workspace_events
             WHERE parent_part_number=%s AND source_revision=%s AND revision<=%s
-              AND action IN ('return_bom','resolve_correction','approve')
+              AND action IN ('return_bom','resolve_correction','approve','decline_bom')
             ORDER BY saved_at,event_id""",
         (saved["parent_part_number"], saved["source_revision"], saved["revision"]),
     ):
-        if item["action"] == "approve":
+        if item["action"] in {"approve", "decline_bom"}:
             # An older pending submission can be approved after a newer one was returned.
             # Its approval has no bearing on questions first raised on later saves.
             rows = {key: row for key, row in rows.items() if row["revision"] > item["revision"]}

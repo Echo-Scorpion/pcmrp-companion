@@ -75,6 +75,7 @@ def _entry(r, labels, today):
 def _comparison(db, reader, q, entry, labels):
     from .bom_routine_delivery import delivery_state
     from .ecn_corrections import bom_corrections, occurrences
+    from .ecn_declines import reviews_after_decline
 
     number, series, index = q.parent_part_number, q.source_revision, q.revision
     saved = revision(db, number, series, index)
@@ -115,6 +116,7 @@ def _comparison(db, reader, q, entry, labels):
     return dict(
         action="review_detail",
         corrections=bom_corrections(db, saved),
+        **({"decline_reviews": check} if (check := reviews_after_decline(db, saved)) else {}),
         occurrences=occurrences(saved) if entry["status"] == "submitted" else [],
         before_part_kind=before_kind if before_kind == "P" else None,
         after_part_kind="A" if before_kind == "P" else None,

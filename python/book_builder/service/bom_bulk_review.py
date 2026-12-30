@@ -2,6 +2,7 @@
 
 from pcmrp.source_dates import bom_line_effective
 
+from .bom_active import ACTIVE_BOMS
 from .bom_compare import raw
 from .bom_editor import _digest, _source_occurrences, source_structure
 from .bom_workspace_values import ReplacementReview
@@ -11,10 +12,10 @@ def _parents(db, reader, part):
     parents = set(reader.copy_parents.get(part, ()))
     drafts = {}
     for row in db.execute(
-        """SELECT * FROM (
+        f"""SELECT * FROM (
              SELECT DISTINCT ON(parent_part_number,source_revision) parent_part_number,source_revision,
                     source_fingerprint,revision,lines
-             FROM companion_service.preliminary_bom_revisions
+             FROM {ACTIVE_BOMS}
              ORDER BY parent_part_number,source_revision,revision DESC
            ) d WHERE parent_part_number=ANY(%s) OR lines @> jsonb_build_array(jsonb_build_object('part_number',%s::text))""",
         (list(parents), part),

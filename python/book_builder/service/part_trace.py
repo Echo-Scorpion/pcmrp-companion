@@ -24,6 +24,7 @@ _ECN = {
     "part_ecn_submit": "Submitted for review",
     "part_ecn_approve": "Approved in Engineering",
     "part_ecn_return": "Returned for changes",
+    "part_ecn_decline": "Declined in Engineering",
     "part_ecn_resolve": "Correction resolved",
     "part_ecn_queue": "Release requested",
     "part_ecn_result": "Release unconfirmed",
@@ -31,9 +32,20 @@ _ECN = {
 }
 # Literal values can include nested Literals. Only admit known scalar codes.
 _ACTIONS = {a for a in get_args(PurchaseAction) if isinstance(a, str)} | {
-    "create", "edit", "issue_po", "amend_po", "cancel_po", "receive_po",
-    "accept_receipt", "reject_receipt", "correct_receipt", "unknown", "conflict",
-    "unavailable", "supplier_unavailable", "source_unverified",
+    "create",
+    "edit",
+    "issue_po",
+    "amend_po",
+    "cancel_po",
+    "receive_po",
+    "accept_receipt",
+    "reject_receipt",
+    "correct_receipt",
+    "unknown",
+    "conflict",
+    "unavailable",
+    "supplier_unavailable",
+    "source_unverified",
 }
 _STOCK = {"onhand": "On hand", "onorder": "On order", "avail": "Available", "area2qty": "Area 2"}
 _ID = re.compile(r"[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}")

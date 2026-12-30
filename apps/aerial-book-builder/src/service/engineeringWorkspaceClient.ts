@@ -127,6 +127,10 @@ function checked<T extends { contract: string; context: ServiceContext }>(
     );
   if (code === 'bom_in_use')
     throw new Error('This part is still used by a BOM. Open Where Used to see its parents.');
+  if (code === 'ecn_decline_review')
+    throw new Error(
+      'An earlier revision was declined. Reopen this BOM or ECN and review the decision before continuing.',
+    );
   if (code === 'invalid_bom_transition')
     throw new Error('The current status or effective scope does not allow this change.');
   if (code === 'bom_unit_confirmation')

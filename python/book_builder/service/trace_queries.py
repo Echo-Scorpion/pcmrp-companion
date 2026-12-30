@@ -32,7 +32,7 @@ def read_trace(connection, actor, context, part_number):
     ecns = connection.execute(
         """SELECT saved_at AS at,revision,action,status,details->'ecn'->>'proposal_id' AS proposal,
                   CASE WHEN action='part_ecn_resolve' THEN details->'ecn'->'corrections' END AS corrections,
-                  CASE WHEN action='part_ecn_return' THEN details->>'reason'
+                  CASE WHEN action IN ('part_ecn_return','part_ecn_decline') THEN details->>'reason'
                        ELSE details->'ecn'->>'reason' END AS reason
            FROM companion_service.bom_workspace_events
            WHERE parent_part_number=%s AND left(action,9)='part_ecn_'

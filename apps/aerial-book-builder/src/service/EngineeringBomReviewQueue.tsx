@@ -1,3 +1,4 @@
+import { DeclineEcn } from './DeclineEcn';
 import { useCurrentShortcut } from './workspaceShortcuts';
 import { WorkspaceVisitContext } from './workspaceVisit';
 import { useContext, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
@@ -84,7 +85,7 @@ async function queueSlice(
   const { stage, kind, query, order } = filters;
   const original = { action: 'ecn_queue' as const, stage, kind, query, offset, limit };
   try {
-    if (stage !== 'verified') {
+    if (stage !== 'verified' && stage !== 'declined') {
       try {
         return {
           data: await readBomWorkspace(
@@ -101,7 +102,7 @@ async function queueSlice(
     return { data: await readBomWorkspace(authority, original, signal), isLegacy: false };
   } catch (e) {
     if (!(e instanceof BomCatalogUnavailable)) throw e;
-    if (stage === 'verified' || kind === 'part' || kind === 'copy')
+    if (stage === 'verified' || stage === 'declined' || kind === 'part' || kind === 'copy')
       return {
         data: {
           action: 'ecn_queue',
@@ -291,7 +292,8 @@ function ReviewWorkspace({
           draft.part_number === partFocus.part &&
           (draft.status === 'submitted' ||
             draft.status === 'approved' ||
-            draft.status === 'verified')
+            draft.status === 'verified' ||
+            draft.status === 'declined')
         )
           setStage(draft.status);
       })
@@ -328,17 +330,25 @@ function ReviewWorkspace({
       })
       .catch(async (e) => {
         if (controller.signal.aborted || e instanceof WorkspaceAccessChanged) return;
-        // The actionable review endpoint omits verified ECNs. Resolve that exact saved revision only.
+        // Closed decisions are history. Resolve only the linked revision and submission.
         try {
           const released = await readBomWorkspace(
             authority,
             { action: 'ecn_queue', kind: 'bom', stage: 'verified', bom_target: target },
             controller.signal,
           );
-          const item = released.rows.find(
+          const history =
+            !released.rows.length && released.supports_decline
+              ? await readBomWorkspace(
+                  authority,
+                  { action: 'ecn_queue', kind: 'bom', stage: 'declined', bom_target: target },
+                  controller.signal,
+                )
+              : released;
+          const item = history.rows.find(
             (row) =>
               row.kind === 'bom' &&
-              row.status === 'verified' &&
+              (row.status === 'verified' || row.status === 'declined') &&
               (!link.proposalId || row.proposal_id === link.proposalId) &&
               row.part_number === link.part &&
               row.revision === link.id &&
@@ -347,7 +357,7 @@ function ReviewWorkspace({
           if (!item) throw e;
           if (!controller.signal.aborted) {
             setLinked(item);
-            setStage('verified');
+            setStage(item.status === 'declined' ? 'declined' : 'verified');
             setLinkError('');
           }
         } catch (failure) {
@@ -696,6 +706,9 @@ function ReviewWorkspace({
                     page?.approved_count,
                   ],
                   ['verified', 'Released', page?.verified_count],
+                  ...(list?.data.supports_decline || stage === 'declined'
+                    ? [['declined', 'Declined', page?.declined_count] as const]
+                    : []),
                 ] as const
               ).map(([name, label, count]) => (
                 <button
@@ -725,7 +738,7 @@ function ReviewWorkspace({
                 <option value="copy">Assembly copies</option>
               </select>
             </label>
-            {stage !== 'verified' && !legacy && (
+            {stage !== 'verified' && stage !== 'declined' && !legacy && (
               <label className="brq-kind">
                 Order
                 <select
@@ -904,6 +917,11 @@ function ReviewWorkspace({
                       </small>
                     )}
                     <EcnWaiting row={row} observedAt={page?.observed_at} />
+                    {row.status === 'declined' && row.declined_at && (
+                      <small>
+                        Declined by {row.declined_by} · {when(row.declined_at)}
+                      </small>
+                    )}
                     {row.status === 'verified' && (
                       <small>
                         {row.planning_capture
@@ -927,7 +945,9 @@ function ReviewWorkspace({
                           ? kind === 'copy'
                             ? 'No approved assembly copies.'
                             : 'No approved changes awaiting pc/MRP.'
-                          : 'No released ECNs.'}
+                          : stage === 'declined'
+                            ? 'No declined ECNs.'
+                            : 'No released ECNs.'}
                 </p>
               )}
             </div>
@@ -946,7 +966,7 @@ function ReviewWorkspace({
                       <h2>{chosen.part_number}</h2>
                       <p>{chosen.description}</p>
                     </div>
-                    {chosen.kind !== 'copy' && (
+                    {chosen.kind !== 'copy' && chosen.status !== 'declined' && (
                       <button
                         className="settings-button"
                         disabled={busy}
@@ -999,12 +1019,51 @@ function ReviewWorkspace({
                       }}
                     />
                   )}
-                  {chosen.kind === 'copy' && (
+                  {chosen.status === 'declined' && (
+                    <>
+                      <dl className="brq-metadata">
+                        <div>
+                          <dt>Revision</dt>
+                          <dd>{revisionName(chosen.revision_label)}</dd>
+                        </div>
+                        <div>
+                          <dt>Submitted by</dt>
+                          <dd>{chosen.submitted_by}</dd>
+                        </div>
+                        <div>
+                          <dt>Submitted</dt>
+                          <dd>{when(chosen.submitted_at)}</dd>
+                        </div>
+                        <div>
+                          <dt>Declined by</dt>
+                          <dd>{chosen.declined_by}</dd>
+                        </div>
+                        {chosen.declined_at && (
+                          <div>
+                            <dt>Declined</dt>
+                            <dd>{when(chosen.declined_at)}</dd>
+                          </div>
+                        )}
+                        {chosen.serial_scope && (
+                          <div>
+                            <dt>Serial scope</dt>
+                            <dd>{chosen.serial_scope}</dd>
+                          </div>
+                        )}
+                      </dl>
+                      <h3>Reason for declining</h3>
+                      <p className="brq-reason">{chosen.decline_reason}</p>
+                      <h3>Reason for change</h3>
+                      <p className="brq-reason">{chosen.reason}</p>
+                    </>
+                  )}
+                  {chosen.kind === 'copy' && chosen.status !== 'declined' && (
                     <AssemblyCopyEcn
                       key={'AssemblyCopyEcn:' + detailKey}
                       authority={authority}
                       row={chosen}
                       allowed={allowed}
+                      supportsDecline={!!page?.supports_decline}
                       canAssignType={hasPermission(owner, access, 'assign_part_types')}
                       onBusyChange={setBusy}
                       onChanged={onChanged}
@@ -1019,12 +1078,13 @@ function ReviewWorkspace({
                       }}
                     />
                   )}
-                  {chosen.kind === 'part' && (
+                  {chosen.kind === 'part' && chosen.status !== 'declined' && (
                     <PartEcnReview
                       key={'PartEcnReview:' + detailKey}
                       authority={authority}
                       row={chosen}
                       allowed={allowed}
+                      supportsDecline={!!page?.supports_decline}
                       onBusyChange={setBusy}
                       onChanged={onChanged}
                       onFinish={actionFinished}
@@ -1135,6 +1195,25 @@ function ReviewWorkspace({
                         onReload={refresh}
                         onOpenBom={() => onOpen(proposal.entry.parent_part_number)}
                         onBusyChange={setBusy}
+                      />
+                    )}
+                    {chosen && page?.supports_decline && proposal.entry.status === 'submitted' && (
+                      <DeclineEcn
+                        key={'decline-' + detailKey}
+                        authority={authority}
+                        row={chosen}
+                        disabled={busy}
+                        onBusyChange={setBusy}
+                        onFinish={actionFinished}
+                        onChanged={onChanged}
+                        target={{
+                          action: 'decline_bom',
+                          parent_part_number: proposal.entry.parent_part_number,
+                          source_revision: proposal.entry.source_revision,
+                          expected_revision: proposal.entry.revision,
+                          submission_id: proposal.entry.submission_id,
+                          source_fingerprint: proposal.entry.source_fingerprint,
+                        }}
                       />
                     )}
                     <ReturnBomEcn

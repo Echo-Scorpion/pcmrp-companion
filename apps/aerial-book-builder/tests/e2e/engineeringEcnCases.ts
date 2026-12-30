@@ -201,9 +201,10 @@ type Scenario = 'verified' | 'other_operation' | 'other_proposal';
 async function ecnService(
   page: Page,
   scenario: Scenario,
-  live?: 'approve' | 'stale' | 'lost' | 'paged',
+  live?: 'approve' | 'stale' | 'lost' | 'paged' | 'decline' | 'recheck',
 ) {
   let sequence = 1;
+  const declined = new Map<string, string>();
   let paused = false;
   const commands: WorkspaceCommand['command'][] = [];
   const queries: ReadEcnQueue[] = [];
@@ -299,15 +300,30 @@ async function ecnService(
             verified_count: 0,
           });
         }
-        const all = [part, bom, historic].filter(
-          (r) => q.kind === 'all' || !q.kind || r.kind === q.kind,
-        );
+        const all = [part, bom, historic]
+          .map(
+            (item): EcnQueueItem =>
+              declined.has(item.proposal_id)
+                ? {
+                    ...item,
+                    status: 'declined',
+                    declined_by: 'Alex Reviewer',
+                    declined_at: when,
+                    decline_reason: declined.get(item.proposal_id),
+                  }
+                : item,
+          )
+          .filter((r) => q.kind === 'all' || !q.kind || r.kind === q.kind);
         const matches = all.filter((r) => r.status === q.stage);
         return reply({
           action: q.action,
           total: matches.length,
           ...(live && { supports_batch: true, activity: String(sequence).padStart(64, '0') }),
           rows: matches,
+          ...(live === 'decline' && {
+            supports_decline: true,
+            declined_count: all.filter((r) => r.status === 'declined').length,
+          }),
           submitted_count: all.filter((r) => r.status === 'submitted').length,
           approved_count: all.filter((r) => r.status === 'approved').length,
           verified_count: all.filter((r) => r.status === 'verified').length,
@@ -342,7 +358,17 @@ async function ecnService(
           after_part_type: 'CNC Plasma',
           after_description: bom.description,
           source_changed: false,
-          direct_release_available: true,
+          direct_release_available: live !== 'recheck',
+          ...(live === 'recheck' && {
+            decline_reviews: [
+              {
+                revision: 3,
+                submission_id: anotherId,
+                reason: 'Keep the original hardware',
+              },
+              { revision: 2, submission_id: historic.proposal_id, reason: 'Check the hole pitch' },
+            ],
+          }),
           comparison: { action: 'compare', rows: [], before_comment: '', after_comment: '' },
         });
       }
@@ -381,6 +407,28 @@ async function ecnService(
     if (!path.endsWith('/command')) return;
     const { command: c } = JSON.parse(body) as WorkspaceCommand;
     commands.push(c);
+    if (live === 'recheck' && c.action === 'approve') {
+      bom.status = 'approved';
+      sequence++;
+      return reply({
+        action: 'approve',
+        status: 'approved',
+        revision: bom.revision,
+        parents: [bom.part_number],
+      });
+    }
+    if (c.action === 'decline_bom' || c.action === 'decline_part') {
+      const id = c.action === 'decline_bom' ? c.submission_id : c.proposal_id;
+      declined.set(id, c.reason);
+      sequence++;
+      return reply({
+        action: c.action,
+        parents: [c.action === 'decline_bom' ? c.parent_part_number : c.part_number],
+        revision: c.expected_revision,
+        proposal_id: id,
+        status: 'declined',
+      });
+    }
     if (c.action === 'approve_ecns') {
       if (live === 'lost') return lost;
       draft = { ...draft, status: 'approved' };
@@ -747,7 +795,9 @@ for (const scenario of ['verified', 'other_operation', 'other_proposal'] as cons
     if (scenario === 'verified') {
       await expect(page.getByText('Part ECN released and verified in pc/MRP.')).toBeVisible();
       await page.getByRole('button', { name: /^Released/ }).click();
-      await expect(page.getByRole('article').getByText('Verified in pc/MRP', { exact: true })).toBeVisible();
+      await expect(
+        page.getByRole('article').getByText('Verified in pc/MRP', { exact: true }),
+      ).toBeVisible();
       await expect(page.getByRole('article').getByRole('status')).toContainText(
         'No matching planning capture has been confirmed yet',
       );
@@ -773,6 +823,7 @@ test('Live ECNs drop a decision made elsewhere without switching the open approv
   const select = page.getByRole('checkbox', { name: /Select part 00045/ });
   await select.check();
   await expect(page.getByRole('article').getByText('Move plates to welding')).toBeVisible();
+  await expect(page.getByRole('button', { name: /Decline ECN|^Declined/ })).toHaveCount(0);
   elsewhere();
   await expect(select).toHaveCount(0, { timeout: 10000 });
   await expect(page.getByText(/no longer awaiting approval/)).toBeVisible();
@@ -868,4 +919,91 @@ test('Live ECNs replace the loaded prefix if another reviewer acts between pages
   await expect(page.getByRole('button', { name: 'Review selected (0)' })).toBeDisabled();
   expect(queries.map((q) => q.offset)).toEqual(expect.arrayContaining([0, 80]));
   expect(commands).toEqual([]);
+});
+
+test('Decline ECNs closes only the reviewed revision and keeps the decision history @unattended', async ({
+  page,
+}) => {
+  const { commands } = await ecnService(page, 'verified', 'decline');
+  const selection = page.getByRole('article', { name: 'Selected proposal' });
+  const decline = selection.getByRole('button', { name: 'Decline ECN' });
+  await decline.click({ timeout: 10000 });
+  const dialog = page.getByRole('dialog', { name: 'Decline ECN' });
+  const confirm = dialog.getByRole('button', { name: 'Confirm decline' });
+  const reason = dialog.getByLabel('Reason for declining');
+  await reason.fill('   ');
+  await expect(confirm).toBeDisabled();
+  await dialog.getByRole('button', { name: 'Cancel', exact: true }).click();
+  await expect(dialog).toBeHidden();
+  expect(commands).toEqual([]);
+  await decline.click();
+  await reason.fill('  Keep the existing stock unit  ');
+  await page.screenshot({ path: test.info().outputPath('decline-ecn.png') });
+  await confirm.click();
+  await expect(page.getByText(/00045 declined/)).toBeVisible();
+  await expect(page.getByRole('checkbox', { name: /Select part 00045/ })).toHaveCount(0);
+  await page.getByRole('button', { name: /FAB-001.*Fixture mount BOM/ }).click();
+  await decline.click();
+  await reason.fill('Keep the approved mount');
+  await confirm.click();
+  await expect(page.getByText(/No changes awaiting approval/)).toBeVisible();
+  expect(commands).toEqual([
+    {
+      action: 'decline_part',
+      part_number: '00045',
+      proposal_id: partId,
+      expected_revision: 3,
+      reason: 'Keep the existing stock unit',
+    },
+    {
+      action: 'decline_bom',
+      parent_part_number: 'FAB-001',
+      source_revision: 'B',
+      submission_id: bomId,
+      expected_revision: 4,
+      source_fingerprint: digest,
+      reason: 'Keep the approved mount',
+    },
+  ]);
+  await page.getByRole('button', { name: 'Declined 2' }).click();
+  await expect(selection.getByText('Alex Reviewer')).toBeVisible();
+  await expect(selection.getByText('Keep the existing stock unit')).toBeVisible();
+  await expect(selection.getByText('Move plates to welding')).toBeVisible();
+  await page.getByRole('button', { name: /FAB-001.*Fixture mount BOM/ }).click();
+  await expect(selection.getByText('Keep the approved mount')).toBeVisible();
+  await expect(selection.getByText('Shop instruction')).toBeVisible();
+  await expect(selection.getByRole('button')).toHaveCount(0);
+  await page.screenshot({ path: test.info().outputPath('declined-history.png') });
+  await page.getByRole('button', { name: /Released 1/ }).click();
+  await expect(selection.getByText('Earlier mount release')).toBeVisible();
+});
+
+test('Earlier decline requires individual review of the newer BOM before approval @unattended', async ({
+  page,
+}) => {
+  const { commands } = await ecnService(page, 'verified', 'recheck');
+  await page.getByRole('button', { name: /FAB-001.*Fixture mount BOM/ }).click();
+  const article = page.getByRole('article', { name: 'Selected proposal' });
+  const accept = article.getByRole('button', { name: 'Approve revision' });
+  await expect(article.getByText('Keep the original hardware')).toBeVisible();
+  await expect(accept).toBeDisabled();
+  await page.getByRole('checkbox', { name: /Select BOM FAB-001/ }).check();
+  await page.getByRole('button', { name: 'Review selected (1)' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Review selected ECNs' });
+  await expect(dialog.getByText(/Open the individual ECN/)).toBeVisible();
+  await dialog.getByRole('button', { name: 'Cancel' }).click();
+  expect(commands).toEqual([]);
+  const checks = article.getByRole('checkbox', { name: /I reviewed the declined edits/ });
+  await checks.first().check();
+  await expect(accept).toBeDisabled();
+  await checks.last().check();
+  await accept.click();
+  await expect(page.getByRole('checkbox', { name: /Select BOM FAB-001/ })).toHaveCount(0);
+  expect(commands).toHaveLength(1);
+  expect(commands[0]).toMatchObject({
+    action: 'approve',
+    submission_id: bomId,
+    expected_revision: 4,
+    reviewed_declines: [anotherId, 'eeeeeeee-5555-4555-8555-555555555555'],
+  });
 });

@@ -138,7 +138,10 @@ class PartEcn(Model):
     source_part_number: str | None = None
     source_fingerprint: Digest
     revision: int
-    status: PartStage | Literal["returned"]
+    status: PartStage | Literal["returned", "declined"]
+    declined_at: str | None = None
+    declined_by: str | None = None
+    decline_reason: str | None = None
     proposal_id: EcnId
     reason: str
     actor_name: str

@@ -166,6 +166,9 @@ def read_ecn_queue(db, query, reader=None):
         items.extend(_part_items(db))
     if query.kind in ("all", "copy"):
         items.extend(_copy_items(db, include_approved=query.kind == "copy"))
+    from .ecn_declines import declined_items
+
+    items.extend(declined_items(db, query.kind))
     matcher = SearchQuery(query.query)
     counts = Counter()
     matches = []
@@ -182,6 +185,8 @@ def read_ecn_queue(db, query, reader=None):
             item["description"],
             item["reason"],
             item["submitted_by"],
+            item.get("declined_by", ""),
+            item.get("decline_reason", ""),
             item.get("serial_scope", ""),
             item["kind"],
             *(d["part_number"] for d in item.get("dependencies", ())),
@@ -199,6 +204,8 @@ def read_ecn_queue(db, query, reader=None):
     return dict(
         action="ecn_queue",
         supports_batch=True,
+        supports_decline=True,
+        declined_count=counts["declined"],
         activity=queue_activity(db),
         rows=page,
         total=len(matches),

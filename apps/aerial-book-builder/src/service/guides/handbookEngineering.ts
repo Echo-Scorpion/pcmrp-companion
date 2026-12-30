@@ -249,11 +249,15 @@ export const engineering: Chapter[] = [
     example:
       'Item 020 is the right bracket. Its quantity should be two. The designer moved it from position 2 to position 1 while fixing the proposal.',
     words: ['ECN', 'Revision', 'Pending', 'Capture'],
-    terms: 'approval return correction release verify pc/MRP lost reply send status bulk select multiple batch',
+    terms: 'approval decline declined close return correction release verify pc/MRP lost reply send status bulk select multiple batch',
     steps: [
       [
         'Find the proposal',
         'In **Engineering → ECNs → Awaiting approval**, choose the record type. Find the parent and revision. Check the submitter, reason, date and changes against the drawing.',
+      ],
+      [
+        'Close an unwanted change',
+        'For a pending part, BOM or assembly copy that should end here, choose **Decline ECN**, explain why and **Confirm decline**. Find it under **Declined**. The approved record stays in place. Check any newer draft for declined edits before proceeding.',
       ],
       [
         'Return one clear question',

@@ -239,7 +239,14 @@ class ApplyBomChanges(Model):
     accept_warnings: bool = False
 
 
+class DeclineReview(Model):
+    submission_id: EcnId
+    revision: int
+    reason: str
+
+
 class ReviewBom(BomIdentity):
+    reviewed_declines: tuple[EcnId, ...] | None = None
     action: Literal["submit", "approve", "verify", "release", "retire_bom", "recall_bom"]
     expected_revision: Revision
     source_fingerprint: Digest
@@ -252,6 +259,22 @@ class ReviewBom(BomIdentity):
 
 
 NumberOfferId = Annotated[str, Field(pattern=r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")]
+
+
+class DeclineBom(BomIdentity):
+    action: Literal["decline_bom"]
+    expected_revision: Annotated[int, Field(ge=1, le=2147483646)]
+    submission_id: EcnId
+    source_fingerprint: Digest
+    reason: Reason
+
+
+class DeclinePart(Model):
+    action: Literal["decline_part"]
+    part_number: PartNumber
+    expected_revision: Annotated[int, Field(ge=1, le=2147483646)]
+    proposal_id: EcnId
+    reason: Reason
 
 
 class BatchBom(ReviewBom):
@@ -284,6 +307,8 @@ class ApproveEcns(Model):
             elif isinstance(item, BatchPart):
                 key = ("part", item.part_number)
             else:
+                if item.reviewed_declines is not None:
+                    raise ValueError("Check earlier declines on this ECN individually")
                 key = ("bom", item.parent_part_number)
             if key in targets:
                 raise ValueError("Select only one revision of each proposal")
@@ -436,6 +461,8 @@ class WorkspaceCommand(Model):
         | ProposeSubstitute
         | DecideSubstitute
         | ReturnBom
+        | DeclineBom
+        | DeclinePart
         | ResolveCorrection
         | ReviewBom
         | ApproveEcns
@@ -503,7 +530,7 @@ class BomAuditEvent(Model):
     source_revision: str = ""
     saved_at: str
     reason: str
-    status: Status
+    status: Status | Literal["declined"]
     effective_date: str | None = None
     serial_scope: str = ""
 
@@ -522,6 +549,7 @@ class ActiveBomApproval(Model):
 
 
 class BomHistoryPage(Model):
+    decline_reviews: tuple[DeclineReview, ...] | None = None
     corrections: tuple[EcnCorrection, ...] = ()
     direct_release_notice: str | None = None
     direct_release_available: bool = False
@@ -575,6 +603,7 @@ class ReviewQueuePage(Model):
 
 
 class ReviewQueueDetail(Model):
+    decline_reviews: tuple[DeclineReview, ...] | None = None
     corrections: tuple[EcnCorrection, ...] = ()
     occurrences: tuple[CorrectionOccurrence, ...] = ()
     routine_delivery: Literal["waiting", "checking", "attention"] | None = None
@@ -676,6 +705,7 @@ class ProposalPage(Model):
 
 
 class BomCommandReceipt(Model):
+    declined_through: int | None = Field(default=None, exclude_if=lambda value: value is None)
     approval_ids: tuple[EcnId, ...] | None = Field(default=None, exclude_if=lambda value: value is None)
     queued_boms: tuple[PartNumber, ...] | None = Field(default=None, exclude_if=lambda value: value is None)
     number_offer: BomNumberOffer | None = None

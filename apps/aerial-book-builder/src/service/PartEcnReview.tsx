@@ -1,3 +1,4 @@
+import { DeclineEcn } from './DeclineEcn';
 import { useEffect, useRef, useState } from 'react';
 import { canonicalUuid } from '../lib/remoteProtocol';
 import { pause } from '../pilot/lifecycle';
@@ -29,6 +30,7 @@ export function PartEcnReview({
   authority,
   row,
   allowed,
+  supportsDecline,
   onBusyChange,
   onFinish,
   onReturned,
@@ -37,6 +39,7 @@ export function PartEcnReview({
   authority: Authority;
   row: EcnQueueItem;
   allowed: boolean;
+  supportsDecline: boolean;
   onBusyChange: (busy: boolean) => void;
   onFinish: (message: string) => void;
   onReturned: (number: string, warnings: string[]) => void;
@@ -342,6 +345,26 @@ export function PartEcnReview({
                   Engineering release permission is required for approval.
                 </p>
               )}
+              {allowed &&
+                supportsDecline &&
+                draft.status === 'submitted' &&
+                !draft.operation_id &&
+                !draft.release_outcome && (
+                  <DeclineEcn
+                    authority={authority}
+                    row={row}
+                    disabled={sending}
+                    onBusyChange={onBusyChange}
+                    onChanged={onChanged}
+                    onFinish={onFinish}
+                    target={{
+                      action: 'decline_part',
+                      part_number: draft.part_number,
+                      proposal_id: draft.proposal_id,
+                      expected_revision: draft.revision,
+                    }}
+                  />
+                )}
               {allowed && (
                 <ReturnPartEcn
                   detail={detail}

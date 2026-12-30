@@ -111,6 +111,7 @@ class BomCopyOrigin(Model):
 
 
 class SaveEngineeringBom(OpenEngineeringBom):
+    declined_through: Annotated[int, Field(ge=1, le=2147483646)] | None = None
     save_description: Annotated[str, Field(max_length=2000, pattern=r"^[^\x00]*$")] = ""
     routing_edit: RoutingEdit | None = None
     copy_origins: tuple[BomCopyOrigin, ...] = ()
@@ -148,6 +149,7 @@ class NativeBomRelease(Model):
 
 
 class EngineeringBom(Model):
+    declined_through: int | None = Field(default=None, exclude_if=lambda value: value is None)
     review_queue_available: bool = False
     new_design: bool = False
     native_release: NativeBomRelease | None = None

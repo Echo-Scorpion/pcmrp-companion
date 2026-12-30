@@ -712,6 +712,7 @@ class ErrorResponse(Model):
         "part_review_changed",
         "part_review_required",
         "ecn_correction_open",
+        "ecn_decline_review",
         "ecn_correction_changed",
         "invalid_ecn_correction",
         "bom_warnings_unconfirmed",

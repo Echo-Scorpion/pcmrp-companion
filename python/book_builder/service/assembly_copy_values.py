@@ -88,7 +88,7 @@ class SubmitCopy(Model):
 
 
 class ReviewCopy(Model):
-    action: Literal["approve_copy", "return_copy"]
+    action: Literal["approve_copy", "return_copy", "decline_copy"]
     proposal_id: EcnId
     expected_revision: EcnVersion
     content_hash: Digest

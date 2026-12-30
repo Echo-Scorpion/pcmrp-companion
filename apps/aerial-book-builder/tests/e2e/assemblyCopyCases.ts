@@ -1121,3 +1121,82 @@ test('Assembly copy stops when practice is disabled while the approval is saved 
   await expect(article.getByRole('button', { name: /Send|Verify/ })).toHaveCount(0);
   expect(commands.map((c) => c.action)).toEqual(['approve_copy']);
 });
+
+test('Decline a copy reuses the same decision after a lost reply and never sends it @unattended', async ({
+  page,
+}) => {
+  const proposal = submittedCopy();
+  const keys: string[] = [];
+  const commands: WorkspaceCommand['command'][] = [];
+  let closed = false;
+  await fixture(page, 3, undefined, (path, body, key) => {
+    if (path.endsWith('/workspace')) {
+      const { query } = JSON.parse(body) as WorkspaceQuery;
+      if (query.action === 'copy_detail') return reply(practiceDetail(proposal));
+      if (query.action === 'ecn_queue') {
+        const visible = !closed && query.stage === 'submitted';
+        return reply({
+          action: query.action,
+          supports_decline: true,
+          declined_count: +closed,
+          submitted_count: +!closed,
+          approved_count: 0,
+          verified_count: 0,
+          total: +visible,
+          rows: visible
+            ? [
+                {
+                  ...proposal,
+                  kind: 'copy',
+                  part_number: proposal.root_part_number,
+                  copy_submission_id: proposal.submission_id,
+                  revision_label: '1',
+                  serial_scope: proposal.serial_number ?? '',
+                },
+              ]
+            : [],
+        });
+      }
+    }
+    if (path.endsWith('/command')) {
+      const { command } = JSON.parse(body) as WorkspaceCommand;
+      commands.push(command);
+      keys.push(key);
+      if (commands.length === 1) return { status: 503, data: { error: 'unavailable' } };
+      closed = true;
+      return reply({
+        action: 'decline_copy',
+        status: 'declined',
+        parents: ['COPY-SUB', 'COPY-ROOT'],
+        revision: proposal.revision,
+        proposal_id: proposal.proposal_id,
+      });
+    }
+  });
+  await openEditor(page);
+  await openServiceWorkflow(page, 'ECNs');
+  const article = page.getByRole('article', { name: 'Selected proposal' });
+  await article.getByRole('button', { name: 'Decline ECN' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Decline ECN' });
+  const reason = dialog.getByLabel('Reason for declining');
+  const confirm = dialog.getByRole('button', { name: 'Confirm decline' });
+  await reason.fill('Cancel the serial build');
+  await confirm.click();
+  await expect(dialog.getByRole('alert')).toBeVisible();
+  await expect(reason).toHaveValue('Cancel the serial build');
+  await confirm.click();
+  await expect(page.getByText(/COPY-ROOT declined/)).toBeVisible();
+  await expect(page.getByText('No changes awaiting approval.')).toBeVisible();
+  expect(keys).toHaveLength(2);
+  expect(keys[0]).toBeTruthy();
+  expect(keys[0]).toBe(keys[1]);
+  expect(commands[0]).toEqual({
+    action: 'decline_copy',
+    proposal_id: proposal.proposal_id,
+    submission_id: proposal.submission_id,
+    content_hash: proposal.content_hash,
+    expected_revision: proposal.revision,
+    reason: 'Cancel the serial build',
+  });
+  expect(commands[1]).toEqual(commands[0]);
+});

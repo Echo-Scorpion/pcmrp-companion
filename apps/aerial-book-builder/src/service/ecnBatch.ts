@@ -68,6 +68,7 @@ export async function readDecision(
       e.revision !== expected_revision ||
       !e.source_fingerprint ||
       bom.source_changed !== false ||
+      bom.decline_reviews?.length ||
       bom.corrections?.some((c) => c.open) ||
       e.effective_date !== row.effective_date ||
       e.serial_scope !== (row.serial_scope ?? '')

@@ -3201,6 +3201,22 @@
             "title": "Reason",
             "type": "string"
           },
+          "reviewed_declines": {
+            "anyOf": [
+              {
+                "items": {
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Reviewed Declines"
+          },
           "serial_scope": {
             "default": "",
             "maxLength": 256,
@@ -4382,17 +4398,25 @@
             "type": "string"
           },
           "status": {
-            "enum": [
-              "source",
-              "preliminary",
-              "submitted",
-              "approved",
-              "verified",
-              "retired",
-              "requested"
+            "anyOf": [
+              {
+                "enum": [
+                  "source",
+                  "preliminary",
+                  "submitted",
+                  "approved",
+                  "verified",
+                  "retired",
+                  "requested"
+                ],
+                "type": "string"
+              },
+              {
+                "const": "declined",
+                "type": "string"
+              }
             ],
-            "title": "Status",
-            "type": "string"
+            "title": "Status"
           }
         },
         "required": [
@@ -4682,6 +4706,18 @@
             ],
             "default": null,
             "title": "Approval Ids"
+          },
+          "declined_through": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Declined Through"
           },
           "number_offer": {
             "anyOf": [
@@ -5060,6 +5096,21 @@
             },
             "title": "Corrections",
             "type": "array"
+          },
+          "decline_reviews": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/DeclineReview"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Decline Reviews"
           },
           "direct_release_available": {
             "default": false,
@@ -13067,6 +13118,129 @@
         "title": "DecideSubstitute",
         "type": "object"
       },
+      "DeclineBom": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "const": "decline_bom",
+            "title": "Action",
+            "type": "string"
+          },
+          "expected_revision": {
+            "maximum": 2147483646,
+            "minimum": 1,
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "parent_part_number": {
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Parent Part Number",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Reason",
+            "type": "string"
+          },
+          "source_fingerprint": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Source Fingerprint",
+            "type": "string"
+          },
+          "source_revision": {
+            "maxLength": 256,
+            "title": "Source Revision",
+            "type": "string"
+          },
+          "submission_id": {
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "title": "Submission Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "parent_part_number",
+          "source_revision",
+          "action",
+          "expected_revision",
+          "submission_id",
+          "source_fingerprint",
+          "reason"
+        ],
+        "title": "DeclineBom",
+        "type": "object"
+      },
+      "DeclinePart": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "const": "decline_part",
+            "title": "Action",
+            "type": "string"
+          },
+          "expected_revision": {
+            "maximum": 2147483646,
+            "minimum": 1,
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "part_number": {
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Part Number",
+            "type": "string"
+          },
+          "proposal_id": {
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "title": "Proposal Id",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "part_number",
+          "expected_revision",
+          "proposal_id",
+          "reason"
+        ],
+        "title": "DeclinePart",
+        "type": "object"
+      },
+      "DeclineReview": {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "revision": {
+            "title": "Revision",
+            "type": "integer"
+          },
+          "submission_id": {
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "title": "Submission Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "submission_id",
+          "revision",
+          "reason"
+        ],
+        "title": "DeclineReview",
+        "type": "object"
+      },
       "DeleteTypeBody": {
         "additionalProperties": false,
         "properties": {
@@ -16779,6 +16953,42 @@
             "title": "Corrections",
             "type": "array"
           },
+          "decline_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Decline Reason"
+          },
+          "declined_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Declined At"
+          },
+          "declined_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Declined By"
+          },
           "dependencies": {
             "default": [],
             "items": {
@@ -16872,7 +17082,8 @@
                 "enum": [
                   "submitted",
                   "approved",
-                  "verified"
+                  "verified",
+                  "declined"
                 ],
                 "type": "string"
               },
@@ -16957,6 +17168,11 @@
             "title": "Approved Count",
             "type": "integer"
           },
+          "declined_count": {
+            "default": 0,
+            "title": "Declined Count",
+            "type": "integer"
+          },
           "observed_at": {
             "anyOf": [
               {
@@ -16983,6 +17199,11 @@
           "supports_batch": {
             "default": false,
             "title": "Supports Batch",
+            "type": "boolean"
+          },
+          "supports_decline": {
+            "default": false,
+            "title": "Supports Decline",
             "type": "boolean"
           },
           "total": {
@@ -17209,6 +17430,18 @@
       "EngineeringBom": {
         "additionalProperties": false,
         "properties": {
+          "declined_through": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Declined Through"
+          },
           "description": {
             "title": "Description",
             "type": "string"
@@ -17778,6 +18011,7 @@
               "part_review_changed",
               "part_review_required",
               "ecn_correction_open",
+              "ecn_decline_review",
               "ecn_correction_changed",
               "invalid_ecn_correction",
               "bom_warnings_unconfirmed",
@@ -29557,6 +29791,42 @@
             "title": "Corrections",
             "type": "array"
           },
+          "decline_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Decline Reason"
+          },
+          "declined_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Declined At"
+          },
+          "declined_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Declined By"
+          },
           "mode": {
             "enum": [
               "create",
@@ -29667,7 +29937,10 @@
                 "type": "string"
               },
               {
-                "const": "returned",
+                "enum": [
+                  "returned",
+                  "declined"
+                ],
                 "type": "string"
               }
             ],
@@ -42386,7 +42659,8 @@
             "enum": [
               "submitted",
               "approved",
-              "verified"
+              "verified",
+              "declined"
             ],
             "title": "Stage",
             "type": "string"
@@ -46936,6 +47210,22 @@
             "title": "Reason",
             "type": "string"
           },
+          "reviewed_declines": {
+            "anyOf": [
+              {
+                "items": {
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Reviewed Declines"
+          },
           "serial_scope": {
             "default": "",
             "maxLength": 256,
@@ -46984,7 +47274,8 @@
           "action": {
             "enum": [
               "approve_copy",
-              "return_copy"
+              "return_copy",
+              "decline_copy"
             ],
             "title": "Action",
             "type": "string"
@@ -47226,6 +47517,21 @@
             },
             "title": "Corrections",
             "type": "array"
+          },
+          "decline_reviews": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/DeclineReview"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Decline Reviews"
           },
           "direct_release_available": {
             "default": false,
@@ -50302,6 +50608,20 @@
             },
             "title": "Copy Origins",
             "type": "array"
+          },
+          "declined_through": {
+            "anyOf": [
+              {
+                "maximum": 2147483646,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Declined Through"
           },
           "expected_context": {
             "$ref": "#/components/schemas/ServiceContext"
@@ -73874,6 +74194,9 @@
                 "approve_substitute": "#/components/schemas/DecideSubstitute",
                 "clone": "#/components/schemas/CloneBomBranch",
                 "create_bom": "#/components/schemas/CreateBom",
+                "decline_bom": "#/components/schemas/DeclineBom",
+                "decline_copy": "#/components/schemas/ReviewCopy",
+                "decline_part": "#/components/schemas/DeclinePart",
                 "decline_substitute": "#/components/schemas/DecideSubstitute",
                 "describe_design": "#/components/schemas/DescribeDesign",
                 "discard_copy": "#/components/schemas/DiscardCopy",
@@ -73945,6 +74268,12 @@
               },
               {
                 "$ref": "#/components/schemas/ReturnBom"
+              },
+              {
+                "$ref": "#/components/schemas/DeclineBom"
+              },
+              {
+                "$ref": "#/components/schemas/DeclinePart"
               },
               {
                 "$ref": "#/components/schemas/ResolveCorrection"

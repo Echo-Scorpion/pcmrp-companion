@@ -426,6 +426,7 @@ function Workspace({
           parent_part_number: doc.bom.parent_part_number,
           source_fingerprint: doc.bom.source_fingerprint,
           expected_revision: doc.bom.draft?.revision ?? 0,
+          ...(doc.bom.declined_through != null && { declined_through: doc.bom.declined_through }),
           header_comment: doc.comment,
           ...(doc.bom.review_queue_available &&
             doc.saveDescription?.trim() && { save_description: doc.saveDescription.trim() }),

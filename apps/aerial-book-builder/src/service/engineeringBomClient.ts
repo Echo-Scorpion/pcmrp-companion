@@ -102,7 +102,7 @@ export async function saveBomDraft(
   signal.throwIfAborted();
   const bom = checked(reply, authority, fields.parent_part_number, true);
   if (
-    bom.draft?.revision !== fields.expected_revision + 1 ||
+    bom.draft?.revision !== (fields.declined_through ?? fields.expected_revision) + 1 ||
     bom.draft.source_fingerprint !== fields.source_fingerprint ||
     bom.draft.actor_sid !== authority.context.actor_sid
   )

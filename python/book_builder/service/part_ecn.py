@@ -5,6 +5,7 @@ from uuid import UUID, uuid4, uuid5
 
 from pcmrp.search import SearchQuery
 
+from .bom_active import ACTIVE_BOMS, part_saved_through, reusable_design_numbers
 from .bom_editor import _digest
 from .bom_revision_history import actor_display_name
 from .bom_workspace import event, receipt, reject
@@ -26,7 +27,9 @@ def latest_part_ecn(db, number, proposal_id=None):
         + " ORDER BY revision DESC,saved_at DESC,event_id DESC LIMIT 1",
         args,
     ).fetchone()
-    return row["ecn"] if row else None
+    if not row or (proposal_id is None and row["ecn"]["status"] == "declined"):
+        return None
+    return row["ecn"]
 
 
 def list_part_ecns(db, q):
@@ -41,7 +44,8 @@ def list_part_ecns(db, q):
     items = [
         row["ecn"]
         for row in rows
-        if (not q.stage or row["ecn"]["status"] == q.stage)
+        if row["ecn"]["status"] != "declined"
+        and (not q.stage or row["ecn"]["status"] == q.stage)
         and matcher.matches(row["ecn"]["part_number"], row["ecn"]["proposed"]["description"], row["ecn"]["reason"])
     ]
     items.sort(key=lambda e: (e["submitted_at"] or e["saved_at"], e["part_number"]), reverse=True)
@@ -145,13 +149,21 @@ def number_conflicts(db, reader, numbers, *, resuming=False, proposal_id=None, a
     used = {n for n in numbers if n in reader.parts}
     used.update(reader.parents_with_components(numbers))
     used.update(reserved_numbers(db, numbers, proposal_id))
+    released = reusable_design_numbers(db, numbers)
     for row in db.execute(
-        f"SELECT parent_part_number FROM {EVENT_TABLE} WHERE parent_part_number=ANY(%s) AND left(action,5)<>'copy_' "
+        f"SELECT parent_part_number FROM {EVENT_TABLE} e WHERE parent_part_number=ANY(%s) AND left(action,5)<>'copy_' "
+        "AND NOT (e.parent_part_number=ANY(%s) AND e.source_revision='' "
+        "AND action IN ('create_bom','duplicate','describe_design','save_annotation','routing_comments',"
+        "'copy','submit','return_bom','resolve_correction','decline_bom')) "
+        "AND (left(action,9)<>'part_ecn_' OR NOT EXISTS ("
+        f"SELECT 1 FROM {EVENT_TABLE} closed WHERE closed.parent_part_number=e.parent_part_number "
+        "AND closed.action='part_ecn_decline' AND closed.revision>=e.revision "
+        "AND closed.details->'ecn'->>'mode' IN ('create','duplicate'))) "
         "AND (%s=false OR left(action,9)<>'part_ecn_') "
         "AND (action <> 'number_offer' OR ((details->>'expires_at')::timestamptz > clock_timestamp() "
         "AND (details->>'offer_id') IS DISTINCT FROM %s)) "
-        "UNION SELECT parent_part_number FROM companion_service.preliminary_bom_revisions WHERE parent_part_number=ANY(%s)",
-        (numbers, resuming, accepted_offer, numbers),
+        f"UNION SELECT parent_part_number FROM {ACTIVE_BOMS} WHERE parent_part_number=ANY(%s)",
+        (numbers, released, resuming, accepted_offer, numbers),
     ):
         used.add(row["parent_part_number"])
     return used
@@ -235,12 +247,13 @@ def change_part(db, reader, actor, q):
 
     review, supplier_match = save_review(db, reader, actor, q, fields, before)
     name, now = actor_time(db, actor)
+    high = part_saved_through(db, number)
     ecn = dict(
         part_number=number,
         mode=q.mode,
         source_part_number=q.source_part_number,
         source_fingerprint=fingerprint,
-        revision=q.expected_revision + 1,
+        revision=high + 1,
         status="preliminary",
         proposal_id=str(uuid4()),
         reason="",
@@ -265,7 +278,10 @@ def change_part(db, reader, actor, q):
 
         ecn["corrections"] = track(ecn, previous["corrections"])
     record(db, actor, "part_ecn_save", ecn, supplier_match=supplier_match)
-    return part_receipt(q.action, ecn)
+    result = part_receipt(q.action, ecn)
+    if high > q.expected_revision:
+        result["declined_through"] = high
+    return result
 
 
 def advance_part(db, reader, actor, q, previous):
@@ -355,12 +371,13 @@ def return_part(db, reader, actor, q, prior):
         "returned",
         {"ecn": returned, "reason": q.reason.strip(), "returned_by": name, "returned_at": now},
     )
+    prior_revision = prior["revision"] if new_number == q.part_number else part_saved_through(db, new_number)
     draft = dict(
         part_number=new_number,
         mode=prior["mode"],
         source_part_number=prior["source_part_number"],
         source_fingerprint=digest,
-        revision=prior["revision"] + 1 if new_number == q.part_number else 1,
+        revision=prior_revision + 1,
         status="preliminary",
         proposal_id=str(uuid4()),
         reason=q.reason.strip(),
@@ -405,7 +422,10 @@ def return_part(db, reader, actor, q, prior):
             "supplier_match": supplier_match,
         },
     )
-    return part_receipt(q.action, draft) | {"warnings": warnings}
+    result = part_receipt(q.action, draft) | {"warnings": warnings}
+    if new_number != q.part_number and prior_revision:
+        result["declined_through"] = prior_revision
+    return result
 
 
 def official_fields(fields):
@@ -449,7 +469,7 @@ def part_detail(db, reader, actor, q, destination):
     current, digest = (copy_candidate if q.for_copy else source_master)(reader, q.part_number)
     has_draft = (
         db.execute(
-            "SELECT 1 FROM companion_service.preliminary_bom_revisions WHERE parent_part_number=%s LIMIT 1",
+            f"SELECT 1 FROM {ACTIVE_BOMS} WHERE parent_part_number=%s LIMIT 1",
             (q.part_number,),
         ).fetchone()
         is not None

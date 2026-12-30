@@ -2,6 +2,21 @@
   "pending": [],
   "releases": [
     {
+      "version": "0.1.71",
+      "date": "2026-12-30",
+      "title": "Decline an engineering change",
+      "changes": [
+        {
+          "area": "ECNs",
+          "text": "Decline a pending part, BOM or assembly copy with a reason to remove the proposal from active work and keep its decision history."
+        },
+        {
+          "area": "BOM Editor",
+          "text": "Review earlier declined edits before submitting or approving a newer revision that may still contain them."
+        }
+      ]
+    },
+    {
       "version": "0.1.70",
       "date": "2026-12-30",
       "title": "Sales orders and customer accounts",

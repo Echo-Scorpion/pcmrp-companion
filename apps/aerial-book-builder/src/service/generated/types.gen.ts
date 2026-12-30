@@ -1725,6 +1725,10 @@ export type BatchBom = {
      */
     reason: string;
     /**
+     * Reviewed Declines
+     */
+    reviewed_declines?: Array<string> | null;
+    /**
      * Serial Scope
      */
     serial_scope?: string;
@@ -2300,7 +2304,7 @@ export type BomAuditEvent = {
     /**
      * Status
      */
-    status: 'source' | 'preliminary' | 'submitted' | 'approved' | 'verified' | 'retired' | 'requested';
+    status: 'source' | 'preliminary' | 'submitted' | 'approved' | 'verified' | 'retired' | 'requested' | 'declined';
 };
 
 /**
@@ -2444,6 +2448,10 @@ export type BomCommandReceipt = {
      * Approval Ids
      */
     approval_ids?: Array<string> | null;
+    /**
+     * Declined Through
+     */
+    declined_through?: number | null;
     number_offer?: BomNumberOffer | null;
     /**
      * Operation Id
@@ -2611,6 +2619,10 @@ export type BomHistoryPage = {
      * Corrections
      */
     corrections?: Array<EcnCorrection>;
+    /**
+     * Decline Reviews
+     */
+    decline_reviews?: Array<DeclineReview> | null;
     /**
      * Direct Release Available
      */
@@ -6369,6 +6381,84 @@ export type DecideSubstitute = {
 };
 
 /**
+ * DeclineBom
+ */
+export type DeclineBom = {
+    /**
+     * Action
+     */
+    action: 'decline_bom';
+    /**
+     * Expected Revision
+     */
+    expected_revision: number;
+    /**
+     * Parent Part Number
+     */
+    parent_part_number: string;
+    /**
+     * Reason
+     */
+    reason: string;
+    /**
+     * Source Fingerprint
+     */
+    source_fingerprint: string;
+    /**
+     * Source Revision
+     */
+    source_revision: string;
+    /**
+     * Submission Id
+     */
+    submission_id: string;
+};
+
+/**
+ * DeclinePart
+ */
+export type DeclinePart = {
+    /**
+     * Action
+     */
+    action: 'decline_part';
+    /**
+     * Expected Revision
+     */
+    expected_revision: number;
+    /**
+     * Part Number
+     */
+    part_number: string;
+    /**
+     * Proposal Id
+     */
+    proposal_id: string;
+    /**
+     * Reason
+     */
+    reason: string;
+};
+
+/**
+ * DeclineReview
+ */
+export type DeclineReview = {
+    /**
+     * Reason
+     */
+    reason: string;
+    /**
+     * Revision
+     */
+    revision: number;
+    /**
+     * Submission Id
+     */
+    submission_id: string;
+};
+
+/**
  * DeleteTypeBody
  */
 export type DeleteTypeBody = {
@@ -8319,6 +8409,18 @@ export type EcnQueueItem = {
      */
     corrections?: Array<EcnCorrection>;
     /**
+     * Decline Reason
+     */
+    decline_reason?: string | null;
+    /**
+     * Declined At
+     */
+    declined_at?: string | null;
+    /**
+     * Declined By
+     */
+    declined_by?: string | null;
+    /**
      * Dependencies
      */
     dependencies?: Array<EcnDependency>;
@@ -8370,7 +8472,7 @@ export type EcnQueueItem = {
     /**
      * Status
      */
-    status: 'submitted' | 'approved' | 'verified' | 'preliminary';
+    status: 'submitted' | 'approved' | 'verified' | 'declined' | 'preliminary';
     /**
      * Submitted At
      */
@@ -8406,6 +8508,10 @@ export type EcnQueuePage = {
      */
     approved_count: number;
     /**
+     * Declined Count
+     */
+    declined_count?: number;
+    /**
      * Observed At
      */
     observed_at?: string | null;
@@ -8421,6 +8527,10 @@ export type EcnQueuePage = {
      * Supports Batch
      */
     supports_batch?: boolean;
+    /**
+     * Supports Decline
+     */
+    supports_decline?: boolean;
     /**
      * Total
      */
@@ -8549,6 +8659,10 @@ export type EmployeeSuggestion = {
  * EngineeringBom
  */
 export type EngineeringBom = {
+    /**
+     * Declined Through
+     */
+    declined_through?: number | null;
     /**
      * Description
      */
@@ -8710,7 +8824,7 @@ export type ErrorResponse = {
     /**
      * Error
      */
-    error: 'credentials_unavailable' | 'mfa_required' | 'identity_unavailable' | 'sign_in_busy' | 'access_unavailable' | 'password_policy' | 'try_later' | 'unauthorized' | 'forbidden' | 'invalid' | 'incompatible_contract' | 'unavailable' | 'capacity' | 'not_found' | 'context_changed' | 'review_conflict' | 'stale_inventory' | 'count_already_open' | 'count_unavailable' | 'stale_suggestion' | 'stale_menu' | 'stale_language' | 'invalid_suggestion_link' | 'outcome_unavailable' | 'approval_route_changed' | 'approval_route_expired' | 'approval_separation' | 'above_approval_limit' | 'approval_currency' | 'approval_total_unknown' | 'below_supplier_minimum' | 'blanket_closed' | 'blanket_expired' | 'blanket_limit' | 'change_reason_required' | 'changed_command' | 'changed_supplier' | 'credit_resolved' | 'duplicate_response' | 'invalid_response_quantity' | 'changed_allocation' | 'delivery_unavailable' | 'duplicate_blanket' | 'duplicate_receipt' | 'excess_replacement' | 'expired_quote' | 'incomplete_blanket' | 'incomplete_order' | 'invalid_amendment' | 'invalid_confirmation' | 'unchanged_confirmation' | 'invalid_split_quantity' | 'split_promise_required' | 'invalid_correction' | 'invalid_inspection' | 'inspection_decision' | 'invalid_receipt_review' | 'label_recount' | 'invalid_label_set' | 'invalid_pickup' | 'invoice_receivers' | 'invalid_native_reason' | 'invalid_native_unit' | 'invalid_order_description' | 'invalid_order_part' | 'invalid_order_quantity' | 'invalid_order_reference' | 'invalid_order_supplier' | 'invalid_order_transition' | 'invalid_order_unit' | 'invalid_packing_slip' | 'invalid_payment_terms' | 'invalid_receipt' | 'invalid_receipt_unit' | 'invalid_related_document' | 'invalid_replacement_delivery' | 'invalid_return' | 'invalid_ship_to' | 'invalid_supplier_instructions' | 'manual_supplier' | 'mixed_currency' | 'outside_blanket' | 'over_receipt' | 'pending_inspection' | 'pending_releases' | 'planning_changed' | 'planning_unmatched' | 'schedule_review' | 'quote_already_ordered' | 'received_freight' | 'replacement_active' | 'replacement_agreed' | 'replacement_already_linked' | 'replacement_on_hold' | 'review_freight' | 'shipment_freight_changed' | 'unverified_freight' | 'source_unverified' | 'stale_order' | 'stale_quote' | 'supplier_unavailable' | 'supplier_units' | 'unsupported_lot_charge' | 'unsupported_order_currency' | 'unsupported_payment_terms' | 'use_blanket_release' | 'whole_packs_required' | 'dispatch_source' | 'dispatch_demand' | 'dispatch_reconcile' | 'dispatch_units' | 'dispatch_bom' | 'dispatch_packet' | 'dispatch_quantity' | 'dispatch_state' | 'dispatch_dependency' | 'dispatch_overlap' | 'dispatch_team' | 'dispatch_staff' | 'dispatch_review' | 'dispatch_changed' | 'dispatch_time' | 'sales_stale' | 'sales_source_changed' | 'sales_incomplete' | 'sales_dates' | 'sales_prices' | 'sales_duplicate' | 'sales_identity' | 'sales_transition' | 'sales_reason' | 'sales_releases' | 'sales_fulfilled' | 'sales_quantity' | 'sales_part' | 'sales_copy' | 'sales_limit' | 'sales_no_change' | 'sales_report_changed' | 'customer_duplicate' | 'customer_stale' | 'customer_invalid' | 'customer_unavailable' | 'stale_publication' | 'stale_document_type' | 'duplicate_label' | 'invalid_original' | 'upload_limit' | 'upload_changed' | 'scope_mismatch' | 'source_mismatch' | 'already_issued' | 'stale_response' | 'invalid_response' | 'exception_note_required' | 'withdrawn_form' | 'stale_lean' | 'lean_transition' | 'lean_open_pull' | 'kanban_pending' | 'kanban_review' | 'kanban_policy' | 'kanban_patch' | 'kanban_supply' | 'kanban_quantity' | 'kanban_assigned' | 'lean_not_approved' | 'lean_reviewed' | 'lean_check' | 'lean_hold' | 'lean_operation' | 'lean_skill_date' | 'lean_skill_retraining' | 'lean_skill_identity' | 'lean_missing' | 'sop_media' | 'sop_media_limit' | 'sop_approver' | 'sop_owner' | 'sop_tags' | 'sop_unassigned' | 'sop_assignee' | 'sop_route' | 'sop_site' | 'sop_transfer' | 'sop_order_conflict' | 'sop_author' | 'sop_author_only' | 'sop_team' | 'sop_stage' | 'sop_link' | 'sop_start' | 'sop_pair' | 'sop_capture' | 'sop_output' | 'sop_access_changed' | 'sop_members' | 'sop_print' | 'sop_insights_narrow' | 'sop_feedback_disabled' | 'sop_feedback_settings' | 'sop_post_disabled' | 'sop_copy_install' | 'sop_copy_pdf' | 'sop_copy_busy' | 'sop_copy_changed' | 'task_changed' | 'task_duplicate' | 'task_early' | 'task_employee' | 'task_alerts_unavailable' | 'task_calendar' | 'task_revision' | 'task_evidence' | 'skills_link' | 'skills_account' | 'skills_archived' | 'skills_observation' | 'skills_matrix_changed' | 'skills_open_course' | 'skills_changed' | 'skills_revision' | 'skills_preview' | 'skills_date' | 'skills_self' | 'skills_narrow' | 'skills_locked' | 'skills_evidence' | 'skills_answers' | 'skills_file' | 'skills_install' | 'stale_pick' | 'pick_reference' | 'pick_reversal' | 'pick_scan' | 'pick_serial' | 'pick_unit' | 'pick_output' | 'pick_wip' | 'pick_short' | 'pick_missing' | 'pick_limit' | 'pick_unverified' | 'stale_systems' | 'stale_catalog' | 'unlisted_tag' | 'stale_lead' | 'no_lead_sample' | 'agent_changed' | 'agent_replay' | 'stale_bom' | 'invalid_bom_transition' | 'bom_readback_pending' | 'bom_in_use' | 'bom_analysis_limit' | 'bom_native_export_unsupported' | 'bom_invalid_item_numbers' | 'bom_native_group_ambiguous' | 'bom_number_exists' | 'bom_number_offer_unavailable' | 'invalid_design_identity' | 'bom_release_unavailable' | 'bom_capture_pending' | 'part_review_changed' | 'part_review_required' | 'ecn_correction_open' | 'ecn_correction_changed' | 'invalid_ecn_correction' | 'bom_warnings_unconfirmed' | 'bom_disposition_required' | 'bom_repeat_unconfirmed' | 'bom_unit_confirmation' | 'invalid_bom_component' | 'recursive_bom';
+    error: 'credentials_unavailable' | 'mfa_required' | 'identity_unavailable' | 'sign_in_busy' | 'access_unavailable' | 'password_policy' | 'try_later' | 'unauthorized' | 'forbidden' | 'invalid' | 'incompatible_contract' | 'unavailable' | 'capacity' | 'not_found' | 'context_changed' | 'review_conflict' | 'stale_inventory' | 'count_already_open' | 'count_unavailable' | 'stale_suggestion' | 'stale_menu' | 'stale_language' | 'invalid_suggestion_link' | 'outcome_unavailable' | 'approval_route_changed' | 'approval_route_expired' | 'approval_separation' | 'above_approval_limit' | 'approval_currency' | 'approval_total_unknown' | 'below_supplier_minimum' | 'blanket_closed' | 'blanket_expired' | 'blanket_limit' | 'change_reason_required' | 'changed_command' | 'changed_supplier' | 'credit_resolved' | 'duplicate_response' | 'invalid_response_quantity' | 'changed_allocation' | 'delivery_unavailable' | 'duplicate_blanket' | 'duplicate_receipt' | 'excess_replacement' | 'expired_quote' | 'incomplete_blanket' | 'incomplete_order' | 'invalid_amendment' | 'invalid_confirmation' | 'unchanged_confirmation' | 'invalid_split_quantity' | 'split_promise_required' | 'invalid_correction' | 'invalid_inspection' | 'inspection_decision' | 'invalid_receipt_review' | 'label_recount' | 'invalid_label_set' | 'invalid_pickup' | 'invoice_receivers' | 'invalid_native_reason' | 'invalid_native_unit' | 'invalid_order_description' | 'invalid_order_part' | 'invalid_order_quantity' | 'invalid_order_reference' | 'invalid_order_supplier' | 'invalid_order_transition' | 'invalid_order_unit' | 'invalid_packing_slip' | 'invalid_payment_terms' | 'invalid_receipt' | 'invalid_receipt_unit' | 'invalid_related_document' | 'invalid_replacement_delivery' | 'invalid_return' | 'invalid_ship_to' | 'invalid_supplier_instructions' | 'manual_supplier' | 'mixed_currency' | 'outside_blanket' | 'over_receipt' | 'pending_inspection' | 'pending_releases' | 'planning_changed' | 'planning_unmatched' | 'schedule_review' | 'quote_already_ordered' | 'received_freight' | 'replacement_active' | 'replacement_agreed' | 'replacement_already_linked' | 'replacement_on_hold' | 'review_freight' | 'shipment_freight_changed' | 'unverified_freight' | 'source_unverified' | 'stale_order' | 'stale_quote' | 'supplier_unavailable' | 'supplier_units' | 'unsupported_lot_charge' | 'unsupported_order_currency' | 'unsupported_payment_terms' | 'use_blanket_release' | 'whole_packs_required' | 'dispatch_source' | 'dispatch_demand' | 'dispatch_reconcile' | 'dispatch_units' | 'dispatch_bom' | 'dispatch_packet' | 'dispatch_quantity' | 'dispatch_state' | 'dispatch_dependency' | 'dispatch_overlap' | 'dispatch_team' | 'dispatch_staff' | 'dispatch_review' | 'dispatch_changed' | 'dispatch_time' | 'sales_stale' | 'sales_source_changed' | 'sales_incomplete' | 'sales_dates' | 'sales_prices' | 'sales_duplicate' | 'sales_identity' | 'sales_transition' | 'sales_reason' | 'sales_releases' | 'sales_fulfilled' | 'sales_quantity' | 'sales_part' | 'sales_copy' | 'sales_limit' | 'sales_no_change' | 'sales_report_changed' | 'customer_duplicate' | 'customer_stale' | 'customer_invalid' | 'customer_unavailable' | 'stale_publication' | 'stale_document_type' | 'duplicate_label' | 'invalid_original' | 'upload_limit' | 'upload_changed' | 'scope_mismatch' | 'source_mismatch' | 'already_issued' | 'stale_response' | 'invalid_response' | 'exception_note_required' | 'withdrawn_form' | 'stale_lean' | 'lean_transition' | 'lean_open_pull' | 'kanban_pending' | 'kanban_review' | 'kanban_policy' | 'kanban_patch' | 'kanban_supply' | 'kanban_quantity' | 'kanban_assigned' | 'lean_not_approved' | 'lean_reviewed' | 'lean_check' | 'lean_hold' | 'lean_operation' | 'lean_skill_date' | 'lean_skill_retraining' | 'lean_skill_identity' | 'lean_missing' | 'sop_media' | 'sop_media_limit' | 'sop_approver' | 'sop_owner' | 'sop_tags' | 'sop_unassigned' | 'sop_assignee' | 'sop_route' | 'sop_site' | 'sop_transfer' | 'sop_order_conflict' | 'sop_author' | 'sop_author_only' | 'sop_team' | 'sop_stage' | 'sop_link' | 'sop_start' | 'sop_pair' | 'sop_capture' | 'sop_output' | 'sop_access_changed' | 'sop_members' | 'sop_print' | 'sop_insights_narrow' | 'sop_feedback_disabled' | 'sop_feedback_settings' | 'sop_post_disabled' | 'sop_copy_install' | 'sop_copy_pdf' | 'sop_copy_busy' | 'sop_copy_changed' | 'task_changed' | 'task_duplicate' | 'task_early' | 'task_employee' | 'task_alerts_unavailable' | 'task_calendar' | 'task_revision' | 'task_evidence' | 'skills_link' | 'skills_account' | 'skills_archived' | 'skills_observation' | 'skills_matrix_changed' | 'skills_open_course' | 'skills_changed' | 'skills_revision' | 'skills_preview' | 'skills_date' | 'skills_self' | 'skills_narrow' | 'skills_locked' | 'skills_evidence' | 'skills_answers' | 'skills_file' | 'skills_install' | 'stale_pick' | 'pick_reference' | 'pick_reversal' | 'pick_scan' | 'pick_serial' | 'pick_unit' | 'pick_output' | 'pick_wip' | 'pick_short' | 'pick_missing' | 'pick_limit' | 'pick_unverified' | 'stale_systems' | 'stale_catalog' | 'unlisted_tag' | 'stale_lead' | 'no_lead_sample' | 'agent_changed' | 'agent_replay' | 'stale_bom' | 'invalid_bom_transition' | 'bom_readback_pending' | 'bom_in_use' | 'bom_analysis_limit' | 'bom_native_export_unsupported' | 'bom_invalid_item_numbers' | 'bom_native_group_ambiguous' | 'bom_number_exists' | 'bom_number_offer_unavailable' | 'invalid_design_identity' | 'bom_release_unavailable' | 'bom_capture_pending' | 'part_review_changed' | 'part_review_required' | 'ecn_correction_open' | 'ecn_decline_review' | 'ecn_correction_changed' | 'invalid_ecn_correction' | 'bom_warnings_unconfirmed' | 'bom_disposition_required' | 'bom_repeat_unconfirmed' | 'bom_unit_confirmation' | 'invalid_bom_component' | 'recursive_bom';
 };
 
 /**
@@ -14283,6 +14397,18 @@ export type PartEcn = {
      */
     corrections?: Array<EcnCorrection>;
     /**
+     * Decline Reason
+     */
+    decline_reason?: string | null;
+    /**
+     * Declined At
+     */
+    declined_at?: string | null;
+    /**
+     * Declined By
+     */
+    declined_by?: string | null;
+    /**
      * Mode
      */
     mode: 'create' | 'duplicate' | 'edit';
@@ -14331,7 +14457,7 @@ export type PartEcn = {
     /**
      * Status
      */
-    status: 'preliminary' | 'submitted' | 'approved' | 'verified' | 'returned';
+    status: 'preliminary' | 'submitted' | 'approved' | 'verified' | 'returned' | 'declined';
     /**
      * Submitted At
      */
@@ -19903,7 +20029,7 @@ export type ReadEcnQueue = {
     /**
      * Stage
      */
-    stage?: 'submitted' | 'approved' | 'verified';
+    stage?: 'submitted' | 'approved' | 'verified' | 'declined';
 };
 
 /**
@@ -22124,6 +22250,10 @@ export type ReviewBom = {
      */
     reason: string;
     /**
+     * Reviewed Declines
+     */
+    reviewed_declines?: Array<string> | null;
+    /**
      * Serial Scope
      */
     serial_scope?: string;
@@ -22148,7 +22278,7 @@ export type ReviewCopy = {
     /**
      * Action
      */
-    action: 'approve_copy' | 'return_copy';
+    action: 'approve_copy' | 'return_copy' | 'decline_copy';
     /**
      * Content Hash
      */
@@ -22264,6 +22394,10 @@ export type ReviewQueueDetail = {
      * Corrections
      */
     corrections?: Array<EcnCorrection>;
+    /**
+     * Decline Reviews
+     */
+    decline_reviews?: Array<DeclineReview> | null;
     /**
      * Direct Release Available
      */
@@ -23884,6 +24018,10 @@ export type SaveEngineeringBom = {
      * Copy Origins
      */
     copy_origins?: Array<BomCopyOrigin>;
+    /**
+     * Declined Through
+     */
+    declined_through?: number | null;
     expected_context: ServiceContext;
     /**
      * Expected Revision
@@ -34952,7 +35090,7 @@ export type WorkspaceCommand = {
     } & DiscardCopy) | ({
         action: 'submit_copy';
     } & SubmitCopy) | ({
-        action: 'approve_copy' | 'return_copy';
+        action: 'approve_copy' | 'decline_copy' | 'return_copy';
     } & ReviewCopy) | ({
         action: 'release_copy' | 'verify_copy';
     } & DeliverCopy) | ({
@@ -34968,6 +35106,10 @@ export type WorkspaceCommand = {
     } & DecideSubstitute) | ({
         action: 'return_bom';
     } & ReturnBom) | ({
+        action: 'decline_bom';
+    } & DeclineBom) | ({
+        action: 'decline_part';
+    } & DeclinePart) | ({
         action: 'resolve_correction';
     } & ResolveCorrection) | ({
         action: 'approve' | 'recall_bom' | 'release' | 'retire_bom' | 'submit' | 'verify';
