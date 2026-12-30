@@ -7994,7 +7994,8 @@
         "discriminator": {
           "mapping": {
             "document_types": "#/components/schemas/DocumentTypeChange",
-            "tags": "#/components/schemas/TagChange"
+            "tags": "#/components/schemas/TagChange",
+            "workstations": "#/components/schemas/WorkstationChange"
           },
           "propertyName": "catalog"
         },
@@ -8004,6 +8005,9 @@
           },
           {
             "$ref": "#/components/schemas/DocumentTypeChange"
+          },
+          {
+            "$ref": "#/components/schemas/WorkstationChange"
           }
         ],
         "title": "CatalogChange"
@@ -8884,6 +8888,17 @@
           },
           "tags": {
             "$ref": "#/components/schemas/TagSettings"
+          },
+          "workstations": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WorkstationSettings"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
           }
         },
         "required": [
@@ -25679,6 +25694,19 @@
             "default": null,
             "title": "Previous Id"
           },
+          "procedure": {
+            "anyOf": [
+              {
+                "const": true,
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Procedure"
+          },
           "reason": {
             "maxLength": 2000,
             "minLength": 1,
@@ -27906,6 +27934,19 @@
             "minLength": 1,
             "title": "Operation",
             "type": "string"
+          },
+          "procedure": {
+            "anyOf": [
+              {
+                "const": true,
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Procedure"
           },
           "recorded_at": {
             "title": "Recorded At",
@@ -34803,6 +34844,11 @@
             ],
             "default": null
           },
+          "allow_blank_approval": {
+            "default": false,
+            "title": "Allow Blank Approval",
+            "type": "boolean"
+          },
           "approval_plan": {
             "anyOf": [
               {
@@ -35174,10 +35220,19 @@
             "$ref": "#/components/schemas/ServiceContext"
           },
           "note": {
-            "maxLength": 1200,
-            "minLength": 1,
-            "title": "Note",
-            "type": "string"
+            "anyOf": [
+              {
+                "maxLength": 1200,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "const": "",
+                "type": "string"
+              }
+            ],
+            "default": "",
+            "title": "Note"
           },
           "procedure_id": {
             "pattern": "^[A-Z0-9][A-Z0-9._-]{0,30}$",
@@ -35217,8 +35272,7 @@
           "procedure_id",
           "revision",
           "decision",
-          "reviewed_languages",
-          "note"
+          "reviewed_languages"
         ],
         "title": "ProcedureReview",
         "type": "object"
@@ -35422,6 +35476,59 @@
           "expected"
         ],
         "title": "ProcedureStep",
+        "type": "object"
+      },
+      "ProcedureSuggestion": {
+        "additionalProperties": false,
+        "properties": {
+          "part_number": {
+            "anyOf": [
+              {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Part Number"
+          },
+          "source": {
+            "enum": [
+              "routing",
+              "procedure"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "station": {
+            "anyOf": [
+              {
+                "maxLength": 96,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Station"
+          },
+          "value": {
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "value"
+        ],
+        "title": "ProcedureSuggestion",
         "type": "object"
       },
       "ProcedureSummary": {
@@ -36118,6 +36225,23 @@
             "title": "Steps Only",
             "type": "boolean"
           },
+          "suggest": {
+            "anyOf": [
+              {
+                "enum": [
+                  "station",
+                  "operation",
+                  "folder"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Suggest"
+          },
           "tag": {
             "anyOf": [
               {
@@ -36296,6 +36420,21 @@
             ],
             "default": null,
             "title": "Sites"
+          },
+          "suggestions": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ProcedureSuggestion"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Suggestions"
           }
         },
         "required": [
@@ -46839,10 +46978,18 @@
             "type": "string"
           },
           "note": {
-            "maxLength": 1200,
-            "minLength": 1,
-            "title": "Note",
-            "type": "string"
+            "anyOf": [
+              {
+                "maxLength": 1200,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "const": "",
+                "type": "string"
+              }
+            ],
+            "title": "Note"
           },
           "reviewed_at": {
             "title": "Reviewed At",
@@ -64766,6 +64913,19 @@
             "default": null,
             "title": "Mobile Url"
           },
+          "next_code": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Z0-9][A-Z0-9._-]{0,30}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Next Code"
+          },
           "people": {
             "items": {
               "$ref": "#/components/schemas/SopPerson"
@@ -73555,6 +73715,68 @@
           "result"
         ],
         "title": "WorkspaceWriteResponse",
+        "type": "object"
+      },
+      "WorkstationChange": {
+        "additionalProperties": false,
+        "properties": {
+          "catalog": {
+            "const": "workstations",
+            "title": "Catalog",
+            "type": "string"
+          },
+          "choices": {
+            "items": {
+              "maxLength": 96,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 500,
+            "title": "Choices",
+            "type": "array"
+          },
+          "expected_context": {
+            "$ref": "#/components/schemas/ServiceContext"
+          },
+          "expected_revision": {
+            "pattern": "^(0|[1-9][0-9]{0,18})$",
+            "title": "Expected Revision",
+            "type": "string"
+          }
+        },
+        "required": [
+          "choices",
+          "catalog",
+          "expected_context",
+          "expected_revision"
+        ],
+        "title": "WorkstationChange",
+        "type": "object"
+      },
+      "WorkstationSettings": {
+        "additionalProperties": false,
+        "properties": {
+          "choices": {
+            "items": {
+              "maxLength": 96,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 500,
+            "title": "Choices",
+            "type": "array"
+          },
+          "revision": {
+            "pattern": "^(0|[1-9][0-9]{0,18})$",
+            "title": "Revision",
+            "type": "string"
+          }
+        },
+        "required": [
+          "choices",
+          "revision"
+        ],
+        "title": "WorkstationSettings",
         "type": "object"
       }
     }

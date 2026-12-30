@@ -381,6 +381,14 @@ export async function changeBomWorkspace(
     if (command.action === 'release_copy') rememberIdentity(identity + ':binding');
     if (command.action === 'release') rememberIdentity(operationKey);
   }
+  if (
+    command.action === 'link_instruction' &&
+    command.procedure &&
+    reply.error?.error === 'sop_link'
+  )
+    throw new Error(
+      'This SOP is unavailable, has a newer approval or does not match the part and operation. Choose the current approval and retry.',
+    );
   if (command.action === 'release' && reply.error?.error === 'bom_release_unavailable')
     throw new DirectReleaseError(
       'unavailable',

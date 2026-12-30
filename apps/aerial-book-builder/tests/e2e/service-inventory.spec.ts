@@ -1041,6 +1041,7 @@ declare global {
       params: Record<string, unknown>,
       scenario: ReportScenario,
     ) => Promise<unknown>;
+    __workstations?: { revision: string; choices: string[] };
     __documentTypes?: import('../../src/service/generated/types.gen').DocumentTypeSettings;
     __tagSettings?: { revision: string; choices: string[]; allow_new: boolean };
     __inventoryRequests: { method: string; params: Record<string, string> }[];
@@ -1956,6 +1957,18 @@ test.beforeEach(async ({ context }, info) => {
             }
             if (
               params.path === '/users/configure-catalog' &&
+              window.__workstations &&
+              body.catalog === 'workstations'
+            ) {
+              if (scenario.role !== 'Administrator') return reply({ error: 'forbidden' }, 403);
+              if (window.__workstations.revision !== body.expected_revision)
+                return reply({ error: 'stale_catalog' }, 409);
+              const revision = String(Number(body.expected_revision) + 1);
+              window.__workstations = { revision, choices: body.choices };
+              return reply({ contract: 'companion-v1', context, revision });
+            }
+            if (
+              params.path === '/users/configure-catalog' &&
               window.__documentTypes &&
               body.catalog === 'document_types'
             ) {
@@ -2026,6 +2039,7 @@ test.beforeEach(async ({ context }, info) => {
                   company_catalog: {
                     tags: window.__tagSettings,
                     document_types: window.__documentTypes,
+                    workstations: window.__workstations,
                   },
                 }),
                 ...(window.__personalSettings && { personal_settings: window.__personalSettings }),

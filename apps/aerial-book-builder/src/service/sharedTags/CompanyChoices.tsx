@@ -1,43 +1,52 @@
 import { useState } from 'react';
 import { useCatalogSave } from './useCatalogSave';
 import { useUiText } from '../interfaceLanguage';
-import type { ServiceContext, TagSettings } from '../generated/types.gen';
+import type { ServiceContext, TagSettings, WorkstationSettings } from '../generated/types.gen';
 import { useSessionWork } from '../sessionWork';
 import { tagKey, validSharedLabel } from './selection';
 import './sharedTags.css';
 
-export function CompanyTags({
+type Choices = TagSettings | WorkstationSettings;
+export function CompanyChoices({
   context,
   current,
   refresh,
 }: {
   context: ServiceContext;
-  current: TagSettings;
+  current: Choices;
   refresh: () => Promise<void>;
 }) {
   const t = useUiText();
-  const [draft, setDraft] = useState<TagSettings>();
+  const [draft, setDraft] = useState<Choices>();
   const [proposed, setProposed] = useState('');
   const [filter, setFilter] = useState('');
   const [message, setMessage] = useState('');
   const { busy, error, setError, conflict, setConflict, save: persist } = useCatalogSave(refresh);
   const value = draft ?? current;
+  const tags = 'allow_new' in value;
+  const title = tags ? t('Shared tags') : t('Workstations');
   const stale = conflict || value.revision !== current.revision;
   const candidate = proposed.trim().normalize('NFC');
   const invalid = !candidate
     ? ''
     : value.choices.some((item) => tagKey(item) === tagKey(candidate))
-      ? t('This tag is already listed.')
-      : !validSharedLabel(candidate)
-        ? t(
-            'Use up to 28 characters. Leave out commas, slashes, vertical bars, links and credentials.',
-          )
-        : value.choices.length >= 500
-          ? t('The shared list holds up to 500 tags.')
-          : '';
+      ? tags
+        ? t('This tag is already listed.')
+        : t('This workstation is already listed.')
+      : !tags && (Array.from(candidate).length > 96 || /\p{C}/u.test(candidate))
+        ? t('Use up to 96 printable characters.')
+        : tags && !validSharedLabel(candidate)
+          ? t(
+              'Use up to 28 characters. Leave out commas, slashes, vertical bars, links and credentials.',
+            )
+          : value.choices.length >= 500
+            ? tags
+              ? t('The shared list holds up to 500 tags.')
+              : t('The shared list holds up to 500 workstations.')
+            : '';
   const dirty = !!draft || !!proposed;
-  useSessionWork('tags', busy ? 'pending' : dirty ? 'draft' : null);
-  function update(next: TagSettings) {
+  useSessionWork(tags ? 'tags' : 'workstations', busy ? 'pending' : dirty ? 'draft' : null);
+  function update(next: Choices) {
     setDraft(next);
     setMessage('');
     setError('');
@@ -53,47 +62,54 @@ export function CompanyTags({
     setMessage('');
     if (
       await persist({
-        catalog: 'tags',
+        ...('allow_new' in draft
+          ? { catalog: 'tags' as const, allow_new: draft.allow_new }
+          : { catalog: 'workstations' as const }),
         expected_context: context,
         expected_revision: draft.revision,
         choices: draft.choices,
-        allow_new: draft.allow_new,
       })
     ) {
       setDraft(undefined);
-      setMessage(t('Tag settings saved.'));
+      setMessage(tags ? t('Tag settings saved.') : t('Workstations saved.'));
     }
   }
   const visible = value.choices.filter((c) => tagKey(c).includes(tagKey(filter)));
   return (
-    <section className="shared-tag-settings" aria-label={t('Shared tags')}>
+    <section className="shared-tag-settings" aria-label={title}>
       <div>
-        <h2>{t('Shared tags')}</h2>
+        <h2>{title}</h2>
         <p>
-          {t(
-            'These tags are visible to everyone. Use general labels and keep sensitive details out of this list.',
-          )}
+          {tags
+            ? t(
+                'These tags are visible to everyone. Use general labels and keep sensitive details out of this list.',
+              )
+            : t(
+                'Choose the workstation names everyone can search in Procedures. Authors can still enter a custom name.',
+              )}
         </p>
       </div>
       <fieldset disabled={busy || stale}>
-        <div>
-          <label className="shared-tag-toggle">
-            <input
-              type="checkbox"
-              checked={value.allow_new}
-              onChange={(e) => update({ ...value, allow_new: e.target.checked })}
-            />
-            {t('Allow new tags')}
-          </label>
-          <p>
-            {t(
-              'When enabled, employees can type other tags on individual records. Otherwise, they choose existing tags.',
-            )}
-          </p>
-        </div>
+        {tags && (
+          <div>
+            <label className="shared-tag-toggle">
+              <input
+                type="checkbox"
+                checked={value.allow_new}
+                onChange={(e) => update({ ...value, allow_new: e.target.checked })}
+              />
+              {t('Allow new tags')}
+            </label>
+            <p>
+              {t(
+                'When enabled, employees can type other tags on individual records. Otherwise, they choose existing tags.',
+              )}
+            </p>
+          </div>
+        )}
         <div className="shared-tag-tools">
           <label>
-            {t('New tag')}
+            {tags ? t('New tag') : t('New workstation')}
             <input
               value={proposed}
               onChange={(e) => {
@@ -115,14 +131,14 @@ export function CompanyTags({
             onClick={add}
             disabled={!!invalid || !candidate}
           >
-            {t('Add tag')}
+            {tags ? t('Add tag') : t('Add workstation')}
           </button>
         </div>
         {invalid && <p role="alert">{invalid}</p>}
         {value.choices.length > 8 && (
           <div className="shared-tag-tools">
             <label>
-              {t('Search tags')}
+              {tags ? t('Search tags') : t('Search workstations')}
               <input type="search" value={filter} onChange={(e) => setFilter(e.target.value)} />
             </label>
           </div>
@@ -132,7 +148,7 @@ export function CompanyTags({
             <button
               type="button"
               key={name}
-              aria-label={t('Remove tag') + ' ' + name}
+              aria-label={(tags ? t('Remove tag') : t('Remove workstation')) + ' ' + name}
               onClick={() => {
                 setFilter('');
                 update({ ...value, choices: value.choices.filter((item) => item !== name) });
@@ -142,13 +158,23 @@ export function CompanyTags({
             </button>
           ))}
           {!visible.length && (
-            <p>{value.choices.length ? t('No matches') : t('No shared tags yet.')}</p>
+            <p>
+              {value.choices.length
+                ? t('No matches')
+                : tags
+                  ? t('No shared tags yet.')
+                  : t('No workstations yet.')}
+            </p>
           )}
         </div>
         <p>
-          {t(
-            'Removing a tag leaves it on existing records. Reading groups and supervisor-only tags keep their own access rules.',
-          )}
+          {tags
+            ? t(
+                'Removing a tag leaves it on existing records. Reading groups and supervisor-only tags keep their own access rules.',
+              )
+            : t(
+                'Removing a workstation from this list keeps its name on existing procedures. Site access stays the same.',
+              )}
         </p>
       </fieldset>
       {stale && (
@@ -159,7 +185,11 @@ export function CompanyTags({
       {error && <p role="alert">{error}</p>}
       {message && <p role="status">{message}</p>}
       {draft && candidate && !invalid && (
-        <p>{t('Add the new tag or clear the field before saving.')}</p>
+        <p>
+          {tags
+            ? t('Add the new tag or clear the field before saving.')
+            : t('Add the new workstation or clear the field before saving.')}
+        </p>
       )}
       <div className="shared-tag-tools">
         <button
@@ -168,7 +198,7 @@ export function CompanyTags({
           disabled={busy || !draft || !!candidate || stale}
           onClick={() => void save()}
         >
-          {t('Save tag settings')}
+          {tags ? t('Save tag settings') : t('Save workstations')}
         </button>
         <button
           className="settings-button"

@@ -4024,7 +4024,9 @@ export type CatalogChange = ({
     catalog: 'tags';
 } & TagChange) | ({
     catalog: 'document_types';
-} & DocumentTypeChange);
+} & DocumentTypeChange) | ({
+    catalog: 'workstations';
+} & WorkstationChange);
 
 /**
  * CatalogReceipt
@@ -4433,6 +4435,7 @@ export type Commitment = {
 export type CompanyCatalog = {
     document_types?: DocumentTypeSettings | null;
     tags: TagSettings;
+    workstations?: WorkstationSettings | null;
 };
 
 /**
@@ -12285,6 +12288,10 @@ export type LinkInstruction = {
      */
     previous_id?: string | null;
     /**
+     * Procedure
+     */
+    procedure?: true | null;
+    /**
      * Reason
      */
     reason: string;
@@ -13483,6 +13490,10 @@ export type OperationInstruction = {
      * Operation
      */
     operation: string;
+    /**
+     * Procedure
+     */
+    procedure?: true | null;
     /**
      * Recorded At
      */
@@ -16747,6 +16758,10 @@ export type ProcedureRecord = {
  */
 export type ProcedureResponse = {
     accountable_owner?: SopPerson | null;
+    /**
+     * Allow Blank Approval
+     */
+    allow_blank_approval?: boolean;
     approval_plan?: SopApprovalPlan | null;
     /**
      * Approvers
@@ -16877,7 +16892,7 @@ export type ProcedureReview = {
     /**
      * Note
      */
-    note: string;
+    note?: string | '';
     /**
      * Procedure Id
      */
@@ -16964,6 +16979,28 @@ export type ProcedureStep = {
      * Warning
      */
     warning?: string | null;
+};
+
+/**
+ * ProcedureSuggestion
+ */
+export type ProcedureSuggestion = {
+    /**
+     * Part Number
+     */
+    part_number?: string | null;
+    /**
+     * Source
+     */
+    source: 'routing' | 'procedure';
+    /**
+     * Station
+     */
+    station?: string | null;
+    /**
+     * Value
+     */
+    value: string;
 };
 
 /**
@@ -17217,6 +17254,10 @@ export type ProceduresQuery = {
      */
     steps_only?: boolean;
     /**
+     * Suggest
+     */
+    suggest?: 'station' | 'operation' | 'folder' | null;
+    /**
      * Tag
      */
     tag?: string | null;
@@ -17290,6 +17331,10 @@ export type ProceduresResponse = {
      * Sites
      */
     sites?: Array<string> | null;
+    /**
+     * Suggestions
+     */
+    suggestions?: Array<ProcedureSuggestion> | null;
 };
 
 /**
@@ -22103,7 +22148,7 @@ export type ReviewEvidence = {
     /**
      * Note
      */
-    note: string;
+    note: string | '';
     /**
      * Reviewed At
      */
@@ -30513,6 +30558,10 @@ export type SopReviewers = {
      */
     mobile_url?: string | null;
     /**
+     * Next Code
+     */
+    next_code?: string | null;
+    /**
      * People
      */
     people: Array<SopPerson>;
@@ -34795,6 +34844,39 @@ export type WorkspaceWriteResponse = {
      */
     contract: 'companion-v1';
     result: BomCommandReceipt;
+};
+
+/**
+ * WorkstationChange
+ */
+export type WorkstationChange = {
+    /**
+     * Catalog
+     */
+    catalog: 'workstations';
+    /**
+     * Choices
+     */
+    choices: Array<string>;
+    expected_context: ServiceContext;
+    /**
+     * Expected Revision
+     */
+    expected_revision: string;
+};
+
+/**
+ * WorkstationSettings
+ */
+export type WorkstationSettings = {
+    /**
+     * Choices
+     */
+    choices: Array<string>;
+    /**
+     * Revision
+     */
+    revision: string;
 };
 
 /**

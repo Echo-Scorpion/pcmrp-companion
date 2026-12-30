@@ -102,7 +102,7 @@ export const workflows: Chapter[] = [
     steps: [
       [
         'Pick your input',
-        'In **Production → Procedures**, choose **Scan code**. Use **Choose photo** for a PNG or JPEG, or **Start camera** to show the square. Keep the whole border in view. You can also type the printed code in the field.',
+        'In **Engineering → Procedures**, choose **Scan code**. Use **Choose photo** for a PNG or JPEG, or **Start camera** to show the square. Keep the whole border in view. You can also type the printed code in the field.',
       ],
       [
         'Check the preview',

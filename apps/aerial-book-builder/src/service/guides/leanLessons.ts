@@ -151,7 +151,7 @@ export const leanLessons = [
     steps: [
       [
         'Start the instruction',
-        'In **Production** → **Procedures**, search for the task first. To change an existing SOP, open it and choose **Create revision**. For a new task, a Procedures supervisor chooses **New procedure**. Enter the procedure ID, title, station and source language code. The example uses INS-25 at Bay 4 in English (en).',
+        'In **Engineering** → **Procedures**, search for the task first. To change an existing SOP, open it and choose **Create revision**. For a new task, a Procedures supervisor chooses **New procedure**. Keep the suggested ID or enter your own before saving. The example uses INS-25 at Bay 4 in English (en). Enter a title. Search for a part to fill a single matching operation and station. Check both. Use the search buttons to choose a different operation, workstation or folder. Administrators maintain common names in **Settings → Workstations**.',
       ],
       [
         'Show the employee what to look for',
@@ -167,7 +167,7 @@ export const leanLessons = [
       ],
       [
         'Review and sign',
-        'Open the saved revision. Check each step, picture, warning and required check. Select each **Language** and tick its review box after reading it. Enter a **Review note**. For corrections, choose **Return for changes** and save the correction as a new revision. With two required reviews, **Sign first review** leaves publication pending for a different supervisor.',
+        'Open the saved revision. Check each step, picture, warning and required check. Select each **Language** and tick its review box after reading it. The **Review note** is optional for approval with a matching service. For corrections, explain what to fix, choose **Return for changes** and save the correction as a new revision. With two required reviews, **Sign first review** leaves publication pending for a different supervisor.',
       ],
       [
         'Publish and verify',
@@ -368,7 +368,7 @@ export const leanCaptions = {
     'Save draft creates a numbered revision for review. It stays private until approved.',
     'Review the saved picture, warning, instruction and expected result for revision 1.',
     'Confirm each language after checking it. Two required reviews need two different supervisors.',
-    'Enter a review note. Approve revision supplies the final signature and publishes this SOP.',
+    'The note is optional. Approve revision adds the last signature and publishes this SOP.',
     'Revision 1 is now current. Employees still perform the steps and record checks for their own job.',
   ],
   'use-procedures': [

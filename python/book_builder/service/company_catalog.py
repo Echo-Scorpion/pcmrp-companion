@@ -56,7 +56,28 @@ class DocumentTypeSettings(DocumentTypeList):
     revision: Cursor
 
 
+class WorkstationList(Model):
+    choices: tuple[LeanLabel, ...] = Field(max_length=500)
+
+    @model_validator(mode="after")
+    def distinct(self):
+        if len({key(name) for name in self.choices}) != len(self.choices):
+            raise ValueError("Choose distinct workstations")
+        return self
+
+
+class WorkstationSettings(WorkstationList):
+    revision: Cursor
+
+
+class WorkstationChange(WorkstationList):
+    catalog: Literal["workstations"]
+    expected_context: ServiceContext
+    expected_revision: Cursor
+
+
 class CompanyCatalog(Model):
+    workstations: WorkstationSettings | None = Field(default=None, exclude_if=lambda value: value is None)
     tags: TagSettings
     document_types: DocumentTypeSettings | None = Field(default=None, exclude_if=lambda value: value is None)
 
@@ -73,7 +94,9 @@ class DocumentTypeChange(DocumentTypeList):
     expected_revision: Cursor
 
 
-class CatalogChange(RootModel[Annotated[TagChange | DocumentTypeChange, Field(discriminator="catalog")]]):
+class CatalogChange(
+    RootModel[Annotated[TagChange | DocumentTypeChange | WorkstationChange, Field(discriminator="catalog")]]
+):
     pass
 
 
@@ -134,7 +157,13 @@ def require_document_type(db, change, current):
 def company_catalog(db):
     if not has_company_catalog(db):
         return None
-    return CompanyCatalog(tags=_tags(db), document_types=document_types(db))
+    row = latest(db, "workstations")
+    stations = (
+        WorkstationSettings(revision=str(row["revision"]), choices=tuple(row["settings"]["choices"]))
+        if row
+        else WorkstationSettings(revision="0", choices=())
+    )
+    return CompanyCatalog(tags=_tags(db), document_types=document_types(db), workstations=stations)
 
 
 def configure_catalog(store, actor, context, request):

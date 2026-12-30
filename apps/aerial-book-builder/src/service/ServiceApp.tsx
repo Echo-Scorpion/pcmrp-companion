@@ -397,6 +397,7 @@ function EnrolledService({
       area === 'systems' ||
       area === 'tags' ||
       area === 'document-types' ||
+      area === 'workstations' ||
       area === 'navigation'
     ) {
       setSettingsSection(area);

@@ -20,6 +20,7 @@ const settingsAreas = {
   systems: 'Systems',
   tags: 'Tags',
   'document-types': 'Document types',
+  workstations: 'Workstations',
   integrations: 'Integrations',
 } as const;
 

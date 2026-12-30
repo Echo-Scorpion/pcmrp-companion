@@ -2,6 +2,29 @@
   "pending": [],
   "releases": [
     {
+      "version": "0.1.69",
+      "date": "2026-12-30",
+      "title": "Procedures and BOM instructions",
+      "changes": [
+        {
+          "area": "Procedures",
+          "text": "Find Procedures under Engineering, start with a suggested SOP number and search parts, operations, stations and folders."
+        },
+        {
+          "area": "Settings",
+          "text": "Administrators can maintain searchable workstations while authors keep their existing station names."
+        },
+        {
+          "area": "Procedures",
+          "text": "Approve a revision without a review note or explain what needs correction when returning a draft."
+        },
+        {
+          "area": "BOM Editor",
+          "text": "Assign an approved SOP revision to one component line and open that revision from the saved link."
+        }
+      ]
+    },
+    {
       "version": "0.1.68",
       "date": "2026-12-30",
       "title": "Documents, video and Excel previews",

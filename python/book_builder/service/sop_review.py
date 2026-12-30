@@ -21,6 +21,7 @@ from .systems import employee_systems
 
 
 class SopReviewers(LeanResponse):
+    next_code: LeanId | None = Field(default=None, exclude_if=lambda value: value is None)
     tag_settings: TagSettings | None = Field(default=None, exclude_if=lambda value: value is None)
     mobile_url: str | None = Field(default=None, exclude_if=lambda value: value is None)
     mobile_grid: LeanGrid | None = Field(default=None, exclude_if=lambda value: value is None)
@@ -103,6 +104,17 @@ def _people(connection, sids):
     return tuple(SopPerson(sid=sid, name=names.get(sid)) for sid in sids)
 
 
+def next_procedure_number(db):
+    # IDs are unique across sites, drafts, archives and released revisions. A
+    # suggestion never reserves an ID. Save rechecks revision zero under lock.
+    row = db.execute(
+        "SELECT max(substring(procedure_id from 5)::numeric) AS last "
+        "FROM companion_service.lean_procedures WHERE procedure_id ~ '^SOP-[0-9]{6,27}$'"
+    ).fetchone()
+    number = int(row["last"] or 0) + 1
+    return f"SOP-{number:06d}" if number < 10**27 else None
+
+
 def reviewers(connection, actor, query, _role):
     version, policy = tag_policy(connection)
     scope = query.scope
@@ -132,6 +144,7 @@ def reviewers(connection, actor, query, _role):
 
         preview, _ = inspect_copy(connection, actor, sites, version, scope, route)
     return {
+        "next_code": next_procedure_number(connection) if query.scope is None else None,
         "restricted_tags": tags,
         "tag_settings": shared_tag_settings(connection),
         "people": _people(connection, people),

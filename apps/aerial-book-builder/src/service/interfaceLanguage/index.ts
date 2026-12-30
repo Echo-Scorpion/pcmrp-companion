@@ -43,10 +43,12 @@ import { shareLabels } from '../skillsStation/shareLabels';
 import { procedureReaderLabels } from '../procedureSites/readerLabels';
 
 import { typeLabels } from '../documentFiling/typeLabels';
+import { authoringLabels } from '../procedureAuthoring/labels';
 import { tagLabels } from '../sharedTags/labels';
 
 export const spanish = {
   ...tagLabels,
+  ...authoringLabels,
   ...typeLabels,
   ...authoring,
   ...speech,

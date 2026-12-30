@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test';
+import { leanGuideHandler } from './leanGuideFixture';
+import { pilotFor } from './pilotFixture';
 import { catalog, openEditor } from './engineeringBomCases';
 import {
   checkedNumberExample,
@@ -364,4 +366,110 @@ test('BOM review finds one released job independently of document preparation @u
   expect(requests.at(-1)?.release_id).toBe(sampleJob);
   expect(requests.at(-1)?.preparation_id).toBeUndefined();
   expect(writes).toHaveLength(0);
+});
+
+test('BOM review · assign a current SOP to just one duplicate component @unattended', async ({
+  page,
+}) => {
+  await pilotFor(page, ['procedures']);
+  const { commands, saves } = await occurrenceReviewExample(page);
+  const guide = leanGuideHandler();
+  const viewed: { procedure_id: string; revision: string }[] = [];
+  await page.exposeFunction('__leanService', (path: string, raw: string) => {
+    const query = JSON.parse(raw);
+    const row = {
+      procedure_id: 'SOP-000007',
+      title: 'Inspect the inside edge',
+      revision: '3',
+      station: 'Bench A',
+      status: 'approved',
+      operation: 'Inspection',
+      part_number: 'FAB-003',
+      languages: ['en'],
+      approvals: 1,
+      signoffs: 1,
+      revision_note: 'Fixture',
+      requires_reverification: false,
+      changed_at: '2026-12-24T10:00:00Z',
+    };
+    if (path === '/lean/procedure') {
+      viewed.push(query);
+      const reply = guide(path, JSON.stringify({ ...query, procedure_id: 'INS-10' }));
+      const detail = reply.data as { content: object };
+      const newer = { ...row, revision: '4', revision_note: 'Changed measurement' };
+      return {
+        ...reply,
+        data: {
+          ...detail,
+          content: { ...detail.content, ...row },
+          selected: row,
+          current: newer,
+          latest: newer,
+          history: [newer, row],
+        },
+      };
+    }
+    if (path !== '/lean/procedures' || query.show !== 'approved')
+      throw Error('Unexpected approval lookup');
+    return {
+      status: 200,
+      data: {
+        contract: 'companion-v1',
+        context: query.expected_context,
+        next_offset: null,
+        items: [
+          row,
+          { ...row, procedure_id: 'NO-1', status: 'draft' },
+          { ...row, procedure_id: 'NO-2', part_number: 'OTHER' },
+        ],
+      },
+    };
+  });
+  await openEditor(page);
+  await catalog(page, 'FAB-001');
+  const detail = page.getByRole('complementary', { name: 'BOM line details' });
+  async function line(n: number) {
+    await page
+      .getByRole('row', { name: 'Line ' + n + ', FAB-003', exact: true })
+      .getByRole('cell', { name: 'EA', exact: true })
+      .click();
+    await detail.getByRole('button', { name: 'Production', exact: true }).click();
+  }
+  await line(2);
+  await detail.getByRole('button', { name: 'Assign SOP', exact: true }).click();
+  const dialog = page.getByRole('dialog', { name: 'Choose an approved SOP' });
+  await dialog.getByRole('searchbox').fill('inside');
+  await dialog.getByRole('searchbox').press('Enter');
+  await expect(dialog.getByText(/NO-[12]/)).toHaveCount(0);
+  const choice = dialog.getByRole('button', { name: /SOP-000007/ });
+  await expect(choice).toBeVisible();
+  await page.screenshot({ path: test.info().outputPath('bom-sop.png') });
+  await choice.click();
+  await expect(detail.getByLabel('Operation name')).toHaveValue('Inspection');
+  await expect(detail.getByLabel('Instruction version')).toHaveValue('3');
+  await expect(detail.getByLabel('Controlled instruction ID')).toHaveValue('SOP-000007');
+  await expect(detail.getByLabel('Readable fallback')).toHaveValue('Keep this cut instruction');
+  await detail.getByLabel('Link reason').fill('Inspection instruction');
+  await detail.getByRole('button', { name: 'Save link' }).click();
+  await expect(detail.getByText('Inspection · SOP-000007 · version 3')).toBeVisible();
+  expect(commands).toHaveLength(1);
+  expect(commands[0]).toMatchObject({
+    action: 'link_instruction',
+    procedure: true,
+    instruction_id: 'SOP-000007',
+    instruction_version: '3',
+    operation: 'Inspection',
+    fallback: 'Keep this cut instruction',
+  });
+  await line(3);
+  await expect(detail.getByText('No operation links for this occurrence.')).toBeVisible();
+  await line(2);
+  await detail.getByRole('button', { name: 'Open SOP-000007 · Rev 3' }).click();
+  await expect
+    .poll(() => viewed.at(-1))
+    .toMatchObject({ procedure_id: 'SOP-000007', revision: '3' });
+  await expect(page.locator('.lean-area:visible')).toContainText(
+    'Earlier revision. Revision 4 is current at the station.',
+  );
+  expect(saves).toHaveLength(0);
 });

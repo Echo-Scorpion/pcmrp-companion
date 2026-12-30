@@ -1,0 +1,71 @@
+.sop-find-field {
+  display: grid;
+  align-items: end;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.32rem;
+  min-width: 0;
+}
+.sop-find-field > small {
+  grid-column: 1/-1;
+  overflow-wrap: anywhere;
+}
+.sop-find-field > small:empty {
+  display: none;
+}
+.lean-area .sop-find-button {
+  padding: 0.45rem;
+  min-height: 2.25rem;
+  min-width: 2.25rem;
+  background: var(--workspace-field);
+  color: var(--workspace-text);
+  border-color: var(--workspace-input-edge);
+}
+.lookup-dialog:has(.sop-choice-search) {
+  width: min(42rem, 96vw);
+}
+.sop-choice-search label input {
+  width: 100%;
+  margin-top: 0.32rem;
+}
+.sop-choice-search ~ p,
+.sop-choice-list span,
+.sop-choice-pages span {
+  color: var(--workspace-muted);
+  line-height: 1.55;
+  font-size: 0.86rem;
+}
+.sop-choice-list {
+  display: grid;
+  margin: 1rem 0;
+  max-height: 46vh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  gap: 0.4rem;
+}
+.lookup-dialog .sop-choice-list button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  padding: 0.7rem 0.9rem;
+  gap: 0.45rem;
+  min-height: 2.8rem;
+  text-align: left;
+  overflow-wrap: anywhere;
+  background: var(--workspace-field);
+  color: var(--workspace-text);
+}
+.sop-choice-list button span {
+  text-align: right;
+  font-weight: 400;
+}
+.lookup-dialog .sop-choice-list button:focus-visible {
+  outline: 2px solid var(--color-sky);
+  outline-offset: -3px;
+}
+@media (max-width: 560px) {
+  .lookup-dialog .sop-choice-list button {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sop-choice-list button span {
+    text-align: left;
+  }
+}
