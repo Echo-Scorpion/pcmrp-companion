@@ -18,6 +18,7 @@ const settingsAreas = {
   navigation: 'Navigation',
   suggestions: 'Suggestions',
   systems: 'Systems',
+  tags: 'Tags',
   integrations: 'Integrations',
 } as const;
 

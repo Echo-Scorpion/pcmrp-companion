@@ -407,3 +407,88 @@ test('Kanban · a stale version or lost access at print time cannot send an old 
   await expect(area.getByRole('img', { name: 'KB/BIN-24/2' })).toHaveCount(0);
   expect(await page.evaluate(() => window.__leanPrintedSheets)).toEqual([]);
 });
+
+test(
+  'Company tags switch from suggested to required and a Kanban photo can use its part number @unattended',
+  { annotation: { type: 'signed-in-administrator' } },
+  async ({ page }) => {
+    await page.addInitScript(() => {
+      window.__tagSettings = { revision: '0', choices: ['Weld'], allow_new: true };
+    });
+    await capturePracticeLabels(page);
+    const area = await visit(page);
+    await button(area, 'New card').click();
+    const field = (name: string) => area.getByLabel(name, { exact: true });
+    await field('Tags (comma separated)').fill('One-time');
+    await field('Add a Settings tag').selectOption('Weld');
+    await expect(field('Tags (comma separated)')).toHaveValue(/One-time,\s*Weld/);
+    await button(area, 'Cancel').click();
+    await page.getByRole('button', { name: 'Settings', exact: true }).first().click();
+    const menu = page.getByRole('navigation', { name: 'Settings sections' });
+    await button(menu, 'Tags').click();
+    await page.getByLabel('New tag', { exact: true }).fill('weld');
+    await expect(page.getByText(/already listed/)).toBeVisible();
+    await page.getByLabel('New tag', { exact: true }).fill('www.example.invalid');
+    await expect(button(page, 'Add tag')).toBeDisabled();
+    await expect(page.getByRole('alert')).toContainText('links and credentials');
+    await page.getByLabel('New tag', { exact: true }).fill('Hardware');
+    await button(page, 'Add tag').click();
+    await page.getByRole('checkbox', { name: 'Allow new tags' }).uncheck();
+    await button(page, 'Save tag settings').click();
+    await expect(page.getByText('Tag settings saved.')).toBeVisible();
+    await page.screenshot({ path: test.info().outputPath('company-tags.png') });
+    await nav(page, 'Kanban').click();
+    await button(area, 'New card').click();
+    await expect(area.getByRole('textbox', { name: 'Tags (comma separated)' })).toHaveCount(0);
+    await field('Add a Settings tag').selectOption('Hardware');
+    for (const [name, value] of [
+      ['Card ID', practiceBin.card_id],
+      ['Part number', practiceBin.part_number],
+      ['Destination area', practiceBin.area],
+      ['Bin', practiceBin.bin],
+      ['When this many remain', practiceBin.trigger],
+      ['Replenish this many', practiceBin.refill],
+      ['Source area', practiceBin.source],
+    ])
+      await field(name).fill(value);
+    await attachPracticeDiagram(field('Photo'));
+    await expect(field('Image description')).toHaveValue('');
+    await button(area, 'Save card').click();
+    await expect(area.getByText(/^Version 1 saved\./)).toBeVisible();
+    await expect(area.getByRole('img', { name: 'Part ' + practiceBin.part_number })).toBeVisible();
+    await expect(area.getByText('Hardware', { exact: true })).toBeVisible();
+    await button(area, 'Preview labels').click();
+    const guides = area.locator('.kb-print-preview .kb-cut-lines');
+    await expect(guides).toHaveCount(2);
+    const cut = area.getByRole('checkbox', { name: 'Print cut lines' });
+    await cut.uncheck();
+    await expect(guides).toHaveCount(0);
+    await cut.check();
+    await expect(guides).toHaveCount(2);
+    await guides.first().scrollIntoViewIfNeeded();
+    await page.screenshot({ path: test.info().outputPath('kanban-guides.png') });
+    await page.evaluate(() => {
+      const capture = window.print;
+      window.print = () => {
+        const edges = [...document.querySelectorAll('.lean-paper .kb-cut-lines')];
+        document.body.dataset.printedGuides = JSON.stringify(
+          edges.map((edge) => {
+            const bounds = edge.getBoundingClientRect();
+            return [
+              getComputedStyle(edge, '::before').borderTopStyle,
+              getComputedStyle(edge, '::after').borderLeftStyle,
+              Math.round(bounds.width),
+              Math.round(bounds.height),
+            ];
+          }),
+        );
+        capture();
+      };
+    });
+    await button(area, 'Print or save PDF').click();
+    await expect(page.locator('body')).toHaveAttribute(
+      'data-printed-guides',
+      JSON.stringify(Array(2).fill(['dashed', 'dashed', 480, 312])),
+    );
+  },
+);

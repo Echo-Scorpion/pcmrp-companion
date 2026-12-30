@@ -8,6 +8,7 @@ from pydantic import Field, model_validator
 
 from . import shared_tags, sop_link_pause, sop_site_setup, sop_sites
 from .api_contract import Cursor
+from .company_catalog import require_tags
 from .history_names import history_names
 from .lean_values import LeanBody, LeanConflict, LeanId, LeanLabel, LeanResponse, LeanText, stored
 from .policy_values import Identity, Model
@@ -484,8 +485,14 @@ def append_policy(db, actor, version, policy, reason):
     append_reviewed_policy(db, actor.sid, version, policy, reason)
 
 
+def _policy_tags(policy):
+    for group in (*policy.groups, *policy.sites, *policy.routes):
+        yield from group.tags
+
+
 def append_reviewed_policy(db, actor_sid, version, policy, reason):
     """Attribute deferred activation to the manager whose authority was rechecked."""
+    require_tags(db, _policy_tags(policy), _policy_tags(approval_policy(db)))
     db.execute(
         "INSERT INTO companion_service.sop_read_rules(revision,policy,actor_sid,reason) VALUES (%s,%s,%s,%s)",
         (version, Jsonb(policy.model_dump(mode="json")), actor_sid, reason),

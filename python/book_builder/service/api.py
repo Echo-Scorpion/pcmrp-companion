@@ -31,6 +31,7 @@ from .bom_values import BOM_ROUTES
 from .bom_workspace_values import WORKSPACE_ROUTES
 from .book_api import BOOK_ROUTES, BookPrintClaimConflict, execute_book
 from .book_readiness import BookUnitCheck
+from .company_catalog import CATALOG_ROUTE, configure_catalog
 from .controlled import execute_controlled
 from .controlled_values import CONTROLLED_ROUTES, ControlledError
 from .dispatch import execute_dispatch
@@ -688,6 +689,8 @@ class ErrorResponse(Model):
         LeanErrorCode,
         PickErrorCode,
         "stale_systems",
+        "stale_catalog",
+        "unlisted_tag",
         "stale_lead",
         "no_lead_sample",
         "agent_changed",
@@ -898,6 +901,8 @@ class InventoryOperations:
             return self.suggestions.execute(actor, context, request)
         if request.path == "/workspace/lookup":
             return lookup_workspace(self.users.store, actor, context, request)
+        if request.path == CATALOG_ROUTE[0]:
+            return configure_catalog(self.users.store, actor, context, request)
         if request.path in {"/users/systems", "/users/configure-systems"}:
             return execute_systems(self.users.store, actor, context, request)
         if request.path in {"/inventory/count-reviews", "/inventory/recount"}:
@@ -1182,6 +1187,7 @@ def openapi():
         *USER_ROUTES,
         *PROFILE_ROUTES,
         *SYSTEM_ROUTES,
+        CATALOG_ROUTE,
         WORKSPACE_LOOKUP,
         *CONTROLLED_ROUTES,
         *LEAN_ROUTES,
@@ -1280,6 +1286,7 @@ def openapi():
             "/agent-tools/read",
             "/suggestions/submit",
             "/users/configure-systems",
+            "/users/configure-catalog",
             "/inventory/plan-action",
             "/inventory/count-reviews",
             "/inventory/lot-trace",

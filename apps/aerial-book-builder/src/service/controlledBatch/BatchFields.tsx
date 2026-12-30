@@ -1,3 +1,4 @@
+import { SharedTagField } from '../sharedTags/SharedTagField';
 import { useState } from 'react';
 import { ScopeInputs } from '../ControlledFacts';
 import { documentKinds, needsSourceVersion, scopeText } from '../controlledModel';
@@ -51,10 +52,12 @@ function FilingFields({
           onChange={(e) => change({ folder: e.target.value })}
         />
       </label>
-      <label>
-        {shared ? 'Shared tags' : 'Tags'} (comma-separated)
-        <input value={value.tags ?? ''} onChange={(e) => change({ tags: e.target.value })} />
-      </label>
+      <SharedTagField
+        label={(shared ? 'Shared tags' : 'Tags') + ' (comma-separated)'}
+        limit={12}
+        value={value.tags ?? ''}
+        change={(tags) => change({ tags })}
+      />
       <label>
         {shared ? 'Shared review date' : 'Review date'}
         <input

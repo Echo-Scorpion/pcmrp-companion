@@ -343,12 +343,14 @@ export function LeanPhotoInput({
   change,
   reading,
   original = false,
+  optionalCaption = false,
   labels,
 }: {
   photo?: LeanPhoto | null;
   change: (value: LeanPhoto | null) => void;
   reading: (busy: boolean) => void;
   original?: boolean;
+  optionalCaption?: boolean;
   labels?: { checkPhoto: string; caption: string; remove: string };
 }) {
   const t = useUiText();
@@ -387,12 +389,15 @@ export function LeanPhotoInput({
           <label>
             {labels?.caption ?? t('Image description')}
             <input
-              required
+              required={!optionalCaption}
               maxLength={96}
               value={photo.alt}
               onChange={(e) => change({ ...photo, alt: e.target.value })}
             />
           </label>
+          {optionalCaption && (
+            <small>{t('Optional. A blank description uses the part description or number.')}</small>
+          )}
           <button type="button" onClick={() => change(null)}>
             {labels?.remove ?? t('Remove photo')}
           </button>

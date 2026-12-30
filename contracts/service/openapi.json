@@ -7990,6 +7990,72 @@
         "title": "CardsResponse",
         "type": "object"
       },
+      "CatalogChange": {
+        "additionalProperties": false,
+        "properties": {
+          "allow_new": {
+            "title": "Allow New",
+            "type": "boolean"
+          },
+          "catalog": {
+            "const": "tags",
+            "title": "Catalog",
+            "type": "string"
+          },
+          "choices": {
+            "items": {
+              "maxLength": 28,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 500,
+            "title": "Choices",
+            "type": "array"
+          },
+          "expected_context": {
+            "$ref": "#/components/schemas/ServiceContext"
+          },
+          "expected_revision": {
+            "pattern": "^(0|[1-9][0-9]{0,18})$",
+            "title": "Expected Revision",
+            "type": "string"
+          }
+        },
+        "required": [
+          "choices",
+          "allow_new",
+          "catalog",
+          "expected_context",
+          "expected_revision"
+        ],
+        "title": "CatalogChange",
+        "type": "object"
+      },
+      "CatalogReceipt": {
+        "additionalProperties": false,
+        "properties": {
+          "context": {
+            "$ref": "#/components/schemas/ServiceContext"
+          },
+          "contract": {
+            "const": "companion-v1",
+            "title": "Contract",
+            "type": "string"
+          },
+          "revision": {
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "title": "Revision",
+            "type": "string"
+          }
+        },
+        "required": [
+          "contract",
+          "context",
+          "revision"
+        ],
+        "title": "CatalogReceipt",
+        "type": "object"
+      },
       "CatalogReference": {
         "additionalProperties": false,
         "properties": {
@@ -8823,6 +8889,19 @@
           "split"
         ],
         "title": "Commitment",
+        "type": "object"
+      },
+      "CompanyCatalog": {
+        "additionalProperties": false,
+        "properties": {
+          "tags": {
+            "$ref": "#/components/schemas/TagSettings"
+          }
+        },
+        "required": [
+          "tags"
+        ],
+        "title": "CompanyCatalog",
         "type": "object"
       },
       "CompanyPolicyQuery": {
@@ -17403,6 +17482,8 @@
               "pick_limit",
               "pick_unverified",
               "stale_systems",
+              "stale_catalog",
+              "unlisted_tag",
               "stale_lead",
               "no_lead_sample",
               "agent_changed",
@@ -22206,6 +22287,17 @@
             },
             "title": "Restricted Tags",
             "type": "array"
+          },
+          "tag_settings": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TagSettings"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
           },
           "version": {
             "pattern": "^(0|[1-9][0-9]{0,18})$",
@@ -64463,6 +64555,17 @@
             ],
             "default": null,
             "title": "Sites"
+          },
+          "tag_settings": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TagSettings"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
           }
         },
         "required": [
@@ -68004,6 +68107,37 @@
         "title": "SystemsResponse",
         "type": "object"
       },
+      "TagSettings": {
+        "additionalProperties": false,
+        "properties": {
+          "allow_new": {
+            "title": "Allow New",
+            "type": "boolean"
+          },
+          "choices": {
+            "items": {
+              "maxLength": 28,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 500,
+            "title": "Choices",
+            "type": "array"
+          },
+          "revision": {
+            "pattern": "^(0|[1-9][0-9]{0,18})$",
+            "title": "Revision",
+            "type": "string"
+          }
+        },
+        "required": [
+          "choices",
+          "allow_new",
+          "revision"
+        ],
+        "title": "TagSettings",
+        "type": "object"
+      },
       "TaskAlertChange": {
         "additionalProperties": false,
         "properties": {
@@ -71228,6 +71362,17 @@
       "UserAccessResponse": {
         "additionalProperties": false,
         "properties": {
+          "company_catalog": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CompanyCatalog"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
           "context": {
             "$ref": "#/components/schemas/ServiceContext"
           },
@@ -86979,6 +87124,73 @@
               }
             },
             "description": "UserAccessResponse"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "ErrorResponse"
+          }
+        }
+      }
+    },
+    "/users/configure-catalog": {
+      "post": {
+        "operationId": "configureCompanyCatalog",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-PCMRP-Contract",
+            "required": true,
+            "schema": {
+              "const": "companion-v1",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-PCMRP-Command-Id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CatalogChange"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogReceipt"
+                }
+              }
+            },
+            "description": "CatalogReceipt"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "ErrorResponse"
           },
           "default": {
             "content": {

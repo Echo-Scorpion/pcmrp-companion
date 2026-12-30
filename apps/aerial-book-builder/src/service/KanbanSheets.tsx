@@ -295,23 +295,27 @@ export function KanbanSheets(options: SheetOptions) {
   return (
     <div className="kb-sheets" data-paper={size === 'a4' ? 'full' : paper}>
       {Array.from({ length: Math.ceil(labels.length / count) }, (_, page) => (
-        <div key={page} className="kb-sheet" data-size={size}>
+        <div key={page} className="kb-sheet" data-size={size} data-page={page + 1}>
           {labels
             .slice(page * count, (page + 1) * count)
             .map(({ row, target, ...label }, index) => (
-              <BinTicket
-                key={index}
-                {...label}
-                card={row.card}
-                size={size}
-                target={target}
-                version={row.version}
-                grid={codeGrid(row, target) ?? undefined}
-                secondGrid={
-                  label.secondary ? (codeGrid(row, label.secondary) ?? undefined) : undefined
-                }
-                barcode={row.barcode_pattern}
-              />
+              <div key={index} className="kb-piece">
+                <BinTicket
+                  {...label}
+                  card={row.card}
+                  size={size}
+                  target={target}
+                  version={row.version}
+                  grid={codeGrid(row, target) ?? undefined}
+                  secondGrid={
+                    label.secondary ? (codeGrid(row, label.secondary) ?? undefined) : undefined
+                  }
+                  barcode={row.barcode_pattern}
+                />
+                {size !== 'a4' && options.cutLines !== false && (
+                  <span className="kb-cut-lines" aria-hidden="true" />
+                )}
+              </div>
             ))}
         </div>
       ))}

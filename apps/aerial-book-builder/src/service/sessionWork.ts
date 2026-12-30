@@ -5,6 +5,7 @@ import { systemLabels } from './workspacePages';
 export const workLabels = {
   ...systemLabels,
   systems: 'Systems',
+  tags: 'Tags',
   types: 'Part types',
   printing: 'Printing',
   navigation: 'Navigation',

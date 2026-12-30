@@ -21,6 +21,7 @@ import { AccountProfile } from './accountProfile/AccountProfile';
 import { InterfaceLanguageChoice } from './interfaceLanguage/InterfaceLanguageFrame';
 import { useUiText } from './interfaceLanguage';
 import { UserSettings } from './UserSettings';
+import { CompanyTags } from './sharedTags/CompanyTags';
 import { CompanySystems } from './CompanySystemsPanel';
 import { SuggestionsInbox } from './SuggestionsInbox';
 import { useWorkMarkers } from './sessionWork';
@@ -33,6 +34,7 @@ import './settings.css';
 
 export type SettingsSection =
   | 'types'
+  | 'tags'
   | 'printing'
   | 'navigation'
   | 'integrations'
@@ -79,7 +81,10 @@ export function ServiceSettings({
     verified && access.role === 'Administrator' && access.permissions.submit_suggestions === true;
   const canConfigureSystems =
     verified && online && !!access.systems && access.role === 'Administrator';
+  const tagSettings =
+    verified && online && access.role === 'Administrator' ? access.company_catalog?.tags : null;
   const shown =
+    (section === 'tags' && !tagSettings) ||
     (section === 'systems' && !canConfigureSystems) ||
     (section === 'users' && !canManageUsers) ||
     (section === 'suggestions' && !adminAccess)
@@ -140,6 +145,15 @@ export function ServiceSettings({
         >
           <Braces size={16} aria-hidden="true" /> {t('Integration API')}
         </button>
+        {tagSettings && (
+          <button
+            aria-current={shown === 'tags' ? 'page' : undefined}
+            onClick={() => onSection('tags')}
+          >
+            <Tags size={16} aria-hidden />
+            {t('Tags')}
+          </button>
+        )}
         {canConfigureSystems && (
           <button
             aria-current={shown === 'systems' ? 'page' : undefined}
@@ -210,6 +224,16 @@ export function ServiceSettings({
               onRemoved={onAccountRemoved}
             />
           )}
+        </div>
+      )}
+      {(shown === 'tags' || retained('tags')) && tagSettings && access && (
+        <div className="settings-scroll" hidden={shown !== 'tags'}>
+          <CompanyTags
+            key={access.context.instance_id + '/' + access.context.actor_sid}
+            context={access.context}
+            current={tagSettings}
+            refresh={session.refreshAccess}
+          />
         </div>
       )}
       {(shown === 'systems' || retained('systems')) && canConfigureSystems && (

@@ -255,6 +255,7 @@ WRITE_ROUTES = frozenset(
         "/users/save",
         "/users/decide-request",
         "/users/configure-systems",
+        "/users/configure-catalog",
         "/suggestions/review",
         "/users/navigation",
         "/profile/change",

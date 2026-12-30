@@ -405,6 +405,7 @@ impl Request {
                         | "/users/save"
                         | "/users/decide-request"
                         | "/users/configure-systems"
+                        | "/users/configure-catalog"
                         | "/documents/upload"
                         | "/documents/approve"
                         | "/documents/withdraw"
@@ -917,6 +918,7 @@ mod tests {
             "/users/save",
             "/users/decide-request",
             "/users/configure-systems",
+            "/users/configure-catalog",
             "/documents/upload",
             "/documents/approve",
             "/documents/withdraw",

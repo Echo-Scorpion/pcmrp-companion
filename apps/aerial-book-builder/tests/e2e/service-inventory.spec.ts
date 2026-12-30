@@ -1039,6 +1039,7 @@ declare global {
       params: Record<string, unknown>,
       scenario: ReportScenario,
     ) => Promise<unknown>;
+    __tagSettings?: { revision: string; choices: string[]; allow_new: boolean };
     __inventoryRequests: { method: string; params: Record<string, string> }[];
     __personalSettings?: import('../../src/service/generated/types.gen').PersonalSettings;
     __personalReply?: (
@@ -1950,6 +1951,18 @@ test.beforeEach(async ({ context }, info) => {
               rollout.revision = revision;
               return reply({ ...meta, revision });
             }
+            if (
+              params.path === '/users/configure-catalog' &&
+              window.__tagSettings &&
+              body.catalog === 'tags'
+            ) {
+              if (scenario.role !== 'Administrator') return reply({ error: 'forbidden' }, 403);
+              if (window.__tagSettings.revision !== body.expected_revision)
+                return reply({ error: 'stale_catalog' }, 409);
+              const revision = String(Number(body.expected_revision) + 1);
+              window.__tagSettings = { revision, choices: body.choices, allow_new: body.allow_new };
+              return reply({ contract: 'companion-v1', context, revision });
+            }
             const personal = window.__personalReply?.(params);
             if (personal)
               return reply(
@@ -1994,6 +2007,7 @@ test.beforeEach(async ({ context }, info) => {
                         .map((row) => row.system),
                     },
                   }),
+                ...(window.__tagSettings && { company_catalog: { tags: window.__tagSettings } }),
                 ...(window.__personalSettings && { personal_settings: window.__personalSettings }),
                 ...('approve_purchases' in permissions && { supports_purchase_limits: true }),
                 ...(limitedApprover && { purchase_limit: { currency: 'USD', amount: '40.00' } }),

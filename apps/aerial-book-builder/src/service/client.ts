@@ -35,6 +35,7 @@ export {
   listCompanySystems,
   lookupWorkspace,
   configureCompanySystem,
+  configureCompanyCatalog,
   readOperatorReadiness,
   readOperatorTrace,
   recordBinderCheck,

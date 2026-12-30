@@ -2,6 +2,7 @@ import type { KanbanPhoneSave, ServiceContext } from '../service/generated/types
 import type { Card } from '../service/kanbanClient';
 import {
   cardProblem,
+  withCardPhotoLabel,
   headings,
   normalizedSupplier,
   parseCardScan,
@@ -77,7 +78,7 @@ export function normalizedCard(view: PhoneView, input: Card): Card {
 }
 
 export function prepareSave(view: PhoneView, input: Card, note: string): SavePlan {
-  const card = normalizedCard(view, input);
+  const card = withCardPhotoLabel(normalizedCard(view, input));
   if (
     card.card_id !== view.card_id ||
     card.retired ||

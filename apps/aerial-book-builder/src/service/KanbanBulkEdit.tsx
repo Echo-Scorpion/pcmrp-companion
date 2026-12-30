@@ -1,3 +1,4 @@
+import { SharedTagField } from './sharedTags/SharedTagField';
 import { useUiText } from './interfaceLanguage';
 import { useState } from 'react';
 import { Save } from 'lucide-react';
@@ -335,14 +336,12 @@ function Batch({
                 {t('Replace tags')}
               </label>
               {patch.tags && (
-                <label>
-                  {t('Tags (empty clears all)')}
-                  <input
-                    maxLength={240}
-                    value={patch.tags.join(',')}
-                    onChange={(e) => set({ tags: e.target.value.split(',') })}
-                  />
-                </label>
+                <SharedTagField
+                  label={t('Tags (empty clears all)')}
+                  maxLength={240}
+                  value={patch.tags.join(',')}
+                  change={(value) => set({ tags: value.split(',') })}
+                />
               )}
               {patch.tags && (
                 <RestrictedTags

@@ -20,6 +20,7 @@ from . import (
     sop_sources,
     sop_tracking,
 )
+from .company_catalog import require_tags
 from .dispatch_values import JobId
 from .history_names import history_names
 from .lean_procedures import (
@@ -584,6 +585,7 @@ def save(connection, actor, command):
         raise LeanConflict("lean_hold")
     previous = _content(connection, data.procedure_id, latest.revision) if latest else None
     data = sop_sources.for_save(connection, command, previous)
+    require_tags(connection, data.tags, previous.tags if previous else (), area="procedures", folder=data.folder)
     ownership = sop_ownership.for_save(connection, command, data)
     assigned, frozen = approval_for_save(connection, approval_policy(connection), data, command, actor.sid)
     if changed_links(connection, data):

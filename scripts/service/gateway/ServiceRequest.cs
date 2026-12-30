@@ -135,7 +135,7 @@ namespace Pcmrp.CompanionBridge
             "/schedule/command",
             "/users/create-managed", "/users/reset-password",
             "/users/decide-request",
-            "/users/save", "/users/configure-systems", "/suggestions/submit", "/policy/classifications", "/policy/part-lead", "/policy/type-default",
+            "/users/save", "/users/configure-systems", "/users/configure-catalog", "/suggestions/submit", "/policy/classifications", "/policy/part-lead", "/policy/type-default",
             "/inventory/plan-action",
             "/inventory/recount",
             "/suggestions/review", "/users/navigation",

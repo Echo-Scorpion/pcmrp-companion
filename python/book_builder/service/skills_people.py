@@ -5,6 +5,7 @@ from datetime import UTC
 from psycopg.types.json import Jsonb
 
 from . import skills_catalog
+from .company_catalog import require_tags
 from .lean_values import LeanConflict, stored
 from .skills_evidence_schema import has_skills_evidence
 from .skills_evidence_values import SkillsEmployeeDetails
@@ -112,6 +113,8 @@ def _profile(db, person):
     version = int(person.expected_version) + 1
     previous = old or {}
     details = person.details.model_dump(mode="json") if person.details else previous.get("details")
+    if person.details:
+        require_tags(db, person.details.tags, (previous.get("details") or {}).get("tags", ()))
     if details and person.details and "site" not in person.details.model_fields_set:
         site = (previous.get("details") or {}).get("site")
         if site:

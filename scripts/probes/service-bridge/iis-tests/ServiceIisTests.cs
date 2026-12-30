@@ -366,7 +366,7 @@ static partial class IisBridgeTests
             "POST /library/content", "POST /library/query", "POST /library/status",
             "POST /schedule/command", "POST /schedule/list", "POST /schedule/open",
             "POST /schedule/preview", "POST /schedule/sources",
-            "POST /users/configure-systems", "POST /users/create-managed", "POST /users/reset-password",
+            "POST /users/configure-systems", "POST /users/configure-catalog", "POST /users/create-managed", "POST /users/reset-password",
             "POST /users/requests", "POST /users/decide-request",
             "POST /users/systems",
             "POST /workspace/lookup",
@@ -472,6 +472,7 @@ static partial class IisBridgeTests
                 || parts[1] == "/lean/sop-placement"
                 || parts[1] == "/schedule/command"
                 || parts[1] == "/users/configure-systems"
+                || parts[1] == "/users/configure-catalog"
                 || parts[1] == "/users/create-managed"
                 || parts[1] == "/users/reset-password"
                 || parts[1] == "/users/decide-request"

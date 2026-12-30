@@ -1,3 +1,5 @@
+import { SharedTagField } from './sharedTags/SharedTagField';
+import { useTagSettings } from './sharedTags/useTagSettings';
 import { lazy, Suspense, useMemo, useRef, useState, useLayoutEffect, type FormEvent } from 'react';
 import { CheckCheck, FileCheck2, ListChecks } from 'lucide-react';
 import {
@@ -71,6 +73,7 @@ export function ControlledEditor({
   onDirty,
 }: EditorProps) {
   const { busy, run, error, setError } = useControlledTask();
+  const tagSettings = useTagSettings();
   const forms = client.system === 'forms';
   const prior = basis?.publication;
   const [suggested] = useState(() => linkedCopy && draftFor(linkedCopy.name));
@@ -544,15 +547,17 @@ export function ControlledEditor({
                     ))}
                   </datalist>
                 </label>
-                <label>
-                  Tags, separated by commas
-                  <input
-                    value={tags}
-                    maxLength={456}
-                    placeholder="Plate, Finish"
-                    onChange={(e) => setTags(e.target.value)}
-                  />
-                </label>
+                <SharedTagField
+                  label="Tags, separated by commas"
+                  value={tags}
+                  limit={12}
+                  maxLength={456}
+                  placeholder="Plate, Finish"
+                  change={(value) => {
+                    setTags(value);
+                    onDirty?.();
+                  }}
+                />
                 <label>
                   Review on
                   <input
@@ -568,7 +573,7 @@ export function ControlledEditor({
                 Optional. Folders and tags help people find this revision. They do not change
                 access. The review date flags the current approval without withdrawing it.
               </p>
-              {library?.summary?.tags.length ? (
+              {tagSettings?.allow_new !== false && library?.summary?.tags.length ? (
                 <div className="cd-actions" role="group" aria-label="Existing tags">
                   {library.summary.tags.slice(0, 12).map((name) => {
                     const labels = organization?.tags ?? [];

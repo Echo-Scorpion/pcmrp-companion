@@ -12,6 +12,7 @@ import {
   readBinderHistory,
   recordBinderCheck,
   queryInventory,
+  configureCompanyCatalog,
   readPartPlanning,
   setPartLead,
   subscribeInventory,
@@ -297,11 +298,22 @@ it('routes manager requests through the service, keeping anonymous password proo
     headers: { ...headers, 'X-PCMRP-Command-Id': command },
     body: { action: 'domains', domains: [], expected_revision: '1', expected_context: context },
   });
+  await configureCompanyCatalog({
+    headers: { ...headers, 'X-PCMRP-Command-Id': command },
+    body: {
+      catalog: 'tags',
+      choices: ['Hardware'],
+      allow_new: false,
+      expected_revision: '0',
+      expected_context: context,
+    },
+  });
   expect(
     call.mock.calls.map(([method, params]) => [method, params?.path, params?.commandId]),
   ).toEqual([
     ['service.http', '/users/requests', ''],
     ['service.http', '/users/decide-request', command],
+    ['service.http', '/users/configure-catalog', command],
   ]);
   for (const path of ['/auth/request-code', '/auth/use-code']) {
     await expect(
@@ -312,7 +324,7 @@ it('routes manager requests through the service, keeping anonymous password proo
       }),
     ).rejects.toThrow();
   }
-  expect(call).toHaveBeenCalledTimes(2);
+  expect(call).toHaveBeenCalledTimes(3);
 });
 
 it('sends employee reads and a single permission change through the signed service transport', async () => {

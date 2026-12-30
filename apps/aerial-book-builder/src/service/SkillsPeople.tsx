@@ -1,3 +1,4 @@
+import { SharedTagField } from './sharedTags/SharedTagField';
 import { formatUi, issueText } from './interfaceLanguage/issue';
 import { useUiText } from './interfaceLanguage';
 import { useState } from 'react';
@@ -151,22 +152,17 @@ function PersonEditor({
               }
             />
           </label>
-          <label>
-            {t('Employee tags (optional)')}
-            <input
-              maxLength={1163}
-              placeholder={t('Relief | First aid')}
-              value={value.details?.tags?.join('|') ?? ''}
-              onChange={(e) =>
-                change({
-                  details: {
-                    ...value.details,
-                    tags: e.target.value ? e.target.value.split('|') : [],
-                  },
-                })
-              }
-            />
-          </label>
+          <SharedTagField
+            label={t('Employee tags (optional)')}
+            maxLength={1163}
+            limit={12}
+            separator="|"
+            placeholder={t('Relief | First aid')}
+            value={value.details?.tags?.join('|') ?? ''}
+            change={(input) =>
+              change({ details: { ...value.details, tags: input ? input.split('|') : [] } })
+            }
+          />
         </div>
         <small>
           {t(

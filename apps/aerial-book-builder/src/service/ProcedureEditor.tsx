@@ -1,3 +1,4 @@
+import { SharedTagField } from './sharedTags/SharedTagField';
 import { formatUi } from './interfaceLanguage/issue';
 import { useUiText, type UiKey } from './interfaceLanguage';
 import { SopTranslationTools } from './SopTranslationTools';
@@ -786,27 +787,27 @@ function EditProcedure({
                 )}
                 {siteProblem && <small className="lean-caution">{siteProblem}</small>}
               </label>
-              <label>
-                {reviewRoute.plan?.missing_tag
-                  ? t('Tags (required)')
-                  : tags.trim()
-                    ? t('Tags (separate with commas)')
-                    : t('Tags (optional)')}
-                <input
-                  maxLength={780}
-                  placeholder={t('Clips, Bay 4')}
-                  value={tags}
-                  onChange={(e) => {
-                    setTags(e.target.value);
-                    update({
-                      tags: e.target.value
-                        .split(',')
-                        .map((t) => t.trim())
-                        .filter(Boolean),
-                    });
-                  }}
-                />
-              </label>
+              <SharedTagField
+                label={
+                  reviewRoute.plan?.missing_tag
+                    ? t('Tags (required)')
+                    : tags.trim()
+                      ? t('Tags (separate with commas)')
+                      : t('Tags (optional)')
+                }
+                maxLength={780}
+                placeholder={t('Clips, Bay 4')}
+                value={tags}
+                change={(value) => {
+                  setTags(value);
+                  update({
+                    tags: value
+                      .split(',')
+                      .map((t) => t.trim())
+                      .filter(Boolean),
+                  });
+                }}
+              />
               <RestrictedTags
                 values={tags.split(',')}
                 choices={reviewRoute.restrictedTags}

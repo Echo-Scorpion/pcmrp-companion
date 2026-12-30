@@ -3,6 +3,7 @@
 from psycopg.types.json import Jsonb
 
 from . import shared_tags
+from .company_catalog import require_tags
 from .kanban_links import authorize_links
 from .kanban_values import KanbanAccess, KanbanBulk, KanbanPolicy, KanbanReview, KanbanSettingsChange
 from .lean_kanban import RefillCommand, SaveCards
@@ -97,9 +98,10 @@ def authorize_command(connection, actor, role, body):
 
 
 def configure(connection, actor, body):
-    revision, _ = policy(connection)
+    revision, prior = policy(connection)
     if body.expected_revision != revision:
         raise LeanConflict("kanban_policy")
+    require_tags(connection, body.policy.private_tags, prior.private_tags)
     version = int(revision) + 1
     connection.execute(
         "INSERT INTO companion_service.kanban_settings(revision,policy,actor_sid) VALUES (%s,%s,%s)",

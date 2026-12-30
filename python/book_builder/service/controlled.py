@@ -7,6 +7,7 @@ from psycopg.types.json import Jsonb
 
 from . import controlled_content, controlled_read
 from .api_contract import ContextChanged, DocumentNotFound, parse_body
+from .company_catalog import require_tags
 from .controlled_values import (
     CHUNK_BYTES,
     CONTROLLED_ROUTES,
@@ -34,7 +35,7 @@ _MODELS = {path: (request, response) for path, _, request, response in CONTROLLE
 
 def _latest(connection, system, code):
     return connection.execute(
-        "SELECT p.revision,p.kind,w.revision AS withdrawn "
+        "SELECT p.revision,p.kind,p.definition->'organization'->'tags' AS tags,w.revision AS withdrawn "
         "FROM companion_service.controlled_publications p "
         "LEFT JOIN companion_service.controlled_withdrawals w USING (system_id,code,revision) "
         "WHERE p.system_id=%s AND p.code=%s ORDER BY p.revision DESC LIMIT 1",
@@ -60,6 +61,13 @@ def _approve(connection, identity, system, change, verified):
     ).fetchone():
         raise ControlledConflict("duplicate_label")
 
+    if change.organization:
+        require_tags(
+            connection,
+            change.organization.tags,
+            (current["tags"] or ()) if current else (),
+            conflict=ControlledConflict,
+        )
     file = pages = source = reference = source_version = None
     fields = ()
     if isinstance(change, ControlledDocumentApproval):

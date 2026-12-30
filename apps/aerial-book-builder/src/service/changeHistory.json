@@ -2,6 +2,21 @@
   "pending": [],
   "releases": [
     {
+      "version": "0.1.66",
+      "date": "2026-12-30",
+      "title": "Shared tags and Kanban labels",
+      "changes": [
+        {
+          "area": "Settings",
+          "text": "Manage shared tags and choose whether employees can enter new ones, while keeping existing tags and access rules."
+        },
+        {
+          "area": "Kanban",
+          "text": "Leave image descriptions blank to use an automatic label and preview each sheet with optional printed cut lines."
+        }
+      ]
+    },
+    {
       "version": "0.1.65",
       "date": "2026-12-30",
       "title": "Review several ECNs together",

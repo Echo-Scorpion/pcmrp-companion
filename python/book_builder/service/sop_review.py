@@ -7,6 +7,7 @@ from pydantic import Field, model_validator
 
 from . import sop_sites
 from .api_contract import Cursor, Revision
+from .company_catalog import TagSettings, shared_tag_settings
 from .history_names import history_names
 from .lean_values import LeanBody, LeanConflict, LeanGrid, LeanId, LeanLabel, LeanOffset, LeanResponse, LeanText
 from .policy_values import Identity, Model
@@ -20,6 +21,7 @@ from .systems import employee_systems
 
 
 class SopReviewers(LeanResponse):
+    tag_settings: TagSettings | None = Field(default=None, exclude_if=lambda value: value is None)
     mobile_url: str | None = Field(default=None, exclude_if=lambda value: value is None)
     mobile_grid: LeanGrid | None = Field(default=None, exclude_if=lambda value: value is None)
     sites: tuple[LeanLabel, ...] | None = Field(default=None, exclude_if=lambda value: value is None)
@@ -131,6 +133,7 @@ def reviewers(connection, actor, query, _role):
         preview, _ = inspect_copy(connection, actor, sites, version, scope, route)
     return {
         "restricted_tags": tags,
+        "tag_settings": shared_tag_settings(connection),
         "people": _people(connection, people),
         "route": route,
         "sites": names,

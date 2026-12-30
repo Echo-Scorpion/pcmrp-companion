@@ -2,7 +2,7 @@
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "PCMRP Companion",
   "mainBinaryName": "PCMRP-Companion",
-  "version": "0.1.65",
+  "version": "0.1.66",
   "identifier": "com.compass.pcmrp-companion-preview",
   "build": {
     "features": ["companion-service-release"],

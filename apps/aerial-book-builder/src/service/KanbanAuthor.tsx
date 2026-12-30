@@ -15,6 +15,7 @@ import {
   bulkCards,
   bulkHeaders,
   cardProblem,
+  withCardPhotoLabel,
   duplicateCard,
   headings,
   normalizedSupplier,
@@ -165,7 +166,7 @@ export function CardEditor({
         kanban.save(
           owner,
           {
-            rows: [{ expected_version: base, card: value }],
+            rows: [{ expected_version: base, card: withCardPhotoLabel(value) }],
             expected_policy: access.revision,
             note: note.trim() || null,
           },

@@ -54,11 +54,11 @@ export const leanLessons = [
       ],
       [
         'Save and check the version',
-        'Check **Live preview**. Add a photo, pick a color and choose Standard or Write-on. Choose **Save card**. If **Send for review** appears, enter a change note. A different supervisor must open **Reviews** and approve it before printing. On the released card open **Preview labels**. Check both copies. BIN-25 version 1 has the code KB/BIN-25/1.',
+        'Check **Live preview**. Add a photo if useful. You can leave its description blank. Choose a tag from **Settings** or type one if your administrator allows new tags. Pick a color and choose Standard or Write-on. Choose **Save card**. If **Send for review** appears, enter a change note. A different supervisor must open **Reviews** and approve it before printing. On the released card open **Preview labels**. Check both copies. BIN-25 version 1 has the code KB/BIN-25/1.',
       ],
       [
         'Print a set or replace a damaged label',
-        'Keep **Pull cards and matching bin labels** for a new bin. For a torn sticker choose **Bin labels**, **First bin only** or **Second bin only** under **Template**. Match **Paper** to the printer. Choose **Print or save PDF**. Print portrait at 100% with headers and footers off.',
+        'Keep **Pull cards and matching bin labels** for a new bin. For a torn sticker choose **Bin labels**, **First bin only** or **Second bin only** under **Template**. Match **Paper** to the printer. Use **Print cut lines** for dashed cutting guides on smaller pieces. Choose **Print or save PDF**. Print portrait at 100% with headers and footers off.',
       ],
       [
         'Fit the copies',

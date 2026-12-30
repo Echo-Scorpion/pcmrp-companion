@@ -19,6 +19,7 @@ from .agent_access_schema import create_agent_extension, install_agent_shop, ver
 from .bom_access import create_bom_access, verify_bom_access
 from .bom_schema import create_bom_extension, verify_bom_extension
 from .bom_workflow_schema import create_workspace, verify_workspace
+from .company_catalog_schema import install_company_catalog, verify_company_catalog
 from .controlled_schema import create_controlled_extension, install_word_intake, verify_controlled_extension
 from .database import EnrollmentMismatch, ServiceRuntimeDatabase, schema_digest
 from .dispatch_schema import create_dispatch_extension, verify_dispatch_extension
@@ -147,6 +148,7 @@ def _create_user_registry(connection, runtime_role):
 def create_users_extension(connection, runtime_role):
     _create_user_registry(connection, runtime_role)
     create_systems_extension(connection, runtime_role)
+    install_company_catalog(connection, runtime_role)
     create_controlled_extension(connection, runtime_role)
     create_agent_extension(connection, runtime_role)
     create_suggestions_extension(connection, runtime_role)
@@ -219,6 +221,7 @@ def verify_users_extension(connection):
     if not rights["valid"]:
         raise EnrollmentMismatch("Windows user runtime permissions differ")
     verify_systems_extension(connection)
+    verify_company_catalog(connection)
     verify_controlled_extension(connection)
     verify_agent_extension(connection)
     verify_suggestions_extension(connection)
@@ -321,6 +324,7 @@ def install_users_schema(
             ]
             if not systems:
                 create_systems_extension(connection, runtime_role)
+            added_company_catalog = install_company_catalog(connection, runtime_role)
             controlled = connection.execute(
                 "SELECT to_regclass('companion_service.controlled_schema') AS name"
             ).fetchone()["name"]
@@ -481,6 +485,7 @@ def install_users_schema(
             (
                 exists,
                 systems,
+                not added_company_catalog,
                 controlled,
                 not added_word,
                 agents,

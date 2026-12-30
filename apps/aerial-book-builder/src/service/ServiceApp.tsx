@@ -393,6 +393,7 @@ function EnrolledService({
       area === 'users' ||
       area === 'suggestions' ||
       area === 'systems' ||
+      area === 'tags' ||
       area === 'navigation'
     ) {
       setSettingsSection(area);
