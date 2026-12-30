@@ -6,11 +6,11 @@ The [source workflow](../../.github/workflows/checks.yml) runs on pushes to `mai
 
 | Job | What it checks |
 | --- | --- |
-| Assembly example and source boundaries | Checks [assembly differences](assemblies.md), [accounting totals](reconciliation.md), notices, tracked paths, the workflow register and handling of incomplete evidence. |
+| Assembly example and source boundaries | Checks [assembly differences](assemblies.md), [accounting totals](reconciliation.md), notices, tracked paths, the workflow register, offline Windows build selection and [synthetic receipt dates](../../scripts/service/README.md#test-receipt-dates-and-recovery-selection) outside UTC. |
 | Markdown, links and API reference | Lints Markdown, tests the page list, checks local links and builds the [handbook](documentation.md) with operation and model references. |
 | Generated clients and native request rules | Compares both generated TypeScript clients with OpenAPI and runs the [Rust library tests](../../contracts/README.md#native-request-rules). |
 | Planning interface and frontend build | Installs the app lockfile on Node 24, bundles retained compatibility clients, checks desktop history, runs focused planning and guide tests, lints, builds and [replays the walkthrough](getting-started.md#replay-the-walkthrough) in Chromium. |
-| Planning engine and Python contracts | Runs the order example, [checks both schema exports](../../contracts/README.md#runtime-models-and-admission) and tests materials, schedules, links, reviews and admission in Python 3.13. |
+| Planning engine on Python 3.13 | Runs the order example, [checks both schema exports](../../contracts/README.md#runtime-models-and-admission) and tests materials, schedules, links, reviews, admission and isolated recovery selection. |
 
 [Extended regression checks](../../.github/workflows/extended.yml) can be started separately. It runs the full frontend unit suite on Linux and offline script checks on Windows. These checks do not qualify an installer.
 

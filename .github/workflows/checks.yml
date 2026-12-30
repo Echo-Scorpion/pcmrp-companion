@@ -33,6 +33,17 @@ jobs:
       - name: Exercise the workflow register without a production system
         working-directory: scripts/quality
         run: python -B -m unittest -v test_gemba_coverage test_workflow_mobile
+      - name: Check synthetic receipt dates outside UTC
+        shell: pwsh
+        env:
+          TZ: America/Chicago
+        run: ./scripts/service/ManagementBackupQueue.Tests.ps1
+      - name: Verify offline Windows build selection with mocked commands
+        working-directory: scripts/quality
+        run: >-
+          python -B -m unittest -v
+          test_serial_check.SingleCheckTests.test_native_fixtures_share_one_locked_restore_and_cannot_be_filtered
+          test_serial_check.SingleCheckTests.test_native_uses_companion_configuration_independently_of_packaging
 
   documentation:
     name: Markdown, links and API reference
@@ -116,7 +127,7 @@ jobs:
           npm run test:walkthrough
 
   materials:
-    name: Planning engine and Python contracts
+    name: Planning engine on Python 3.13
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
@@ -149,3 +160,8 @@ jobs:
           pilot_tests/test_schedule_link_properties.py pilot_tests/test_schedule_contract.py
           pilot_tests/test_inventory_api.py::test_published_schema_matches_runtime_and_requires_context
           pilot_tests/test_policy_api.py::test_openapi_comes_from_the_runtime_models
+      - name: Check recovery selection and receipt pages with fictional files
+        working-directory: .
+        run: >-
+          uv run --locked --project python --extra pilot --extra dev --group dev python -m pytest -q
+          scripts/service/test_management_recovery.py scripts/service/test_management_receipt_pages.py
