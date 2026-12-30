@@ -1,0 +1,40 @@
+name: Request a verification case
+description: Define a reproducible check for a workflow or compatibility claim.
+labels: [verification, needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: Use synthetic inputs. Never attach site records, configuration, credentials or unreviewed logs. Report sensitive concerns privately.
+  - type: input
+    id: claim
+    attributes:
+      label: What should remain true?
+      placeholder: A repeated credit leaves the purchase total unchanged.
+    validations:
+      required: true
+  - type: dropdown
+    id: boundary
+    attributes:
+      label: Where can this be verified?
+      multiple: true
+      options:
+        - Source example or component test
+        - Browser with synthetic responses
+        - Isolated service or disposable database
+        - Installed Windows desktop
+        - Operator or equipment observation
+        - Needs investigation
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Inputs, steps and expected evidence
+      description: Give the smallest fictional example and one exception. Include quantities, dates and expected results where relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: limits
+    attributes:
+      label: Remaining questions
+      description: Separate policy decisions and physical observations from outcomes a test can prove.

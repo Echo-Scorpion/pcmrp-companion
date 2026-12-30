@@ -2,3 +2,9 @@
 python/book_builder/service/migrations/*.sql text eol=lf
 # Keep the reviewed, read-only Windows renderer probe identical across checkouts.
 scripts/probes/word-conversion/Test-InstalledBookRenderer.ps1 text eol=lf
+
+# Collapse regenerated SDK files by default in GitHub reviews. Keep the models,
+# handwritten transports, manifests and API descriptions visible to reviewers.
+apps/aerial-book-builder/src/pilot/generated/** linguist-generated=true
+apps/aerial-book-builder/src/service/generated/** linguist-generated=true
+contracts/*/previous-client/generated/** linguist-generated=true
