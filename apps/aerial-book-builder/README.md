@@ -15,6 +15,18 @@ npm run test:unit -- src/service/planningCapacity.test.ts --maxWorkers=1
 
 [Follow the fictional order](../../docs/open-source/planning.md) to see why a covered purchase can still delay a build. The [test guide](../../docs/open-source/testing.md) includes the corresponding Python checks.
 
+## See the built workspace
+
+With the npm dependencies installed, [replay the walkthrough](../../docs/open-source/getting-started.md#replay-the-walkthrough) on a clean loopback server.
+
+```sh
+npx playwright install chromium
+npm run build
+npm run test:walkthrough
+```
+
+The [dedicated configuration](playwright.walkthrough.config.ts) selects a single synthetic case. It checks order 100, follows its receipt, adds a work center and captures four panels for review. Use [the Python example](../../python/README.md) to recompute the dates. A browser replay uses prepared responses.
+
 ## Find the right code
 
 | Change | Start here |

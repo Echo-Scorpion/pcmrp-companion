@@ -8,4 +8,4 @@ Choose the boundary by runtime. [Startup](../main.tsx) selects the workspace bef
 
 Where a response includes `trust_state`, `action_outcome` and `workflow_status`, preserve each value. A result can be available while the underlying workflow still needs review.
 
-See [contract test guidance](../../../../python/tests/contracts/README.md) and the [scheduling client tests](../service/scheduleClient.test.ts).
+See the [API compatibility guide](../../../../contracts/README.md), [contract test guidance](../../../../python/tests/contracts/README.md) and the [scheduling client tests](../service/scheduleClient.test.ts).

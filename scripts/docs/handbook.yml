@@ -1,0 +1,110 @@
+site_name: PCMRP Companion
+site_description: Materials, production schedules and engineering documents for manufacturing teams.
+site_dir: handbook
+strict: true
+extra_css:
+  - docs/assets/handbook.css
+theme:
+  variant: modern
+  font: false
+  language: en
+  logo: docs/assets/companion.svg
+  favicon: docs/assets/companion.svg
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+plugins:
+  - search
+markdown_extensions:
+  - handbook:Repository
+  - tables
+  - pymdownx.superfences
+  - pymdownx.highlight
+  - toc:
+      permalink: true
+      toc_depth: 3
+nav:
+  - Overview: README.md
+  - Documentation: docs/README.md
+  - First steps:
+      - Planning an order: docs/open-source/planning.md
+      - Compare assemblies: docs/open-source/assemblies.md
+      - Reconcile four documents: docs/open-source/reconciliation.md
+      - Developer setup: docs/open-source/getting-started.md
+      - Manufacturing glossary: CONTEXT.md
+  - Development:
+      - Architecture: docs/open-source/architecture.md
+      - Desktop: apps/aerial-book-builder/README.md
+      - Python: python/README.md
+      - Manufacturing rules: python/pcmrp/README.md
+      - Local model tools: python/mcp_server/README.md
+      - Tests: docs/open-source/testing.md
+      - Failure and recovery: python/tests/failure_modes/README.md
+      - Source checks: docs/open-source/source-checks.md
+      - Edit the handbook: docs/open-source/documentation.md
+      - Lesson catalog: docs/analysis/2026-12-25-courses.md
+      - Workflow register: docs/analysis/2026-12-25-gembadocs-parity.md
+  - Interfaces:
+      - API compatibility: contracts/README.md
+      - Frontend: apps/aerial-book-builder/src/contracts/README.md
+      - Contract checks: python/tests/contracts/README.md
+      - Generation: scripts/probes/policy-service/README.md
+      - Earlier pilot client: contracts/pilot/previous-client/README.md
+      - Earlier inventory client: contracts/service/previous-client/README.md
+  - Decisions:
+      - Domain guide: docs/agents/domain.md
+      - 001 · Desktop host: docs/decisions/001-tauri-over-electron.md
+      - 002 · Python sidecar: docs/decisions/002-python-sidecar-architecture.md
+      - 003 · Standard streams: docs/decisions/003-json-rpc-over-stdio.md
+      - 004 · Original availability: docs/decisions/004-inventory-calculation.md
+      - 005 · Classification: docs/decisions/005-ticket-classification.md
+      - 006 · Original read boundary: docs/decisions/006-read-only-dbf-access.md
+      - 007 · Local snapshots: docs/decisions/007-sqlite-snapshot.md
+      - 008 · Snapshot readers: docs/decisions/008-composition-pattern.md
+      - 009 · Part types: docs/decisions/009-part-type-registry.md
+      - 010 · Write boundaries: docs/decisions/010-pcmrp-coexistence-and-write-boundaries.md
+      - 011 · Inventory areas and supply: docs/decisions/011-configurable-inventory-area-planning.md
+      - 012 · Report limits: docs/decisions/012-bounded-report-work.md
+  - Integration notes:
+      - BOM copy: scripts/probes/bom-copy/README.md
+      - BOM writer: scripts/bom-writer/README.md
+      - Engineering release: scripts/bom-writer/ProductionRelease.md
+      - Purchase and receipts: scripts/purchase-writer/README.md
+      - Document conversion: scripts/probes/word-conversion/README.md
+      - Service bridge: scripts/probes/service-bridge/README.md
+      - Windows identity: scripts/probes/windows-auth/README.md
+      - Windows HTTP: scripts/probes/winhttp/README.md
+      - Inspection: scripts/probes/remote-inspection/README.md
+  - Project:
+      - Roadmap: ROADMAP.md
+      - Source history: CHANGELOG.md
+      - Support: SUPPORT.md
+      - Contributing: CONTRIBUTING.md
+      - Code of conduct: CODE_OF_CONDUCT.md
+      - Security: SECURITY.md
+      - Issues: docs/agents/issue-tracker.md
+      - Triage: docs/agents/triage-labels.md
+      - Reviewing contributions: docs/open-source/maintenance.md
+      - Repository instructions: AGENTS.md
+      - Desktop history: docs/agents/changelog.md
+      - Release guide: docs/open-source/releases.md
+      - GitHub: https://github.com/Echo-Scorpion/pcmrp-companion

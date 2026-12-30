@@ -40,6 +40,15 @@ Suppose a proposed fix makes an undated purchase appear on time. Add the smalles
 
 For changed calculations, include the evidence behind the answer. A final total alone can hide double allocation across two orders.
 
+## Choose the right evidence
+
+| Question | Reproducible check |
+| --- | --- |
+| Does the documented calculation still match? | Run the [Python tests](../../python/README.md#run-the-isolated-planning-tests). They check the default output against the README and exercise alternate receipt dates. |
+| Does the built UI still show the evidence? | [Replay the browser walkthrough](getting-started.md#replay-the-walkthrough). It uses synthetic responses at the native boundary. Run the engine checks separately for calculation changes. |
+| Will generated clients agree with the models? | Follow [API compatibility](../../contracts/README.md#check-a-change), including the portable native library check. |
+| Are the links and examples current? | Run the [source checks](source-checks.md#reproduce-the-quick-source-checks) and [handbook build](documentation.md). |
+
 ## Wider checks
 
 Select the additional checks that match the affected boundary. Document which commands actually ran on the candidate revision.
@@ -47,7 +56,7 @@ Select the additional checks that match the affected boundary. Document which co
 | Boundary | Next check | What still needs its own evidence |
 | --- | --- | --- |
 | TypeScript or React | In the app directory, run `npm run lint` and `npm run build`. The build type-checks and bundles frontend assets. | Native IPC, startup and service integration. |
-| Browser interaction | After the frontend build, use `npm run test:e2e -- --workers=1` with the Playwright browser installed in an isolated workspace. Check the [Playwright config](../../apps/aerial-book-builder/playwright.config.ts) first. It can reuse an existing local server. | Windows focus handling, hardware and printing. |
+| Browser interaction | After the frontend build, use `npm run test:e2e -- --workers=1` with the Playwright browser installed in an isolated workspace. Check the [Playwright config](../../apps/aerial-book-builder/playwright.config.ts) first. It can reuse an existing local server. The documentation capture runs separately with `npm run test:walkthrough`. | Windows focus handling, hardware and printing. |
 | API shape | Check [schedule contracts](../../python/pilot_tests/test_schedule_contract.py) alongside the generated TypeScript client and the [OpenAPI file](../../contracts/service/openapi.json). | A real service exchanging compatible responses. |
 | Stored decisions | Review [service scheduling tests](../../python/pilot_tests/test_schedule_service.py) and run the relevant integration tests with their disposable PostgreSQL fixture. | Upgrade and rollback behavior of a packaged system. |
 | Desktop or packaging | Use an isolated Windows environment and the exact candidate. Check launch, mode selection, affected workflows and any changed export or print output with fictional records. | Other platforms and equipment that were not exercised. |
