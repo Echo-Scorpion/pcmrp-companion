@@ -2,6 +2,21 @@
   "pending": [],
   "releases": [
     {
+      "version": "0.1.62",
+      "date": "2026-12-30",
+      "title": "Find components and arrange Excel columns",
+      "changes": [
+        {
+          "area": "BOM Editor",
+          "text": "Find a part, item, description or instruction in Components and use Enter to step through matches, including expanded assemblies."
+        },
+        {
+          "area": "Excel",
+          "text": "In Preview, open Choose columns and set the position of each checked column. For a BOM, use Through level to choose how far to expand."
+        }
+      ]
+    },
+    {
       "version": "0.1.61",
       "date": "2026-12-25",
       "title": "Work instructions, linked files and full tutorials",

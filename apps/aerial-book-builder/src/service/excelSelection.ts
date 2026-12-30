@@ -13,6 +13,8 @@ import {
 export type SheetChoice = {
   include?: boolean;
   columns?: readonly number[];
+  // Preserve unchecked columns' positions while rearranging the selected ones.
+  columnOrder?: readonly number[];
   field?: number;
   search?: string;
   filter?: 'negative' | 'review' | 'branch' | 'all';

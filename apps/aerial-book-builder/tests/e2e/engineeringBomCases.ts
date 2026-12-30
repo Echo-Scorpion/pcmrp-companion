@@ -1126,3 +1126,34 @@ test('Find BOMs duplicates a reusable assembly and edits its new description @un
   expect(state.doc('FAB-001').description).toBe('Test engineering parent');
   expect(commands).toEqual(['duplicate', 'describe_design']);
 });
+
+test('Components search visits duplicate, expanded and virtual rows without editing the BOM @unattended', async ({
+  page,
+}) => {
+  const source = await fixture(page, 155);
+  source.doc('FAB-001').source_lines[154].description = 'Left-hand spindle';
+  await openEditor(page);
+  await catalog(page, 'FAB-001');
+  const usage = page.getByRole('textbox', { name: 'Quantity for FAB-003 (line 2)' });
+  await usage.fill('2.25');
+  await page.getByRole('button', { name: 'Expand FAB-002', exact: true }).click();
+  await expect(page.getByRole('row', { name: 'Line 1, FAB-005' })).toBeVisible();
+  const find = page.getByRole('searchbox', { name: 'Find in components' });
+  await find.fill('fab-003');
+  await expect(page.getByText('1 of 2 matches')).toBeVisible();
+  await find.press('Enter');
+  await expect(page.getByText('2 of 2 matches')).toBeVisible();
+  await expect(find).toBeFocused();
+  await find.fill('fab-005');
+  await expect(page.getByText('1 of 1 match', { exact: true })).toBeVisible();
+  await find.fill('spindle');
+  await expect(page.getByRole('row', { name: 'Line 155, FAB-004' })).toBeInViewport();
+  await page.screenshot({ path: test.info().outputPath('component-search.png') });
+  await find.fill('no-such-part');
+  await expect(page.getByText('No matching components')).toBeVisible();
+  await find.fill('fab-003');
+  await find.press('Escape');
+  await expect(find).toHaveValue('');
+  await expect(usage).toHaveValue('2.25');
+  expect(source.saves).toHaveLength(0);
+});

@@ -1,7 +1,16 @@
 import { revisionName } from './bomRevisionLabel';
 import { useEffect, useImperativeHandle, useLayoutEffect, useRef, useState, type Ref } from 'react';
 import { useVirtualizer, type VirtualItem } from '@tanstack/react-virtual';
-import { ChevronDown, ChevronRight, GripVertical, Pencil, Replace, X } from 'lucide-react';
+import {
+  ChevronDown,
+  ChevronRight,
+  ChevronUp,
+  GripVertical,
+  Pencil,
+  Replace,
+  Search,
+  X,
+} from 'lucide-react';
 import { BomReplaceComponent } from './BomReplaceComponent';
 import { useBomRowDrag } from './useBomRowDrag';
 import {
@@ -16,6 +25,7 @@ import { BomPartType } from './BomPartTypes';
 import { PartNumberLink } from './PartNumberLink';
 import {
   visibleLines,
+  componentMatches,
   branchChoices,
   type BomBranchChoice,
   lineQuantity,
@@ -108,6 +118,19 @@ export default function EngineeringBomTable({
     };
   }, []);
   const visible = visibleLines(bom.parent_part_number, rows, expanded, branches, draftBranches);
+  const [query, setQuery] = useState('');
+  const [matchKey, setMatchKey] = useState('');
+  const matches = componentMatches(visible, query);
+  const cursor = Math.max(
+    0,
+    matches.findIndex((index) => visible[index].key === matchKey),
+  );
+  const match = matches[cursor];
+  function stepMatch(direction: number) {
+    if (!matches.length) return;
+    const next = matches[(cursor + direction + matches.length) % matches.length];
+    setMatchKey(visible[next].key);
+  }
   const chosenVersions = JSON.stringify(branchChoices(visible, expanded, branches, draftBranches));
   useLayoutEffect(
     () => onBranchChoices(JSON.parse(chosenVersions)),
@@ -125,6 +148,15 @@ export default function EngineeringBomTable({
     initialMeasurementsCache: initial?.measurements,
     overscan: 10,
   });
+  useLayoutEffect(() => {
+    const grid = viewport.current;
+    if (!active || !grid || match === undefined) return;
+    if (virtualized) virtual.scrollToIndex(match, { align: 'center' });
+    else
+      grid
+        .querySelector<HTMLElement>('tr[data-index="' + match + '"]')
+        ?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }, [active, query, match, matchKey, virtual, virtualized]);
   useLayoutEffect(() => {
     const field = replaceKey ? replaceInput.current : replaceTrigger.current;
     if (!field?.isConnected) return;
@@ -263,6 +295,7 @@ export default function EngineeringBomTable({
       <tr
         key={key}
         data-index={index}
+        data-found={index === match || undefined}
         data-stripe={index % 2}
         ref={virtualized ? virtual.measureElement : undefined}
         aria-rowindex={index + 2}
@@ -488,49 +521,130 @@ export default function EngineeringBomTable({
       </tr>
     );
   return (
-    <div className="bom-grid" ref={viewport} tabIndex={0} role="region" aria-label="BOM components">
-      <span role="status" className="sr-only">
-        {focus?.control === 'move' &&
-          visible.find((row) => row.key === focus.key)?.ordinal &&
-          'Selected line ' +
-            visible.find((row) => row.key === focus.key)?.ordinal +
-            ' of ' +
-            rows.length}
-      </span>
-      <table aria-rowcount={visible.length + 1}>
-        <thead>
-          <tr>
-            <th>Item</th>
-            <th>Component</th>
-            <th>Qty per parent</th>
-            <th>Unit</th>
-            <th>Part category</th>
-            <th>Reference / instructions</th>
-            <th>Effective dates</th>
-            <th>
-              <span className="sr-only">Actions</span>
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {virtualized ? (
+    <div className="bom-searchable-grid">
+      {!!rows.length && (
+        <div className="bom-line-search">
+          <label className="bom-search">
+            <Search size={15} aria-hidden />
+            <input
+              type="search"
+              aria-label="Find in components"
+              placeholder="Find part, description, item or reference"
+              value={query}
+              onChange={(event) => {
+                setQuery(event.currentTarget.value);
+                setMatchKey('');
+              }}
+              onKeyDown={(event) => {
+                if (event.nativeEvent.isComposing) return;
+                if (event.key === 'Escape' && query) {
+                  event.stopPropagation();
+                  event.preventDefault();
+                  setQuery('');
+                  setMatchKey('');
+                } else if (event.key === 'Enter' && matches.length) {
+                  event.preventDefault();
+                  stepMatch(event.shiftKey ? -1 : 1);
+                }
+              }}
+            />
+          </label>
+          <span role="status">
+            {!query.trim()
+              ? 'Search this level and expanded assemblies'
+              : !matches.length
+                ? 'No matching components'
+                : cursor +
+                  1 +
+                  ' of ' +
+                  matches.length +
+                  (matches.length === 1 ? ' match' : ' matches')}
+          </span>
+          {!!query.trim() && (
             <>
-              {spacer(items[0]?.start ?? 0)}
-              {items.map((item) => render(visible[item.index], item.index))}
-              {spacer(virtual.getTotalSize() - (items.at(-1)?.end ?? 0))}
+              <button
+                type="button"
+                className="bom-icon"
+                aria-label="Previous component match"
+                title="Previous match (Shift + Enter)"
+                disabled={matches.length < 2}
+                onClick={() => stepMatch(-1)}
+              >
+                <ChevronUp size={17} />
+              </button>
+              <button
+                type="button"
+                className="bom-icon"
+                aria-label="Next component match"
+                title="Next match (Enter)"
+                disabled={matches.length < 2}
+                onClick={() => stepMatch(1)}
+              >
+                <ChevronDown size={17} />
+              </button>
+              {match !== undefined && (
+                <button
+                  type="button"
+                  className="settings-button"
+                  onClick={() => setFocus({ key: visible[match].key })}
+                >
+                  Go to line {visible[match].positions?.join('.')}
+                </button>
+              )}
             </>
-          ) : (
-            visible.map(render)
           )}
-        </tbody>
-      </table>
-      {!rows.length && (
-        <p className="bom-empty">
-          {editable
-            ? 'No components yet. Search above to add the first one.'
-            : 'This BOM has no components.'}
-        </p>
+        </div>
       )}
+      <div
+        className="bom-grid"
+        ref={viewport}
+        tabIndex={0}
+        role="region"
+        aria-label="BOM components"
+      >
+        <span role="status" className="sr-only">
+          {focus?.control === 'move' &&
+            visible.find((row) => row.key === focus.key)?.ordinal &&
+            'Selected line ' +
+              visible.find((row) => row.key === focus.key)?.ordinal +
+              ' of ' +
+              rows.length}
+        </span>
+        <table aria-rowcount={visible.length + 1}>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Component</th>
+              <th>Qty per parent</th>
+              <th>Unit</th>
+              <th>Part category</th>
+              <th>Reference / instructions</th>
+              <th>Effective dates</th>
+              <th>
+                <span className="sr-only">Actions</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {virtualized ? (
+              <>
+                {spacer(items[0]?.start ?? 0)}
+                {items.map((item) => render(visible[item.index], item.index))}
+                {spacer(virtual.getTotalSize() - (items.at(-1)?.end ?? 0))}
+              </>
+            ) : (
+              visible.map(render)
+            )}
+          </tbody>
+        </table>
+        {!rows.length && (
+          <p className="bom-empty">
+            {editable
+              ? 'No components yet. Search above to add the first one.'
+              : 'This BOM has no components.'}
+          </p>
+        )}
+      </div>
     </div>
   );
 }

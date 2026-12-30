@@ -222,6 +222,24 @@ export function visibleLines(
   return visible;
 }
 
+// Keep occurrence indices in table order, including virtual rows in expanded branches.
+export function componentMatches(rows: readonly VisibleLine[], query: string): number[] {
+  const terms = query.trim().toLowerCase().split(/\s+/);
+  if (!terms[0]) return [];
+  return rows.flatMap(({ line }, index) => {
+    const text = [
+      line.part_number,
+      line.description,
+      line.reference,
+      line.item_number,
+      line.part_category,
+    ]
+      .join(' ')
+      .toLowerCase();
+    return terms.every((term) => text.includes(term)) ? [index] : [];
+  });
+}
+
 export function newOccurrence(part: PickedPart): EditableLine {
   return {
     line_id: crypto.randomUUID(),

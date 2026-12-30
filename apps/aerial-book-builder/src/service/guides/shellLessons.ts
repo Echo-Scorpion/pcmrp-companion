@@ -117,7 +117,7 @@ export const shellLessons: Guide[] = [
       ],
       [
         'Use Preview next to Export Excel',
-        'Check **Start with** and the row count. Change the columns or use **Pick rows**. Your changes affect this workbook only.',
+        'Check **Start with** and the row count. Open **Choose columns** to check fields and set their positions. In the BOM Editor, select **Through level** to set the last level. Use **Pick rows** for individual lines. Your changes affect this workbook only.',
       ],
       [
         'Read totals with their units',
