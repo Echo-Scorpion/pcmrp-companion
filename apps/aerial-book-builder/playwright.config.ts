@@ -2,6 +2,8 @@ import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
   testDir: './tests/e2e',
+  // Documentation captures need their own fixed viewport and fresh loopback server.
+  grepInvert: /@source-walkthrough/,
   fullyParallel: true,
   timeout: 60_000,
   expect: {

@@ -36,6 +36,7 @@ import './partNumberLinkCases';
 import './purchasingQuantityDetailCases';
 import './purchasingDeliveryCases';
 import './planningReviewCases';
+import './planningWalkthroughCases';
 import './purchasingSupplierCases';
 import './productionShortageCases';
 import './productionInspectionCases';
