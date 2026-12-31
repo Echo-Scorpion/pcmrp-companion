@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { createHash } from 'node:crypto';
 import { zipSync, strToU8 } from 'fflate';
 import type { ControlledFile } from '../../src/service/generated/types.gen';
+import { webm } from '../../src/service/procedureMediaStudio/webm';
 import { documentLessonService, installDocumentLessonFixture } from './guideDocumentsFixture';
 import { button, home, nav } from './guideMovie';
 import { pilotFor } from './pilotFixture';
@@ -216,9 +217,8 @@ test('Document media · a video needs a decoded frame before the review can be c
   const form = desk.getByRole('form', { name: 'Document approval' });
   await expect(form.getByLabel('Document number *', { exact: true })).toHaveValue('DOC-000101');
   await form.getByLabel('Title *', { exact: true }).fill('Clamp alignment');
-  const bytes = await page.evaluate(async () => {
-    const modulePath = '/src/service/procedureMediaStudio/webm.ts';
-    const { webm } = await import(modulePath);
+  // The production preview serves built assets. Encode in Chromium and mux in the test runner.
+  const frames = await page.evaluate(async () => {
     const canvas = document.createElement('canvas');
     canvas.width = 320;
     canvas.height = 180;
@@ -244,9 +244,22 @@ test('Document media · a video needs a decoded frame before the review can be c
     }
     await encoder.flush();
     encoder.close();
-    const clip = webm(chunks, 320, 180, 1000) as File;
-    return Array.from(new Uint8Array(await clip.arrayBuffer()));
+    return chunks.map((chunk) => {
+      const data = new Uint8Array(chunk.byteLength);
+      chunk.copyTo(data);
+      const { type, timestamp, duration } = chunk;
+      return { type, timestamp, duration, data: Array.from(data) };
+    });
   });
+  const chunks: EncodedVideoChunk[] = frames.map(({ data, ...metadata }) => ({
+    ...metadata,
+    byteLength: data.length,
+    copyTo(target) {
+      if (!(target instanceof Uint8Array)) throw new TypeError('Expected a byte view');
+      target.set(data);
+    },
+  }));
+  const bytes = await webm(chunks, 320, 180, 1000).arrayBuffer();
   await form
     .locator('input[type=file]')
     .setInputFiles({ name: 'demo.webm', mimeType: 'video/webm', buffer: Buffer.from(bytes) });
