@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useId, useState, type FormEvent } from 'react';
 import { Mail } from 'lucide-react';
 import type { UserPermissions, WorkRequest } from '../generated/types.gen';
 import { useUiText } from '../interfaceLanguage';
@@ -6,6 +6,8 @@ import { permissionLabels } from '../userAccess';
 import { useSessionWork } from '../sessionWork';
 import { permittedSelection, suggestedUsername } from './entry';
 import { emailAddress } from './profile';
+import { EmployeeRequirementsList } from './EmployeeRequirementsList';
+import { employeeRequirements } from './employeeRequirements';
 import { ApprovalLimit, PermissionChecks } from './PermissionChecks';
 import type { Decision } from './useAccessDesk';
 import { ProcedureGrant } from './ProcedureGrant';
@@ -57,13 +59,19 @@ export function InviteEmployee({
       /^(0|[1-9][0-9]{0,13})(\.[0-9]{1,2})?$/u.test(amount) &&
       /[1-9]/u.test(amount));
   const address = email.trim();
-  const allowed = emailAddress(address) && domains.includes(address.split('@')[1].toLowerCase());
-  const valid =
-    permittedSelection(options, scope) &&
-    allowed &&
-    !!name.trim() &&
-    /^[a-z0-9][a-z0-9._-]{0,63}$/iu.test(username.trim()) &&
-    validLimit;
+  const requirementsId = useId();
+  const requirements = employeeRequirements({
+    name,
+    username,
+    validLimit,
+    selection: permittedSelection(options, scope),
+    email: !emailAddress(address)
+      ? 'invalid'
+      : domains.includes(address.split('@')[1].toLowerCase())
+        ? 'allowed'
+        : 'domain',
+  });
+  const valid = requirements.length === 0;
   const extra = permissions.filter((key) => grants[key]);
   useSessionWork(
     'users',
@@ -179,6 +187,7 @@ export function InviteEmployee({
           )}
         </>
       )}
+      <EmployeeRequirementsList id={requirementsId} reasons={requirements} />
       <div className="settings-form-actions flex-wrap">
         <button
           type="button"
@@ -187,7 +196,11 @@ export function InviteEmployee({
         >
           {t(review ? 'Edit invitation' : 'Cancel')}
         </button>
-        <button className="settings-button workspace-primary" disabled={!valid}>
+        <button
+          className="settings-button workspace-primary"
+          aria-describedby={valid ? undefined : requirementsId}
+          disabled={!valid}
+        >
           <Mail size={16} aria-hidden />
           {t(!review ? 'Review invitation' : request ? 'Approve and invite' : 'Send invitation')}
         </button>

@@ -31,6 +31,10 @@ SalesErrorCode = Literal[
     "sales_limit",
     "sales_no_change",
     "sales_report_changed",
+    "customer_duplicate",
+    "customer_stale",
+    "customer_invalid",
+    "customer_unavailable",
 ]
 
 

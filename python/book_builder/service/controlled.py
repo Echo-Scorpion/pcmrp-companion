@@ -5,8 +5,9 @@ from uuid import UUID, uuid4
 
 from psycopg.types.json import Jsonb
 
-from . import controlled_content, controlled_read
+from . import controlled_content, controlled_read, controlled_streams
 from .api_contract import ContextChanged, DocumentNotFound, parse_body
+from .company_catalog import require_document_type, require_tags
 from .controlled_values import (
     CHUNK_BYTES,
     CONTROLLED_ROUTES,
@@ -34,7 +35,8 @@ _MODELS = {path: (request, response) for path, _, request, response in CONTROLLE
 
 def _latest(connection, system, code):
     return connection.execute(
-        "SELECT p.revision,p.kind,w.revision AS withdrawn "
+        "SELECT p.revision,p.kind,p.definition->'organization'->'tags' AS tags,"
+        "p.definition #>> '{organization,document_type,id}' AS type_id,w.revision AS withdrawn "
         "FROM companion_service.controlled_publications p "
         "LEFT JOIN companion_service.controlled_withdrawals w USING (system_id,code,revision) "
         "WHERE p.system_id=%s AND p.code=%s ORDER BY p.revision DESC LIMIT 1",
@@ -60,9 +62,17 @@ def _approve(connection, identity, system, change, verified):
     ).fetchone():
         raise ControlledConflict("duplicate_label")
 
+    if change.organization:
+        require_tags(
+            connection,
+            change.organization.tags,
+            (current["tags"] or ()) if current else (),
+            conflict=ControlledConflict,
+        )
     file = pages = source = reference = source_version = None
     fields = ()
     if isinstance(change, ControlledDocumentApproval):
+        require_document_type(connection, change, current)
         source, reference, source_version = change.source, change.reference, change.source_version
         if change.reuse_revision:
             # A new approval can restore a previous file only from this same record.
@@ -85,7 +95,8 @@ def _approve(connection, identity, system, change, verified):
                 raise ControlledConflict("source_mismatch")
             file, pages = retained.file, retained.pages
         else:
-            file, pages = controlled_content.retain(connection, identity[0], change, verified)
+            storage = controlled_streams if isinstance(verified, controlled_streams.Transfer) else controlled_content
+            file, pages = storage.retain(connection, identity[0], change, verified)
         if file.media_type == WORD_MIME and kind != "sop":
             raise ControlledConflict("invalid_original")
     else:
@@ -239,9 +250,16 @@ def _replay(connection, key, fingerprint):
 
 def _record(connection, actor, system, change, envelope, verified):
     if isinstance(change, ControlledUpload):
-        controlled_content.stage_chunk(connection, actor.sid, change)
+        resume_at = None
+        if change.file.streamed:
+            resume_at = controlled_streams.stage(connection, actor.sid, change, verified)
+        else:
+            controlled_content.stage_chunk(connection, actor.sid, change)
         return ControlledUploadReceipt(
-            **envelope, upload_id=change.upload_id, received=min(change.offset + CHUNK_BYTES, change.file.byte_length)
+            resume_at=resume_at,
+            **envelope,
+            upload_id=change.upload_id,
+            received=min(change.offset + CHUNK_BYTES, change.file.byte_length),
         )
     employee = connection.execute(
         "SELECT account_name FROM companion_service.principals WHERE sid=%s", (actor.sid,)
@@ -273,11 +291,16 @@ def _write(store, actor, system, request, change, envelope):
             _guard(connection, actor, system, change)
             if previous := _replay(connection, key, fingerprint):
                 return previous
-            if last_chunk:
+            if last_chunk and change.file.streamed:
+                verified = controlled_streams.verify_last(connection, actor.sid, change)
+            elif last_chunk:
                 file, content = change.file, controlled_content.candidate(connection, actor.sid, change)
             else:
-                file, content = controlled_content.assembled(connection, actor.sid, change)
-        verified = file, controlled_content.validate_original(file, content), content
+                verified = controlled_streams.completed(connection, actor.sid, change)
+                if verified is None:
+                    file, content = controlled_content.assembled(connection, actor.sid, change)
+        if verified is None:
+            verified = file, controlled_content.validate_original(file, content), content
 
     with store.transaction(write=True) as connection:
         store.state(connection, lock=True)

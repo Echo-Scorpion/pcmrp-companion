@@ -5,17 +5,17 @@ export const salesLessons = [
     page: 'sales',
     title: 'Sales Orders overview',
     summary:
-      'Follow a customer order from lookup to the delivery schedule. See what is still due and what reaches planning.',
+      'Follow a customer order from the register to the delivery schedule. See what is still due and what reaches planning.',
     terms:
       'introduction tour walkthrough beginner basics getting started search open orders balance remaining overdue monthly report by customer acknowledgment print schedule',
     steps: [
       [
         'Find the original',
-        'Open Sales Orders. The pc/MRP lookup shows open lines from the latest snapshot. Search by order, customer, PO, part or serial.',
+        'Open Sales Orders. Search Orders by order number, customer, PO, part or serial. Use Order source to show imported orders, orders created here or both. Imported orders show open lines and the capture time.',
       ],
       [
         'Check a commitment',
-        'Open Companion orders and select an order number. Read its status and revision before checking the quantity. If 3 of 10 are filled, 7 remain.',
+        'Open Orders and select an order number. Read its status and revision before checking the quantity. If 3 of 10 are filled, 7 remain.',
       ],
       [
         'Read the dates',
@@ -42,15 +42,15 @@ export const salesLessons = [
     summary:
       'Start a blank order, check the customer and line dates, then see when a saved draft becomes firm demand.',
     terms:
-      'create add make start enter entering first new sales order SO customer PO blank draft order entry bill to ship to addresses payment terms currency price stock unit tax discount line dates requested promised required date fields confirm confirmation supervisor disabled greyed out grayed out missing planning demand',
+      'create add make start enter entering first new sales order SO customer PO blank draft order entry customer directory address book contacts email phone find customer new customer CRM bill to ship to addresses payment terms currency price stock unit tax discount line dates requested promised required date fields confirm confirmation supervisor disabled greyed out grayed out missing planning demand',
     steps: [
       [
         'Start a blank order',
-        'Open Sales Orders and choose New draft. Check the Order date for the whole order. Each line needs a part number and a positive quantity. You can save those details and finish the draft later.',
+        'Open Sales Orders and choose New draft. Check the order date. Each line needs a part number and a positive quantity. To reuse a customer, open Customers and search for an account, name, contact or address. New customer creates an account here. Edit customer adds local contacts and destinations. Sales supervisors can correct existing entries. Imported details stay read only.',
       ],
       [
         'Identify the customer and delivery',
-        'Enter Account number, Customer and the new Customer PO. Fill in Bill to, Ship to, Payment terms and the three-letter Currency. Check the delivery address against the customer’s instructions.',
+        'Enter the Account number and Customer or choose Find customer. Check the contact, billing and shipping destinations and choose Use on order. Review any replacements. Enter the new Customer PO, check Payment terms and enter the three-letter Currency. Verify Bill to and Ship to against the customer’s instructions. Orders keep their own copies when a customer record changes.',
       ],
       [
         'Check the part and price',
@@ -85,7 +85,7 @@ export const salesLessons = [
     steps: [
       [
         'Identify the blanket line',
-        'Open Companion orders and select the CS number. This example has four brackets on a regular line and a separate blanket for 50 plates. The first release covers 10 plates, leaving 40 unreleased.',
+        'Open Orders and select the CS number. This example has four brackets on a regular line and a separate blanket for 50 plates. The first release covers 10 plates, leaving 40 unreleased.',
       ],
       [
         'Choose the right line to change',
@@ -121,7 +121,7 @@ export const salesLessons = [
     steps: [
       [
         'Choose the source',
-        'In Sales Orders, search the pc/MRP lookup and open the order number. Match the customer and part. Check Ordered, Filled and Remaining.',
+        'Search Orders and open the imported order number. Match the customer and part. Check Ordered, Filled and Remaining.',
       ],
       [
         'Choose what to copy',
@@ -161,7 +161,7 @@ export const salesLessons = [
     steps: [
       [
         'Review the open order',
-        'A Sales supervisor opens Companion orders, checks the customer PO and revision and reads the remaining quantity. Use a hold if the customer needs a temporary pause.',
+        'A Sales supervisor opens Orders, checks the customer PO and revision and reads the remaining quantity. Use a hold if the customer needs a temporary pause.',
       ],
       [
         'Record the hold',
@@ -187,8 +187,8 @@ export const salesLessons = [
 export const salesCaptions = {
   'overview-sales': [
     'Open Sales Orders to find out what a customer is still waiting for.',
-    'Start with the read-only pc/MRP order. This line shows 10 ordered, 3 filled and 7 remaining.',
-    'Companion orders keeps new commitments separate from the pc/MRP lookup.',
+    'SO-10 is an imported order. Open it to check how many items are still due.',
+    'Orders shows imported orders and commitments created here together.',
     'Open a confirmed Companion order by its CS number.',
     'The schedule shows three dates and the balance. Seven brackets still need to reach this customer.',
     'Print acknowledgment includes terms and prices. Print schedule gives a copy without prices.',
@@ -212,7 +212,7 @@ export const salesCaptions = {
   ],
   'blanket-sales': [
     'Open Sales Orders to schedule another blanket delivery.',
-    'Find the customer commitment in Companion orders.',
+    'Find the customer commitment in Orders.',
     'Open CS-000015. It combines regular brackets with a blanket for mounting plates.',
     'As a Sales supervisor, choose Amend order to update the schedule.',
     'On Line 2, the first release uses 10 of 50 plates. Choose Add release for the next delivery.',
@@ -226,7 +226,7 @@ export const salesCaptions = {
   ],
   'use-sales': [
     'Start a repeat order in Sales Orders.',
-    'Search the open pc/MRP lines for SO-10.',
+    'Search the order register for SO-10.',
     'Open SO-10 and check the original quantity and deliveries.',
     'Select just the bracket line for this repeat order.',
     'Copy the selected line to a new Companion draft.',
@@ -240,7 +240,7 @@ export const salesCaptions = {
   ],
   'hold-sales': [
     'A Sales supervisor can pause an open order when delivery instructions change.',
-    'Choose Companion orders to find the commitment.',
+    'Choose Orders to find the commitment.',
     'Open CS-000012 and check the remaining balance.',
     'Place the order on hold while the customer checks the delivery address.',
     'Record the reason so another supervisor can follow up.',

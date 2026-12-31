@@ -204,7 +204,7 @@ function trainingCase() {
           review.procedure_id !== latest.procedure_id ||
           review.revision !== latest.revision ||
           review.decision !== 'approve' ||
-          !review.note.trim() ||
+          !review.note?.trim() ||
           review.reviewed_languages.join() !== content.language
         )
           return stale;

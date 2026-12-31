@@ -4,10 +4,11 @@ from typing import Annotated, Literal
 
 from pydantic import Field
 
+from .api_contract import Digest
 from .ecn_correction_values import EcnCorrection
 from .policy_values import Model, PartNumber
 
-EcnStage = Literal["submitted", "approved", "verified"]
+EcnStage = Literal["submitted", "approved", "verified", "declined"]
 
 
 class BomQueueTarget(Model):
@@ -69,9 +70,24 @@ class EcnQueueItem(Model):
     effective_date: str | None = None
     serial_scope: str = ""
     verified_at: str | None = None
+    declined_by: str | None = None
+    declined_at: str | None = None
+    decline_reason: str | None = None
+
+
+class ReadEcnActivity(Model):
+    action: Literal["ecn_activity"]
+
+
+class EcnActivity(ReadEcnActivity):
+    activity: Digest
 
 
 class EcnQueuePage(Model):
+    activity: Digest | None = None
+    supports_batch: bool = False
+    supports_decline: bool = False
+    declined_count: int = 0
     action: Literal["ecn_queue"]
     rows: tuple[EcnQueueItem, ...]
     total: int

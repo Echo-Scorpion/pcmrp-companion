@@ -200,6 +200,8 @@ def _instruction(q, events, actor, now, options):
             recorded_by=actor,
             recorded_at=now,
         )
+        if q.procedure:
+            ref["procedure"] = True
         if target:
             ref["routing"] = target
         verb = "Updated" if existing else "Linked"
@@ -220,6 +222,15 @@ def change_occurrence(db, reader, actor, q):
     events = records(db, scope, occurrence.scope_hash)
     name, now = actor_time(db, actor)
     if q.action in {"link_instruction", "unlink_instruction"}:
+        if q.action == "link_instruction" and q.procedure:
+            # Cross-system pins are checked under the same lock as the event. Do not
+            # copy the procedure's title, instructions or attachments into the BOM.
+            from .lean_instructions import matches_approved_instruction
+
+            if not matches_approved_instruction(
+                db, actor, q.instruction_id, q.instruction_version, q.operation, occurrence.path
+            ):
+                reject(409, "sop_link")
         routed = q.action == "unlink_instruction" or q.routing is not None
         options = routing_for(db, actor, scope, occurrence) if routed else []
         record_id, summary, payload = _instruction(q, events, name, now, options)

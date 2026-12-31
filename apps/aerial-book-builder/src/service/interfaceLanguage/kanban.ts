@@ -1,4 +1,14 @@
 export const kanban = {
+  'Optional. A blank description uses the part description or number.':
+    'Opcional. Si se deja en blanco, se usa la descripción o el número de la pieza.',
+  'Optional. Leave blank to use the photo title.':
+    'Opcional. Deje en blanco para usar el título de la foto.',
+  'Print cut lines': 'Imprimir líneas de corte',
+  'Full sheet · no trimming': 'Hoja completa · sin recorte',
+  'Cut along the dashed lines at actual size.': 'Corte por las líneas discontinuas a tamaño real.',
+  'Cut lines off': 'Sin líneas de corte',
+  'Go to sheet': 'Ir a la hoja',
+  'Choose a sheet': 'Elija una hoja',
   'Edit on phone': 'Editar en el teléfono',
   'Open Kanban on a staff phone': 'Abrir Kanban en un teléfono del personal',
   'The phone code could not be verified. Reopen Kanban.':

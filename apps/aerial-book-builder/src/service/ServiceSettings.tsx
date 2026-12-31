@@ -1,5 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import {
+  Files,
+  Factory,
   Inbox,
   Braces,
   PanelLeft,
@@ -21,6 +23,8 @@ import { AccountProfile } from './accountProfile/AccountProfile';
 import { InterfaceLanguageChoice } from './interfaceLanguage/InterfaceLanguageFrame';
 import { useUiText } from './interfaceLanguage';
 import { UserSettings } from './UserSettings';
+import { CompanyDocumentTypes } from './documentFiling/CompanyDocumentTypes';
+import { CompanyChoices } from './sharedTags/CompanyChoices';
 import { CompanySystems } from './CompanySystemsPanel';
 import { SuggestionsInbox } from './SuggestionsInbox';
 import { useWorkMarkers } from './sessionWork';
@@ -33,6 +37,9 @@ import './settings.css';
 
 export type SettingsSection =
   | 'types'
+  | 'tags'
+  | 'document-types'
+  | 'workstations'
   | 'printing'
   | 'navigation'
   | 'integrations'
@@ -79,7 +86,20 @@ export function ServiceSettings({
     verified && access.role === 'Administrator' && access.permissions.submit_suggestions === true;
   const canConfigureSystems =
     verified && online && !!access.systems && access.role === 'Administrator';
+  const tagSettings =
+    verified && online && access.role === 'Administrator' ? access.company_catalog?.tags : null;
+  const documentTypes =
+    verified && online && access.role === 'Administrator'
+      ? access.company_catalog?.document_types
+      : null;
+  const workstations =
+    verified && online && access.role === 'Administrator'
+      ? access.company_catalog?.workstations
+      : null;
   const shown =
+    (section === 'workstations' && !workstations) ||
+    (section === 'document-types' && !documentTypes) ||
+    (section === 'tags' && !tagSettings) ||
     (section === 'systems' && !canConfigureSystems) ||
     (section === 'users' && !canManageUsers) ||
     (section === 'suggestions' && !adminAccess)
@@ -140,6 +160,33 @@ export function ServiceSettings({
         >
           <Braces size={16} aria-hidden="true" /> {t('Integration API')}
         </button>
+        {workstations && (
+          <button
+            aria-current={shown === 'workstations' ? 'page' : undefined}
+            onClick={() => onSection('workstations')}
+          >
+            <Factory size={16} aria-hidden />
+            {t('Workstations')}
+          </button>
+        )}
+        {documentTypes && (
+          <button
+            aria-current={shown === 'document-types' ? 'page' : undefined}
+            onClick={() => onSection('document-types')}
+          >
+            <Files size={16} aria-hidden />
+            {t('Document types')}
+          </button>
+        )}
+        {tagSettings && (
+          <button
+            aria-current={shown === 'tags' ? 'page' : undefined}
+            onClick={() => onSection('tags')}
+          >
+            <Tags size={16} aria-hidden />
+            {t('Tags')}
+          </button>
+        )}
         {canConfigureSystems && (
           <button
             aria-current={shown === 'systems' ? 'page' : undefined}
@@ -210,6 +257,36 @@ export function ServiceSettings({
               onRemoved={onAccountRemoved}
             />
           )}
+        </div>
+      )}
+      {(shown === 'workstations' || retained('workstations')) && workstations && access && (
+        <div className="settings-scroll" hidden={shown !== 'workstations'}>
+          <CompanyChoices
+            key={access.context.instance_id + '/' + access.context.actor_sid}
+            context={access.context}
+            current={workstations}
+            refresh={session.refreshAccess}
+          />
+        </div>
+      )}
+      {(shown === 'document-types' || retained('document-types')) && documentTypes && access && (
+        <div className="settings-scroll" hidden={shown !== 'document-types'}>
+          <CompanyDocumentTypes
+            key={access.context.instance_id + '/' + access.context.actor_sid}
+            context={access.context}
+            current={documentTypes}
+            refresh={session.refreshAccess}
+          />
+        </div>
+      )}
+      {(shown === 'tags' || retained('tags')) && tagSettings && access && (
+        <div className="settings-scroll" hidden={shown !== 'tags'}>
+          <CompanyChoices
+            key={access.context.instance_id + '/' + access.context.actor_sid}
+            context={access.context}
+            current={tagSettings}
+            refresh={session.refreshAccess}
+          />
         </div>
       )}
       {(shown === 'systems' || retained('systems')) && canConfigureSystems && (

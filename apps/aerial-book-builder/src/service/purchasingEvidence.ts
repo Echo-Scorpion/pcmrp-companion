@@ -105,7 +105,14 @@ export function demandSource(line: EvidenceRow) {
       : path
         ? [root, path].filter(Boolean).join(' → ')
         : sales?.root;
-  return { title, route };
+  const explanation =
+    deficit && root
+      ? root === line.part_number
+        ? 'Eligible stock started below zero. The deficit brings it back to zero before any shelf minimum.'
+        : root +
+          ' started below zero in eligible stock. This quantity covers components needed to rebuild it.'
+      : undefined;
+  return { title, route, explanation };
 }
 
 export function supplySource(line: EvidenceRow) {

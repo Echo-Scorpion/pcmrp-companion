@@ -1,3 +1,4 @@
+import { DocumentInput } from './controlledMedia/DocumentInput';
 import { useEffect, useId, useMemo, useState } from 'react';
 import { BomPartPicker } from './BomPartPicker';
 import { openBom } from './engineeringBomClient';
@@ -131,28 +132,25 @@ export function StageImport(props: WorkflowProps & { onStaged: () => void }) {
         Include Part Number and Quantity headers. Optional columns are Item, Reference, Unit,
         Category, Effective From and Effective To.
       </p>
-      <label>
-        Spreadsheet
-        <input
-          type="file"
-          accept=".xlsx,.csv,.tsv,.txt"
-          disabled={busy}
-          onChange={(e) => {
-            const file = e.target.files?.[0];
-            if (!file) return;
-            reset();
-            setSheets([]);
-            setText('');
-            void run(
-              () => importSheet(file),
-              (result) => {
-                setSheets(result);
-                setSheet(0);
-              },
-            );
-          }}
-        />
-      </label>
+      <DocumentInput
+        label="Spreadsheet"
+        accept=".xlsx,.csv,.tsv,.txt"
+        disabled={busy}
+        onChange={(e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          reset();
+          setSheets([]);
+          setText('');
+          void run(
+            () => importSheet(file),
+            (result) => {
+              setSheets(result);
+              setSheet(0);
+            },
+          );
+        }}
+      />
       {!!sheets.length && (
         <label>
           Worksheet

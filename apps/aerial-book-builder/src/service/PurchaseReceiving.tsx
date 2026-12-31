@@ -575,7 +575,10 @@ export function PurchaseReceiving(view: OrderPanelProps) {
                 if (!balance)
                   return (
                     <tr key={line.line_id}>
-                      <th scope="row">{line.part_number}</th>
+                      <th scope="row">
+                        {line.part_number}
+                        <small>{line.description}</small>
+                      </th>
                       <td colSpan={canReceive ? 6 : 5} className="po-caution">
                         Balance missing. Refresh and check the Receiver.
                       </td>
@@ -586,6 +589,7 @@ export function PurchaseReceiving(view: OrderPanelProps) {
                   <tr key={line.line_id}>
                     <th scope="row">
                       {line.part_number}
+                      <small>{line.description}</small>
                       {(line.purchase_unit !== line.stock_unit ||
                         !Big(line.units_per_purchase).eq(1)) && (
                         <small>

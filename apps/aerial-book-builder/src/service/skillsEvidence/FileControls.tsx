@@ -1,3 +1,4 @@
+import { DocumentInput } from '../controlledMedia/DocumentInput';
 import { useUiText } from '../interfaceLanguage';
 import { lazy, Suspense, useState } from 'react';
 import { Download, Eye } from 'lucide-react';
@@ -38,21 +39,18 @@ export function CertificateInput({
   const task = useLeanTask();
   return (
     <div className="lean-stack tight">
-      <label>
-        {t('Attach external certificate')}
-        <input
-          type="file"
-          accept="application/pdf,image/png,image/jpeg"
-          onChange={(event) => {
-            const file = event.target.files?.[0];
-            event.target.value = '';
-            if (!file) return;
-            change();
-            reading(true);
-            void task.run(() => inspectCertificate(file), change).finally(() => reading(false));
-          }}
-        />
-      </label>
+      <DocumentInput
+        label={t('Attach external certificate')}
+        accept="application/pdf,image/png,image/jpeg"
+        onChange={(event) => {
+          const file = event.target.files?.[0];
+          event.target.value = '';
+          if (!file) return;
+          change();
+          reading(true);
+          void task.run(() => inspectCertificate(file), change).finally(() => reading(false));
+        }}
+      />
       <small>
         {t(
           'Use a PDF without forms, links or passwords, or a PNG or JPEG up to 8 MB. Recording the assessment verifies the file and keeps the original with this record.',

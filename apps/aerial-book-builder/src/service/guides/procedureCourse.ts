@@ -96,7 +96,7 @@ export const procedureCourse = prepareCourse({
     {
       title: 'Check the rule and release the instruction',
       detail:
-        'Compare the warning, measuring faces and required range against the approved method. Use **Return for changes** with a specific note if any one of them is wrong. Otherwise confirm each language you reviewed, add a **Review note** and sign. With one required review, **Approve revision** makes revision 3 current. Verify the status before teaching from this copy.',
+        'Compare the warning, measuring faces and required range against the approved method. Use **Return for changes** with a specific note if any one of them is wrong. Otherwise confirm each language you reviewed, add a **Review note** if useful and sign. With one required review, **Approve revision** makes revision 3 current. Verify the status before teaching from this copy.',
       cues: [
         'Step 2 says to hold the clip outside the limits. Check that a learner knows when to stop.',
         'Match both numbers and the unit. A typo here could let the wrong part through even if the words are correct.',

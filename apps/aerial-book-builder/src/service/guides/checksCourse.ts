@@ -13,7 +13,7 @@ export const checksCourse = prepareCourse({
     {
       title: 'Give Jules the cart check',
       detail:
-        'River, a Procedures supervisor, opens **Production** → **Procedures** → **Track tasks**. Check **All dates** for an existing assignment first. Choose **Assign task**, find **PK-07** and select the approved **Check the packing cart** revision 2. Choose Jules, verify Pack 2 and add a short reminder for cart C-07. The employee list shows who has access. Check separately that the person knows the work.',
+        'River, a Procedures supervisor, opens **Engineering** → **Procedures** → **Track tasks**. Check **All dates** for an existing assignment first. Choose **Assign task**, find **PK-07** and select the approved **Check the packing cart** revision 2. Choose Jules, verify Pack 2 and add a short reminder for cart C-07. The employee list shows who has access. Check separately that the person knows the work.',
       cues: [
         'How can a check be completed, missed and failed? Open Procedures with River, the supervisor at our practice packing station.',
         'Choose Track tasks. Each morning Jules needs to check the same cart before packing starts.',

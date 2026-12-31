@@ -126,7 +126,8 @@ export const fieldKinds: Record<ControlledField['kind'], string> = {
   signoff: 'Signoff',
 };
 export function workflow(item: ControlledItem) {
-  if (!item.link || item.publication.kind !== 'form') return documentKinds[item.publication.kind];
+  if (!item.link || item.publication.kind !== 'form')
+    return item.publication.document_type?.name ?? documentKinds[item.publication.kind];
   return stageName(item.link.stage);
 }
 function stageName(stage: ControlledLink['stage']) {

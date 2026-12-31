@@ -2,12 +2,13 @@
 
 from datetime import datetime
 
+from .bom_active import ACTIVE_BOMS
 from .bom_component_ecns import _part_requests, current_requirements
 from .bom_revision_history import RevisionLabels
 
 
 def waiting_role(item):
-    if item["status"] == "verified":
+    if item["status"] in {"verified", "declined"}:
         return None
     labels = []
     for blocker in item.get("dependencies", ()):
@@ -29,12 +30,12 @@ def waiting_role(item):
 def order_queue(items, stage, order):
     def key(item):
         waiting = order == "actionable" and bool(item.get("dependencies"))
-        when = item.get("verified_at") or item.get("waiting_since") or item["submitted_at"]
-        if not order and not item.get("verified_at"):
+        when = item.get("declined_at") or item.get("verified_at") or item.get("waiting_since") or item["submitted_at"]
+        if not order and not item.get("verified_at") and not item.get("declined_at"):
             when = item["submitted_at"]
         return waiting, datetime.fromisoformat(when), item["proposal_id"], item.get("part_number", "")
 
-    items.sort(key=key, reverse=stage == "verified" or order == "newest")
+    items.sort(key=key, reverse=stage in {"verified", "declined"} or order == "newest")
 
 
 def child_bom_index(items):
@@ -71,10 +72,10 @@ def waiting_boms(db, reader, queue_items):
 
     boms = child_bom_index(queue_items)
     pending = db.execute(
-        """WITH latest AS (
+        f"""WITH latest AS (
               SELECT DISTINCT ON(parent_part_number,source_revision)
                      parent_part_number,source_revision,revision,saved_at,lines,source->>'description' AS description
-                FROM companion_service.preliminary_bom_revisions
+                FROM {ACTIVE_BOMS}
                ORDER BY parent_part_number,source_revision,revision DESC
            )
            SELECT d.* FROM latest d

@@ -221,7 +221,7 @@ export function documentLessonService(replacement?: {
         !approval.confirmed ||
         approval.expected_revision !== '0' ||
         !title ||
-        !reason ||
+        (forms && !reason) ||
         label !== 'A' ||
         publications.some((p) => p.code === code)
       )
@@ -231,7 +231,7 @@ export function documentLessonService(replacement?: {
         code,
         label,
         title,
-        reason,
+        reason: reason ?? '',
         scope,
         latest_label: label,
         revision: '1',

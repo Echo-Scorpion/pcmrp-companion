@@ -205,9 +205,11 @@ function suffix(choice: Pick<Choice, 'id' | 'creator'>) {
 export const captionLimit = (choice: Pick<Choice, 'id' | 'creator'>) => 96 - suffix(choice).length;
 
 export function attachPhoto(choice: Choice, description: string, verified: boolean): LeanPhoto {
-  const caption = description.trim().replace(/\p{Zs}/gu, ' ');
-  if (!verified || !photo(choice) || !plain(caption, captionLimit(choice)))
-    throw new UiFailure('Describe the part and check the image and source before using it.');
+  const check = 'Check the image and its source before using it.';
+  if (!verified || !photo(choice)) throw new UiFailure(check);
+  const fallback = choice.title.length <= captionLimit(choice) ? choice.title : 'Part photo';
+  const caption = (description.trim() || fallback).replace(/\p{Zs}/gu, ' ');
+  if (!plain(caption, captionLimit(choice))) throw new UiFailure(check);
   return { data: choice.data, mime: choice.mime, alt: caption + suffix(choice) };
 }
 

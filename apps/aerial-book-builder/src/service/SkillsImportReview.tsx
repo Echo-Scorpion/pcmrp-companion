@@ -1,3 +1,4 @@
+import { DocumentInput } from './controlledMedia/DocumentInput';
 import { useId, useRef, useState } from 'react';
 import { useUiText } from './interfaceLanguage';
 import { formatUi, issueText } from './interfaceLanguage/issue';
@@ -90,22 +91,22 @@ export function SkillsImportReview({
           </small>
         </div>
         <div className="lean-actions">
-          <label>
-            {t('Choose employee photos')}
-            <input
-              ref={chooser}
-              type="file"
-              multiple
-              accept=".png,.jpg,.jpeg,image/png,image/jpeg"
-              aria-describedby={instructions}
-              disabled={read.busy}
-              onChange={(event) => {
-                const files = Array.from(event.currentTarget.files ?? []);
-                event.currentTarget.value = '';
-                choose(files);
-              }}
-            />
-          </label>
+          <DocumentInput
+            label={t('Choose employee photos')}
+            portraitTargets={review
+              .filter(({ person }) => !person.photo)
+              .map(({ person }) => ({ id: person.employee_id, name: person.employee }))}
+            ref={chooser}
+            multiple
+            accept=".png,.jpg,.jpeg,image/png,image/jpeg"
+            aria-describedby={instructions}
+            disabled={read.busy}
+            onChange={(event) => {
+              const files = Array.from(event.currentTarget.files ?? []);
+              event.currentTarget.value = '';
+              choose(files);
+            }}
+          />
           {matched > 0 && (
             <button
               type="button"

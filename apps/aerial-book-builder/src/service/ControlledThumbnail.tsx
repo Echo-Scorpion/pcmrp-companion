@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { FileImage, FileText } from 'lucide-react';
+import { FileImage, FileText, FileVideo, FileSpreadsheet } from 'lucide-react';
 import type { ControlledClient } from './controlledClient';
+import { fileTypes, isVideo, streamed, sheetMime } from './controlledMedia/formats';
 import { wordMime } from './procedureManuals/manual';
 import type { LibraryItem, thumbnailQueue } from './controlledLibrary';
 
@@ -57,6 +58,19 @@ export function ControlledThumbnail({
     };
   }, [client, file, publication, queue]);
 
+  if (file && streamed(file)) {
+    const Icon = isVideo(file.media_type)
+      ? FileVideo
+      : file.media_type === sheetMime
+        ? FileSpreadsheet
+        : FileText;
+    return (
+      <span className="cd-thumbnail cd-form-thumb" aria-hidden="true">
+        <Icon size={28} />
+        <small>{fileTypes[file.media_type][0].toUpperCase()}</small>
+      </span>
+    );
+  }
   if (file?.media_type === wordMime)
     return (
       <span className="cd-thumbnail cd-form-thumb" aria-hidden="true">

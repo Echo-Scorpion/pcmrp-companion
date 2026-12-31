@@ -183,6 +183,10 @@ export const operationsTutorials = [
         'Use the suggestion number, time and page to identify the task. **Older** and **Newer** move between sets of entries. Return to the newest entries to see recent feedback.',
       ],
       [
+        'Update the sender',
+        'Choose **Review** and set **Review status**. Updated services offer **In progress**, **Complete** and **Not doing**. Choose **Save review**. The person who suggested it can check **My suggestions** for the status and any reply.',
+      ],
+      [
         'Limit what you copy',
         'Use the individual copy button for a single entry or **Copy page** only when all entries are needed. If clipboard access is unavailable, review the displayed copy text. Keep employee details in the authorized workspace.',
       ],

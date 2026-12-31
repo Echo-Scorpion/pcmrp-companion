@@ -57,7 +57,7 @@ function DemandLines({
           </thead>
           <tbody>
             {lines.map((line) => {
-              const { title: label, route } = demandSource(line);
+              const { title: label, route, explanation } = demandSource(line);
               const short = links.shortages.get(line.demand_id);
               const deficit = links.deficits.get(line.demand_id);
               return (
@@ -65,6 +65,7 @@ function DemandLines({
                   <th scope="row">
                     {label}
                     {route && <small>{route}</small>}
+                    {explanation && <small>{explanation}</small>}
                     <DeficitRequirement
                       deficit={deficit?.quantity}
                       required={deficit?.required_quantity}

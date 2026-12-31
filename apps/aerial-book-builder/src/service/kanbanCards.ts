@@ -193,6 +193,13 @@ export function starterCard(partNumber = ''): KanbanCard {
   };
 }
 
+// Keep the existing accessible photo contract on older service versions.
+export function withCardPhotoLabel(card: KanbanCard): KanbanCard {
+  if (!card.photo || card.photo.alt.trim()) return card;
+  const label = card.description?.trim() || ('Part ' + card.part_number.trim()).trim();
+  return { ...card, photo: { ...card.photo, alt: Array.from(label).slice(0, 96).join('').trim() } };
+}
+
 export function cardProblem(card: KanbanCard): UiKey | null {
   if (
     !leanId.test(card.card_id) ||
@@ -236,7 +243,7 @@ export function cardProblem(card: KanbanCard): UiKey | null {
     (!Number.isInteger(card.lead_days) || card.lead_days < 0 || card.lead_days > 3650)
   )
     return 'Lead days must be a whole number from 0 to 3,650.';
-  if (card.photo && !leanLabel(card.photo.alt)) return 'Describe the part photo.';
+  if (card.photo?.alt.trim() && !leanLabel(card.photo.alt)) return 'Describe the part photo.';
   const design = card.design;
   const issue = appearanceProblem(design);
   if (issue) return issue;

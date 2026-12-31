@@ -8,6 +8,9 @@ import type {
 export const reviewLabels = {
   received: 'Received',
   reviewing: 'Reviewing',
+  in_progress: 'In progress',
+  complete: 'Complete',
+  not_doing: 'Not doing',
   resolved: 'Resolved',
 } as const;
 export const reviewTime = new Intl.DateTimeFormat(undefined, {

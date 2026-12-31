@@ -110,6 +110,7 @@ export function VerifiedPreview({
     <OriginalPreview
       context={client.context}
       encoded={data.encoded}
+      blob={data.blob}
       type={data.file.media_type}
       title={reference(detail.publication)}
     />

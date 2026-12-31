@@ -15,6 +15,7 @@ from psycopg.conninfo import conninfo_to_dict, make_conninfo
 from book_builder.service import sop_approval_pdfs, sop_approval_render, user_schema
 from book_builder.service.lean_values import LeanConflict
 from book_builder.service.store import Forbidden
+from pilot_tests.test_bom_workspace import workspace  # noqa: F401
 from pilot_tests.test_controlled_service import crew, upload  # noqa: F401
 from pilot_tests.test_controlled_word import MIME, document
 from pilot_tests.test_inventory_admission import admitted, signing_key  # noqa: F401
@@ -200,8 +201,15 @@ def test_prior_approval_remains_valid_without_synthesizing_a_file(lean, monkeypa
     assert call(ROUTE, procedure_id="INS-10", revision="2", file=SPANISH)[0] == 200
 
 
+# Allow both bounded 60-second tools and database cleanup to finish. Interrupting
+# DROP DATABASE mid-checkpoint can race the next fixture's cleanup on a busy host.
+@pytest.mark.timeout(180, func_only=True)
 def test_database_restore_preserves_the_approval_signature_bytes_and_append_only_rights(
     lean,  # noqa: F811
+    crew,  # noqa: F811
+    users,  # noqa: F811
+    operations,  # noqa: F811
+    workspace,  # noqa: F811
     policy_instance,
     local_postgres,
 ):
@@ -209,6 +217,28 @@ def test_database_restore_preserves_the_approval_signature_bytes_and_append_only
     enable("procedures")
     publish(call)
     original = call(ROUTE, **FIRST, file=SPANISH)[1]
+    # Segmented document originals must survive the same owner backup and restore.
+    request, _, _ = crew
+    enable("documents")
+    text = b"Fixture note\n" * 20000
+    document_change = upload(request, text, "text/plain")
+    assert request("/documents/approve", **document_change)[0] == 200
+    # The same restore must include the signed customer history, not just the order snapshots.
+    from pilot_tests.test_sales_customers_service import CONTACT, DOCK, HEADER, find, write
+
+    enable("sales")
+    send, _, _ = users
+    generation = find(send)["generation_id"]
+    status, customer = write(operations, send, generation)
+    assert status == 200
+    # A closed ECN must stay closed after recovery, with its original decision still available.
+    from book_builder.service.ecn_declines import declined_items
+    from book_builder.service.part_ecn import latest_part_ecn
+    from pilot_tests.test_ecn_approval_batch import part
+
+    submitted = part(workspace, "QA-PART")
+    decision = submitted | dict(action="decline_part", reason="Keep the original specification")
+    assert workspace(write=True, **decision)[0] == 200
     restored = "approval_restore_" + uuid4().hex
     connection = conninfo_to_dict(local_postgres.conninfo)
     env = local_postgres.environment | {
@@ -245,6 +275,34 @@ def test_database_restore_preserves_the_approval_signature_bytes_and_append_only
             ) as copied:
                 copied.execute(sql.SQL("SET ROLE {}").format(sql.Identifier(source["user"])))
                 user_schema.verify_users_extension(copied)
+                assert latest_part_ecn(copied, "QA-PART") is None
+                history = latest_part_ecn(copied, "QA-PART", submitted["proposal_id"])
+                assert history["status"] == "declined"
+                (closed,) = declined_items(copied, "part")
+                assert (
+                    closed["proposal_id"] == submitted["proposal_id"] and closed["decline_reason"] == decision["reason"]
+                )
+                assert not copied.execute(
+                    "SELECT has_table_privilege(current_user,'companion_service.bom_workspace_events','UPDATE,DELETE') AS writable"
+                ).fetchone()["writable"]
+                entry = copied.execute(
+                    "SELECT actor_sid, generation_id, additions FROM companion_service.sales_customer_revisions "
+                    "WHERE customer_id=%s AND revision=1",
+                    (customer["customer_id"],),
+                ).fetchone()
+                assert entry["actor_sid"] == OPERATOR.sid and entry["generation_id"] == generation
+                assert entry["additions"] == {"header": HEADER, "contacts": [CONTACT], "addresses": [DOCK]}
+                with pytest.raises(psycopg.errors.InsufficientPrivilege), copied.transaction():
+                    copied.execute("DELETE FROM companion_service.sales_customer_revisions")
+                parts = copied.execute(
+                    "SELECT p.content FROM companion_service.controlled_parts p "
+                    "JOIN companion_service.controlled_files f USING(stream_id) "
+                    "WHERE f.sha256=%s ORDER BY p.position",
+                    (document_change["sha256"],),
+                ).fetchall()
+                assert len(parts) == 2 and b"".join(row["content"] for row in parts) == text
+                with pytest.raises(psycopg.errors.InsufficientPrivilege), copied.transaction():
+                    copied.execute("DELETE FROM companion_service.controlled_parts")
                 row = copied.execute(
                     "SELECT r.actor_sid,r.outcome,r.reviewed_at,p.bytes,p.sha256,p.source_sha256 "
                     "FROM companion_service.sop_approval_pdfs p JOIN companion_service.lean_reviews r "

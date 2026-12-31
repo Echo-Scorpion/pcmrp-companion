@@ -1,3 +1,4 @@
+import { DocumentInput } from '../controlledMedia/DocumentInput';
 import { useRef, useState } from 'react';
 import { CheckCircle2, FileUp } from 'lucide-react';
 import type { LeanOwner } from '../leanClient';
@@ -99,10 +100,9 @@ export default function BulkCertificates({ owner, back }: { owner: LeanOwner; ba
   return (
     <>
       <LeanHeading title={t('Upload certificates')} back={task.busy ? undefined : back}>
-        <input
+        <DocumentInput
           ref={picker}
           hidden
-          type="file"
           aria-label={t('Choose PDFs')}
           multiple
           accept=".pdf,application/pdf"
@@ -111,6 +111,7 @@ export default function BulkCertificates({ owner, back }: { owner: LeanOwner; ba
             event.currentTarget.value = '';
             inspect(files);
           }}
+          disabled={task.busy || rows.length >= maxFiles}
         />
         <button
           type="button"

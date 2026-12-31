@@ -2,6 +2,187 @@
   "pending": [],
   "releases": [
     {
+      "version": "0.1.72",
+      "date": "2026-12-30",
+      "title": "Production planning proposal",
+      "changes": [
+        {
+          "area": "Planning",
+          "text": "The planning proposal shows how a late delivery affects a customer date using a sample order."
+        }
+      ]
+    },
+    {
+      "version": "0.1.71",
+      "date": "2026-12-30",
+      "title": "Decline an engineering change",
+      "changes": [
+        {
+          "area": "ECNs",
+          "text": "Decline a pending part, BOM or assembly copy with a reason to remove the proposal from active work and keep its decision history."
+        },
+        {
+          "area": "BOM Editor",
+          "text": "Review earlier declined edits before submitting or approving a newer revision that may still contain them."
+        }
+      ]
+    },
+    {
+      "version": "0.1.70",
+      "date": "2026-12-30",
+      "title": "Sales orders and customer accounts",
+      "changes": [
+        {
+          "area": "Sales Orders",
+          "text": "Search open imported orders and orders created here in one register, then filter by source or status."
+        },
+        {
+          "area": "Customers",
+          "text": "Search imported customers, create accounts here and save additional contacts and delivery addresses."
+        },
+        {
+          "area": "Sales Orders",
+          "text": "Choose a customer, billing address, shipping destination and contact for a draft and review replacements before applying them."
+        }
+      ]
+    },
+    {
+      "version": "0.1.69",
+      "date": "2026-12-30",
+      "title": "Procedures and BOM instructions",
+      "changes": [
+        {
+          "area": "Procedures",
+          "text": "Find Procedures under Engineering, start with a suggested SOP number and search parts, operations, stations and folders."
+        },
+        {
+          "area": "Settings",
+          "text": "Administrators can maintain searchable workstations while authors keep their existing station names."
+        },
+        {
+          "area": "Procedures",
+          "text": "Approve a revision without a review note or explain what needs correction when returning a draft."
+        },
+        {
+          "area": "BOM Editor",
+          "text": "Assign an approved SOP revision to one component line and open that revision from the saved link."
+        }
+      ]
+    },
+    {
+      "version": "0.1.68",
+      "date": "2026-12-30",
+      "title": "Documents, video and Excel previews",
+      "changes": [
+        {
+          "area": "Documents",
+          "text": "Upload MP4, MOV and WebM videos in resumable parts and preview Excel workbooks, text files, subtitles and videos."
+        },
+        {
+          "area": "File selection",
+          "text": "Choose From Documents to copy an approved revision into a compatible file field when you have Documents access."
+        }
+      ]
+    },
+    {
+      "version": "0.1.67",
+      "date": "2026-12-30",
+      "title": "Document filing and form navigation",
+      "changes": [
+        {
+          "area": "Documents",
+          "text": "Start with a suggested number, choose a type managed in Settings and leave the approval reason blank when appropriate."
+        },
+        {
+          "area": "Documents and forms",
+          "text": "Browse, search and create folders, and use Back to return to the previous page in the same workspace."
+        }
+      ]
+    },
+    {
+      "version": "0.1.66",
+      "date": "2026-12-30",
+      "title": "Shared tags and Kanban labels",
+      "changes": [
+        {
+          "area": "Settings",
+          "text": "Manage shared tags and choose whether employees can enter new ones, while keeping existing tags and access rules."
+        },
+        {
+          "area": "Kanban",
+          "text": "Leave image descriptions blank to use an automatic label and preview each sheet with optional printed cut lines."
+        }
+      ]
+    },
+    {
+      "version": "0.1.65",
+      "date": "2026-12-30",
+      "title": "Review several ECNs together",
+      "changes": [
+        {
+          "area": "ECNs",
+          "text": "Awaiting approval updates as other reviewers work and prevents conflicting decisions from being recorded twice."
+        },
+        {
+          "area": "ECNs",
+          "text": "Select multiple changes and review them together before approval, with automatic delivery for eligible BOMs."
+        }
+      ]
+    },
+    {
+      "version": "0.1.64",
+      "date": "2026-12-30",
+      "title": "Review suggestions and finish employee setup",
+      "changes": [
+        {
+          "area": "Suggestions",
+          "text": "Screen details start checked. Review the preview, add a task if helpful or clear the checkbox to leave the details out."
+        },
+        {
+          "area": "Settings",
+          "text": "Administrators can mark suggestions In progress, Complete or Not doing on updated services. Senders see the status under My suggestions."
+        },
+        {
+          "area": "Users",
+          "text": "See what is missing beside Create employee, Save access, Reset password and Review invitation."
+        }
+      ]
+    },
+    {
+      "version": "0.1.63",
+      "date": "2026-12-30",
+      "title": "Find older purchase orders and explain shortages",
+      "changes": [
+        {
+          "area": "Purchase orders",
+          "text": "Use Search PO history to find open and closed lines in the snapshot. See inventory descriptions beside part numbers and in the report workbook."
+        },
+        {
+          "area": "Purchasing MRP",
+          "text": "Open Why this quantity to see how a negative balance on a part or its parent contributes to shelf demand."
+        },
+        {
+          "area": "Lead Times",
+          "text": "See why a last receipt date alone cannot confirm when stock was ready for production."
+        }
+      ]
+    },
+    {
+      "version": "0.1.62",
+      "date": "2026-12-30",
+      "title": "Find components and arrange Excel columns",
+      "changes": [
+        {
+          "area": "BOM Editor",
+          "text": "Find a part, item, description or instruction in Components and use Enter to step through matches, including expanded assemblies."
+        },
+        {
+          "area": "Excel",
+          "text": "In Preview, open Choose columns and set the position of each checked column. For a BOM, use Through level to choose how far to expand."
+        }
+      ]
+    },
+    {
       "version": "0.1.61",
       "date": "2026-12-25",
       "title": "Work instructions, linked files and full tutorials",

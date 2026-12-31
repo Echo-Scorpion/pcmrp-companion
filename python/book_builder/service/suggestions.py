@@ -7,7 +7,7 @@ from uuid import UUID
 from pydantic import Field
 
 from .api_contract import ContextChanged, Revision, ServiceContext, parse_body
-from .personal_schema import has_personal_settings
+from .personal_schema import has_personal_settings, supports_outcomes
 from .policy_values import Model
 from .store import ServiceStore, authorize
 from .suggestion_reviews import (
@@ -50,6 +50,7 @@ class SuggestionsListResponse(Model):
     context: ServiceContext
     suggestions: Annotated[tuple[EmployeeSuggestion, ...], Field(max_length=50)]
     next_before_id: Revision | None
+    supports_outcomes: bool = False
 
 
 SUGGESTION_ROUTES = (
@@ -99,12 +100,14 @@ class ServiceSuggestions:
                 (before, before, query.limit + 1),
             ).fetchall()
             items = rows[: query.limit]
-            if items and has_personal_settings(connection):
+            personal = has_personal_settings(connection)
+            outcomes = personal and supports_outcomes(connection)
+            if items and personal:
                 reviews = admin_reviews(connection, [int(row["suggestion_id"]) for row in items])
                 for item in items:
                     item["review"] = reviews[item["suggestion_id"]]
         page = tuple(EmployeeSuggestion(**row) for row in items)
-        return page, page[-1].suggestion_id if len(rows) > query.limit else None
+        return page, page[-1].suggestion_id if len(rows) > query.limit else None, outcomes
 
     def execute(self, actor, context, request):
         if request.path == "/suggestions/mine":
@@ -121,6 +124,8 @@ class ServiceSuggestions:
                 return 409, {"error": "changed_command"}
             result = SubmitSuggestionResponse(**envelope, suggestion_id=identity)
         else:
-            rows, before = self._list(actor, parse_body(request.body, SuggestionsQuery))
-            result = SuggestionsListResponse(**envelope, suggestions=rows, next_before_id=before)
+            rows, before, outcomes = self._list(actor, parse_body(request.body, SuggestionsQuery))
+            result = SuggestionsListResponse(
+                **envelope, suggestions=rows, next_before_id=before, supports_outcomes=outcomes
+            )
         return 200, result.model_dump(mode="json")

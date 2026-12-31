@@ -219,7 +219,9 @@ describe('Employee navigation properties', () => {
             'reports',
             'work-orders',
             'shortages',
-            ...granted.filter((id) => optional.indexOf(id) < 6),
+            ...granted.filter((id) =>
+              ['dispatch', 'picking', 'kanban', 'skills', 'planning'].includes(id),
+            ),
           ],
           [
             'Purchasing',
@@ -236,7 +238,7 @@ describe('Employee navigation properties', () => {
             'bom-bulk',
             'ecns',
             'vault',
-            ...granted.filter((id) => id === 'documents' || id === 'forms'),
+            ...granted.filter((id) => id === 'procedures' || id === 'documents' || id === 'forms'),
           ],
           ...(granted.includes('sales') ? [['Sales', 'sales']] : []),
           ...(granted.includes('agent-api') ? [['Connections', 'agent-api']] : []),

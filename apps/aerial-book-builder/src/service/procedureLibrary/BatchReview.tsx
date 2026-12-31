@@ -1,3 +1,4 @@
+import { SharedTagField } from '../sharedTags/SharedTagField';
 import { useUiText } from '../interfaceLanguage';
 import { formatUi } from '../interfaceLanguage/issue';
 import { useContext, useRef, useState } from 'react';
@@ -267,24 +268,21 @@ export default function BatchReview({
                   />
                 </label>
               )}
-              <label>
-                {t('Add tags')}
-                <input
-                  maxLength={780}
-                  placeholder={t('Setup, Night shift')}
-                  value={input.addTags}
-                  onChange={(e) => patch({ addTags: e.target.value })}
-                />
-              </label>
-              <label>
-                {t('Remove tags')}
-                <input
-                  maxLength={780}
-                  value={input.removeTags}
-                  placeholder={t('Old line')}
-                  onChange={(e) => patch({ removeTags: e.target.value })}
-                />
-              </label>
+              <SharedTagField
+                label={t('Add tags')}
+                maxLength={780}
+                placeholder={t('Setup, Night shift')}
+                value={input.addTags}
+                change={(addTags) => patch({ addTags })}
+              />
+              <SharedTagField
+                label={t('Remove tags')}
+                removal
+                maxLength={780}
+                placeholder={t('Old line')}
+                value={input.removeTags}
+                change={(removeTags) => patch({ removeTags })}
+              />
             </div>
             <p>
               {t(

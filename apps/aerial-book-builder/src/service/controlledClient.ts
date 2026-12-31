@@ -1,5 +1,15 @@
 import { canonicalUuid, counter, isContext, record, sameContext } from '../lib/remoteProtocol';
 import { retainedWrite } from './buyerCommand';
+import {
+  chunkBytes,
+  documentLimit,
+  documentType,
+  inlineLimit,
+  isVideo,
+  sheetMime,
+  streamed,
+} from './controlledMedia/formats';
+import { ControlledProblem, readStream, validFile, videoDigest } from './controlledMedia/transfer';
 import { wordMime } from './procedureManuals/manual';
 import type { ReceiptCounts } from './sessionWork';
 import { sourceProblem } from './controlledModel';
@@ -57,14 +67,17 @@ export type ControlledPageProps = {
 
 const headers = { 'X-PCMRP-Contract': 'companion-v1' } as const;
 const writeHeaders = (id: string) => ({ ...headers, 'X-PCMRP-Command-Id': id });
-const chunkBytes = 180 * 1024;
-const maxOriginal = 8 * 1024 * 1024;
+
 const problems: Record<string, string> = {
+  unlisted_tag:
+    'This tag is unavailable. Choose an existing tag from Settings or ask an administrator to add it.',
+  stale_document_type:
+    'Document types changed. Refresh and confirm the current type before approval.',
   stale_publication:
     'The revision changed. Refresh and review the latest approval before continuing.',
   duplicate_label: 'That revision label already exists. Choose a new one.',
   invalid_original:
-    'Use a single PNG or JPEG up to 16 megapixels, a flat PDF up to 64 pages or a DOCX manual for an SOP. Export without active content or encryption.',
+    'This file could not be verified. Use a finalized video, UTF-8 text, a passive Excel workbook, a flat PDF, an image or an SOP manual without active content or encryption.',
   upload_changed: 'The upload expired or changed. Select the file again.',
   upload_limit:
     'Document intake is busy or full. Retry later or ask a supervisor to check storage.',
@@ -88,13 +101,7 @@ const uncertain =
   'Companion could not confirm this request. Retry the same entries or refresh to check the record.';
 const invalid = 'Companion returned an unexpected record. Refresh and try again.';
 
-export class ControlledProblem extends Error {
-  readonly code?: string;
-  constructor(message: string, code?: string) {
-    super(message);
-    this.code = code;
-  }
-}
+export { ControlledProblem } from './controlledMedia/transfer';
 export const messageFor = (error: unknown) =>
   error instanceof ControlledProblem ? error.message : uncertain;
 
@@ -135,35 +142,52 @@ export function encodeChunk(bytes: Uint8Array) {
   return btoa(binary);
 }
 
-export type Intake = { file: ControlledFile; bytes: Uint8Array<ArrayBuffer> };
-export async function prepareIntake(selected: File): Promise<Intake> {
-  if (!selected.size || selected.size > maxOriginal)
-    throw new ControlledProblem('Choose a nonempty file no larger than 8 MiB.');
-  const docx = /\.docx$/i.test(selected.name);
-  const generic = !selected.type || selected.type === 'application/octet-stream';
-  const media_type =
-    generic && docx
-      ? wordMime
-      : generic && /\.pdf$/i.test(selected.name)
-        ? 'application/pdf'
-        : selected.type;
-  if (
-    docx !== (media_type === wordMime) ||
-    (media_type !== 'application/pdf' &&
-      media_type !== 'image/png' &&
-      media_type !== 'image/jpeg' &&
-      media_type !== wordMime)
-  )
-    throw new ControlledProblem('Choose a PDF, PNG, JPEG or SOP in DOCX format.');
+export type Intake = { file: ControlledFile; bytes: Uint8Array<ArrayBuffer>; blob?: Blob };
+export async function prepareIntake(
+  selected: File,
+  signal?: AbortSignal,
+  progress?: (percent: number) => void,
+): Promise<Intake> {
+  const media_type = documentType(selected);
+  if (!media_type)
+    throw new ControlledProblem(
+      'Choose a supported document, image, spreadsheet, text file or video.',
+    );
+  if (!selected.size || !Number.isSafeInteger(selected.size))
+    throw new ControlledProblem('Choose a nonempty file with a readable size.');
+  if (media_type === wordMime && selected.size > inlineLimit)
+    throw new ControlledProblem('Choose a DOCX manual up to 8 MiB or use a flat PDF.');
+  if (isVideo(media_type)) {
+    const header = new Uint8Array(await selected.slice(0, 12).arrayBuffer());
+    const signature = String.fromCharCode(...header);
+    if (
+      media_type === 'video/webm'
+        ? !signature.startsWith('\x1a\x45\xdf\xa3')
+        : signature.slice(4, 8) !== 'ftyp'
+    )
+      throw new ControlledProblem('Choose a finalized MP4, MOV or WebM video.');
+    const sha256 = await videoDigest(selected, signal, progress);
+    return {
+      file: { media_type, byte_length: selected.size, sha256 },
+      bytes: new Uint8Array(),
+      blob: selected,
+    };
+  }
+  if (selected.size > documentLimit)
+    throw new ControlledProblem('Choose a document up to 32 MiB. Videos use a separate transfer.');
+  signal?.throwIfAborted();
   const bytes = new Uint8Array(await selected.arrayBuffer());
+  signal?.throwIfAborted();
   const signature =
-    media_type === wordMime
+    media_type === wordMime || media_type === sheetMime
       ? 'PK\x03\x04'
       : media_type === 'application/pdf'
         ? '%PDF-'
         : media_type === 'image/png'
           ? '\x89PNG\r\n\x1a\n'
-          : '\xff\xd8\xff';
+          : media_type === 'image/jpeg'
+            ? '\xff\xd8\xff'
+            : '';
   if (
     bytes.length !== selected.size ||
     String.fromCharCode(...bytes.subarray(0, signature.length)) !== signature
@@ -180,7 +204,7 @@ export async function verifiedBytes(original: ControlledContent, expected: Contr
     original.file.media_type !== expected.media_type ||
     original.file.byte_length !== expected.byte_length ||
     expected.byte_length < 1 ||
-    expected.byte_length > maxOriginal ||
+    expected.byte_length > inlineLimit ||
     original.data_base64.length !== Math.ceil(expected.byte_length / 3) * 4
   )
     throw new ControlledProblem(invalid);
@@ -342,20 +366,38 @@ export function controlledClient(
         definition: Pick<ControlledDetail['definition'], 'file'>;
       },
       signal: AbortSignal,
-    ) {
+      progress?: (percent: number) => void,
+    ): Promise<Intake & { encoded: string }> {
       const { code, revision } = detail.publication;
       const file = detail.definition.file;
-      if (!file || forms) throw new ControlledProblem(invalid);
-      const original = await checked<ControlledContent>(
-        readControlledContent({
-          headers,
-          body: { ...request, code, revision, sha256: file.sha256 },
+      if (!file || forms || !validFile(file)) throw new ControlledProblem(invalid);
+      async function part(offset?: number) {
+        const original = await checked<ControlledContent>(
+          readControlledContent({
+            headers,
+            body: {
+              ...request,
+              code,
+              revision,
+              sha256: file!.sha256,
+              ...(offset != null && { offset }),
+            },
+            signal,
+          }),
           signal,
-        }),
-        signal,
-      );
-      if (original.code !== code || original.revision !== revision)
-        throw new ControlledProblem(invalid);
+        );
+        if (original.code !== code || original.revision !== revision)
+          throw new ControlledProblem(invalid);
+        return original;
+      }
+      if (streamed(file)) {
+        const blob = await readStream(file, signal, part, progress);
+        if (isVideo(file.media_type)) return { file, blob, bytes: new Uint8Array(), encoded: '' };
+        const bytes = new Uint8Array(await blob.arrayBuffer());
+        signal.throwIfAborted();
+        return { file, bytes, encoded: encodeChunk(bytes) };
+      }
+      const original = await part();
       const bytes = await verifiedBytes(original, file);
       signal.throwIfAborted();
       return { encoded: original.data_base64, bytes, file };
@@ -366,25 +408,39 @@ export function controlledClient(
         context,
         intake.file,
         async (id) => {
-          for (let offset = 0; offset < intake.bytes.length; offset += chunkBytes) {
+          const length = intake.file.byte_length;
+          for (let offset = 0; offset < length; ) {
             signal.throwIfAborted();
+            const chunk = intake.blob
+              ? new Uint8Array(await intake.blob.slice(offset, offset + chunkBytes).arrayBuffer())
+              : intake.bytes.subarray(offset, offset + chunkBytes);
+            signal.throwIfAborted();
+            if (chunk.length !== Math.min(chunkBytes, length - offset))
+              throw new ControlledProblem(invalid);
             const body = {
               ...request,
               upload_id: id,
               file: intake.file,
               offset,
-              data_base64: encodeChunk(intake.bytes.subarray(offset, offset + chunkBytes)),
+              data_base64: encodeChunk(chunk),
             };
             const stored = await checked(
               uploadControlledChunk({ headers: writeHeaders(crypto.randomUUID()), body, signal }),
               signal,
             );
+            const next = stored.resume_at ?? stored.received;
             if (
               stored.upload_id !== id ||
-              stored.received !== Math.min(intake.bytes.length, offset + chunkBytes)
+              stored.received !== offset + chunk.length ||
+              !Number.isSafeInteger(next) ||
+              next < stored.received ||
+              next > length ||
+              (next !== length && next % chunkBytes !== 0) ||
+              (next !== stored.received && !streamed(intake.file))
             )
               throw new ControlledProblem(invalid);
-            progress(Math.floor((100 * stored.received) / intake.bytes.length));
+            offset = next;
+            progress(Math.floor((100 * offset) / length));
           }
           return id;
         },
@@ -462,22 +518,29 @@ export function selectedRecord(client: Pick<ControlledClient, 'read'>, selection
 function sameValue(left: unknown, right: unknown): boolean {
   if (left === right) return true;
   if (Array.isArray(left))
-    return Array.isArray(right) && left.length === right.length &&
-      left.every((value, index) => sameValue(value, right[index]));
+    return (
+      Array.isArray(right) &&
+      left.length === right.length &&
+      left.every((value, index) => sameValue(value, right[index]))
+    );
   if (!record(left) || !record(right)) return false;
   const keys = Object.keys(left);
-  return keys.length === Object.keys(right).length &&
-    keys.every((key) => Object.hasOwn(right, key) && sameValue(left[key], right[key]));
+  return (
+    keys.length === Object.keys(right).length &&
+    keys.every((key) => Object.hasOwn(right, key) && sameValue(left[key], right[key]))
+  );
 }
 
 // A new pin elsewhere or a new calendar day can change the catalog card.
 // Neither changes the exact original, its approval, or this work assignment.
 export function sameControlledRecord(left: ControlledDetail, right: ControlledDetail) {
-  return left.contract === right.contract &&
+  return (
+    left.contract === right.contract &&
     sameValue(left.context, right.context) &&
     sameValue(left.publication, right.publication) &&
     sameValue(left.definition, right.definition) &&
-    sameValue(left.link, right.link);
+    sameValue(left.link, right.link)
+  );
 }
 
 export async function verifyOutput(

@@ -11,6 +11,7 @@ export function SuggestionReviewEditor({
   context,
   identity,
   review,
+  supportsOutcomes,
   onCancel,
   onSaved,
   onAccessLost,
@@ -18,6 +19,7 @@ export function SuggestionReviewEditor({
   context: ServiceContext;
   identity: string;
   review: SuggestionReview;
+  supportsOutcomes: boolean;
   onCancel: () => void;
   onSaved: () => void;
   onAccessLost: () => void;
@@ -81,7 +83,9 @@ export function SuggestionReviewEditor({
       }
       if (response?.status === 409) {
         setPending(null);
-        if (error?.error === 'invalid_suggestion_link') {
+        if (error?.error === 'outcome_unavailable') {
+          setNotice('Ask the service owner to update suggestion reviews, then refresh the inbox.');
+        } else if (error?.error === 'invalid_suggestion_link') {
           setNotice(
             'Choose an existing, independent suggestion. Linked reviews cannot form chains.',
           );
@@ -132,14 +136,26 @@ export function SuggestionReviewEditor({
             value={state}
             onChange={(event) => setState(event.target.value as typeof state)}
           >
-            {Object.entries(reviewLabels).map(([key, label]) => (
-              <option key={key} value={key}>
-                {label}
-              </option>
-            ))}
+            {Object.entries(reviewLabels)
+              .filter(([key]) =>
+                supportsOutcomes
+                  ? key !== 'resolved' || review.state === 'resolved'
+                  : ['received', 'reviewing', 'resolved'].includes(key),
+              )
+              .map(([key, label]) => (
+                <option key={key} value={key}>
+                  {label}
+                </option>
+              ))}
             {!review.linked_count && <option value="linked">Follow another suggestion</option>}
           </select>
         </label>
+        {!supportsOutcomes && (
+          <p>
+            Ask the service owner to update suggestion reviews for In progress, Complete and Not
+            doing.
+          </p>
+        )}
         {linking && (
           <label>
             Follow suggestion number

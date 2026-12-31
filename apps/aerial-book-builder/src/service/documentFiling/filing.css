@@ -1,0 +1,133 @@
+.cd-folder-field {
+  min-width: 0;
+}
+.cd-folder-field > div,
+.cd-folder-create,
+.cd-folder-path,
+.cd-folder-items > div {
+  display: flex;
+  align-items: end;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+.cd-folder-field > div > label,
+.cd-folder-create label {
+  flex: 1 1 8rem;
+  min-width: 0;
+}
+.cd-folder-field button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.3rem;
+}
+.cd-folder-picker {
+  margin: 0.45rem 0;
+  padding: 0.8rem;
+  display: grid;
+  gap: 0.65rem;
+  border: 1px solid var(--workspace-border, #7c899544);
+  border-radius: 8px;
+  background: var(--workspace-panel);
+}
+.cd-folder-picker button:not(.workspace-button) {
+  border: none;
+  color: inherit;
+  background: transparent;
+  padding: 0.35rem 0.5rem;
+  border-radius: 0.35rem;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.cd-folder-picker button:not(.workspace-button):is(:hover, :focus-visible, [aria-pressed='true']) {
+  background: #6897c42d;
+}
+.cd-folder-path {
+  align-items: center;
+  gap: 0.1rem;
+}
+.cd-folder-path button:last-child {
+  margin-left: auto;
+}
+.cd-folder-picker .cd-folder-search {
+  position: relative;
+  display: block;
+}
+.cd-folder-search svg {
+  position: absolute;
+  left: 0.7rem;
+  top: 0.65rem;
+}
+.cd-workspace .cd-folder-picker .cd-folder-search input[type='search'] {
+  padding-left: 2.2rem;
+  width: 100%;
+}
+.cd-folder-items {
+  max-height: 12rem;
+  overflow: auto;
+  min-height: 2rem;
+}
+.cd-folder-items > div {
+  align-items: center;
+  border-bottom: 1px solid #8295a029;
+}
+.cd-folder-items > div button:first-child {
+  flex: 1;
+  justify-content: start;
+  min-width: 0;
+  text-align: left;
+}
+.cd-folder-items svg {
+  flex: none;
+  color: var(--accent, #6096c7);
+}
+.cd-folder-picker p {
+  margin: 0.4rem 0;
+}
+.cd-folder-picker small {
+  font-size: 0.85rem;
+}
+.cd-number {
+  min-width: 0;
+  display: flex;
+  align-items: end;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+.cd-number label {
+  flex: 1 1 8rem;
+  min-width: 0;
+}
+.cd-number button {
+  font-size: 0.85rem;
+}
+.cd-type-row {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+.cd-type-row label {
+  display: grid;
+  flex: 1 1 12rem;
+  gap: 0.3rem;
+  min-width: 0;
+}
+.cd-type-row :is(input, select) {
+  padding: 0.5rem 0.65rem;
+  color: var(--workspace-text);
+  background: var(--workspace-canvas);
+  border: 1px solid var(--workspace-border, #8795a357);
+  border-radius: 6px;
+  min-width: 0;
+}
+.cd-type-row span {
+  flex: 1 1 12rem;
+  padding-block: 0.48rem;
+}
+.cd-type-row button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+}

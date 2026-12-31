@@ -11,6 +11,7 @@ from uuid import UUID
 from psycopg.types.json import Jsonb
 
 from .api_contract import ContextChanged, parse_body
+from .bom_active import ACTIVE_BOMS, saved_through
 from .bom_items import fill_new_item_numbers
 from .bom_number_rule import ApprovedNumberRule
 from .bom_release_evidence import ReleaseEvidence
@@ -97,7 +98,7 @@ def _draft_children(connection, parts, *, presence_only=False):
     projection = "jsonb_array_length(lines)>0 AS has_children" if presence_only else "lines"
     rows = connection.execute(
         f"SELECT DISTINCT ON (parent_part_number,source_revision) parent_part_number,source_revision,{projection} "
-        "FROM companion_service.preliminary_bom_revisions WHERE parent_part_number=ANY(%s) "
+        f"FROM {ACTIVE_BOMS} WHERE parent_part_number=ANY(%s) "
         "ORDER BY parent_part_number,source_revision,revision DESC",
         (list(parts),),
     )
@@ -300,6 +301,7 @@ class ServiceBomEditor:
                         _digest(
                             command.model_dump(
                                 exclude=({"header_comment"} if command.header_comment is None else set())
+                                | (set() if command.declined_through is not None else {"declined_through"})
                                 | (set() if command.save_description else {"save_description"})
                                 | (set() if command.unit_confirmations else {"unit_confirmations"})
                                 | (
@@ -356,10 +358,14 @@ class ServiceBomEditor:
                         native["revision"],
                     )
                 previous = connection.execute(
-                    "SELECT revision,source_fingerprint,saved_at,actor_sid,lines,header_comment FROM companion_service.preliminary_bom_revisions "
+                    f"SELECT revision,source_fingerprint,saved_at,actor_sid,lines,header_comment FROM {ACTIVE_BOMS} "
                     "WHERE parent_part_number=%s AND source_revision=%s ORDER BY revision DESC LIMIT 1",
                     (command.parent_part_number, header["source_revision"]),
                 ).fetchone()
+                if not write:
+                    high = saved_through(connection, command.parent_part_number, header["source_revision"])
+                    if high > (previous["revision"] if previous else 0):
+                        header["declined_through"] = high
                 if write:
                     status, previous = self._append(
                         connection, reader, actor, key, digest, command, header, lines, previous
@@ -421,6 +427,10 @@ class ServiceBomEditor:
         from .bom_workspace import IDENTITY, REVIEW, last_event
 
         parent = command.parent_part_number
+        high = saved_through(connection, parent, header["source_revision"])
+        closed = high if high > command.expected_revision else None
+        if isinstance(command, SaveEngineeringBom) and command.declined_through != closed:
+            return 409, {"error": "stale_bom"}
         lifecycle = last_event(connection, parent, "", 0, IDENTITY)
         status = (
             last_event(connection, parent, header["source_revision"], previous["revision"], REVIEW)
@@ -512,6 +522,20 @@ class ServiceBomEditor:
                 return 400, {"error": "invalid_bom_component"}
             if not set(origin.selected_line_ids).issubset(copied_ids):
                 return 409, {"error": "stale_bom"}
+        inherited_comment = command.header_comment
+        if closed:
+            # The SQL compatibility trigger and historical routing look back at
+            # physical saves. Explicitly seed the new branch from what was reopened.
+            if inherited_comment is None:
+                inherited_comment = (previous or {}).get("header_comment") or (
+                    "" if previous else header.get("source_comment", "")
+                )
+            if not explicit_routing:
+                from .bom_values import RoutingEdit
+
+                inherited = saved_edit(connection, parent, header["source_revision"], command.expected_revision)
+                routing = RoutingEdit.model_validate_json(json.dumps(inherited)) if inherited else None
+                explicit_routing = True
         row = connection.execute(
             "INSERT INTO companion_service.preliminary_bom_revisions "
             "(parent_part_number,source_revision,revision,source_fingerprint,source,lines,actor_sid,command_id,input_sha256,header_comment,unit_confirmations) "
@@ -519,14 +543,14 @@ class ServiceBomEditor:
             (
                 command.parent_part_number,
                 header["source_revision"],
-                command.expected_revision + 1,
+                high + 1,
                 command.source_fingerprint,
                 Jsonb(header),
                 Jsonb(enriched),
                 actor.sid,
                 key,
                 digest,
-                command.header_comment,
+                inherited_comment,
                 Jsonb({k: v.model_dump(mode="json") for k, v in command.unit_confirmations.items()}),
             ),
         ).fetchone()

@@ -16,6 +16,7 @@ type Authority = { context: ServiceContext; onAccessLost: () => void };
 type Query = WorkspaceQuery['query'];
 type Command = WorkspaceCommand['command'];
 const headers = { 'X-PCMRP-Contract': 'companion-v1' } as const;
+export class BatchApprovalRejected extends Error {}
 export class WorkspaceAccessChanged extends Error {}
 export class BomNumberInUse extends Error {}
 
@@ -126,6 +127,10 @@ function checked<T extends { contract: string; context: ServiceContext }>(
     );
   if (code === 'bom_in_use')
     throw new Error('This part is still used by a BOM. Open Where Used to see its parents.');
+  if (code === 'ecn_decline_review')
+    throw new Error(
+      'An earlier revision was declined. Reopen this BOM or ECN and review the decision before continuing.',
+    );
   if (code === 'invalid_bom_transition')
     throw new Error('The current status or effective scope does not allow this change.');
   if (code === 'bom_unit_confirmation')
@@ -380,6 +385,14 @@ export async function changeBomWorkspace(
     if (command.action === 'release_copy') rememberIdentity(identity + ':binding');
     if (command.action === 'release') rememberIdentity(operationKey);
   }
+  if (
+    command.action === 'link_instruction' &&
+    command.procedure &&
+    reply.error?.error === 'sop_link'
+  )
+    throw new Error(
+      'This SOP is unavailable, has a newer approval or does not match the part and operation. Choose the current approval and retry.',
+    );
   if (command.action === 'release' && reply.error?.error === 'bom_release_unavailable')
     throw new DirectReleaseError(
       'unavailable',
@@ -403,6 +416,16 @@ export async function changeBomWorkspace(
     throw new DirectReleaseError(
       'unavailable',
       'Your account does not have permission to release this BOM.',
+    );
+  if (
+    command.action === 'approve_ecns' &&
+    reply.response &&
+    [400, 409, 413, 422].includes(reply.response.status) &&
+    reply.error?.error !== 'context_changed' &&
+    reply.error?.error !== 'changed_command'
+  )
+    throw new BatchApprovalRejected(
+      'No ECNs were approved by this request. A proposal changed or is ineligible. Review the refreshed queue.',
     );
   const result = checked(
     authority,

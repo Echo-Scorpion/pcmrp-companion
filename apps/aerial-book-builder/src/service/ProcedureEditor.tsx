@@ -1,3 +1,7 @@
+import { RefreshCw } from 'lucide-react';
+import { nextId, pickOperation } from './procedureAuthoring/choices';
+import { FindChoice, PartField } from './procedureAuthoring/FindChoice';
+import { SharedTagField } from './sharedTags/SharedTagField';
 import { formatUi } from './interfaceLanguage/issue';
 import { useUiText, type UiKey } from './interfaceLanguage';
 import { SopTranslationTools } from './SopTranslationTools';
@@ -277,7 +281,7 @@ function EditProcedure({
     base?.selected.status,
     request?.request_id,
   ];
-  const [draft, setDraft, discardDraft, restored] = useLeanDraft<ProcedureContent>(
+  const [entered, setDraft, discardDraft, restored] = useLeanDraft<ProcedureContent>(
     ['edit', ...scope],
     () =>
       base
@@ -290,6 +294,14 @@ function EditProcedure({
               ...(request.site ? { folder: request.site } : {}),
             }
           : applyBrand(newProcedure(link), brand),
+  );
+  const available = useLeanData(owner, lean.sopReviewers, {}, !base && owner.supervise);
+  const [manualId, setManualId] = useState(false);
+  const number = useLeanTask();
+  const code = nextId(available.data?.next_code, !!base || manualId, entered.procedure_id);
+  const draft = useMemo(
+    () => (code === entered.procedure_id ? entered : { ...entered, procedure_id: code }),
+    [code, entered],
   );
   const [stepAt, setStepAt, discardStep] = useLeanDraft(['sop-step', ...scope], 0);
   const [files, setFiles, discardFiles] = useLeanDraft<SopFiles>(['sop-files', ...scope], {});
@@ -339,7 +351,6 @@ function EditProcedure({
     { procedure_id: base?.content.procedure_id ?? '', revision: base?.selected.revision },
     !!base,
   );
-  const available = useLeanData(owner, lean.sopReviewers, {}, !base && owner.supervise);
   const sites = base ? view.data?.sites : available.data?.sites;
   const currentSite = sites?.find((name) => siteRoot(name) === siteRoot(draft.folder));
   const moved = !!sites && !!base && siteRoot(base.content.folder) !== siteRoot(draft.folder);
@@ -387,10 +398,12 @@ function EditProcedure({
   );
   function update(fields: Partial<typeof draft>) {
     setError('');
-    setDraft((current) => ({ ...current, ...fields }));
+    setDraft((current) => ({ ...current, procedure_id: current.procedure_id || code, ...fields }));
   }
   function editStep(index: number, fields: Partial<ProcedureStep>) {
-    setDraft((current) => editSourceStep(current, index, fields));
+    setDraft((current) =>
+      editSourceStep({ ...current, procedure_id: current.procedure_id || code }, index, fields),
+    );
     setError('');
   }
   function editTranslation(fields: Partial<ProcedureTranslation>) {
@@ -478,7 +491,15 @@ function EditProcedure({
     else focusStep(to);
   }
   function submit() {
-    if (blocked || reading || task.busy || siteProblem || !owner.supervise || !owner.valid())
+    if (
+      blocked ||
+      reading ||
+      task.busy ||
+      number.busy ||
+      siteProblem ||
+      !owner.supervise ||
+      !owner.valid()
+    )
       return;
     const invalid = languages.findIndex((item) => item.problem);
     if (invalid >= 0) {
@@ -681,19 +702,56 @@ function EditProcedure({
               correction.target.language == null &&
               correction.target.field !== 'note' && <LeanProblem message={correction.message} />}
             <div className="lean-fields">
-              <label>
-                {t('Procedure ID')}
-                <input
-                  data-draft-field="id"
-                  disabled={!!base}
-                  required
-                  maxLength={31}
-                  title={t(leanIdHint)}
-                  placeholder="INS-10"
-                  value={draft.procedure_id}
-                  onChange={(e) => update({ procedure_id: e.target.value.toUpperCase() })}
-                />
-              </label>
+              <div className="sop-find-field">
+                <label>
+                  {t('Procedure ID')}
+                  <input
+                    data-draft-field="id"
+                    disabled={!!base || number.busy}
+                    required
+                    maxLength={31}
+                    title={t(leanIdHint)}
+                    placeholder="INS-10"
+                    value={draft.procedure_id}
+                    onFocus={() => {
+                      if (!draft.procedure_id) setManualId(true);
+                    }}
+                    onChange={(e) => {
+                      setManualId(true);
+                      update({ procedure_id: e.target.value.toUpperCase() });
+                    }}
+                  />
+                </label>
+                {!base && (available.data?.next_code || available.error) && (
+                  <button
+                    className="sop-find-button"
+                    type="button"
+                    title={t('Use next procedure ID')}
+                    aria-label={t('Use next procedure ID')}
+                    disabled={number.busy}
+                    onClick={() =>
+                      void number.run(
+                        async (signal) => {
+                          const fresh = await lean.sopReviewers(owner, {}, signal);
+                          const id = nextId(fresh.next_code, false, '');
+                          if (!id)
+                            throw new Error(
+                              t('A number is unavailable. Enter a unique procedure ID.'),
+                            );
+                          return id;
+                        },
+                        (id) => {
+                          setManualId(true);
+                          update({ procedure_id: id });
+                        },
+                      )
+                    }
+                  >
+                    <RefreshCw size={16} aria-hidden />
+                  </button>
+                )}
+                {number.error && <small role="alert">{number.error}</small>}
+              </div>
               <label>
                 {t('Title')}
                 <input
@@ -705,39 +763,70 @@ function EditProcedure({
                   onChange={(e) => update({ title: e.target.value })}
                 />
               </label>
-              <label>
-                {t('Station')}
-                <input
-                  data-draft-field="station"
-                  required
-                  maxLength={96}
-                  value={draft.station}
-                  placeholder={t('Inspection bench')}
-                  onChange={(e) => update({ station: e.target.value })}
-                />
-              </label>
+              <FindChoice
+                owner={owner}
+                field="station"
+                value={draft.station}
+                site={currentSite}
+                onPick={(row) => update({ station: row.value })}
+              >
+                <label>
+                  {t('Station')}
+                  <input
+                    data-draft-field="station"
+                    required
+                    maxLength={96}
+                    value={draft.station}
+                    placeholder={t('Inspection bench')}
+                    onChange={(e) => update({ station: e.target.value })}
+                  />
+                </label>
+              </FindChoice>
               <LanguagePicker
                 kind="source"
                 field={languages[0]}
                 inputRef={sourceLanguage}
                 change={(language) => update({ language })}
               />
-              <label>
-                {t('Part number (optional)')}
-                <input
-                  maxLength={48}
-                  value={draft.part_number ?? ''}
-                  onChange={(e) => update({ part_number: e.target.value.toUpperCase() || null })}
-                />
-              </label>
-              <label>
-                {t('Operation (optional)')}
-                <input
-                  maxLength={256}
-                  value={draft.operation ?? ''}
-                  onChange={(e) => update({ operation: e.target.value || null })}
-                />
-              </label>
+              <PartField
+                draft={draft}
+                owner={owner}
+                site={currentSite}
+                change={update}
+                fill={(part, row) =>
+                  setDraft((current) => {
+                    if (
+                      current.part_number !== part ||
+                      current.operation?.trim() ||
+                      siteRoot(current.folder) !== siteRoot(draft.folder)
+                    )
+                      return current;
+                    const fields = pickOperation(row, current);
+                    return fields ? { ...current, ...fields } : current;
+                  })
+                }
+              />
+              <FindChoice
+                owner={owner}
+                field="operation"
+                value={draft.operation ?? ''}
+                part={draft.part_number}
+                site={currentSite}
+                onPick={(row) => {
+                  if (row.source === 'settings') return;
+                  const fields = pickOperation(row, draft);
+                  if (fields) update(fields);
+                }}
+              >
+                <label>
+                  {t('Operation (optional)')}
+                  <input
+                    maxLength={256}
+                    value={draft.operation ?? ''}
+                    onChange={(e) => update({ operation: e.target.value || null })}
+                  />
+                </label>
+              </FindChoice>
               <label>
                 {t('BOM occurrence (optional)')}
                 <input
@@ -765,48 +854,56 @@ function EditProcedure({
                   </select>
                 </label>
               )}
-              <label>
-                {sites ? t('Folder including site') : t('Folder (optional)')}
-                <input
-                  maxLength={96}
-                  placeholder={
-                    sites
-                      ? (currentSite ?? sites[0] ?? t('North')) + ' / ' + t('Inspection')
-                      : t('Inspection')
-                  }
-                  value={draft.folder ?? ''}
-                  onChange={(e) => update({ folder: e.target.value || null })}
-                />
-                {sites && (
-                  <small>
-                    {t(
-                      'Keep the site name first. Add a slash and a subfolder for a team or station.',
-                    )}
-                  </small>
-                )}
-                {siteProblem && <small className="lean-caution">{siteProblem}</small>}
-              </label>
-              <label>
-                {reviewRoute.plan?.missing_tag
-                  ? t('Tags (required)')
-                  : tags.trim()
-                    ? t('Tags (separate with commas)')
-                    : t('Tags (optional)')}
-                <input
-                  maxLength={780}
-                  placeholder={t('Clips, Bay 4')}
-                  value={tags}
-                  onChange={(e) => {
-                    setTags(e.target.value);
-                    update({
-                      tags: e.target.value
-                        .split(',')
-                        .map((t) => t.trim())
-                        .filter(Boolean),
-                    });
-                  }}
-                />
-              </label>
+              <FindChoice
+                owner={owner}
+                field="folder"
+                value={draft.folder ?? ''}
+                site={currentSite}
+                onPick={(row) => update({ folder: row.value })}
+              >
+                <label>
+                  {sites ? t('Folder including site') : t('Folder (optional)')}
+                  <input
+                    maxLength={96}
+                    placeholder={
+                      sites
+                        ? (currentSite ?? sites[0] ?? t('North')) + ' / ' + t('Inspection')
+                        : t('Inspection')
+                    }
+                    value={draft.folder ?? ''}
+                    onChange={(e) => update({ folder: e.target.value || null })}
+                  />
+                </label>
+              </FindChoice>
+              {sites && (
+                <small>
+                  {t(
+                    'Keep the site name first. Add a slash and a subfolder for a team or station.',
+                  )}
+                </small>
+              )}
+              {siteProblem && <small className="lean-caution">{siteProblem}</small>}
+              <SharedTagField
+                label={
+                  reviewRoute.plan?.missing_tag
+                    ? t('Tags (required)')
+                    : tags.trim()
+                      ? t('Tags (separate with commas)')
+                      : t('Tags (optional)')
+                }
+                maxLength={780}
+                placeholder={t('Clips, Bay 4')}
+                value={tags}
+                change={(value) => {
+                  setTags(value);
+                  update({
+                    tags: value
+                      .split(',')
+                      .map((t) => t.trim())
+                      .filter(Boolean),
+                  });
+                }}
+              />
               <RestrictedTags
                 values={tags.split(',')}
                 choices={reviewRoute.restrictedTags}

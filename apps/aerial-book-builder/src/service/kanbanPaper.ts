@@ -42,6 +42,7 @@ export type SheetOptions = {
   size: KanbanSize;
   template: KanbanLayout;
   pencil?: boolean;
+  cutLines?: boolean;
   paper?: 'a4' | 'letter';
   copies?: number;
   target?: 'card' | KanbanTarget;

@@ -12,6 +12,7 @@ import {
   editableLines,
   lineQuantity,
   visibleLines,
+  componentMatches,
   componentRequests,
   componentRequirements,
   writableLine,
@@ -359,4 +360,34 @@ describe('editing direct BOM occurrences', () => {
       ['/other/ref_root', 1, true],
     ]);
   });
+});
+
+it('finds each open occurrence by item, description and instructions without hiding siblings', () => {
+  const rows = editableLines([
+    line,
+    { ...line, line_id: 'b', item_number: '12', reference: 'Polish' },
+    { ...line, line_id: 'c', part_number: 'BAR', description: 'Rail', reference: 'Deburr' },
+  ]);
+  const open = visibleLines(
+    'TOP',
+    rows,
+    new Set(['/b']),
+    new Map([
+      [
+        'SUB',
+        {
+          status: 'ready',
+          lines: editableLines([
+            { ...line, line_id: 'nested', part_number: 'BOLT', description: 'Hex head' },
+          ]),
+        },
+      ],
+    ]),
+  );
+  expect(componentMatches(open, '  sub ')).toEqual([0, 1]);
+  expect(componentMatches(open, '0020 cut')).toEqual([0, 2]);
+  expect(componentMatches(open, 'hEx')).toEqual([2]);
+  expect(componentMatches(open, '  ')).toEqual([]);
+  expect(componentMatches(open, 'missing')).toEqual([]);
+  expect(open.map((row) => row.key)).toEqual(['/original_1', '/b', '/b/nested', '/c']);
 });

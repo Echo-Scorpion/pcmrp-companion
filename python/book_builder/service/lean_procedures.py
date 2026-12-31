@@ -383,11 +383,13 @@ class ProcedureReview(LeanBody):
     revision: Revision
     decision: Literal["approve", "return", "withdraw"]
     reviewed_languages: Annotated[tuple[Language, ...], Field(max_length=9)]
-    note: LeanText
+    note: LeanText | Literal[""] = ""
     reviewed_tracking: SopDigest | None = Field(default=None, exclude_if=_absent)
 
     @model_validator(mode="after")
     def approve_checks(self):
+        if self.decision != "approve" and not self.note:
+            raise ValueError("Explain the return or withdrawal")
         if self.reviewed_tracking and self.decision != "approve":
             raise ValueError("Only an approval can confirm new assignments")
         return self
@@ -407,6 +409,7 @@ SopKind = Literal["advanced", "tracked", "checklist", "video", "photo", "manual"
 
 
 class ProceduresQuery(LeanQuery):
+    suggest: Literal["station", "operation", "folder"] | None = Field(default=None, exclude_if=_absent)
     # For a selection, send zero-based positions in this authorized search,
     # not 10,000 potentially long IDs through the 256 KiB request boundary.
     archive_check: Literal["all"] | Annotated[tuple[LeanOffset, ...], Field(min_length=1, max_length=10_000)] | None = (
@@ -459,6 +462,17 @@ class ProceduresQuery(LeanQuery):
 
     @model_validator(mode="after")
     def approved_directory(self):
+        if self.suggest:
+            expected = ProceduresQuery(
+                expected_context=self.expected_context,
+                show="approved",
+                search=self.search,
+                offset=self.offset,
+                site=self.site,
+                part_number=self.part_number if self.suggest == "operation" else None,
+            )
+            if self.model_copy(update={"suggest": None}) != expected:
+                raise ValueError("Search approved choices within the current site and part")
         if self.archive_check is not None:
             entire = self.archive_check == "all"
             if not entire and tuple(sorted(set(self.archive_check))) != self.archive_check:
@@ -518,7 +532,15 @@ class ProcedureSummary(Model):
     thumbnail: LeanPhoto | None = Field(default=None, exclude_if=_absent)
 
 
+class ProcedureSuggestion(Model):
+    source: Literal["routing", "procedure"]
+    value: Identity
+    part_number: PartNumber | None = Field(default=None, exclude_if=_absent)
+    station: LeanLabel | None = Field(default=None, exclude_if=_absent)
+
+
 class ProceduresResponse(LeanResponse):
+    suggestions: tuple[ProcedureSuggestion, ...] | None = Field(default=None, exclude_if=_absent)
     archive_snapshot: SopDigest | None = Field(default=None, exclude_if=_absent)
     managed_sites: tuple[LeanLabel, ...] = Field(default=(), exclude_if=_empty)
     sites: tuple[LeanLabel, ...] | None = Field(default=None, exclude_if=_absent)
@@ -560,11 +582,12 @@ class ReviewEvidence(Model):
     decision: ProcedureStatus
     reviewer: str
     reviewer_name: str | None = Field(default=None, exclude_if=lambda value: value is None)
-    note: LeanText
+    note: LeanText | Literal[""]
     reviewed_at: str
 
 
 class ProcedureResponse(LeanResponse):
+    allow_blank_approval: bool = Field(default=False, exclude_if=_empty)
     tracking: SopTrackingReview | None = Field(default=None, exclude_if=_absent)
     accountable_owner: SopPerson | None = Field(default=None, exclude_if=_absent)
     owner_action: Literal["inherit", "set", "clear"] | None = Field(default=None, exclude_if=_absent)

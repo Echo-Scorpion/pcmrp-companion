@@ -1,3 +1,4 @@
+import { validTagSettings } from '../service/sharedTags/selection';
 import { counter, isContext, record, sameContext } from '../lib/remoteProtocol';
 import type {
   KanbanPhoneQuery,
@@ -111,6 +112,7 @@ function validView(value: PhoneView, query: Query) {
     value.card_id !== query.card_id ||
     !counter(value.policy_revision, true) ||
     !validHeadings(value.headings) ||
+    !validTagSettings(value.tag_settings) ||
     ![value.purchasing, value.procedures, value.approval_required].every(
       (flag) => typeof flag === 'boolean',
     ) ||
@@ -198,6 +200,7 @@ export async function verifyCurrent(
     current.purchasing !== view.purchasing ||
     current.procedures !== view.procedures ||
     current.approval_required !== view.approval_required ||
+    current.tag_settings?.revision !== view.tag_settings?.revision ||
     JSON.stringify(current.restricted_tags) !== JSON.stringify(view.restricted_tags)
   )
     throw new PhoneIssue('changed');

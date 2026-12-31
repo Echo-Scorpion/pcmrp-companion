@@ -610,3 +610,34 @@ test('Excel export follows the MRP and Shortages board filters without recalcula
     expect(await reads()).toBe(before);
   }
 });
+
+test('Excel column positions control both preview and saved values after filtering @unattended', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 820, height: 590 });
+  await page.goto('/');
+  await choicesButton(page).click();
+  const dialog = page.getByRole('dialog', { name: 'Preview Inventory' });
+  await dialog.getByText('Choose columns', { exact: false }).click();
+  await dialog.getByRole('button', { name: 'Clear columns' }).click();
+  for (const label of ['Part Number', 'Stores', 'On Order'])
+    await dialog.getByRole('checkbox', { name: label, exact: true }).check();
+  const table = dialog.getByRole('table', { name: 'Inventory preview' });
+  const original = await table.getByRole('row').nth(1).getByRole('cell').allTextContents();
+  const search = dialog.getByRole('searchbox', { name: 'Search · Choose columns' });
+  await search.fill('Order');
+  await dialog.getByRole('combobox', { name: 'Position of On Order' }).selectOption('1');
+  await search.clear();
+  await dialog.getByRole('checkbox', { name: 'Stores', exact: true }).uncheck();
+  await dialog.getByRole('checkbox', { name: 'Stores', exact: true }).check();
+  await expect(table.getByRole('columnheader')).toHaveText(['On Order', 'Part Number', 'Stores']);
+  await expect(table.getByRole('row').nth(1).getByRole('cell')).toHaveText([
+    original[2],
+    original[0],
+    original[1],
+  ]);
+  await page.screenshot({ path: test.info().outputPath('positions.png') });
+  const { sheets } = await savePreview(page);
+  expect(sheets[0].columns).toEqual(['On Order', 'Part Number', 'Stores']);
+  expect(sheets[0].rows[0][1]).toEqual('FAB-001');
+});

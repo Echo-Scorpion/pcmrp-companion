@@ -205,7 +205,7 @@ export const shop: Chapter[] = [
     steps: [
       [
         'Open the instruction',
-        'In **Production → Procedures**, scan the station code or enter the procedure ID. Choose **Open procedure**. Select the language and compare the approved revision with the job.',
+        'In **Engineering → Procedures**, scan the station code or enter the procedure ID. Choose **Open procedure**. Select the language and compare the approved revision with the job.',
       ],
       [
         'Identify the step',
@@ -500,7 +500,7 @@ export const shop: Chapter[] = [
     steps: [
       [
         'Find the link',
-        'Open your approved job in **Production → Procedures**. At step 3 find **GAUGE** and check that the link says revision 6. Choose **Read here**.',
+        'Open your approved job in **Engineering → Procedures**. At step 3 find **GAUGE** and check that the link says revision 6. Choose **Read here**.',
       ],
       [
         'Check which sheet you are reading',

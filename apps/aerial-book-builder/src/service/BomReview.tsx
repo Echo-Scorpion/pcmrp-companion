@@ -1,3 +1,4 @@
+import { CheckDeclinedRevision } from './DeclineEcn';
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, Send } from 'lucide-react';
 import { readBomWorkspace } from './engineeringWorkspaceClient';
@@ -17,6 +18,7 @@ import type { BomHistoryPage } from './generated/types.gen';
 
 export function BomReview({ authority, bom, dirty, editable, onOpenProposals }: WorkflowProps) {
   const [reason, setReason] = useState('');
+  const [checkedDeclines, setCheckedDeclines] = useState<string[]>([]);
   const [date, setDate] = useState(localDate);
   const [serial, setSerial] = useState('');
   const [history, setHistory] = useState<BomHistoryPage | null>(null);
@@ -38,6 +40,7 @@ export function BomReview({ authority, bom, dirty, editable, onOpenProposals }: 
       .then((result) => {
         if (controller.signal.aborted || result.action !== 'history') return;
         setHistory(result);
+        setCheckedDeclines([]);
         setSent(false);
         setLoadError('');
       })
@@ -60,8 +63,10 @@ export function BomReview({ authority, bom, dirty, editable, onOpenProposals }: 
   const needsFirstComponent =
     !bom.draft?.lines.length && (bom.new_design || bom.source_lines.length === 0);
   const waitingForComponent = bom.draft?.lines.some((line) => !!line.component_requirement);
+  const reviews = history?.decline_reviews ?? [];
   const canSubmit =
     state === 'preliminary' &&
+    reviews.every((r) => checkedDeclines.includes(r.submission_id)) &&
     editable &&
     !needsFirstComponent &&
     !waitingForComponent &&
@@ -82,6 +87,7 @@ export function BomReview({ authority, bom, dirty, editable, onOpenProposals }: 
             action: 'submit',
             ...revisionKey(bom),
             reason: submissionReason,
+            ...(reviews.length > 0 && { reviewed_declines: reviews.map((r) => r.submission_id) }),
             effective_date: date,
             serial_scope: serial.trim(),
           },
@@ -162,6 +168,21 @@ export function BomReview({ authority, bom, dirty, editable, onOpenProposals }: 
                     onChange={(e) => setReason(e.target.value)}
                   />
                 </label>
+                {reviews.map((review) => (
+                  <CheckDeclinedRevision
+                    key={review.submission_id}
+                    review={review}
+                    checked={checkedDeclines.includes(review.submission_id)}
+                    onCheck={(checked) =>
+                      setCheckedDeclines((ids) =>
+                        checked
+                          ? [...ids, review.submission_id]
+                          : ids.filter((id) => id !== review.submission_id),
+                      )
+                    }
+                    disabled={busy || dirty}
+                  />
+                ))}
                 <details className="bom-review-scope">
                   <summary>Effective date and serial scope · {date}</summary>
                   <div className="bom-workflow-fields">

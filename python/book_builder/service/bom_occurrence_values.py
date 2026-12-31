@@ -63,6 +63,7 @@ class BomRoutingOperation(Model):
 
 
 class InstructionReference(Model):
+    procedure: Literal[True] | None = Field(default=None, exclude_if=lambda value: value is None)
     operation: Identity
     routing: BomRoutingOperation | None = Field(default=None, exclude_if=lambda value: value is None)
     instruction_id: Identifier

@@ -5,9 +5,10 @@ import json
 from hashlib import sha256
 from uuid import UUID
 
-from . import controlled_library
+from . import controlled_library, controlled_streams
 from .api_contract import DocumentNotFound
 from .controlled_values import (
+    CHUNK_BYTES,
     PAGE_SIZE,
     ControlledActor,
     ControlledCard,
@@ -24,6 +25,7 @@ from .store import StoreConflict
 
 _COLUMNS = """
     p.code,p.revision,p.label,p.kind,p.title,p.scope,p.reason,p.actor_sid,p.actor_name,p.recorded_at,
+    p.definition #> '{organization,document_type}' AS document_type,
     w.actor_sid AS withdrawn_sid,w.actor_name AS withdrawn_name,w.recorded_at AS withdrawn_at,
     w.reason AS withdrawal_reason,latest.revision AS latest_revision,latest.label AS latest_label
 """
@@ -69,6 +71,7 @@ def _item(row, value=None):
         label=row["label"],
         title=row["title"],
         kind=row["kind"],
+        document_type=row.get("document_type"),
         scope=row["scope"],
         reason=row["reason"],
         approved=_actor(row),
@@ -193,10 +196,19 @@ def content(connection, envelope, query):
     if not row:
         raise DocumentNotFound
     file, original = definition(row).file, row["content"]
-    if file.sha256 != query.sha256 or sha256(original).hexdigest() != file.sha256 or len(original) != file.byte_length:
+    if file.sha256 != query.sha256:
         raise StoreConflict("Managed original does not match its approved revision")
+    if original is None:
+        original = controlled_streams.read_part(connection, file, query.offset)
+    elif sha256(original).hexdigest() != file.sha256 or len(original) != file.byte_length:
+        raise StoreConflict("Managed original does not match its approved revision")
+    elif query.offset is not None:
+        if query.offset >= file.byte_length:
+            raise DocumentNotFound
+        original = original[query.offset : query.offset + CHUNK_BYTES]
     return ControlledContent(
         **envelope,
+        offset=query.offset,
         code=query.code,
         revision=query.revision,
         file=file,

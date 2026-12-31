@@ -1,3 +1,4 @@
+import { SharedTagField } from './sharedTags/SharedTagField';
 import { useUiText } from './interfaceLanguage';
 import { useState } from 'react';
 import { Check, Copy, RotateCcw, Save } from 'lucide-react';
@@ -119,15 +120,13 @@ function SettingsEditor({
               <option value="confirm">{t('View, request and confirm refills')}</option>
             </select>
           </label>
-          <label>
-            {t('Supervisor-only tags (comma separated)')}
-            <input
-              value={policy.private_tags.join(',')}
-              maxLength={240}
-              placeholder={t('Tool room, Controlled')}
-              onChange={(e) => setPolicy({ ...policy, private_tags: e.target.value.split(',') })}
-            />
-          </label>
+          <SharedTagField
+            label={t('Supervisor-only tags (comma separated)')}
+            value={policy.private_tags.join(',')}
+            maxLength={240}
+            placeholder={t('Tool room, Controlled')}
+            change={(value) => setPolicy({ ...policy, private_tags: value.split(',') })}
+          />
           <small>
             {t(
               'Cards with any of these tags are hidden from operators, including when scanned. A printed copy is still readable. Collect old labels when access changes.',

@@ -273,6 +273,8 @@ impl Request {
                         | "/inventory/plan-review"
                         | "/sales-orders/search"
                         | "/sales/source"
+                        | "/sales/orders"
+                        | "/sales/customers"
                         | "/sales/parts"
                         | "/sales/list"
                         | "/sales/detail"
@@ -405,6 +407,7 @@ impl Request {
                         | "/users/save"
                         | "/users/decide-request"
                         | "/users/configure-systems"
+                        | "/users/configure-catalog"
                         | "/documents/upload"
                         | "/documents/approve"
                         | "/documents/withdraw"
@@ -488,6 +491,7 @@ impl Request {
                         | "/purchase-orders/save"
                         | "/purchase-orders/command"
                         | "/sales/change"
+                        | "/sales/save-customer"
                         | "/picking/command"
                         | "/lead-times/review"
                         | "/policy/part-lead"
@@ -785,6 +789,8 @@ mod tests {
             "/inventory/plan-review",
             "/sales-orders/search",
             "/sales/source",
+            "/sales/orders",
+            "/sales/customers",
             "/sales/parts",
             "/sales/list",
             "/sales/detail",
@@ -917,6 +923,7 @@ mod tests {
             "/users/save",
             "/users/decide-request",
             "/users/configure-systems",
+            "/users/configure-catalog",
             "/documents/upload",
             "/documents/approve",
             "/documents/withdraw",
@@ -998,6 +1005,7 @@ mod tests {
             "/purchase-orders/save",
             "/purchase-orders/command",
             "/sales/change",
+            "/sales/save-customer",
             "/picking/command",
             "/lead-times/review",
             "/policy/part-lead",

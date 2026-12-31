@@ -5,6 +5,7 @@ import type { ReleasedCard as CardView } from './kanbanClient';
 import {
   bulkCards,
   cardProblem,
+  withCardPhotoLabel,
   parseCardScan,
   verifySelection,
   starterCard,
@@ -167,4 +168,31 @@ it('previews every tab-separated row and refuses duplicates, incomplete data and
   expect(bulkCards([line, line, 'BROKEN'].join('\n')).issues).toHaveLength(2);
   for (const bad of ['NaN', '-1', '0.000', '3e4', '4.0001'])
     expect(bulkCards(line.replace('40', bad)).issues.length).toBeGreaterThan(0);
+});
+
+it('uses the part as an accessible photo label when the author skips Image description', () => {
+  const optional = {
+    ...card.card,
+    photo: { alt: '   ', data: 'AQID', mime: 'image/png' as const },
+  };
+  expect(cardProblem(optional)).toBeNull();
+  expect(withCardPhotoLabel(optional).photo?.alt).toBe('Part P-1');
+  expect(optional.photo.alt).toBe('   ');
+  const long = { ...optional, description: 'A'.repeat(96) };
+  expect(withCardPhotoLabel(long).photo?.alt.length).toBeLessThanOrEqual(96);
+  expect(
+    cardProblem({ ...optional, photo: { ...optional.photo, alt: 'a'.repeat(97) } }),
+  ).toBeTruthy();
+  expect(
+    withCardPhotoLabel({ ...optional, photo: { ...optional.photo, alt: 'Steel pin' } }).photo?.alt,
+  ).toBe('Steel pin');
+});
+it('draws a physical trim guide at each occupied ticket edge except on full-bleed paper', () => {
+  const preview = (size: 'compact' | 'a4', cutLines?: boolean) =>
+    renderToStaticMarkup(
+      createElement(KanbanSheets, { rows: [card], template: 'both', size, cutLines }),
+    );
+  expect(preview('compact').match(/class="kb-cut-lines"/g)).toHaveLength(3);
+  expect(preview('compact', false)).not.toContain('kb-cut-lines');
+  expect(preview('a4')).not.toContain('kb-cut-lines');
 });

@@ -54,11 +54,11 @@ export const leanLessons = [
       ],
       [
         'Save and check the version',
-        'Check **Live preview**. Add a photo, pick a color and choose Standard or Write-on. Choose **Save card**. If **Send for review** appears, enter a change note. A different supervisor must open **Reviews** and approve it before printing. On the released card open **Preview labels**. Check both copies. BIN-25 version 1 has the code KB/BIN-25/1.',
+        'Check **Live preview**. Add a photo if useful. You can leave its description blank. Choose a tag from **Settings** or type one if your administrator allows new tags. Pick a color and choose Standard or Write-on. Choose **Save card**. If **Send for review** appears, enter a change note. A different supervisor must open **Reviews** and approve it before printing. On the released card open **Preview labels**. Check both copies. BIN-25 version 1 has the code KB/BIN-25/1.',
       ],
       [
         'Print a set or replace a damaged label',
-        'Keep **Pull cards and matching bin labels** for a new bin. For a torn sticker choose **Bin labels**, **First bin only** or **Second bin only** under **Template**. Match **Paper** to the printer. Choose **Print or save PDF**. Print portrait at 100% with headers and footers off.',
+        'Keep **Pull cards and matching bin labels** for a new bin. For a torn sticker choose **Bin labels**, **First bin only** or **Second bin only** under **Template**. Match **Paper** to the printer. Use **Print cut lines** for dashed cutting guides on smaller pieces. Choose **Print or save PDF**. Print portrait at 100% with headers and footers off.',
       ],
       [
         'Fit the copies',
@@ -151,7 +151,7 @@ export const leanLessons = [
     steps: [
       [
         'Start the instruction',
-        'In **Production** → **Procedures**, search for the task first. To change an existing SOP, open it and choose **Create revision**. For a new task, a Procedures supervisor chooses **New procedure**. Enter the procedure ID, title, station and source language code. The example uses INS-25 at Bay 4 in English (en).',
+        'In **Engineering** → **Procedures**, search for the task first. To change an existing SOP, open it and choose **Create revision**. For a new task, a Procedures supervisor chooses **New procedure**. Keep the suggested ID or enter your own before saving. The example uses INS-25 at Bay 4 in English (en). Enter a title. Search for a part to fill a single matching operation and station. Check both. Use the search buttons to choose a different operation, workstation or folder. Administrators maintain common names in **Settings → Workstations**.',
       ],
       [
         'Show the employee what to look for',
@@ -167,7 +167,7 @@ export const leanLessons = [
       ],
       [
         'Review and sign',
-        'Open the saved revision. Check each step, picture, warning and required check. Select each **Language** and tick its review box after reading it. Enter a **Review note**. For corrections, choose **Return for changes** and save the correction as a new revision. With two required reviews, **Sign first review** leaves publication pending for a different supervisor.',
+        'Open the saved revision. Check each step, picture, warning and required check. Select each **Language** and tick its review box after reading it. The **Review note** is optional for approval with a matching service. For corrections, explain what to fix, choose **Return for changes** and save the correction as a new revision. With two required reviews, **Sign first review** leaves publication pending for a different supervisor.',
       ],
       [
         'Publish and verify',
@@ -368,7 +368,7 @@ export const leanCaptions = {
     'Save draft creates a numbered revision for review. It stays private until approved.',
     'Review the saved picture, warning, instruction and expected result for revision 1.',
     'Confirm each language after checking it. Two required reviews need two different supervisors.',
-    'Enter a review note. Approve revision supplies the final signature and publishes this SOP.',
+    'The note is optional. Approve revision adds the last signature and publishes this SOP.',
     'Revision 1 is now current. Employees still perform the steps and record checks for their own job.',
   ],
   'use-procedures': [

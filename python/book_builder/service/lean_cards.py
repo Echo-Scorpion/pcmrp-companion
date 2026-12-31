@@ -3,6 +3,7 @@
 from psycopg.types.json import Jsonb
 from pydantic import ValidationError
 
+from .company_catalog import require_tags
 from .kanban_access import policy
 from .kanban_catalog import current
 from .kanban_labels import label_status
@@ -27,6 +28,9 @@ def _check_card(connection, actor, change, *, approving=False):
         # A redacted view must never overwrite the buyer's retained terms.
         authorize_permission(connection, actor, "purchasing")
     if not approving:
+        if card.design and card.design.tags:
+            previous = ((latest["card"].get("design") or {}).get("tags") or ()) if latest else ()
+            require_tags(connection, card.design.tags, previous, area="kanban")
         pending = (
             latest["pending"]
             if latest

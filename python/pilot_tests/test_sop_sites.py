@@ -65,6 +65,10 @@ def test_local_history_tags_links_and_direct_reads_cannot_cross_sites(lean, user
     local = call("procedures", OTHER, directory=True, show="approved")[1]
     assert local["sites"] == ["North"] and [row["procedure_id"] for row in local["items"]] == ["PIN"]
     assert "South" not in str(local)
+    folders = dict(show="approved", suggest="folder")
+    assert call("procedures", OTHER, **folders)[1]["suggestions"] == [{"value": "North / Bench", "source": "procedure"}]
+    assert call("procedures", OTHER, search="South", **folders)[1]["suggestions"] == []
+    assert call("procedures", OTHER, site="South", **folders) == DENIED
     assert call("procedures", OTHER, site="South") == DENIED
     assert len(call("procedures", site="South")[1]["items"]) == 1
     assert call("procedures", OPERATOR.sid)[1]["items"] == []
@@ -91,6 +95,7 @@ def test_local_history_tags_links_and_direct_reads_cannot_cross_sites(lean, user
     stamp = refresh()
     configure(call, NORTH | {"supervisors": []}, SOUTH, groups=[group | {"members": [OPERATOR.sid]}])
     assert stamp and refresh() != stamp
+    assert call("procedures", OTHER, **folders)[1]["suggestions"] == []
     assert call("procedure", OTHER, procedure_id="PIN") == DENIED
     assert call("procedure", OPERATOR.sid, procedure_id="PIN")[0] == 200
 

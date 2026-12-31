@@ -5,6 +5,15 @@ type ExpectedPartChange =
   | { action: 'save_part'; revision: number; id?: string }
   | { action: 'submit_part'; revision: number; id: string };
 
+export function nextPartRevision(previous: number, closed?: number | null) {
+  if (closed == null) return previous + 1;
+  if (!Number.isSafeInteger(closed) || closed <= previous || !Number.isSafeInteger(closed + 1))
+    throw new Error(
+      'The service could not confirm the saved part. Reopen it to check the current ECN.',
+    );
+  return closed + 1;
+}
+
 export function confirmedPartRevision(
   receipt: BomCommandReceipt,
   number: string,
@@ -16,7 +25,10 @@ export function confirmedPartRevision(
     receipt.parents.length !== 1 ||
     receipt.parents[0] !== number ||
     receipt.status !== (saving ? 'preliminary' : 'submitted') ||
-    receipt.revision !== (saving ? expected.revision + 1 : expected.revision) ||
+    receipt.revision !==
+      (saving
+        ? nextPartRevision(expected.revision, receipt.declined_through)
+        : expected.revision) ||
     !canonicalUuid(receipt.proposal_id) ||
     (saving ? receipt.proposal_id === expected.id : receipt.proposal_id !== expected.id)
   ) {

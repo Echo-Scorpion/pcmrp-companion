@@ -44,6 +44,13 @@
   font-weight: 600;
   min-height: 28px;
 }
+.lead-times .lead-grid > .lead-intro {
+  padding: 10px;
+  line-height: 1.5;
+}
+.lead-times .lead-grid > .lead-intro strong {
+  color: var(--workspace-text);
+}
 .lead-times .lead-intro details[open] {
   max-width: 94ch;
 }

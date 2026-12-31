@@ -20,6 +20,7 @@ from . import (
     sop_sources,
     sop_tracking,
 )
+from .company_catalog import require_tags
 from .dispatch_values import JobId
 from .history_names import history_names
 from .lean_procedures import (
@@ -140,6 +141,25 @@ def _latest(connection, key, *, approved=False):
     )
 
 
+def matches_approved_instruction(connection, actor, key, revision, operation, parts):
+    """Verify a BOM pick without revealing whether an inaccessible procedure exists."""
+    from .sop_access import require_reader
+    from .store import Forbidden
+
+    try:
+        role = require_system(connection, actor, "procedures")
+        require_reader(connection, actor, role, key)
+    except (Forbidden, LeanConflict):
+        return False
+    current = _latest(connection, key, approved=True)
+    return bool(
+        current
+        and current.revision == revision
+        and (not current.part_number or current.part_number in parts)
+        and (not current.operation or current.operation.strip().casefold() == operation.strip().casefold())
+    )
+
+
 def _selected(connection, key, revision, supervise=False):
     row = connection.execute(_SUMMARIES + " AND p.procedure_id=%s AND p.revision=%s", (key, int(revision))).fetchone()
     if not row or (not supervise and row["outcome"] != "approved"):
@@ -195,6 +215,10 @@ def catalog(connection, actor, query, role):
     params["restricted"] = restricted
     if restricted:
         where += " AND NOT p.procedure_id=ANY(%(restricted)s::text[])"
+    if query.suggest:
+        from .sop_suggestions import authoring_choices
+
+        return authoring_choices(connection, actor, query, supervise, _SUMMARY_FROM + where, params)
     issues = (
         "(SELECT count(*) FROM companion_service.lean_records r WHERE r.procedure_id=p.procedure_id "
         "AND (r.held OR r.action='feedback') AND NOT EXISTS "
@@ -516,6 +540,7 @@ def detail(connection, actor, query, role):
     changes = changed_links(connection, content)
     return {
         **dates,
+        "allow_blank_approval": supervise,
         "accountable_owner": {"sid": owner_sid, "name": names.get(owner_sid)} if supervise and owner_sid else None,
         "owner_action": owner_action if supervise else None,
         "tracking": sop_tracking.preview(connection, key, revision, tracking) if supervise else None,
@@ -584,6 +609,7 @@ def save(connection, actor, command):
         raise LeanConflict("lean_hold")
     previous = _content(connection, data.procedure_id, latest.revision) if latest else None
     data = sop_sources.for_save(connection, command, previous)
+    require_tags(connection, data.tags, previous.tags if previous else (), area="procedures", folder=data.folder)
     ownership = sop_ownership.for_save(connection, command, data)
     assigned, frozen = approval_for_save(connection, approval_policy(connection), data, command, actor.sid)
     if changed_links(connection, data):

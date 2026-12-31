@@ -7,9 +7,18 @@ import {
   readSalesReport,
   searchSalesParts,
   searchSalesSource,
+  searchSalesCustomers,
+  searchSalesOrders,
+  saveSalesCustomer,
 } from './client';
 import type {
   SalesChange,
+  SalesCustomerPage,
+  SalesCustomerQuery,
+  SalesCustomerReceipt,
+  SalesRegisterQuery,
+  SalesRegisterPage,
+  SaveSalesCustomer,
   SalesDetail,
   SalesDetailQuery,
   SalesListPage,
@@ -40,6 +49,13 @@ export class SalesFailure extends Error {
 }
 
 const messages: Record<string, string> = {
+  customer_duplicate:
+    'That account number is in use. Search for it first or enter a different number.',
+  customer_stale:
+    'That customer has changed. Reopen the account and review the latest details before saving.',
+  customer_invalid:
+    'Review the customer identity and status. Imported customer details are read only.',
+  customer_unavailable: 'The customer address book needs the matching service and database update.',
   sales_stale:
     'This order has a newer revision. Reopen it and review the changes before trying again.',
   sales_source_changed: 'The pc/MRP snapshot changed. Refresh and review the current lines.',
@@ -200,6 +216,80 @@ export async function salesChange(seller: SalesSession, body: SalesChange, signa
         !receiptStates[body.action].includes(receipt.status) ||
         (body.order_id && receipt.order_id !== body.order_id) ||
         BigInt(receipt.revision) !== BigInt(body.expected_revision ?? '0') + 1n
+      )
+        throw new SalesFailure(uncertainMessage, true);
+      return receipt;
+    },
+    signal,
+  );
+}
+
+export async function salesOrders(
+  seller: SalesSession,
+  body: SalesRegisterQuery,
+  signal: AbortSignal,
+) {
+  const page = await checked<SalesRegisterPage>(
+    seller,
+    searchSalesOrders({ headers, body, signal }),
+    signal,
+  );
+  if (page.generation_id !== seller.generation)
+    throw new SalesFailure(messages.sales_source_changed);
+  return page;
+}
+
+export async function salesCustomers(
+  seller: SalesSession,
+  body: SalesCustomerQuery,
+  signal: AbortSignal,
+) {
+  const page = await checked<SalesCustomerPage>(
+    seller,
+    searchSalesCustomers({ headers, body, signal }),
+    signal,
+  );
+  if (page.generation_id !== seller.generation)
+    throw new SalesFailure(messages.sales_source_changed);
+  if ((body.customer_id ?? null) !== (page.detail?.customer_id ?? null))
+    throw new SalesFailure(messages.customer_stale);
+  return page;
+}
+
+export async function saveCustomer(
+  seller: SalesSession,
+  body: SaveSalesCustomer,
+  signal: AbortSignal,
+) {
+  if (
+    !sameContext(body.expected_context, seller.context) ||
+    body.expected_generation !== seller.generation
+  )
+    throw new SalesFailure(
+      'The sign-in or customer source changed. Reopen the customer before saving.',
+    );
+  if (new TextEncoder().encode(JSON.stringify(body)).byteLength > 256 * 1024)
+    throw new SalesFailure('Reduce the length or number of contacts and addresses before saving.');
+  return retainedWrite(
+    'sales-customer',
+    seller.context,
+    body,
+    async (key) => {
+      const receipt = await checked<SalesCustomerReceipt>(
+        seller,
+        saveSalesCustomer({
+          headers: { ...headers, 'X-PCMRP-Command-Id': key },
+          body,
+          signal,
+        }),
+        signal,
+        true,
+      );
+      if (
+        !/^[0-9a-f]{64}$/.test(receipt.customer_id) ||
+        (body.customer_id && body.customer_id !== receipt.customer_id) ||
+        !counter(receipt.revision) ||
+        BigInt(receipt.revision) !== BigInt(body.expected_revision) + 1n
       )
         throw new SalesFailure(uncertainMessage, true);
       return receipt;

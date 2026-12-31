@@ -1,3 +1,4 @@
+import { useTagSettings } from '../sharedTags/useTagSettings';
 import { formatUi } from '../interfaceLanguage/issue';
 import { useUiText } from '../interfaceLanguage';
 import { useState } from 'react';
@@ -32,13 +33,19 @@ export function Choices({
 }) {
   const t = useUiText();
   const [search, filter] = useState('');
+  const company = useTagSettings();
+  const settings = !reader && !folder ? company : undefined;
+  const available = settings
+    ? labelsFor(settings.allow_new ? choices : [], settings.choices)
+    : choices;
   const candidates = reader
     ? [...new Set([...choices, ...selected])]
-    : labelsFor(choices, selected, folder);
+    : labelsFor(available, selected, folder);
   const label = (value: string) => names?.get(value) ?? value;
   const find = search.trim().toLowerCase();
   const visible = candidates.filter((value) => !find || label(value).toLowerCase().includes(find));
   const adding =
+    settings?.allow_new !== false &&
     !reader &&
     !!find &&
     search.trim().length <= 96 &&

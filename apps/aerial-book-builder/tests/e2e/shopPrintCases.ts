@@ -166,7 +166,7 @@ test('shop print · sales schedule omits prices, acknowledgment and report prese
   await registerSalesGuide(page);
   await home(page);
   await nav(page, 'Sales Orders').click();
-  await button(page, 'Companion orders').click();
+  await button(page, 'Orders').click();
   await button(page, 'CS-000012').click();
   const ack = await printPages(page, 'Print acknowledgment');
   expect(ack).toHaveLength(1);

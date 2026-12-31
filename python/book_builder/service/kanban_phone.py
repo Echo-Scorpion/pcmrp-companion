@@ -6,6 +6,7 @@ from pydantic import Field, model_validator
 
 from . import kanban_access, kanban_catalog, lean_cards
 from .api_contract import Cursor, Revision
+from .company_catalog import TagSettings, shared_tag_settings
 from .kanban_values import KanbanHeadings, KanbanTag
 from .lean_kanban import CardChange, KanbanCard, SaveCards
 from .lean_values import LeanBody, LeanConflict, LeanId, LeanLabel, LeanResponse, scan_grid
@@ -28,6 +29,7 @@ class KanbanPhoneQuery(LeanBody):
 
 
 class KanbanPhoneView(LeanResponse):
+    tag_settings: TagSettings | None = Field(default=None, exclude_if=lambda value: value is None)
     card_id: LeanId
     version: Cursor
     card: KanbanCard | None
@@ -125,6 +127,7 @@ def read(connection, actor, query, role):
         approval_required=rights.policy.approval_required,
         headings=rights.policy.headings,
         restricted_tags=rights.restricted_tags,
+        tag_settings=shared_tag_settings(connection),
         purchasing=purchasing,
         procedures=procedures,
     )

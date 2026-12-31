@@ -4,6 +4,7 @@ from datetime import UTC, date
 
 from psycopg.types.json import Jsonb
 
+from .company_catalog import require_tags
 from .lean_values import LeanConflict, stored
 from .skills_catalog_schema import installed
 from .skills_registry_values import SkillsDefinition, SkillsDefinitionView
@@ -156,6 +157,7 @@ def save(db, actor, command):
     if (current.revision if current else "0") != command.expected_version:
         raise LeanConflict("stale_lean")
     tags = command.tags if command.tags is not None else current.tags if current else ()
+    require_tags(db, tags, current.tags if current else ())
     definition = SkillsDefinition(
         skill_id=command.skill_id,
         skill=command.skill,

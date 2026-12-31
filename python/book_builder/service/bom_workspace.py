@@ -10,6 +10,7 @@ from psycopg.types.json import Jsonb
 from pcmrp.search import SearchQuery
 
 from .api_contract import ContextChanged, parse_body
+from .bom_active import ACTIVE_BOMS
 from .bom_compare import differences, merge_sources, raw
 from .bom_editor import ServiceBomEditor, _digest, _display_lines, source_structure
 from .bom_items import approved_lines, proposal_lines
@@ -33,10 +34,9 @@ def reject(status=409, code="stale_bom"):
     raise BomProblem(status, code)
 
 
-def revision(db, number, series, index=None):
-    query = (
-        "SELECT * FROM companion_service.preliminary_bom_revisions WHERE parent_part_number=%s AND source_revision=%s"
-    )
+def revision(db, number, series, index=None, *, active_only=False):
+    relation = ACTIVE_BOMS if index is None or active_only else "companion_service.preliminary_bom_revisions"
+    query = f"SELECT * FROM {relation} WHERE parent_part_number=%s AND source_revision=%s"
     params = [number, series]
     if index is not None:
         query += " AND revision=%s"
@@ -77,7 +77,7 @@ def last_event(db, number, series, version, actions):
     ).fetchone()
 
 
-REVIEW = ("submit", "approve", "verify", "retire_bom", "recall_bom", "return_bom")
+REVIEW = ("submit", "approve", "verify", "retire_bom", "recall_bom", "return_bom", "decline_bom")
 IDENTITY = ("request_part", "retire_part", "recall_part")
 
 
@@ -195,7 +195,7 @@ def catalog(db, reader, query):
     latest = {
         (r["parent_part_number"], r["source_revision"]): r["revision"]
         for r in db.execute(
-            "SELECT parent_part_number,source_revision,max(revision) AS revision FROM companion_service.preliminary_bom_revisions "
+            f"SELECT parent_part_number,source_revision,max(revision) AS revision FROM {ACTIVE_BOMS} "
             "GROUP BY parent_part_number,source_revision"
         )
     }
@@ -322,10 +322,15 @@ def history(db, query):
             return legacy[(r["source_revision"], r["revision"])]
         return describe_event(r["action"], data)
 
-    notes = bom_corrections(db, revision(db, query.parent_part_number, query.source_revision))
+    from .ecn_declines import reviews_after_decline
+
+    saved = revision(db, query.parent_part_number, query.source_revision)
+    notes = bom_corrections(db, saved)
+    check = reviews_after_decline(db, saved)
     return dict(
         action="history",
         **({"corrections": notes} if notes else {}),
+        **({"decline_reviews": check} if check else {}),
         active_approval=active_approval(db, query.parent_part_number, query.source_revision, labels),
         total=rows[0]["total"] if rows else 0,
         rows=[
@@ -619,7 +624,7 @@ def review(db, reader, state, actor, q):
         if native and native["state"] == "awaiting_capture":
             reject(409, "bom_capture_pending")
     if q.action != "submit" and latest and latest["revision"] != q.expected_revision:
-        latest = revision(db, number, series, q.expected_revision)
+        latest = revision(db, number, series, q.expected_revision, active_only=True)
     if q.action in {"approve", "verify"} and is_superseded(db, number, series, q.expected_revision):
         reject(409, "invalid_bom_transition")
     if not latest or latest["revision"] != q.expected_revision or series != header["source_revision"]:
@@ -677,6 +682,14 @@ def review(db, reader, state, actor, q):
         generation=str(state["active_generation"]),
         kind=header["part_kind"],
     )
+    if q.action in {"submit", "approve"}:
+        from .ecn_declines import reviews_after_decline
+
+        check = reviews_after_decline(db, latest)
+        if (q.reviewed_declines or ()) != tuple(item["submission_id"] for item in check):
+            reject(409, "ecn_decline_review")
+        if check:
+            details["reviewed_declines"] = q.reviewed_declines
     if q.action == "approve":
         from .ecn_corrections import bom_corrections, require_closed
 
@@ -772,10 +785,10 @@ def require_unused_component(db, reader, number):
         reject(409, "bom_in_use")
     contains = Jsonb([{"part_number": number}])
     references = db.execute(
-        """
+        f"""
         WITH latest AS (
             SELECT DISTINCT ON (parent_part_number, source_revision) *
-            FROM companion_service.preliminary_bom_revisions
+            FROM {ACTIVE_BOMS}
             ORDER BY parent_part_number, source_revision, revision DESC
         )
         SELECT parent_part_number, source_revision, revision, false AS approval
@@ -851,7 +864,7 @@ def branch(db, reader, actor, q):
     if child["source_fingerprint"] != q.component_fingerprint:
         reject()
     original = (
-        revision(db, selected["part_number"], child["source_revision"], q.component_revision)
+        revision(db, selected["part_number"], child["source_revision"], q.component_revision, active_only=True)
         if q.component_revision
         else None
     )
@@ -956,11 +969,15 @@ def workspace_change(db, reader, state, actor, q, *, number_rule=None):
         from .bom_occurrence import change_occurrence
 
         return change_occurrence(db, reader, actor, q)
+    if q.action in {"decline_part", "decline_bom"}:
+        from .ecn_declines import decline_bom, decline_part
+
+        return (decline_bom if q.action == "decline_bom" else decline_part)(db, actor, q)
     if q.action in {"return_bom", "resolve_correction"}:
         from .ecn_corrections import resolve_correction, return_bom
 
         return (return_bom if q.action == "return_bom" else resolve_correction)(db, actor, q)
-    if q.action in {"submit_copy", "approve_copy", "return_copy"}:
+    if q.action in {"submit_copy", "approve_copy", "return_copy", "decline_copy"}:
         from .assembly_copy_workspace import review_copy
 
         return review_copy(db, reader, actor, q)
@@ -989,6 +1006,30 @@ def workspace_change(db, reader, state, actor, q, *, number_rule=None):
     return change_proposal(db, reader, actor, q)
 
 
+def approve_ecns(db, editor, reader, state, actor, batch):
+    """Caller holds the service write lock. A failed decision rolls back every event and delivery request."""
+    from .bom_routine_delivery import request_delivery
+
+    identities, numbers = [], []
+    for item in batch.approvals:
+        # The discriminated input permits only approvals. Reuse the individual decisions' source,
+        # permission, submission, supersession and correction checks under the same state lock.
+        decision = workspace_change(db, reader, state, actor, item)
+        if decision["status"] != "approved" or decision["revision"] != item.expected_revision:
+            reject(409, "invalid_bom_transition")
+        identities.append(item.proposal_id if item.action == "approve_part" else item.submission_id)
+        numbers.extend(decision["parents"])
+    if len(set(identities)) != len(identities):
+        reject(409, "invalid_bom_transition")
+    # No direct writes. The existing routine policy alone decides whether an approved BOM is queued.
+    queued = [
+        item.parent_part_number
+        for item in batch.approvals
+        if item.action == "approve" and request_delivery(db, editor, actor, item)
+    ]
+    return receipt("approve_ecns", "approved", numbers, approval_ids=identities, queued_boms=queued)
+
+
 def execute_workspace(editor, actor, context, request):
     from .bom_analysis import analysis
     from .bom_analysis_values import ANALYSIS_ROUTES
@@ -1012,6 +1053,9 @@ def execute_workspace(editor, actor, context, request):
             for field in ("supplier_reference", "decision", "rebase_from"):
                 if serialized["command"][field] is None:
                     serialized["command"].pop(field)
+        for decision in serialized["command"].get("approvals", [serialized["command"]]):
+            if decision.get("reviewed_declines") is None:
+                decision.pop("reviewed_declines", None)
         if serialized["command"].get("submission_id") is None:
             serialized["command"].pop("submission_id", None)
         if q.action == "duplicate" and serialized["command"].get("part_type") is None:
@@ -1027,6 +1071,10 @@ def execute_workspace(editor, actor, context, request):
                 "release_part",
                 *DRAWING_WRITES,
                 "approve_part",
+                "approve_ecns",
+                "decline_part",
+                "decline_bom",
+                "decline_copy",
                 "return_bom",
                 "resolve_correction",
                 "return_part",
@@ -1062,6 +1110,11 @@ def execute_workspace(editor, actor, context, request):
     destination = (None, None)
     with editor.store.transaction() as db:
         authorize(db, actor)
+        if request.path == "/engineering/bom/workspace" and q.action == "ecn_activity":
+            from .engineering_ecn_queue import queue_activity
+
+            editor.store.state(db)
+            return 200, envelope | {"result": {"action": q.action, "activity": queue_activity(db)}}
         if request.path == "/engineering/bom/workspace" and q.action in {
             "part_detail",
             "review_detail",
@@ -1161,6 +1214,7 @@ def execute_workspace(editor, actor, context, request):
             "save_copy",
             "submit_copy",
             "approve_copy",
+            "approve_ecns",
         }:
             _ = reader.master_units
         try:
@@ -1226,13 +1280,14 @@ def execute_workspace(editor, actor, context, request):
                         state = state | {
                             "verified_at": verified_at if verified_at and verified_at <= datetime.now(UTC) else None
                         }
-                    result = (
-                        decide(db, reader, actor, q, evidence)
-                        if drawing
-                        else workspace_change(
+                    if drawing:
+                        result = decide(db, reader, actor, q, evidence)
+                    elif q.action == "approve_ecns":
+                        result = approve_ecns(db, editor, reader, state, actor, q)
+                    else:
+                        result = workspace_change(
                             db, reader, state, actor, q, number_rule=getattr(editor, "number_rule", None)
                         )
-                    )
                     if q.action == "approve":
                         from .bom_routine_delivery import request_delivery
 

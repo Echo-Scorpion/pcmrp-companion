@@ -13,8 +13,8 @@ from book_builder.service.store import Forbidden
 from pilot_tests.test_controlled_domain import CONTEXT, SCOPE, VALID, sample_pdf
 from pilot_tests.test_controlled_service import TEMPLATE, answers, crew, upload  # noqa: F401
 from pilot_tests.test_inventory_admission import admitted, signing_key  # noqa: F401
-from pilot_tests.test_inventory_api import operations  # noqa: F401
-from pilot_tests.test_service_policy import OPERATOR, policies  # noqa: F401
+from pilot_tests.test_inventory_api import context, operations  # noqa: F401
+from pilot_tests.test_service_policy import ADMIN, OPERATOR, policies  # noqa: F401
 from pilot_tests.test_service_users import OTHER, users  # noqa: F401
 from pilot_tests.test_source_publication import store  # noqa: F401
 
@@ -169,3 +169,144 @@ def test_form_groups_cover_all_pages_and_keep_drafts_distinct_from_signed_eviden
     assert closed["snapshot"] != first["summary"]["snapshot"]
     assert len(issued(state="withdrawn", stage="draft")["items"]) == 1
     assert request("/forms/list", include_summary=True)[1]["items"][0]["card"]["field_count"] == len(TEMPLATE["fields"])
+
+
+def test_document_number_and_folder_suggestions_use_approved_history_and_keep_stale_checks(crew):  # noqa: F811
+    request, enable, _ = crew
+    enable("documents")
+    enable("forms")
+
+    def catalog(system="documents", **options):
+        return request(f"/{system}/list", include_summary=True, **options)[1]["summary"]
+
+    assert catalog()["next_code"] == "DOC-000001"
+    assert catalog()["allow_blank_reason"] is True
+    assert catalog("forms")["allow_blank_reason"] is False
+    assert "next_code" not in catalog("forms")
+    first = upload(request, sample_pdf()) | {"code": "DOC-000001", "organization": GROUP, "reason": ""}
+    key = str(uuid4())
+    accepted = request("/documents/approve", key=key, **first)
+    assert accepted[0] == 200 and request("/documents/approve", key=key, **first) == accepted
+    other_upload = upload(request, sample_pdf())
+    second = other_upload | {"code": first["code"], "reason": ""}
+    assert request("/documents/approve", **second) == (409, {"error": "stale_publication"})
+    assert catalog(search="will not match")["next_code"] == "DOC-000002"
+    assert catalog(folder_search="INSP")["folders"] == ["Final inspection"]
+    assert catalog(folder_search="%")["folders"] == []
+    assert catalog("forms", folder_search="INSP")["folders"] == []
+    assert request("/documents/detail", code=first["code"])[1]["publication"]["reason"] == ""
+    with pytest.raises(Rejected):
+        request("/documents/withdraw", code=first["code"], revision="1", reason="")
+    assert request("/documents/withdraw", code=first["code"], revision="1", reason="Replaced")[0] == 200
+    assert catalog()["next_code"] == "DOC-000002"
+    other = upload(request, sample_pdf()) | {"code": "DOC-000010", "organization": {"folder": "Plant › Press"}}
+    del other["reason"]
+    assert request("/documents/approve", **other)[0] == 200
+    assert catalog()["next_code"] == "DOC-000011"
+    assert request("/forms/approve", **TEMPLATE, organization={"folder": "Plant › Press"})[0] == 200
+    assert catalog("forms", folder_search="press")["folders"] == ["Plant › Press"]
+
+
+def test_document_types_are_admin_managed_and_known_at_approval(crew, users, operations):  # noqa: F811
+    request, enable, _ = crew
+    enable("documents")
+    send = users[0]
+
+    def choices():
+        return send("/users/access", OPERATOR.sid, body={"include_systems": True})[1]["company_catalog"][
+            "document_types"
+        ]
+
+    def save(items, revision="0", sid=ADMIN.sid, command=None):
+        return send(
+            "/users/configure-catalog",
+            sid,
+            command_id=command or str(uuid4()),
+            body=dict(
+                expected_context=context(operations, sid=sid),
+                expected_revision=revision,
+                catalog="document_types",
+                choices=items,
+            ),
+        )
+
+    prior = choices()
+    assert prior["revision"] == "0" and [item["id"] for item in prior["choices"]] == ["drawing", "sop", "checklist"]
+    extra = {"id": str(uuid4()), "name": "Quality record", "kind": "drawing"}
+    items = [*prior["choices"], extra]
+    with pytest.raises(Forbidden):
+        save(items, sid=OPERATOR.sid)
+    with pytest.raises(Rejected):
+        save([*items, dict(extra, id=str(uuid4()), name="QUALITY RECORD")])
+    with pytest.raises(Rejected):
+        save([*items, dict(extra, id=str(uuid4()), name="www.example.invalid")])
+    first = upload(request, sample_pdf()) | {"organization": {"document_type": extra}, "reason": ""}
+    stale = (409, {"error": "stale_document_type"})
+    assert request("/documents/approve", **first) == stale
+    key = str(uuid4())
+    result = save(items, command=key)
+    assert result[0] == 200 and save(items, command=key) == result
+    assert save(items) == (409, {"error": "stale_catalog"})
+    assert choices()["choices"] == items
+    assert request("/documents/approve", **(first | {"kind": "sop"})) == stale
+    assert request("/documents/approve", **first)[0] == 200
+    hit = request("/documents/list", type_id=extra["id"], search="quality", include_summary=True)[1]
+    assert hit["items"][0]["publication"]["document_type"] == extra
+    assert not request("/documents/list", type_id="drawing")[1]["items"]
+    renamed = dict(extra, name="Inspection report")
+    assert save([*items[:-1], dict(renamed, kind="sop")], "1") == (409, {"error": "stale_catalog"})
+    assert save(items[:-1], "1") == (409, {"error": "stale_catalog"})
+    assert save([*items[:-1], renamed], "1")[0] == 200
+    assert request("/documents/detail", code=first["code"])[1]["publication"]["document_type"] == extra
+    replacement = {k: v for k, v in first.items() if k not in ("upload_id", "organization")}
+    replacement.update(reuse_revision="1", label="B", expected_revision="1")
+    assert request("/documents/approve", **replacement) == stale
+    assert request("/documents/approve", **replacement, organization={"document_type": extra}) == stale
+    assert request("/documents/approve", **replacement, organization={"document_type": renamed})[0] == 200
+
+
+def test_simultaneous_suggestions_cannot_overwrite_the_winner_and_the_other_upload_still_works(crew):  # noqa: F811
+    from concurrent.futures import ThreadPoolExecutor
+
+    request, enable, register = crew
+    register()
+    enable("documents", members=[OPERATOR.sid, OTHER], supervisors=[OTHER])
+    suggestions = [
+        request("/documents/list", sid, include_summary=True)[1]["summary"]["next_code"] for sid in (ADMIN.sid, OTHER)
+    ]
+    assert suggestions == ["DOC-000001", "DOC-000001"]
+    authors = [ADMIN.sid, OTHER]
+    drafts = [
+        upload(request, sample_pdf(), sid=sid) | {"code": code, "reason": "", "title": f"Print {i}"}
+        for i, (sid, code) in enumerate(zip(authors, suggestions, strict=True))
+    ]
+    with ThreadPoolExecutor(2) as pool:
+        jobs = [
+            pool.submit(request, "/documents/approve", sid, **draft) for sid, draft in zip(authors, drafts, strict=True)
+        ]
+        outcomes = [job.result() for job in jobs]
+    assert sorted(reply[0] for reply in outcomes) == [200, 409]
+    loser = outcomes.index((409, {"error": "stale_publication"}))
+    next_number = request("/documents/list", authors[loser], include_summary=True)[1]["summary"]["next_code"]
+    assert next_number == "DOC-000002"
+    assert request("/documents/approve", authors[loser], **(drafts[loser] | {"code": next_number}))[0] == 200
+    for i, code in enumerate(("DOC-000001", next_number)):
+        found = request("/documents/detail", code=code)[1]
+        wanted = drafts[loser if i else 1 - loser]
+        assert found["publication"]["revision"] == "1" and found["publication"]["title"] == wanted["title"]
+        assert found["definition"]["file"]["sha256"] == wanted["sha256"]
+
+
+def test_searchable_folder_index_matches_beyond_first_hundred_without_crossing_systems(crew):  # noqa: F811
+    request, enable, _ = crew
+    enable("forms")
+    enable("documents")
+    for i in range(102):
+        record = TEMPLATE | {"code": f"REV-{i:03}", "organization": {"folder": f"Station {i:03}"}}
+        assert request("/forms/approve", **record)[0] == 200
+    first = request("/forms/list", include_summary=True)[1]["summary"]
+    assert len(first["folders"]) == 100 and first["more_folders"]
+    assert "Station 101" not in first["folders"]
+    found = request("/forms/list", include_summary=True, folder_search="TION 101")[1]["summary"]
+    assert found["folders"] == ["Station 101"] and not found["more_folders"]
+    assert request("/documents/list", include_summary=True, folder_search="101")[1]["summary"]["folders"] == []

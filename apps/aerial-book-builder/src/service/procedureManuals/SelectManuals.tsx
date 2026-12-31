@@ -1,3 +1,4 @@
+import { DocumentInput } from '../controlledMedia/DocumentInput';
 import { useUiText } from '../interfaceLanguage';
 import { useState } from 'react';
 import { draftFor } from '../controlledBatch/draft';
@@ -32,20 +33,17 @@ export default function SelectManuals({ accept }: { accept: (plans: Plan[]) => v
           'Use a new procedure ID for each file. First approve the original in Documents. Then review and send the separate procedure draft for signatures.',
         )}
       </p>
-      <label>
-        {t('Manual files')}
-        <input
-          type="file"
-          accept=".pdf,.docx"
-          multiple
-          onChange={(event) => {
-            const selected = Array.from(event.target.files ?? []);
-            choose(selected);
-            edit(selected.length === 1 ? initial(selected[0]) : []);
-            task.clearError();
-          }}
-        />
-      </label>
+      <DocumentInput
+        label={t('Manual files')}
+        accept=".pdf,.docx"
+        multiple
+        onChange={(event) => {
+          const selected = Array.from(event.target.files ?? []);
+          choose(selected);
+          edit(selected.length === 1 ? initial(selected[0]) : []);
+          task.clearError();
+        }}
+      />
       <small>
         {t(
           'Up to 500 files, 8 MiB each. Use a flat PDF up to 64 pages where images or layout are important. Choose plain Word documents up to 300 paragraphs with 4,096 characters each. Remove macros, fields and external links.',
@@ -64,17 +62,14 @@ export default function SelectManuals({ accept }: { accept: (plans: Plan[]) => v
           {t('Download CSV template')}
         </button>
       </div>
-      <label>
-        {t('Matching spreadsheet (required for multiple files)')}
-        <input
-          type="file"
-          accept=".csv,.tsv"
-          onChange={(event) => {
-            pick(event.target.files?.[0]);
-            task.clearError();
-          }}
-        />
-      </label>
+      <DocumentInput
+        label={t('Matching spreadsheet (required for multiple files)')}
+        accept=".csv,.tsv"
+        onChange={(event) => {
+          pick(event.target.files?.[0]);
+          task.clearError();
+        }}
+      />
       <small>
         {t(
           'Enter file names without folders. Use a comma between tags and YYYY-MM-DD for dates. Save as UTF-8 CSV or TSV. Folder, tags and review date are optional.',

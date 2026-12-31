@@ -1,3 +1,4 @@
+import { DocumentInput } from '../controlledMedia/DocumentInput';
 import { issueText } from '../interfaceLanguage/issue';
 import { useState } from 'react';
 import { useUiText } from '../interfaceLanguage';
@@ -118,27 +119,24 @@ export function AddTeam({ owner, mode, value, people, finish }: Props) {
             >
               {t('Download CSV template')}
             </button>
-            <label>
-              {t('Choose a CSV or tab-separated file')}
-              <input
-                type="file"
-                accept=".csv,.tsv,.txt"
-                onChange={(event) => {
-                  const file = event.target.files?.[0];
-                  event.target.value = '';
-                  if (!file) return;
-                  show(undefined);
-                  if (file.size > 256 * 1024) {
-                    warn(t('Choose a file smaller than 256 KB.'));
-                    return;
-                  }
-                  void task.run(
-                    () => file.text(),
-                    (text) => update({ text }),
-                  );
-                }}
-              />
-            </label>
+            <DocumentInput
+              label={t('Choose a CSV or tab-separated file')}
+              accept=".csv,.tsv,.txt"
+              onChange={(event) => {
+                const file = event.target.files?.[0];
+                event.target.value = '';
+                if (!file) return;
+                show(undefined);
+                if (file.size > 256 * 1024) {
+                  warn(t('Choose a file smaller than 256 KB.'));
+                  return;
+                }
+                void task.run(
+                  () => file.text(),
+                  (text) => update({ text }),
+                );
+              }}
+            />
           </div>
           <small>
             {t(

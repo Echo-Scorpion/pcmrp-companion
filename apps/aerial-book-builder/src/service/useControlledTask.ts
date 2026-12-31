@@ -35,7 +35,10 @@ export function useControlledTask() {
       }
     }
   }
-  return { run, busy, error, setError };
+  function cancel() {
+    inFlight.current?.abort();
+  }
+  return { run, busy, error, setError, cancel };
 }
 
 export const ControlledActivation = createContext<{

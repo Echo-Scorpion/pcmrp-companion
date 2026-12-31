@@ -26,6 +26,8 @@ import {
   type Propose,
 } from './salesState';
 import { SalesNotice, SalesPager, SalesSearchBox } from './SalesRegister';
+import { SalesDirectory } from './salesDirectory/Directory';
+import type { Choice, CustomerFields } from './salesDirectory/selection';
 import { SalesTotals } from './SalesReview';
 
 type Field = (name: string) => {
@@ -409,6 +411,7 @@ function LineEditor({
 
 export default function SalesEditor({
   active,
+  customer,
   seller,
   original,
   propose,
@@ -417,11 +420,15 @@ export default function SalesEditor({
   active: boolean;
   seller: SalesSession;
   original?: SalesDetail;
+  customer?: CustomerFields;
   propose: Propose;
   back: () => void;
 }) {
   const [initial] = useState<SalesDocument>(() => original?.document ?? emptyOrder());
-  const [doc, setDoc] = useState(initial);
+  const [doc, setDoc] = useState(() =>
+    customer && !original ? { ...initial, ...customer } : initial,
+  );
+  const [pickField, setPickField] = useState<keyof Choice | 'customer'>();
   const [lookup, setLookup] = useState<number>();
   const [discard, setDiscard] = useState(false);
   const dirty = doc !== initial && JSON.stringify(doc) !== JSON.stringify(initial);
@@ -512,6 +519,56 @@ export default function SalesEditor({
         )}
         <fieldset className="sales-fields sales-item">
           <legend>Customer and delivery</legend>
+          <div className="sales-actions sales-wide customer-find">
+            <button
+              type="button"
+              className="settings-button"
+              onClick={() => setPickField('customer')}
+            >
+              <Search size={16} />
+              Find customer
+            </button>
+            {doc.account_number.trim() &&
+              (
+                [
+                  ['contact', 'Find contact'],
+                  ['bill_to', 'Find billing address'],
+                  ['ship_to', 'Find shipping address'],
+                ] as const
+              ).map(([key, title]) => (
+                <button
+                  type="button"
+                  key={key}
+                  className="settings-button"
+                  onClick={() => setPickField(key)}
+                >
+                  <Search size={14} />
+                  {title}
+                </button>
+              ))}
+          </div>
+          {pickField && (
+            <LookupDialog
+              active={active}
+              title="Choose a customer"
+              onClose={() => setPickField(undefined)}
+            >
+              <SalesDirectory
+                seller={seller}
+                active={active}
+                pick={{
+                  document: doc,
+                  delivered: !!delivered,
+                  only: pickField === 'customer' ? undefined : pickField,
+                  apply: (next) => {
+                    setDoc(next);
+                    setError(undefined);
+                    setPickField(undefined);
+                  },
+                }}
+              />
+            </LookupDialog>
+          )}
           <label>
             Order date
             <input

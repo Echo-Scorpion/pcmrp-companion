@@ -81,6 +81,7 @@ export function statusName(value: string) {
     submitted: 'Awaiting approval',
     approved: 'Approved · awaiting pc/MRP',
     verified: 'Verified in pc/MRP',
+    declined: 'Declined',
     retired: 'Retired',
     requested: 'Requested',
     applied: 'Applied to Preliminary',

@@ -837,3 +837,30 @@
   top: 0;
   background: var(--workspace-chrome);
 }
+
+.po-history-link {
+  display: grid;
+  justify-items: start;
+  gap: 3px;
+}
+.po-history-link button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.po-history-link small,
+.po-history-note {
+  color: var(--workspace-muted);
+  font-size: 13px;
+  line-height: 1.4;
+  margin: 0;
+}
+
+@media screen {
+  .po-grid .po-inventory-description {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    min-width: 9rem;
+    max-width: 17rem;
+  }
+}

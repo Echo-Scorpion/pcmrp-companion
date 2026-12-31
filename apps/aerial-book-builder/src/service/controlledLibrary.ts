@@ -7,6 +7,7 @@ import type {
   ControlledPage,
   ControlledPublication,
   ControlledQuery,
+  DocumentType,
 } from './generated/types.gen';
 import {
   actorText,
@@ -28,6 +29,7 @@ import {
 // Optional extensions on the existing list/detail and approval routes.
 // Older approvals have no folder, tags or review date.
 export type Organization = {
+  document_type?: ControlledPublication['document_type'];
   folder?: string | null;
   tags?: string[];
   review_on?: string | null;
@@ -60,6 +62,10 @@ export type LibraryCard = {
   field_labels: string[];
 };
 export type LibrarySummary = {
+  next_code?: string | null;
+  folder_browse?: boolean;
+  allow_blank_reason?: boolean;
+  media_uploads?: boolean;
   total: number;
   counts: Record<string, number>;
   folders: string[];
@@ -82,13 +88,19 @@ export function organizationFor(
   folder: string,
   tags: string,
   review: string,
+  documentType?: ControlledPublication['document_type'],
 ): Organization | undefined {
   const labels = tags
     .split(',')
     .map((value) => value.trim())
     .filter(Boolean);
-  if (!folder.trim() && !labels.length && !review) return;
-  return { folder: folder.trim() || null, tags: labels, review_on: review || null };
+  if (!folder.trim() && !labels.length && !review && !documentType) return;
+  return {
+    folder: folder.trim() || null,
+    tags: labels,
+    review_on: review || null,
+    ...(documentType && { document_type: documentType }),
+  };
 }
 
 function calendarDate(value: string) {
@@ -160,10 +172,11 @@ export const responseStages = {
   complete: 'Signed',
   correct: 'Corrected',
 };
-export function filterDescription(query: LibraryQuery) {
+export function filterDescription(query: LibraryQuery, types: DocumentType[] = []) {
   return [
     query.all_revisions && 'All revisions',
-    query.kind && documentKinds[query.kind],
+    query.type_id && (types.find((t) => t.id === query.type_id)?.name ?? 'Selected type'),
+    query.kind && (types.find((t) => t.id === query.kind)?.name ?? documentKinds[query.kind]),
     query.source,
     query.folder === '' ? 'Unfiled' : query.folder && 'Folder ' + query.folder,
     query.tag && 'Tag ' + query.tag,

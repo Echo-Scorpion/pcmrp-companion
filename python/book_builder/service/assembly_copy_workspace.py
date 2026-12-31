@@ -40,7 +40,7 @@ _CURRENT = """
 def summaries(db, matcher=None):
     for row in db.execute(_CURRENT):
         summary = row["summary"]
-        if summary["status"] == "discarded":
+        if summary["status"] in {"discarded", "declined"}:
             continue
         if matcher is None or matcher.matches(
             *row["numbers"],
@@ -59,7 +59,7 @@ def load_copy(db, proposal_id):
            ORDER BY (details->>'sequence')::int DESC LIMIT 1""",
         (proposal_id,),
     ).fetchone()
-    if not row or row["details"]["summary"]["status"] == "discarded":
+    if not row or row["details"]["summary"]["status"] in {"discarded", "declined"}:
         reject(404, "not_found")
     record = row["details"]
     if "plan" not in record:
@@ -107,7 +107,7 @@ def reserved_numbers(db, numbers, except_id=None):
     """Exclude only the current draft's own reservations while it is being revised."""
     held = set()
     for row in db.execute(
-        f"SELECT numbers FROM ({_CURRENT}) c WHERE numbers ?| %s AND summary->>'status'<>'discarded' "
+        f"SELECT numbers FROM ({_CURRENT}) c WHERE numbers ?| %s AND summary->>'status' NOT IN ('discarded','declined') "
         "AND (summary->>'proposal_id') IS DISTINCT FROM %s",
         (list(numbers), except_id),
     ):
@@ -228,6 +228,10 @@ def review_copy(db, reader, actor, q):
     plan = record.pop("plan")
     record["sequence"] += 1
     name, now = actor_time(db, actor)
+    if q.action == "decline_copy":
+        from .ecn_declines import decline_copy
+
+        return decline_copy(db, actor, q, record, name, now)
     if q.action == "return_copy":
         # Returning for correction is still possible after a collision or a new capture.
         summary.update(

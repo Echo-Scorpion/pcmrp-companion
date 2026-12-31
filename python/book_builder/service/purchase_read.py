@@ -76,6 +76,8 @@ class PlannedArrival(Model):
 
 
 class PurchaseActivity(Model):
+    # A retained order need not have a matching part in this generation.
+    inventory_description: str | None = Field(default=None, exclude_if=lambda value: value is None)
     po_number: str
     item_number: str
     part_number: str

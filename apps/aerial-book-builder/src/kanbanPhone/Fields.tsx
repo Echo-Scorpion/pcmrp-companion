@@ -1,3 +1,4 @@
+import { SharedTagField } from '../service/sharedTags/SharedTagField';
 import { useRef, type HTMLAttributes, type Ref } from 'react';
 import { Camera, ImagePlus } from 'lucide-react';
 import {
@@ -251,7 +252,6 @@ export function Fields({ view, card, update, picture }: Props) {
             {newPhoto ? (
               <Text
                 name="Photo description"
-                required
                 value={card.photo.alt}
                 change={(alt) => update({ photo: { ...card.photo!, alt } })}
               />
@@ -426,13 +426,15 @@ export function Fields({ view, card, update, picture }: Props) {
         )}
         <KanbanBarcodeFields design={design} change={change} t={t} />
         <KanbanAppearanceFields design={design} change={change} t={t} />
-        <Text
-          name="Tags"
-          max={240}
-          value={design.tags?.join(',')}
+        <SharedTagField
+          label={t('Tags')}
+          supplied={view.tag_settings}
+          restricted={view.restricted_tags}
+          maxLength={240}
+          value={design.tags?.join(',') ?? ''}
           change={(value) => change({ tags: value.split(',') })}
         />
-        <small>{t('Separate tags with commas.')}</small>
+        {view.tag_settings?.allow_new !== false && <small>{t('Separate tags with commas.')}</small>}
         {!!view.restricted_tags.length && (
           <small>
             {t('Restricted tags')} · {view.restricted_tags.join(', ')}

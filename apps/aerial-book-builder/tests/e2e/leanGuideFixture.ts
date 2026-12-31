@@ -212,7 +212,7 @@ const stationGrid = [
 ];
 
 // Deliberately limited to the demonstrated cases. Each story gets a new set of practice records.
-export function leanGuideHandler() {
+export function leanGuideHandler(optionalApproval = false) {
   const card: CardView = {
     card: {
       card_id: 'BIN-24',
@@ -450,7 +450,7 @@ export function leanGuideHandler() {
           review.revision !== selected.revision ||
           instruction.current ||
           review.decision !== 'approve' ||
-          !review.note.trim() ||
+          (!optionalApproval && !review.note?.trim()) ||
           reviews.some((entry) => entry.reviewer === context.actor_sid) ||
           review.reviewed_languages.length !== selected.languages.length ||
           !selected.languages.every((code) => review.reviewed_languages.includes(code))
@@ -463,7 +463,7 @@ export function leanGuideHandler() {
           reviewer: context.actor_sid,
           reviewer_name: 'Robin Lane',
           reviewed_at: timestamp,
-          note: review.note,
+          note: review.note ?? '',
         });
         if (selected.status === 'approved') instruction.current = selected;
         return receipt(selected.status, selected.revision, selected.procedure_id);
@@ -472,7 +472,7 @@ export function leanGuideHandler() {
         const query = body as ProcedureQuery;
         if (instruction && query.procedure_id === instruction.selected.procedure_id)
           return !query.revision || query.revision === instruction.selected.revision
-            ? reply(instruction)
+            ? reply(optionalApproval ? { ...instruction, allow_blank_approval: true } : instruction)
             : conflict;
         if (query.procedure_id !== current.procedure_id) return conflict;
         return reply({

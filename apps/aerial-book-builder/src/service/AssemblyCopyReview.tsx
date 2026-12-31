@@ -1,3 +1,4 @@
+import { DeclineEcn } from './DeclineEcn';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowRight } from 'lucide-react';
 import { awaitingCopyResult, readBomWorkspace } from './engineeringWorkspaceClient';
@@ -302,6 +303,7 @@ export function AssemblyCopyEcn({
   authority,
   row,
   allowed,
+  supportsDecline,
   canAssignType,
   onBusyChange,
   onFinish,
@@ -310,6 +312,7 @@ export function AssemblyCopyEcn({
   authority: Authority;
   row: EcnQueueItem;
   allowed: boolean;
+  supportsDecline: boolean;
   canAssignType: boolean;
   onBusyChange: (busy: boolean) => void;
   onFinish: (text: string, stage?: 'approved' | 'verified') => void;
@@ -543,6 +546,23 @@ export function AssemblyCopyEcn({
                   >
                     Return for changes
                   </button>
+                  {supportsDecline && proposal.submission_id && !proposal.delivery && (
+                    <DeclineEcn
+                      authority={authority}
+                      row={row}
+                      disabled={!!busy}
+                      onBusyChange={onBusyChange}
+                      onChanged={onChanged}
+                      onFinish={onFinish}
+                      target={{
+                        action: 'decline_copy',
+                        proposal_id: proposal.proposal_id,
+                        submission_id: proposal.submission_id,
+                        expected_revision: proposal.revision,
+                        content_hash: proposal.content_hash,
+                      }}
+                    />
+                  )}
                   {canDeliver && (
                     <button
                       className={combined ? 'settings-button' : 'workspace-primary'}

@@ -1,3 +1,4 @@
+import { SharedTagField } from '../service/sharedTags/SharedTagField';
 import { Film, ListPlus } from 'lucide-react';
 import {
   interfaceLocales,
@@ -132,15 +133,21 @@ export function Details({ draft, view, location, change, place, start, revision 
             onChange={(e) => place({ ...location, folder: e.target.value })}
           />
         </label>
-        <label>
-          {t('tags')}
-          <input
+        {revision ? (
+          <label>
+            {t('tags')}
+            <input readOnly value={tags} />
+          </label>
+        ) : (
+          <SharedTagField
+            label={t('tags')}
+            supplied={view.tag_settings}
+            restricted={view.restricted_tags}
             maxLength={782}
-            readOnly={!!revision}
             value={tags}
-            onChange={(e) => place({ ...location, tags: e.target.value })}
+            change={(tags) => place({ ...location, tags })}
           />
-        </label>
+        )}
         {!!view.restricted_tags?.length && (
           <small>
             {t('restricted')} · {view.restricted_tags.join(', ')}
