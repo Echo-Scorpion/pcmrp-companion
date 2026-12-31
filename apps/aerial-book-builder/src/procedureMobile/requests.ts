@@ -1,3 +1,4 @@
+import { validTagSettings } from '../service/sharedTags/selection';
 import { isContext, record, sameContext } from '../lib/remoteProtocol';
 import type {
   LeanReceipt,
@@ -107,6 +108,7 @@ function validReview(view: SopReviewers, paired: boolean) {
         (person.name === null || typeof person.name === 'string'),
     ) &&
     (!view.sites || labels(view.sites)) &&
+    validTagSettings(view.tag_settings) &&
     (!view.restricted_tags || labels(view.restricted_tags)) &&
     (!plan ||
       (record(plan) &&

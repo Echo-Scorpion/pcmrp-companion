@@ -243,6 +243,7 @@ describe('buyer report', () => {
     expect(progress).toHaveBeenLastCalledWith(357, 357);
     const line = {
       ...activityLine(2),
+      inventory_description: 'Frame plate',
       rejected: '-1.25',
       related_document: '000035',
       cost: '100000000123.456738',
@@ -280,6 +281,8 @@ describe('buyer report', () => {
         '000035',
       ]),
     );
+    expect(activity.rows[0][activity.columns.indexOf('Inventory description')]).toBe('Frame plate');
+    expect(activity.rows[1][activity.columns.indexOf('Inventory description')]).toBeNull();
     expect(summary.rows[0]).toEqual(['002', 'North Supply', 2, 2, 2, 1, 1, 1, '2026-12-12']);
     expect(selected.rows).toContainEqual(['Search', 'plate & zinc']);
     expect(selected.rows).toContainEqual(['Source loaded', current.freshness.last_load]);

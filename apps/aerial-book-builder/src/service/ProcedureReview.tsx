@@ -36,6 +36,7 @@ export function ReviewDraft({
   done,
 }: Props & { language: string; done: (notice: string) => void }) {
   const t = useUiText();
+  const optionalApproval = !!detail.allow_blank_approval;
   const [note, setNote, discard] = useLeanDraft(
     ['review', detail.selected.procedure_id, detail.selected.revision],
     '',
@@ -88,7 +89,7 @@ export function ReviewDraft({
       !open ||
       signed ||
       (decision === 'withdraw' ? !isAuthor || reason.length > 1170 : !canSign) ||
-      !reason ||
+      (!reason && !(decision === 'approve' && optionalApproval)) ||
       (decision === 'approve' &&
         (remaining.length || !approval || staleLinks || blockedSources || !!routeProblem))
     )
@@ -251,7 +252,7 @@ export function ReviewDraft({
             <HistoryActor id={item.reviewer} name={item.reviewer_name} /> ·{' '}
             {leanDateTime(item.reviewed_at)}
           </strong>
-          <p>{item.note}</p>
+          {item.note && <p>{item.note}</p>}
         </div>
       ))}
       {open && staleLinks && (
@@ -350,13 +351,14 @@ export function ReviewDraft({
             <label>
               {t('Review note')}
               <textarea
-                required
+                required={!optionalApproval}
                 rows={2}
                 maxLength={1200}
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
               />
             </label>
+            {optionalApproval && <small>{t('The review note is optional for approval.')}</small>}
             <small>
               {t(
                 'When returning a draft, describe what to correct. The author sees your note in Returned to me. Other supervisors can read it in revision history.',
@@ -371,7 +373,7 @@ export function ReviewDraft({
                   task.busy ||
                   remaining.length > 0 ||
                   !approval ||
-                  !note.trim() ||
+                  (!optionalApproval && !note.trim()) ||
                   staleLinks ||
                   blockedSources ||
                   !!routeProblem

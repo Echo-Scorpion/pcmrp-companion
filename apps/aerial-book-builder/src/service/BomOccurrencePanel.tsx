@@ -1,4 +1,4 @@
-import { useContext, useState } from 'react';
+import { lazy, Suspense, useContext, useState } from 'react';
 import { hasPermission, UserAccessContext } from './userAccess';
 import { localDate, submitBomCommand, useBomOperation, type Authority } from './bomWorkflowShared';
 import { useBomReviewRead } from './useBomReviewRead';
@@ -14,7 +14,11 @@ import type {
   WorkspaceCommand,
 } from './generated/types.gen';
 import { SubstituteDecisions } from './BomSubstituteDecisions';
+import { CompanyNavigation } from './companyLinks';
+import { LeanGate } from './LeanShared';
 import './bomOccurrence.css';
+
+const BomSopPicker = lazy(() => import('./procedureAuthoring/BomSopPicker'));
 
 export type OccurrenceCommand = Extract<WorkspaceCommand['command'], { scope: OccurrenceScope }>;
 export type DecisionProps = {
@@ -157,6 +161,14 @@ function Decisions({
 }
 
 function InstructionLinks({ review, scope, canEdit, busy, send }: DecisionProps) {
+  const company = useContext(CompanyNavigation);
+  const authorized =
+    company !== null &&
+    company.enabled.includes('procedures') &&
+    (company.current === 'bom-editor' || company.current === 'bom-bulk');
+  const [choosing, choose] = useState(false);
+  const [pinned, pin] = useState(false);
+  const [approvedOperation, constrain] = useState('');
   const [editing, setEditing] = useState<OperationInstruction | null>();
   const [operation, setOperation] = useState('');
   const [routeKey, setRouteKey] = useState('');
@@ -173,6 +185,8 @@ function InstructionLinks({ review, scope, canEdit, busy, send }: DecisionProps)
   const [fallback, setFallback] = useState('');
   const [reason, setReason] = useState('');
   function start(existing: OperationInstruction | null) {
+    pin(!!existing?.procedure);
+    constrain('');
     setEditing(existing);
     setRouteKey(existing?.routing ? operationKey(existing) : '');
     setOperation(existing?.operation ?? '');
@@ -181,6 +195,11 @@ function InstructionLinks({ review, scope, canEdit, busy, send }: DecisionProps)
     setFallback(existing?.fallback ?? review.line.reference);
     setReason('');
   }
+  const problem =
+    pinned &&
+    (!authorized ||
+      (!!approvedOperation &&
+        approvedOperation.trim().toLowerCase() !== name.trim().toLowerCase()));
   const command = { scope, expected_scope: review.scope_hash, reason };
   const conflict =
     !editing &&
@@ -199,6 +218,22 @@ function InstructionLinks({ review, scope, canEdit, busy, send }: DecisionProps)
           <p>
             {row.routing ? routingLabel(row.routing) : 'Named preview only · no verified routing'}
           </p>
+          {row.procedure && authorized && (
+            <button
+              className="settings-button"
+              type="button"
+              disabled={busy}
+              onClick={() =>
+                company.open({
+                  page: 'procedures',
+                  procedureId: row.instruction_id,
+                  revision: row.instruction_version,
+                })
+              }
+            >
+              Open {row.instruction_id} · Rev {row.instruction_version}
+            </button>
+          )}
           <p className="bor-text">{row.fallback}</p>
           <p>
             {row.recorded_by} · {new Date(row.recorded_at).toLocaleString()}
@@ -216,6 +251,48 @@ function InstructionLinks({ review, scope, canEdit, busy, send }: DecisionProps)
         </div>
       ))}
       {!review.instructions.length && <p>No operation links for this occurrence.</p>}
+      {canEdit && authorized && (
+        <button
+          type="button"
+          className="settings-button"
+          disabled={busy}
+          onClick={() => choose(true)}
+        >
+          {editing === undefined
+            ? 'Assign SOP'
+            : pinned
+              ? 'Choose a different SOP'
+              : 'Choose an approved SOP'}
+        </button>
+      )}
+      {canEdit && authorized && choosing && (
+        <LeanGate
+          session={company.session}
+          system="procedures"
+          scope={'bom-sop/' + review.scope_hash}
+          active
+        >
+          {(owner) => (
+            <Suspense fallback={<p role="status">Opening Procedures…</p>}>
+              <BomSopPicker
+                owner={owner}
+                parts={review.path}
+                operation={editing === undefined ? '' : name}
+                close={() => choose(false)}
+                pick={(row) => {
+                  if (editing === undefined) start(null);
+                  setIdentity(row.procedure_id);
+                  setVersion(row.revision);
+                  pin(true);
+                  constrain(row.operation ?? '');
+                  if (!editing && row.operation) setOperation(row.operation);
+                  choose(false);
+                }}
+              />
+            </Suspense>
+          )}
+        </LeanGate>
+      )}
       {canEdit && editing === undefined && (
         <button
           type="button"
@@ -265,13 +342,44 @@ function InstructionLinks({ review, scope, canEdit, busy, send }: DecisionProps)
             </>
           )}
           {conflict && <p role="alert">Edit the existing link for this operation.</p>}
+          {pinned && (
+            <>
+              <p>
+                The BOM will show this SOP number, version and fallback to people who can read the
+                operation sheet. Procedure access still controls the instructions.
+              </p>
+              {problem && <p role="alert">Choose an available SOP that matches this operation.</p>}
+              <button
+                type="button"
+                className="settings-button"
+                onClick={() => {
+                  pin(false);
+                  constrain('');
+                  setIdentity('');
+                  setVersion('');
+                }}
+              >
+                Enter a manual reference
+              </button>
+            </>
+          )}
           <label>
             Controlled instruction ID
-            <input maxLength={128} value={identity} onChange={(e) => setIdentity(e.target.value)} />
+            <input
+              maxLength={128}
+              readOnly={pinned}
+              value={identity}
+              onChange={(e) => setIdentity(e.target.value)}
+            />
           </label>
           <label>
             Instruction version
-            <input maxLength={128} value={version} onChange={(e) => setVersion(e.target.value)} />
+            <input
+              maxLength={128}
+              readOnly={pinned}
+              value={version}
+              onChange={(e) => setVersion(e.target.value)}
+            />
           </label>
           <label>
             Readable fallback
@@ -301,6 +409,7 @@ function InstructionLinks({ review, scope, canEdit, busy, send }: DecisionProps)
               className="settings-button"
               disabled={
                 missingRoute ||
+                problem ||
                 conflict ||
                 ![name, identity, version, fallback, reason].every((s) => s.trim())
               }
@@ -308,6 +417,7 @@ function InstructionLinks({ review, scope, canEdit, busy, send }: DecisionProps)
                 send({
                   ...command,
                   action: 'link_instruction',
+                  ...(pinned && { procedure: true as const }),
                   operation: name,
                   routing,
                   instruction_id: identity,

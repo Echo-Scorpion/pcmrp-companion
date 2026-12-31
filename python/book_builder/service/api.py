@@ -31,6 +31,7 @@ from .bom_values import BOM_ROUTES
 from .bom_workspace_values import WORKSPACE_ROUTES
 from .book_api import BOOK_ROUTES, BookPrintClaimConflict, execute_book
 from .book_readiness import BookUnitCheck
+from .company_catalog import CATALOG_ROUTE, configure_catalog
 from .controlled import execute_controlled
 from .controlled_values import CONTROLLED_ROUTES, ControlledError
 from .dispatch import execute_dispatch
@@ -88,6 +89,7 @@ from .report_results import OriginalPDF, ReportSnapshot, ReportTableView, Result
 from .report_service import ReportService
 from .report_work import OPERATION_ERRORS, CalculateReportTable, GenerateReport, Operation, PrepareReport
 from .sales import ServiceSales
+from .sales_directory_values import DIRECTORY_ROUTES
 from .sales_values import SALES_ROUTES, SalesErrorCode
 from .schedule_api import SCHEDULE_ROUTES, ScheduleProblem
 from .skills_board_values import PostedMatrix, PostedMatrixQuery
@@ -680,6 +682,7 @@ class ErrorResponse(Model):
         "stale_menu",
         "stale_language",
         "invalid_suggestion_link",
+        "outcome_unavailable",
         PurchaseErrorCode,
         DispatchErrorCode,
         SalesErrorCode,
@@ -687,6 +690,8 @@ class ErrorResponse(Model):
         LeanErrorCode,
         PickErrorCode,
         "stale_systems",
+        "stale_catalog",
+        "unlisted_tag",
         "stale_lead",
         "no_lead_sample",
         "agent_changed",
@@ -707,6 +712,7 @@ class ErrorResponse(Model):
         "part_review_changed",
         "part_review_required",
         "ecn_correction_open",
+        "ecn_decline_review",
         "ecn_correction_changed",
         "invalid_ecn_correction",
         "bom_warnings_unconfirmed",
@@ -897,6 +903,8 @@ class InventoryOperations:
             return self.suggestions.execute(actor, context, request)
         if request.path == "/workspace/lookup":
             return lookup_workspace(self.users.store, actor, context, request)
+        if request.path == CATALOG_ROUTE[0]:
+            return configure_catalog(self.users.store, actor, context, request)
         if request.path in {"/users/systems", "/users/configure-systems"}:
             return execute_systems(self.users.store, actor, context, request)
         if request.path in {"/inventory/count-reviews", "/inventory/recount"}:
@@ -1171,6 +1179,7 @@ def openapi():
         *QUOTE_ROUTES,
         *PURCHASE_ROUTES,
         *SALES_ROUTES,
+        *DIRECTORY_ROUTES,
         *PICKING_ROUTES,
         *LEAD_ROUTES,
         ("/purchase-orders/report", "readBuyerReport", BuyerReportQuery, BuyerReportResponse),
@@ -1181,6 +1190,7 @@ def openapi():
         *USER_ROUTES,
         *PROFILE_ROUTES,
         *SYSTEM_ROUTES,
+        CATALOG_ROUTE,
         WORKSPACE_LOOKUP,
         *CONTROLLED_ROUTES,
         *LEAN_ROUTES,
@@ -1279,6 +1289,7 @@ def openapi():
             "/agent-tools/read",
             "/suggestions/submit",
             "/users/configure-systems",
+            "/users/configure-catalog",
             "/inventory/plan-action",
             "/inventory/count-reviews",
             "/inventory/lot-trace",
@@ -1303,6 +1314,9 @@ def openapi():
             "/purchase-orders/save",
             "/purchase-orders/command",
             "/sales/change",
+            "/sales/save-customer",
+            "/sales/customers",
+            "/sales/orders",
             "/picking/command",
             "/lead-times/review",
             "/engineering/bom/save",

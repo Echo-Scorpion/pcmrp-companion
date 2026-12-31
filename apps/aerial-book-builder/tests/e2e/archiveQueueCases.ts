@@ -196,7 +196,11 @@ test.describe('Local schedule', () => {
     ]) {
       await page.clock.setFixedTime(new Date(instant));
       expect(
-        await page.evaluate(() => (window as Window & { localDay: () => string }).localDay()),
+        await page.evaluate(() => {
+          if (!('localDay' in window) || typeof window.localDay !== 'function')
+            throw new Error('The archived date helper was unavailable.');
+          return window.localDay();
+        }),
       ).toBe(expected);
     }
     const result = await page.evaluate(() => JSON.parse(document.body.dataset.result!));

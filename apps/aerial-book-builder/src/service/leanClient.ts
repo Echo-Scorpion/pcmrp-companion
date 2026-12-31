@@ -133,6 +133,8 @@ type CommandHeaders = typeof contract & { 'X-PCMRP-Command-Id': string };
 const problems: Record<string, UiKey> = {
   changed_command:
     'This request was already used with different details. Refresh and review the record.',
+  unlisted_tag:
+    'This tag is unavailable. Choose an existing tag from Settings or ask an administrator to add it.',
   stale_lean: 'Someone changed this record. Refresh and review the latest version.',
   lean_transition: 'This action is no longer available. Refresh and check the current state.',
   lean_open_pull: 'Finish or cancel the open refill before changing this card.',

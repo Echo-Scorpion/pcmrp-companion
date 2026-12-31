@@ -1,4 +1,18 @@
 export const entryLabels = {
+  'Before you continue': 'Antes de continuar',
+  'Enter a valid work email address.': 'Escriba un correo de trabajo válido.',
+  'Use a work email from one of the listed domains.':
+    'Use un correo de trabajo de uno de los dominios indicados.',
+  'Enter the employee name.': 'Escriba el nombre del empleado.',
+  'Enter a Companion username.': 'Escriba un nombre de usuario de Companion.',
+  'Start the username with a letter or number. Use A–Z, 0–9, periods, hyphens or underscores.':
+    'Empiece el nombre de usuario con una letra o un número. Use A–Z, 0–9, puntos, guiones o guiones bajos.',
+  'Enter at least 15 characters for the temporary password or choose Generate password.':
+    'Escriba al menos 15 caracteres para la contraseña temporal o elija Generar contraseña.',
+  'Choose a Windows account or enter the full domain and username separated by a backslash.':
+    'Elija una cuenta de Windows o escriba el dominio y el usuario separados por una barra inversa.',
+  'Select at least one available procedure tag for this site or clear the site.':
+    'Seleccione al menos una etiqueta de procedimiento disponible para este centro o desmarque el centro.',
   'Forgot password?': '¿Olvidó la contraseña?',
   'Use invitation': 'Usar invitación',
   'Request access': 'Solicitar acceso',

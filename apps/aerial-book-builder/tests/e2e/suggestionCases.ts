@@ -38,7 +38,9 @@ test(
     );
     expect(attempts).toHaveLength(2);
     expect(attempts[0].commandId).toBe(attempts[1].commandId);
-    expect(JSON.parse(attempts[1].body).message).toBe(text);
+    expect(JSON.parse(attempts[1].body).message).toBe(
+      'Book Builder · Companion 2.7.4 · Operator · From Inventory\n\n' + text,
+    );
     await open.click();
     await expect(message).toHaveValue('');
     await message.press('Escape');

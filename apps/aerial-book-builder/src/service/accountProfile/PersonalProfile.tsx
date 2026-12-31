@@ -1,3 +1,4 @@
+import { DocumentInput } from '../controlledMedia/DocumentInput';
 import { useId, useLayoutEffect, useRef } from 'react';
 import { Camera, UserRound } from 'lucide-react';
 import type { ServiceContext } from '../generated/types.gen';
@@ -82,9 +83,8 @@ export function PersonalProfile({
                     <Camera size={16} aria-hidden />
                     {pixels ? t('Replace photo') : t('Choose photo')}
                   </button>
-                  <input
+                  <DocumentInput
                     hidden
-                    type="file"
                     ref={input}
                     accept="image/jpeg,image/png"
                     aria-label={t('Profile photo')}

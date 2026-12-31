@@ -16,7 +16,7 @@ TYPES = "{http://schemas.openxmlformats.org/package/2006/content-types}"
 _ALLOWED_FIELD = re.compile(r"(?:PAGE|NUMPAGES|SECTIONPAGES|SECTION|DATE|TIME)(?:\s+.*)?", re.IGNORECASE)
 
 
-def _tree(data):
+def xml_tree(data):
     parser = etree.XMLParser(
         resolve_entities=False,
         load_dtd=False,
@@ -32,7 +32,7 @@ def _tree(data):
     return parsed
 
 
-def _relationships(name, tree, names):
+def validate_relationships(name, tree, names, *, main_part=MAIN):
     if tree.tag != RELATIONS + "Relationships" or posixpath.basename(posixpath.dirname(name)) != "_rels":
         raise ValueError
     base = posixpath.dirname(posixpath.dirname(name))
@@ -53,7 +53,7 @@ def _relationships(name, tree, names):
         if path not in names:
             raise ValueError
         if kind == "officedocument":
-            if name != "_rels/.rels" or path != MAIN or main:
+            if name != "_rels/.rels" or path != main_part or main:
                 raise ValueError
             main = True
     if name == "_rels/.rels" and not main:
@@ -61,9 +61,9 @@ def _relationships(name, tree, names):
 
 
 def _part(name, data, names):
-    tree = _tree(data)
+    tree = xml_tree(data)
     if name.endswith(".rels"):
-        _relationships(name, tree, names)
+        validate_relationships(name, tree, names)
         return
     if name == "[Content_Types].xml":
         if tree.tag != TYPES + "Types":

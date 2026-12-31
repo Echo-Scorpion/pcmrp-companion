@@ -1,3 +1,4 @@
+import { DocumentInput } from './controlledMedia/DocumentInput';
 import { useUiText } from './interfaceLanguage';
 import { useState } from 'react';
 import type { ProcedureContent, ProcedureTranslation } from './generated/types.gen';
@@ -96,24 +97,21 @@ function TranslationWorkbook({
             title={t('Export this language and source text')}
             workbook={() => translationBook(draft, local)}
           />
-          <label>
-            {t('Read completed workbook')}
-            <input
-              type="file"
-              accept=".xlsx"
-              disabled={!ready || task.busy}
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                e.target.value = '';
-                review(undefined);
-                if (file)
-                  void task.run(
-                    () => openTranslation(file, draft, local),
-                    (translation) => review({ source: draft, translation, file: file.name }),
-                  );
-              }}
-            />
-          </label>
+          <DocumentInput
+            label={t('Read completed workbook')}
+            accept=".xlsx"
+            disabled={!ready || task.busy}
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              e.target.value = '';
+              review(undefined);
+              if (file)
+                void task.run(
+                  () => openTranslation(file, draft, local),
+                  (translation) => review({ source: draft, translation, file: file.name }),
+                );
+            }}
+          />
         </div>
         {task.busy && <span role="status">{t('Checking translations…')}</span>}
         <LeanProblem message={task.error} />

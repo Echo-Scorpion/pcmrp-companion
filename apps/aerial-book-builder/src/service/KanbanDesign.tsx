@@ -1,3 +1,4 @@
+import { SharedTagField } from './sharedTags/SharedTagField';
 import { useUiText } from './interfaceLanguage';
 import { useState } from 'react';
 import { RestrictedTags } from './sharedTags/RestrictedTags';
@@ -185,15 +186,13 @@ export function DesignFields({
           change={(qr_target) => set({ qr_target })}
           allowSupplier={buyer && card.source_kind === 'buy'}
         />
-        <label>
-          {t('Tags (comma separated)')}
-          <input
-            value={design.tags?.join(',') ?? ''}
-            maxLength={240}
-            placeholder={t('Assembly, Clips')}
-            onChange={(e) => set({ tags: e.target.value.split(',') })}
-          />
-        </label>
+        <SharedTagField
+          label={t('Tags (comma separated)')}
+          value={design.tags?.join(',') ?? ''}
+          maxLength={240}
+          placeholder={t('Assembly, Clips')}
+          change={(value) => set({ tags: value.split(',') })}
+        />
         <RestrictedTags
           values={design.tags ?? []}
           choices={restrictedTags}

@@ -537,6 +537,14 @@ export function SourceHistory({ history }: { history: LeadSourceReport }) {
   if (!history.lines.length) return <p role="status">No matching pc/MRP lines.</p>;
   return (
     <div className="po-wrap lead-grid" tabIndex={0} role="region" aria-label="pc/MRP source lines">
+      {history.lines.some((line) => line.exclusion === 'unproven') && (
+        <p className="lead-intro">
+          <strong>Why are received orders excluded?</strong> A last receipt date shows when the
+          shipment arrived. Even if every unit arrived, the snapshot cannot tell us when the stock
+          was ready to use or whether it needed inspection. For verified issue-to-availability
+          times, see Purchased parts.
+        </p>
+      )}
       <table className="po-grid">
         <thead>
           <tr>

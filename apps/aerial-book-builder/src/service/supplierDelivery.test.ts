@@ -154,6 +154,14 @@ describe('supplier delivery evidence', () => {
       '2026-12-01',
       null,
     ]);
+    const [described] = deliveryWorkbook(
+      { lines: [{ ...lines[0], inventory_description: 'Header plate' }] },
+      selection,
+      report(),
+    ).sheets;
+    expect(described.rows[0][described.columns.indexOf('Inventory description')]).toBe(
+      'Header plate',
+    );
     expect(notes.rows).toContainEqual(['Supplier ID', '002']);
     expect(notes.rows).toContainEqual(['Outcome', 'Overdue']);
     expect(() => deliveryWorkbook({ lines: [activityLine(2)] }, selection, report())).toThrow(

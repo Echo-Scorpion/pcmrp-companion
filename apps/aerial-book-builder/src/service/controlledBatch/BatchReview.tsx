@@ -35,6 +35,7 @@ export function Preview({
     <OriginalPreview
       context={context}
       encoded={encoded}
+      blob={intake.blob}
       type={intake.file.media_type}
       title={name}
       onPageRendered={onPageRendered}
@@ -64,7 +65,8 @@ export function PriorRevision({
         {match ? 'Already filed' : row.replacing ? 'Revising' : 'Number in use'} · {reference(p)}
       </h3>
       <p>
-        {p.title} · {documentKinds[p.kind]} · {p.status} · {actorText(p.approved)}
+        {p.title} · {p.document_type?.name ?? documentKinds[p.kind]} · {p.status} ·{' '}
+        {actorText(p.approved)}
       </p>
       {item.card && <p>{sourceText(item.card)}</p>}
       {scopeText(p.scope) && <p>{scopeText(p.scope)}</p>}
@@ -158,7 +160,7 @@ export function ReviewList({
                 </button>
               </div>
               <p>
-                {documentKinds[entry.kind]} · {sourceText(entry)}
+                {org?.document_type?.name ?? documentKinds[entry.kind]} · {sourceText(entry)}
               </p>
               <p>
                 {[
@@ -176,7 +178,7 @@ export function ReviewList({
                 </p>
               )}
               <p className="cd-preserve">
-                <strong>Reason for approval</strong> {entry.reason}
+                <strong>Reason for approval</strong> {entry.reason || 'None provided'}
               </p>
               <Fingerprint row={row} />
             </li>
@@ -226,7 +228,7 @@ export function Receipts({
               </p>
               <p>{sourceText(definition)}</p>
               <p className="cd-preserve">
-                <strong>Reason</strong> {p.reason}
+                <strong>Reason</strong> {p.reason || 'None provided'}
               </p>
               <Fingerprint row={row} />
             </li>

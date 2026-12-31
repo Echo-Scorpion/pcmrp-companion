@@ -41,7 +41,18 @@ function SheetEditor({
   const all = sheet.columns.map((_, i) => i);
   const included = columns ?? all;
   const findColumn = columnSearch.trim().toLowerCase();
-  const shown = all.filter((i) => sheet.columns[i].toLowerCase().includes(findColumn));
+  const order = choice.columnOrder?.length === all.length ? choice.columnOrder : all;
+  const shown = order.filter((i) => sheet.columns[i].toLowerCase().includes(findColumn));
+  function moveColumn(column: number, index: number) {
+    const next = included.filter((i) => i !== column);
+    next.splice(index, 0, column);
+    let position = 0;
+    change({
+      ...choice,
+      columns: next,
+      columnOrder: order.map((i) => (included.includes(i) ? next[position++] : i)),
+    });
+  }
   if (!output) return <p>{t('This sheet is off. Check its name to include it.')}</p>;
   return (
     <section
@@ -241,7 +252,7 @@ function SheetEditor({
           <button
             type="button"
             className="excel-link"
-            onClick={() => change({ ...choice, columns: undefined })}
+            onClick={() => change({ ...choice, columns: order })}
           >
             {t('All columns')}
           </button>
@@ -253,21 +264,40 @@ function SheetEditor({
             {t('Clear columns')}
           </button>
         </div>
+        <p>{t('Choose a position for each checked column. Column 1 is the leftmost in Excel.')}</p>
         <div className="excel-columns-grid">
           {shown.map((i) => (
-            <label key={i} className="excel-check">
-              <input
-                type="checkbox"
-                checked={included.includes(i)}
-                onChange={(e) =>
-                  change({
-                    ...choice,
-                    columns: all.filter((n) => (n === i ? e.target.checked : included.includes(n))),
-                  })
-                }
-              />
-              {sheet.columns[i]}
-            </label>
+            <div key={i} className="excel-column-choice">
+              <label className="excel-check">
+                <input
+                  type="checkbox"
+                  checked={included.includes(i)}
+                  onChange={(e) =>
+                    change({
+                      ...choice,
+                      columns: order.filter((n) =>
+                        n === i ? e.target.checked : included.includes(n),
+                      ),
+                    })
+                  }
+                />
+                {sheet.columns[i]}
+              </label>
+              {included.includes(i) && (
+                <select
+                  aria-label={formatUi(t('Position of {column}'), { column: sheet.columns[i] })}
+                  value={included.indexOf(i) + 1}
+                  disabled={included.length === 1}
+                  onChange={(event) => moveColumn(i, Number(event.target.value) - 1)}
+                >
+                  {included.map((_, index) => (
+                    <option key={index} value={index + 1}>
+                      {index + 1}
+                    </option>
+                  ))}
+                </select>
+              )}
+            </div>
           ))}
         </div>
       </details>

@@ -6,11 +6,13 @@ import { useUiText } from '../interfaceLanguage';
 import { LeanLoading, LeanProblem } from '../LeanShared';
 import type { LeanOwner } from '../leanClient';
 import { useLeanData, type useLeanTask } from '../leanHooks';
+import { extended } from '../controlledMedia/formats';
 import { wordMime } from '../procedureManuals/manual';
 import { previewMedia } from './client';
 import { originalPreview, saveOriginal, type OriginalSelection } from './originals';
 
 const Preview = lazy(() => import('../DrawingPreview'));
+const ExtraPreview = lazy(() => import('../controlledMedia/FilePreview'));
 const WordPreview = lazy(() => import('../procedureManuals/WordPreview'));
 const Attachment = lazy(() =>
   import('../SopMedia').then(({ Attachment }) => ({ default: Attachment })),
@@ -118,6 +120,13 @@ export function OriginalFile({
                 capture={null}
                 reading={{ page: source.page, zoom: 1, top: 0, left: 0 }}
                 labels={{ ...labels, fileError: error, pageError: error }}
+              />
+            ) : type && extended(type) ? (
+              <ExtraPreview
+                type={type}
+                blob={opened.original.blob}
+                encoded={opened.original.encoded}
+                title={title}
               />
             ) : (
               <img alt={title} src={'data:' + type + ';base64,' + opened.original.encoded} />

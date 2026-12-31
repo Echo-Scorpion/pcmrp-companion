@@ -340,10 +340,22 @@
   margin: 0 5px;
   vertical-align: -3px;
 }
+.excel-column-choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 38px;
+  gap: 6px;
+  border-bottom: 1px solid var(--workspace-edge);
+}
+.excel-column-choice select {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
 .excel-columns-grid {
   display: grid;
   gap: 1px 14px;
-  grid-template-columns: repeat(auto-fit, minmax(min(189px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(226px, 100%), 1fr));
   padding: 8px 0;
   max-height: min(27vh, 260px);
   overflow-y: auto;

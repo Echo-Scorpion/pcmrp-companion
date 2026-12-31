@@ -782,6 +782,9 @@ export const workflowMessages = {
   'Picks stay checked when you search again.':
     'Las filas seleccionadas siguen marcadas al volver a buscar.',
   'Choose columns': 'Elegir columnas',
+  'Position of {column}': 'Posición de {column}',
+  'Choose a position for each checked column. Column 1 is the leftmost in Excel.':
+    'Elija la posición de cada columna marcada. La columna 1 es la primera a la izquierda en Excel.',
   'All columns': 'Todas las columnas',
   'Clear columns': 'Desmarcar columnas',
   'Included with this workbook': 'Incluida en este libro',

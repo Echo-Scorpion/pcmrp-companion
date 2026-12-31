@@ -15,10 +15,12 @@ import {
 } from './controlledModel';
 import { ScopeFacts } from './ControlledFacts';
 import type { ControlledDetail, ServiceContext } from './generated/types.gen';
+import { extended, fileTypes, printable, streamed } from './controlledMedia/formats';
 import { wordMime } from './procedureManuals/manual';
 import WordPreview from './procedureManuals/WordPreview';
 import './drawingLibrary.css';
 
+const FilePreview = lazy(() => import('./controlledMedia/FilePreview'));
 const DrawingPreview = lazy(() => import('./DrawingPreview'));
 
 type PageRendered = (page: number, pageCount: number) => void;
@@ -118,12 +120,14 @@ function ImagePreview({
 
 export function OriginalPreview({
   encoded,
+  blob,
   type,
   title,
   context,
   onPageRendered,
 }: {
   encoded: string;
+  blob?: Blob;
   type: string;
   title: string;
   context?: ServiceContext;
@@ -140,8 +144,18 @@ export function OriginalPreview({
     ) : (
       <p role="alert">Reopen Documents to verify this Word file.</p>
     );
-  if (!['application/pdf', 'image/png', 'image/jpeg'].includes(type))
-    return <p role="alert">This original cannot be previewed.</p>;
+  if (extended(type))
+    return (
+      <Suspense fallback={<p role="status">Opening preview…</p>}>
+        <FilePreview
+          type={type}
+          encoded={encoded}
+          blob={blob}
+          title={title}
+          onPageRendered={onPageRendered}
+        />
+      </Suspense>
+    );
   return (
     <div className="cd-preview">
       {type === 'application/pdf' ? (
@@ -332,7 +346,7 @@ function PrintForm({ detail, blank }: { detail: ControlledDetail; blank: boolean
 type Copy = { detail: ControlledDetail; original?: Original; blank: boolean };
 export function PrintedCopy({ detail, original, blank }: Copy) {
   if (!original) return <PrintForm detail={detail} blank={blank} />;
-  if (original.file.media_type === wordMime) return null;
+  if (!printable(original.file.media_type)) return null;
   // Long instructions must not repeat across 64 sheets or squeeze a drawing
   // off its page. Keep all text together and identify the set on each sheet.
   const notes = [
@@ -383,7 +397,8 @@ export function ControlledOutput({
   client: ControlledClient;
   onChanged: () => void;
 }) {
-  const { run, busy, error } = useControlledTask();
+  const { run, busy, error, cancel } = useControlledTask();
+  const [percent, setPercent] = useState<number>();
   const [preview, setPreview] = useState<Original>();
   const previewButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -393,13 +408,14 @@ export function ControlledOutput({
   const { file, pages } = detail.definition;
   const title = reference(detail.publication);
   async function originalForDisplay(signal: AbortSignal) {
-    const original = await client.original(detail, signal);
+    setPercent(undefined);
+    const original = await client.original(detail, signal, setPercent);
     await verifyOutput(client, detail, signal, onChanged);
     return original;
   }
 
   function printCopy(blank: boolean) {
-    if (file?.media_type === wordMime) return;
+    if (file && !printable(file.media_type)) return;
     void run(async (signal) => {
       const fresh = await verifyOutput(client, detail, signal, onChanged);
       const original = file ? await client.original(fresh, signal) : undefined;
@@ -442,10 +458,12 @@ export function ControlledOutput({
             {sourceText(detail.definition)} ·{' '}
             {file.media_type === wordMime
               ? 'DOCX · Word manual'
-              : file.media_type.split('/')[1].toUpperCase() +
-                ' · ' +
-                pages +
-                (pages === 1 ? ' page' : ' pages')}
+              : extended(file.media_type)
+                ? fileTypes[file.media_type][0].toUpperCase()
+                : file.media_type.split('/')[1].toUpperCase() +
+                  ' · ' +
+                  pages +
+                  (pages === 1 ? ' page' : ' pages')}
             {' · '}
             {file.byte_length.toLocaleString()} bytes
           </p>
@@ -489,6 +507,8 @@ export function ControlledOutput({
                 Download opens the original. A supervisor can edit the current manual here and
                 review a new revision.
               </small>
+            ) : !printable(file.media_type) ? (
+              <small>Download saves the complete approved original.</small>
             ) : (
               <button
                 type="button"
@@ -527,11 +547,25 @@ export function ControlledOutput({
         )}
       </div>
       {error && <p role="alert">{error}</p>}
-      {busy && <p role="status">Checking the retained revision…</p>}
+      {busy && (
+        <div className="cd-actions">
+          <p role="status">
+            {file && streamed(file) && percent !== undefined
+              ? 'Reading original · ' + percent + '%'
+              : 'Checking the retained revision…'}
+          </p>
+          {file && streamed(file) && (
+            <button type="button" className="workspace-button" onClick={cancel}>
+              Cancel transfer
+            </button>
+          )}
+        </div>
+      )}
       {preview && (
         <OriginalPreview
           context={client.context}
           encoded={preview.encoded}
+          blob={preview.blob}
           type={preview.file.media_type}
           title={title}
         />

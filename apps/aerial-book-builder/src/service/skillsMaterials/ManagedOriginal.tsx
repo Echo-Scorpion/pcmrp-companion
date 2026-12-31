@@ -37,6 +37,7 @@ function FilePreview({ owner, manual, onRead }: Props) {
     <Suspense fallback={<p role="status">{t('Approved document')}…</p>}>
       <Preview
         encoded={encoded}
+        blob={view.data.blob}
         title={title}
         type={file.media_type}
         context={owner.context}

@@ -50,11 +50,11 @@ export const bomreviewTasks = [
       ],
       [
         'Choose the inspection step',
-        'Select **Link instruction**. For a captured line with a matching job, use **Released operation** to confirm the job ID, route, operation number, station and build date. Two steps may share a name. If no route is available, type the **Operation name** for a named preview only.',
+        'For a Companion procedure, choose **Assign SOP** and search the current approvals. Check the station and part. Saving pins the selected revision to just this line. Use **Link instruction** for a manual reference. For a captured line with a matching job, use **Released operation** to confirm the job ID, route, operation number, station and build date. Two steps may share a name. If no route is available, type the **Operation name** for a named preview only.',
       ],
       [
         'Record the controlled reference',
-        'Check the source document. Enter **Controlled instruction ID** and **Instruction version**. Read the copied line text, enter a useful **Readable fallback**, give a **Link reason** and choose **Save link**. The original BOM comments and line text stay intact.',
+        'Check **Controlled instruction ID** and **Instruction version** against the document. Enter them for a manual link. Read the copied line text, enter a useful **Readable fallback**, give a **Link reason** and choose **Save link**. The original BOM comments and line text stay intact.',
       ],
       [
         'Propose a part for this occurrence',

@@ -305,8 +305,8 @@ export const settingsTasksStories: GuideStories<typeof settingsTasksCaptions> = 
 
     await film.click(open);
     await film.fill(dialog.getByLabel('What would you like to improve?'), message);
-    await expect(include).not.toBeChecked();
-    await film.click(include);
+    await expect(include).toBeChecked();
+    await film.show(include);
     await film.click(dialog.getByLabel('This concerns the comparison'));
     const context = dialog.getByText(/Included above your message/);
     await expect(context).toContainText('Supplier Quotes, comparison · Companion');

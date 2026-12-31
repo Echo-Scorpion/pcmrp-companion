@@ -222,6 +222,7 @@ export function SuggestionsInbox({
                       context={context}
                       identity={row.suggestion_id}
                       review={row.review}
+                      supportsOutcomes={page?.supports_outcomes === true}
                       onCancel={() => setEditing('')}
                       onSaved={() => {
                         setEditing('');

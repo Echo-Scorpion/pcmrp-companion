@@ -3,6 +3,8 @@ import { sameContext } from '../../lib/remoteProtocol';
 import type { LibraryDetail, Organization } from '../controlledLibrary';
 import { cleanScope } from '../controlledModel';
 import { publication } from './draft';
+import { typeForApproval } from '../documentFiling/filing';
+import type { DocumentType } from '../generated/types.gen';
 import {
   confirmRow,
   editRow,
@@ -76,6 +78,7 @@ export async function prepareRevision(
   client: ControlledClient,
   row: Row,
   signal: AbortSignal,
+  types: DocumentType[] = [],
 ): Promise<Row> {
   const prior = row.history?.latest?.publication;
   if (!selected(row) || !prior || prior.status !== 'current' || row.history?.matching)
@@ -99,8 +102,10 @@ export async function prepareRevision(
     row.draft.source === 'Engineering' &&
     !row.draft.reference &&
     !row.draft.sourceVersion;
+  const choice = types.find((item) => item.id === (current.document_type?.id ?? current.kind));
   const next = editRow(row, {
     kind: current.kind,
+    documentType: choice ? typeForApproval(choice) : (current.document_type ?? undefined),
     scope: cleanScope(current.scope),
     ...(inheritSource && {
       source: definition.source!,
@@ -165,7 +170,14 @@ export async function checkFiles(
 }
 
 function organizationKey(org?: Organization | null) {
-  return JSON.stringify([org?.folder ?? null, org?.tags ?? [], org?.review_on ?? null]);
+  return JSON.stringify([
+    org?.folder ?? null,
+    org?.tags ?? [],
+    org?.review_on ?? null,
+    org?.document_type?.id,
+    org?.document_type?.name,
+    org?.document_type?.kind,
+  ]);
 }
 
 function matches(row: Row, detail: LibraryDetail) {

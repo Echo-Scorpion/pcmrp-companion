@@ -173,7 +173,7 @@ async function documents(ui, books, a, b) {
   await button('New revision').click();
   await expect(field('Revision label *')).toHaveValue('B');
   await fill('Source version *', '001.61');
-  await fill('Reason for approval *', 'Drill the fourth hole');
+  await fill('Reason for approval (optional)', 'Drill the fourth hole');
   await fill('Instructions', 'Check all four holes.');
   await field('Review on').fill('2099-01-01');
   await input.setInputFiles(file(b));
@@ -211,7 +211,10 @@ async function documents(ui, books, a, b) {
   await expect(field('Revision label *')).toHaveValue('C');
   await expect(field('Source version *')).toHaveValue('001.60');
   await expect(field('Source version *')).not.toBeEditable();
-  await fill('Reason for approval *', 'Approved the original three-hole plate for new work');
+  await fill(
+    'Reason for approval (optional)',
+    'Approved the original three-hole plate for new work',
+  );
   await fill(
     'Instructions',
     Array.from(

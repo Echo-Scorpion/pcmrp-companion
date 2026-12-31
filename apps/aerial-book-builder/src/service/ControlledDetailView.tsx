@@ -262,7 +262,7 @@ function Replacement(props: DetailProps & { detail: LibraryDetail; close: () => 
             same work. Revision {p.label} and its history will stay in place.
           </p>
           <p className="cd-preserve">
-            <strong>Reason for approval</strong> · {latest.publication.reason}
+            <strong>Reason for approval</strong> · {latest.publication.reason || 'None provided'}
           </p>
           <p className="cd-preserve">{latest.definition.instructions}</p>
           {forms ? (
@@ -319,7 +319,7 @@ export function ControlledDetailView(props: DetailProps) {
       <div className="cd-heading">
         <div>
           <p className="cd-kicker">
-            {documentKinds[p.kind]} · {reference(p)}
+            {p.document_type?.name ?? documentKinds[p.kind]} · {reference(p)}
           </p>
           <h2>{p.title}</h2>
         </div>
@@ -505,7 +505,7 @@ export function ControlledDetailView(props: DetailProps) {
         <p>
           Approved by <Attribution actor={p.approved} />
         </p>
-        <p className="cd-preserve">{p.reason}</p>
+        {p.reason && <p className="cd-preserve">{p.reason}</p>}
       </div>
       <ControlledOutput detail={detail} client={client} onChanged={retry} />
       {forms && (

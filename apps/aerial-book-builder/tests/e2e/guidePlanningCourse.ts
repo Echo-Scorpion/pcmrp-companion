@@ -26,7 +26,7 @@ export const filmPlanningCourse: GuideStory = async (film, page) => {
 
   film.chapter('Find the ten plates due Friday');
   await film.click(nav(page, 'Sales Orders'));
-  await film.click(button(page, 'Companion orders'));
+  await film.click(button(page, 'Orders'));
   await film.click(button(page, 'CS-000015'));
   const sales = page.getByRole('region', { name: 'Delivery schedule' });
   await film.show(sales.getByText('Blanket · 40 unreleased', { exact: true }));

@@ -1,3 +1,4 @@
+import { DocumentInput } from '../controlledMedia/DocumentInput';
 import { useLayoutEffect, useRef, useState } from 'react';
 import type { ProcedureContent } from '../generated/types.gen';
 import { useUiText } from '../interfaceLanguage';
@@ -332,16 +333,16 @@ export function AutomaticVideo({
             <button type="button" disabled={disabled} onClick={() => captions.current?.click()}>
               {t('Draft from captions')}
             </button>
-            <input
+            <DocumentInput
               hidden
               ref={captions}
-              type="file"
               accept=".vtt,.srt,text/vtt,application/x-subrip"
               onChange={(event) => {
                 const file = event.currentTarget.files?.[0];
                 event.currentTarget.value = '';
                 if (file) void prepare(file);
               }}
+              disabled={disabled}
             />
           </div>
           <small>

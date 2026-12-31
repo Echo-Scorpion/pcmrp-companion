@@ -5,6 +5,7 @@ from collections import ChainMap
 
 from pydantic import Field
 
+from .bom_active import ACTIVE_BOMS, ACTIVE_DESIGN_EVENT, REVISION_LINEAGE, saved_through
 from .bom_compare import raw
 from .bom_editor import _digest
 from .bom_items import proposal_lines
@@ -54,7 +55,8 @@ def with_design_parts(reader, db):
     records = db.execute(
         "SELECT DISTINCT ON(parent_part_number) parent_part_number,details->>'description' AS description,"
         "details->>'unit' AS unit,details->>'category' AS category,details->>'basis' AS basis "
-        "FROM companion_service.bom_workspace_events WHERE action IN ('duplicate','describe_design','create_bom') "
+        "FROM companion_service.bom_workspace_events e WHERE action IN ('duplicate','describe_design','create_bom') "
+        f"AND {ACTIVE_DESIGN_EVENT} "
         "ORDER BY parent_part_number,revision DESC"
     )
     parts, categories = {}, {}
@@ -105,8 +107,8 @@ def source_template(db, reader, header, source, rows):
 
 def copy_metadata(db, parent, rows):
     record = db.execute(
-        "SELECT details->'native_occurrences' AS occurrences FROM companion_service.bom_workspace_events "
-        "WHERE parent_part_number=%s AND action='duplicate' LIMIT 1",
+        "SELECT details->'native_occurrences' AS occurrences FROM companion_service.bom_workspace_events e "
+        f"WHERE parent_part_number=%s AND action='duplicate' AND {ACTIVE_DESIGN_EVENT} ORDER BY revision DESC LIMIT 1",
         (parent,),
     ).fetchone()
     known = (record or {}).get("occurrences") or {}
@@ -167,7 +169,10 @@ def change_design(db, reader, actor, q):
             reject()
         if header["source_routing"]["state"] == "ambiguous":
             reject(409, "bom_native_group_ambiguous")
-        basis = _digest(["new-design", dest, q.parent_part_number, q.source_fingerprint, q.expected_revision])
+        start_revision = saved_through(db, dest, "") + 1
+        basis = _digest(
+            ["new-design", dest, q.parent_part_number, q.source_fingerprint, q.expected_revision, start_revision]
+        )
         try:
             metadata = source_template(db, reader, header, source, rows)
         except InvalidItemNumber:
@@ -191,7 +196,7 @@ def change_design(db, reader, actor, q):
             variant=dest,
             native_occurrences=metadata,
         )
-        event(db, actor, dest, "", 1, "duplicate", "preliminary", details)
+        event(db, actor, dest, "", start_revision, "duplicate", "preliminary", details)
         reader = with_design_parts(reader, db)
         target, _, previous = structure(reader, db, dest)
     else:
@@ -205,7 +210,7 @@ def change_design(db, reader, actor, q):
             basis=header["source_fingerprint"],
             reason="Edited new assembly description",
         )
-        event(db, actor, dest, "", current["revision"] + 1, "describe_design", "preliminary", details)
+        event(db, actor, dest, "", saved_through(db, dest, "") + 1, "describe_design", "preliminary", details)
         target, previous = header | {"description": description}, current
 
     fields = dict(
@@ -270,9 +275,7 @@ def create_design(db, reader, actor, q):
             reject(409, "stale_bom")
         if (
             reader.parents_with_components([dest])
-            or db.execute(
-                "SELECT 1 FROM companion_service.preliminary_bom_revisions WHERE parent_part_number=%s LIMIT 1", (dest,)
-            ).fetchone()
+            or db.execute(f"SELECT 1 FROM {ACTIVE_BOMS} WHERE parent_part_number=%s LIMIT 1", (dest,)).fetchone()
         ):
             reject(409, "bom_number_exists")
         part_ecn = latest_part_ecn(db, dest)
@@ -287,7 +290,7 @@ def create_design(db, reader, actor, q):
             actor,
             dest,
             target["source_revision"],
-            1,
+            saved_through(db, dest, target["source_revision"]) + 1,
             "create_first_bom",
             "preliminary",
             dict(
@@ -302,15 +305,16 @@ def create_design(db, reader, actor, q):
         unit = validate_text(q.unit, 6, True)
         check_available_number(db, reader, dest)
         check_category(db, reader, actor, None, {"part_type": q.part_type})
+        start_revision = saved_through(db, dest, "") + 1
         details = dict(
             description=description,
             unit=unit,
             category=q.part_type,
             assigned_type=q.part_type,
-            basis=_digest(["new-assembly", dest]),
+            basis=_digest(["new-assembly", dest, start_revision]),
             reason="Created a new assembly BOM",
         )
-        event(db, actor, dest, "", 1, "create_bom", "preliminary", details)
+        event(db, actor, dest, "", start_revision, "create_bom", "preliminary", details)
         designs = with_design_parts(reader, db)
         target, _, _ = structure(designs, db, dest)
     candidate = DesignLines(
@@ -333,8 +337,9 @@ def create_design(db, reader, actor, q):
 
 def assigned_design_type(db, number):
     row = db.execute(
-        "SELECT details->>'assigned_type' AS name FROM companion_service.bom_workspace_events "
-        "WHERE parent_part_number=%s AND action IN ('create_bom','duplicate') ORDER BY saved_at LIMIT 1",
+        "SELECT details->>'assigned_type' AS name FROM companion_service.bom_workspace_events e "
+        "WHERE parent_part_number=%s AND action IN ('create_bom','duplicate') "
+        f"AND {ACTIVE_DESIGN_EVENT} ORDER BY revision DESC LIMIT 1",
         (number,),
     ).fetchone()
     return row["name"] if row else None
@@ -345,10 +350,18 @@ def first_bom_intent(db, number, series, version):
     if not version:
         return None
     row = db.execute(
-        "SELECT e.details FROM companion_service.bom_workspace_events e WHERE e.parent_part_number=%s "
-        "AND e.source_revision=%s AND e.action='create_first_bom' AND e.revision<=%s AND NOT EXISTS ("
-        "SELECT 1 FROM companion_service.bom_workspace_events v WHERE v.parent_part_number=e.parent_part_number "
-        "AND v.source_revision=e.source_revision AND v.action='verify' AND v.revision<%s) LIMIT 1",
-        (number, series, version, version),
+        f"""WITH RECURSIVE candidates AS (
+               SELECT revision,details FROM companion_service.bom_workspace_events
+                WHERE parent_part_number=%(part)s AND source_revision=%(series)s
+                  AND action='create_first_bom' AND revision<=%(revision)s
+                  AND NOT EXISTS (
+                      SELECT 1 FROM companion_service.bom_workspace_events v
+                       WHERE v.parent_part_number=%(part)s AND v.source_revision=%(series)s
+                         AND v.action='verify' AND v.revision<%(revision)s
+                  )
+           ), {REVISION_LINEAGE}
+           SELECT details FROM candidates JOIN lineage USING (revision)
+            ORDER BY revision DESC LIMIT 1""",
+        {"part": number, "series": series, "revision": version},
     ).fetchone()
     return row["details"] if row else None

@@ -1,7 +1,7 @@
 import { formatUi } from './interfaceLanguage/issue';
 import { issueText } from './interfaceLanguage/issue';
 import { useUiText } from './interfaceLanguage';
-import { useId, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { ListPlus, Check, Printer, Minus } from 'lucide-react';
 import type { LeanVersion } from './generated/types.gen';
 import type { LeanOwner } from './leanClient';
@@ -40,6 +40,8 @@ export function KanbanPrint({
   const [size, setSize] = useLeanDraft<KanbanSize>(['label-size'], 'standard');
   const [template, setTemplate] = useLeanDraft<KanbanLayout>(['label-template'], 'both');
   const [paper, setPaper] = useLeanDraft<'letter' | 'a4'>(['kanban-paper'], 'letter');
+  const [cutLines, setCutLines] = useLeanDraft<boolean>(['kanban-cut-lines'], true);
+  const preview = useRef<HTMLDivElement>(null);
   const [pencil, setPencil] = useState<boolean>();
   const [target, setTarget] = useState<'card' | KanbanTarget>('card');
   const [secondAction, setSecondAction] = useState<KanbanTarget>();
@@ -56,7 +58,7 @@ export function KanbanPrint({
       error = String(reason instanceof Error ? issueText(reason, t) : reason);
     }
   }
-  const options = { rows, size, template, pencil, copies, paper, target, secondary };
+  const options = { rows, size, template, pencil, copies, paper, target, secondary, cutLines };
   const problem = printProblem(options, t);
   const pieces = problem ? 0 : printLabels(options).length;
   const sheets = Math.ceil(pieces / capacity[size]);
@@ -223,6 +225,16 @@ export function KanbanPrint({
                     </select>
                   </label>
                 )}
+                {size !== 'a4' && (
+                  <label className="lean-check">
+                    <input
+                      type="checkbox"
+                      checked={cutLines}
+                      onChange={(event) => setCutLines(event.target.checked)}
+                    />
+                    {t('Print cut lines')}
+                  </label>
+                )}
                 <div className="kb-totals">
                   <b>
                     {rows.length} {rows.length === 1 ? t('card ID') : t('card IDs')} · {pieces}{' '}
@@ -336,13 +348,49 @@ export function KanbanPrint({
               </section>
             )}
             {!problem && (
-              <div
-                className="lean-preview kb-print-preview"
-                tabIndex={0}
-                aria-label={t('Printable sheets')}
-              >
-                <KanbanSheets {...options} />
-              </div>
+              <>
+                <div className="kb-paper-tools">
+                  <strong>{t('Printable sheets')}</strong>
+                  <span>
+                    {size === 'a4'
+                      ? t('Full sheet · no trimming')
+                      : cutLines
+                        ? t('Cut along the dashed lines at actual size.')
+                        : t('Cut lines off')}
+                  </span>
+                  {sheets > 1 && (
+                    <label>
+                      {t('Go to sheet')}{' '}
+                      <select
+                        value=""
+                        onChange={(e) => {
+                          const sheet = preview.current?.querySelector<HTMLElement>(
+                            '[data-page="' + e.target.value + '"]',
+                          );
+                          sheet?.scrollIntoView({ block: 'start', inline: 'nearest' });
+                        }}
+                      >
+                        <option value="" disabled>
+                          {t('Choose a sheet')}
+                        </option>
+                        {Array.from({ length: sheets }, (_, i) => (
+                          <option key={i} value={i + 1}>
+                            {i + 1} / {sheets}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  )}
+                </div>
+                <div
+                  ref={preview}
+                  className="lean-preview kb-print-preview"
+                  tabIndex={0}
+                  aria-label={t('Printable sheets')}
+                >
+                  <KanbanSheets {...options} />
+                </div>
+              </>
             )}
           </>
         )}

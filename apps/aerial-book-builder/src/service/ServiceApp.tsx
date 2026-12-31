@@ -1,3 +1,4 @@
+import { PageBackContext, type PageBack } from './documentFiling/workspaceBack';
 import { isBomEditorPage, isSystemPage, workflowLabels } from './workspacePages';
 import { WorkspacePanel } from './WorkspacePanel';
 import { companyScreens } from './companyScreens';
@@ -283,6 +284,7 @@ function EnrolledService({
   const shortcut = useRef<Shortcut | null>(null);
   const shortageRequest = useRef(0);
   const [canGoBack, setCanGoBack] = useState(false);
+  const [pageBack, registerBack] = useState<PageBack | null>(null);
   const [settingsSection, setSettingsSection] = useState<SettingsSection>('types');
   const profile = actorSid && !accessBlocked ? instanceId + '/' + actorSid : undefined;
   const sessionWork = useMemo(
@@ -393,6 +395,9 @@ function EnrolledService({
       area === 'users' ||
       area === 'suggestions' ||
       area === 'systems' ||
+      area === 'tags' ||
+      area === 'document-types' ||
+      area === 'workstations' ||
       area === 'navigation'
     ) {
       setSettingsSection(area);
@@ -438,6 +443,7 @@ function EnrolledService({
   }
   function goBack() {
     if (inventory.getSnapshot().blocked) return;
+    if (pageBack?.page === currentTab.current) return pageBack.run();
     if (
       bomNavigation.current?.isSaving() &&
       (isBomEditorPage(currentTab.current) || isBomEditorPage(history.current.at(-1)?.location.tab))
@@ -679,7 +685,7 @@ function EnrolledService({
         }
         onIntent={prepareScreen}
         onNavigate={openWorkflow}
-        canGoBack={canGoBack && !accessBlocked}
+        canGoBack={(canGoBack || pageBack?.page === tab) && !accessBlocked}
         onBack={goBack}
         suggestions={
           actorSid &&
@@ -722,6 +728,7 @@ function EnrolledService({
                 trigger={suggestionButton}
                 access={access}
                 screen={tab}
+                section={tab === 'settings' ? settingsSection : undefined}
                 desktopVersion={desktopVersion}
                 onAccessChanged={inventory.refreshAccess}
                 onSent={() => setSuggestionRevision((n) => n + 1)}
@@ -1035,7 +1042,9 @@ function EnrolledService({
                             access={access}
                             refresh={inventory.refreshAccess}
                           >
-                            {desktop}
+                            <PageBackContext.Provider value={registerBack}>
+                              {desktop}
+                            </PageBackContext.Provider>
                           </InterfaceLanguageFrame>
                         </CompanyNavigation.Provider>
                       </GuideModeContext.Provider>

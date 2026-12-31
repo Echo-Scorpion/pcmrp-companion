@@ -881,3 +881,83 @@
     position: static;
   }
 }
+
+/* The dashed rules sit on the physical edges and extend into the 2 mm gap.
+   Use printed borders so turning off background graphics leaves the lines visible. */
+.kb-piece {
+  position: relative;
+  width: max-content;
+  break-inside: avoid;
+}
+.kb-piece:has(.kb-cut-lines) .kb-ticket {
+  border-color: transparent;
+}
+.kb-cut-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: #16222d;
+}
+.kb-cut-lines::before,
+.kb-cut-lines::after {
+  content: '';
+  position: absolute;
+}
+.kb-cut-lines::before {
+  inset: 0 -0.85mm;
+  border-block: 0.65pt dashed currentColor;
+}
+.kb-cut-lines::after {
+  inset: -0.85mm 0;
+  border-inline: 0.65pt dashed currentColor;
+}
+.kb-paper-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.91rem;
+}
+.kb-paper-tools span {
+  color: var(--workspace-muted);
+}
+.kb-paper-tools label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-inline-start: auto;
+}
+@media screen {
+  .kb-print-preview .kb-sheet {
+    position: relative;
+    box-sizing: border-box;
+    background: #fff;
+    width: 8.5in;
+    min-height: 11in;
+    padding: 0.4in;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 28%);
+    scroll-margin-top: 1rem;
+  }
+  .kb-print-preview .kb-sheets[data-paper='a4'] .kb-sheet {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 9mm;
+  }
+  .kb-print-preview .kb-sheets[data-paper='full'] .kb-sheet {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 0;
+  }
+  .kb-print-preview .kb-sheets:not([data-paper='full']) .kb-sheet::before {
+    position: absolute;
+    content: attr(data-page);
+    bottom: 2mm;
+    inset-inline: 0;
+    color: #4a5662;
+    font:
+      9pt Arial,
+      sans-serif;
+    text-align: center;
+  }
+}

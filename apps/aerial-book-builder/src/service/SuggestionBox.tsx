@@ -1,18 +1,24 @@
-import { useEffect, useRef, useState, type Ref } from 'react';
+import { useContext, useEffect, useRef, useState, type Ref } from 'react';
 import { MessageSquarePlus, Send } from 'lucide-react';
 import { counter, sameContext } from '../lib/remoteProtocol';
 import { submitServiceSuggestion } from './client';
 import type { UserAccessResponse } from './generated/types.gen';
-import { suggestionContext, suggestionText } from './suggestionContext';
+import {
+  suggestionContext,
+  suggestionTasks,
+  suggestionText,
+  type SuggestionDetails,
+} from './suggestionContext';
 import type { Workflow } from './workspacePages';
 import { MySuggestions } from './MySuggestions';
-import { useSessionWork } from './sessionWork';
+import { SessionWorkContext, useSessionWork } from './sessionWork';
 import './suggestions.css';
 
 export function SuggestionBox({
   access,
   trigger,
   screen,
+  section,
   desktopVersion,
   onAccessChanged,
   onSent,
@@ -20,6 +26,7 @@ export function SuggestionBox({
   access: UserAccessResponse | null;
   trigger?: Ref<HTMLButtonElement>;
   screen: Workflow;
+  section?: SuggestionDetails['section'];
   desktopVersion?: string;
   onAccessChanged: () => Promise<void>;
   onSent: () => void;
@@ -30,7 +37,18 @@ export function SuggestionBox({
   const [command, setCommand] = useState<{ id: string; message: string } | null>(null);
   const [message, setMessage] = useState('');
   const [source, setSource] = useState(screen);
-  const [includeScreen, setIncludeScreen] = useState(false);
+  const [includeScreen, setIncludeScreen] = useState(true);
+  const [details, setDetails] = useState<SuggestionDetails>({});
+  const session = useContext(SessionWorkContext);
+  // Keep just one prior section in memory, scoped to this signed-in SuggestionBox.
+  const lastPage = useRef<{ current?: Workflow; previous?: Workflow }>({});
+  const allowed = access?.permissions.submit_suggestions === true;
+  useEffect(() => {
+    if (!allowed) lastPage.current = {};
+    else if (lastPage.current.current !== screen) {
+      lastPage.current = { current: screen, previous: lastPage.current.current };
+    }
+  }, [allowed, screen]);
   const [comparison, setComparison] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
@@ -55,7 +73,7 @@ export function SuggestionBox({
 
   if (access?.permissions.submit_suggestions !== true) return null;
   const context = access.context;
-  const preview = suggestionContext(source, desktopVersion, comparison);
+  const preview = suggestionContext(source, desktopVersion, comparison, details);
   const { text, length, valid: canSend } = suggestionText(message, includeScreen ? preview : '');
 
   async function send() {
@@ -100,7 +118,8 @@ export function SuggestionBox({
       }
       setCommand(null);
       setMessage('');
-      setIncludeScreen(false);
+      setIncludeScreen(true);
+      setDetails({});
       setComparison(false);
       dialog.current?.close();
       setSent(true);
@@ -128,9 +147,18 @@ export function SuggestionBox({
         aria-haspopup="dialog"
         onClick={() => {
           setSent(false);
-          if (!message && !command && !includeScreen) {
+          if (!message && !command) {
+            const activeArea = screen === 'settings' ? section : screen;
+            const markers = session?.snapshot().filter((item) => item.area === activeArea) ?? [];
+            const work = markers.some((item) => item.state === 'pending')
+              ? 'pending'
+              : markers.some((item) => item.state === 'draft')
+                ? 'draft'
+                : undefined;
+            setDetails({ previous: lastPage.current.previous, role: access.role, section, work });
             setSource(screen);
             setComparison(false);
+            setIncludeScreen(true);
           }
           dialog.current?.showModal();
         }}
@@ -175,7 +203,7 @@ export function SuggestionBox({
               }}
             />
             <div id="suggestion-help" className="suggestion-help">
-              Your suggestion goes to the Companion administrator.
+              The administrator sees your signed-in account and when you sent the suggestion.
               <span>{length.toLocaleString()} / 4,000</span>
             </div>
             {preview && (
@@ -198,10 +226,35 @@ export function SuggestionBox({
                     This concerns the comparison
                   </label>
                 )}
+                {includeScreen && (
+                  <label className="suggestion-task">
+                    What were you doing?
+                    <select
+                      value={details.task ?? ''}
+                      onChange={(event) =>
+                        setDetails({
+                          ...details,
+                          task: (event.target.value || undefined) as SuggestionDetails['task'],
+                        })
+                      }
+                    >
+                      <option value="">Optional</option>
+                      {Object.entries(suggestionTasks).map(([id, label]) => (
+                        <option value={id} key={id}>
+                          {label}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                )}
                 <p aria-live="polite">
                   {includeScreen ? 'Included above your message' : 'Optional preview'} · {preview}
                 </p>
-                <p>Only this line is added. No screen contents or screenshots are attached.</p>
+                <p>
+                  {includeScreen
+                    ? 'Only this line is added. No screen contents or screenshots are attached.'
+                    : 'Only your message will be sent with your account and submission time.'}
+                </p>
               </fieldset>
             )}
             {length > 4000 && (

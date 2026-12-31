@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ArrowLeft, ChevronLeft, ChevronRight, Copy, Search } from 'lucide-react';
-import { salesList, salesSource, type SalesSession } from './salesClient';
-import type { SalesSummary } from './generated/types.gen';
+import { salesOrders, salesSource, type SalesSession } from './salesClient';
+import type { SalesSummary, SalesRegisterQuery } from './generated/types.gen';
 import { label, pageSize, useSalesFilter, useSalesRead, type Propose } from './salesState';
 
 type Page = { active: boolean; seller: SalesSession };
@@ -114,84 +114,61 @@ export function SalesNotice({
   );
 }
 
-export function SalesSourceRegister({ active, seller, propose }: Page & { propose: Propose }) {
-  const [search, setSearch] = useState('');
+function ImportedOrder({
+  active,
+  seller,
+  propose,
+  order,
+  generation,
+  back,
+}: Page & { propose: Propose; order: string; generation: string; back: () => void }) {
   const [offset, setOffset] = useState(0);
-  const [source, setSource] = useState<{
-    number: string;
-    generation: string;
-    listOffset: number;
-  }>();
-  const order = source?.number;
   const [selected, setSelected] = useState<string[]>([]);
-  const query = useSalesFilter(search);
-  const { data, error, retry } = useSalesRead(active && query !== undefined, seller, salesSource, {
-    query: order ? '' : query,
+  const { data, error, retry } = useSalesRead(active, seller, salesSource, {
     order_number: order,
     offset,
     limit: pageSize,
   });
-  const changed = source && data && data.generation_id !== source.generation;
-  function pickOrder(number?: string) {
-    setSource(
-      number && data ? { number, generation: data.generation_id, listOffset: offset } : undefined,
-    );
-    setSelected([]);
-    setOffset(number ? 0 : (source?.listOffset ?? 0));
-  }
+  const changed = data && data.generation_id !== generation;
   return (
-    <section className="sales-section" aria-label="pc/MRP orders">
+    <section className="sales-section" aria-label="Imported sales order">
       <div className="sales-tools">
-        {order ? (
-          <>
-            <button type="button" className="settings-button" onClick={() => pickOrder()}>
-              <ArrowLeft size={15} /> All open orders
-            </button>
-            <h2>{order}</h2>
-            {!changed && data && data.total > 0 && (
-              <button
-                className="workspace-primary"
-                type="button"
-                disabled={(selected.length || data.total) > 100}
-                onClick={() =>
-                  propose({
-                    action: 'duplicate',
-                    generation: data.generation_id,
-                    template: { source: 'pcmrp', order_number: order, revision: null, selected },
-                  })
-                }
-              >
-                <Copy size={15} />{' '}
-                {selected.length
-                  ? 'Copy selected (' + selected.length + ')'
-                  : 'Copy all open lines'}{' '}
-                to draft
-              </button>
-            )}
-          </>
-        ) : (
-          <SalesSearchBox
-            value={search}
-            change={(text) => {
-              setSearch(text);
-              setOffset(0);
-            }}
-          />
+        <button type="button" className="settings-button" onClick={back}>
+          <ArrowLeft size={15} />
+          Back to orders
+        </button>
+        <h2>{order}</h2>
+        {!changed && data && data.total > 0 && (
+          <button
+            className="workspace-primary"
+            type="button"
+            disabled={(selected.length || data.total) > 100}
+            onClick={() =>
+              propose({
+                action: 'duplicate',
+                generation: data.generation_id,
+                template: { source: 'pcmrp', order_number: order, revision: null, selected },
+              })
+            }
+          >
+            <Copy size={15} />{' '}
+            {selected.length ? 'Copy selected (' + selected.length + ')' : 'Copy all open lines'} to
+            draft
+          </button>
         )}
         {data && <SalesPager offset={offset} total={data.total} change={setOffset} />}
       </div>
       <div className="sales-scroll sales-results">
         <p className="sales-description">
-          {order
-            ? 'Choose up to 100 lines across pages. A draft copies the ordered quantities and starts with no deliveries.'
-            : 'Open an order number to copy lines into a new draft. These pc/MRP lines are read only. Find saved drafts in Companion orders.'}
-          {order && data && data.total > 100 && !selected.length && (
+          Imported from pc/MRP. Open lines are read only. Choose up to 100 across pages to start a
+          new draft using the ordered quantities and no deliveries.
+          {data && data.total > 100 && !selected.length && (
             <strong> Select lines to enable copying.</strong>
           )}
-          {data && <span> Snapshot {new Date(data.captured_at).toLocaleString()}</span>}
+          {data && <span> As of {new Date(data.captured_at).toLocaleString()}</span>}
         </p>
         {changed ? (
-          <SalesNotice error="The pc/MRP snapshot changed. Return to All open orders and select the lines again." />
+          <SalesNotice error="The import changed. Go back to orders and select the lines again." />
         ) : !data ? (
           <SalesNotice error={error} retry={retry} />
         ) : !data.items.length ? (
@@ -199,32 +176,20 @@ export function SalesSourceRegister({ active, seller, propose }: Page & { propos
             empty={
               offset
                 ? 'Return to the first page to see the current results.'
-                : order
-                  ? 'This order has no open lines.'
-                  : search
-                    ? 'No open lines match this search.'
-                    : 'No open pc/MRP lines. Choose New draft to start an order.'
-            }
-            reset={
-              !order && search
-                ? () => {
-                    setSearch('');
-                    setOffset(0);
-                  }
-                : undefined
+                : 'This order has no open lines.'
             }
           />
         ) : (
           <div
             className="sales-table-wrap"
             role="region"
-            aria-label="Open pc/MRP lines"
+            aria-label="Open order lines"
             tabIndex={0}
           >
             <table className="workspace-data sales-table">
               <thead>
                 <tr>
-                  <th scope="col">{order ? 'Copy' : 'Sales order'}</th>
+                  <th scope="col">Copy</th>
                   <th scope="col">Customer / PO</th>
                   <th scope="col">Part / serial</th>
                   <th scope="col">Required</th>
@@ -244,33 +209,19 @@ export function SalesSourceRegister({ active, seller, propose }: Page & { propos
                 {data.items.map((line, index) => (
                   <tr key={line.source_line_id}>
                     <th scope="row">
-                      {order ? (
-                        <input
-                          type="checkbox"
-                          aria-label={
-                            'Copy line ' + (offset + index + 1) + ' · ' + line.part_number
-                          }
-                          checked={selected.includes(line.source_line_id)}
-                          disabled={
-                            selected.length >= 100 && !selected.includes(line.source_line_id)
-                          }
-                          onChange={(event) =>
-                            setSelected(
-                              event.target.checked
-                                ? [...selected, line.source_line_id]
-                                : selected.filter((id) => id !== line.source_line_id),
-                            )
-                          }
-                        />
-                      ) : (
-                        <button
-                          type="button"
-                          className="workspace-part-number"
-                          onClick={() => pickOrder(line.order_number)}
-                        >
-                          {line.order_number}
-                        </button>
-                      )}
+                      <input
+                        type="checkbox"
+                        aria-label={'Copy line ' + (offset + index + 1) + ' · ' + line.part_number}
+                        checked={selected.includes(line.source_line_id)}
+                        disabled={selected.length >= 100 && !selected.includes(line.source_line_id)}
+                        onChange={(event) =>
+                          setSelected(
+                            event.target.checked
+                              ? [...selected, line.source_line_id]
+                              : selected.filter((id) => id !== line.source_line_id),
+                          )
+                        }
+                      />
                       {line.ordered_on && <small>{line.ordered_on}</small>}
                     </th>
                     <td>
@@ -309,19 +260,37 @@ export function SalesSourceRegister({ active, seller, propose }: Page & { propos
   );
 }
 
-export function SalesRegister({ active, seller, open }: Page & { open: (id: string) => void }) {
+export function SalesRegister({
+  active,
+  seller,
+  open,
+  propose,
+}: Page & { open: (id: string) => void; propose: Propose }) {
+  const [selected, select] = useState<{ number: string; generation: string }>();
   const [search, setSearch] = useState('');
   const [offset, setOffset] = useState(0);
   const [status, setStatus] = useState<SalesSummary['status'] | ''>('');
+  const [origin, setOrigin] = useState<NonNullable<SalesRegisterQuery['origin']>>('all');
   const query = useSalesFilter(search);
-  const { data, error, retry } = useSalesRead(active && query !== undefined, seller, salesList, {
-    query,
-    status: status || null,
-    offset,
-    limit: pageSize,
-  });
+  const { data, error, retry } = useSalesRead(
+    active && !selected && query !== undefined,
+    seller,
+    salesOrders,
+    { query, status: status || null, origin, offset, limit: pageSize },
+  );
+  if (selected)
+    return (
+      <ImportedOrder
+        active={active}
+        seller={seller}
+        order={selected.number}
+        generation={selected.generation}
+        back={() => select(undefined)}
+        propose={propose}
+      />
+    );
   return (
-    <section className="sales-section" aria-label="Companion orders">
+    <section className="sales-section" aria-label="Order register">
       <div className="sales-tools">
         <SalesSearchBox
           value={search}
@@ -330,6 +299,20 @@ export function SalesRegister({ active, seller, open }: Page & { open: (id: stri
             setOffset(0);
           }}
         />
+        <label>
+          Order source
+          <select
+            value={origin}
+            onChange={(e) => {
+              setOrigin(e.target.value as typeof origin);
+              setOffset(0);
+            }}
+          >
+            <option value="all">All sources</option>
+            <option value="imported">Imported</option>
+            <option value="companion">Created here</option>
+          </select>
+        </label>
         <label>
           Status
           <select
@@ -351,8 +334,8 @@ export function SalesRegister({ active, seller, open }: Page & { open: (id: stri
       </div>
       <div className="sales-scroll sales-results">
         <p className="sales-description">
-          Open an order number for its schedule and revision history. Search includes the original
-          PO for copied orders. The table shows the current customer PO.
+          Open an order to see its lines. Imported orders show open lines from the latest capture.{' '}
+          {data && <span>Imported as of {new Date(data.captured_at).toLocaleString()}</span>}
         </p>
         {!data ? (
           <SalesNotice error={error} retry={retry} />
@@ -361,15 +344,16 @@ export function SalesRegister({ active, seller, open }: Page & { open: (id: stri
             empty={
               offset
                 ? 'Return to the first page to see the current results.'
-                : search || status
+                : search || status || origin !== 'all'
                   ? 'No orders match these filters.'
-                  : 'No Companion orders yet. Start a draft or copy a pc/MRP order.'
+                  : 'No orders yet. Choose New draft to start one.'
             }
             reset={
-              search || status
+              search || status || origin !== 'all'
                 ? () => {
                     setSearch('');
                     setStatus('');
+                    setOrigin('all');
                     setOffset(0);
                   }
                 : undefined
@@ -379,7 +363,7 @@ export function SalesRegister({ active, seller, open }: Page & { open: (id: stri
           <div
             className="sales-table-wrap"
             role="region"
-            aria-label="Companion order list"
+            aria-label="Sales order list"
             tabIndex={0}
           >
             <table className="workspace-data sales-table">
@@ -398,23 +382,37 @@ export function SalesRegister({ active, seller, open }: Page & { open: (id: stri
               </thead>
               <tbody>
                 {data.items.map((order) => (
-                  <tr key={order.order_id}>
+                  <tr
+                    key={
+                      'order_id' in order
+                        ? 'local/' + order.order_id
+                        : 'imported/' + order.order_number
+                    }
+                  >
                     <th scope="row">
                       <button
                         type="button"
                         className="workspace-part-number"
-                        onClick={() => open(order.order_id)}
+                        onClick={() =>
+                          'order_id' in order
+                            ? open(order.order_id)
+                            : select({ number: order.order_number, generation: data.generation_id })
+                        }
                       >
                         {order.order_number}
                       </button>
-                      <small>Rev {order.revision}</small>
+                      <small>
+                        {'order_id' in order ? 'Created here · Rev ' + order.revision : 'Imported'}
+                      </small>
                     </th>
                     <td>
-                      <span data-status={order.status}>{label[order.status]}</span>
+                      <span data-status={order.status ?? 'open'}>
+                        {label[order.status ?? 'open']}
+                      </span>
                     </td>
                     <td>{order.customer || 'Customer needed'}</td>
                     <td>{order.customer_po || '—'}</td>
-                    <td>{order.ordered_on}</td>
+                    <td>{order.ordered_on ?? '—'}</td>
                     <td>{order.due_on ?? '—'}</td>
                     <td className="sales-num">{order.line_count}</td>
                   </tr>

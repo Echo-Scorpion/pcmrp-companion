@@ -20,7 +20,7 @@ export const systemCatalog = {
   ],
   procedures: [
     'Procedures',
-    'Production',
+    'Engineering',
     'Publish step-by-step work instructions and keep a record of checks.',
   ],
   skills: [

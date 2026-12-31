@@ -105,6 +105,19 @@ type Document = {
 };
 type Request = { part: string; remember?: boolean };
 
+const restartMessage =
+  'In BOM Editor, choose Find BOMs, then New BOM to review the change from Part to Assembly again.';
+
+function needsFirstBomRestart(bom: EngineeringBom) {
+  return (
+    bom.declined_through != null &&
+    !bom.draft &&
+    !bom.new_design &&
+    bom.part_kind === 'P' &&
+    !bom.source_lines.length
+  );
+}
+
 function fromBom(bom: EngineeringBom): Document {
   const useCaptured = usesCapturedLines(bom);
   return {
@@ -313,11 +326,14 @@ function Workspace({
     doc.bom.draft.source_fingerprint !== doc.bom.source_fingerprint &&
     !doc.restarted;
   const awaitingCapture = doc?.bom.native_release?.state === 'awaiting_capture';
-  const editable = canEdit && !awaitingCapture && !stale && !saving && !load;
+  const restartFirstBom = !!doc && needsFirstBomRestart(doc.bom);
+  const mayEditBom = canEdit && !awaitingCapture && !restartFirstBom;
+  const editable = mayEditBom && !stale && !saving && !load;
   function request(part: string, refresh = false) {
     if (saving) return;
     if (!refresh && screen === 'document' && part === doc?.bom.parent_part_number) return;
-    if (!refresh && part === doc?.bom.parent_part_number) {
+    // New BOM can replace a declined first draft while the catalog is open.
+    if (!refresh && part === doc?.bom.parent_part_number && !restartFirstBom) {
       onNavigateWithin();
       setScreen('document');
       return;
@@ -426,6 +442,7 @@ function Workspace({
           parent_part_number: doc.bom.parent_part_number,
           source_fingerprint: doc.bom.source_fingerprint,
           expected_revision: doc.bom.draft?.revision ?? 0,
+          ...(doc.bom.declined_through != null && { declined_through: doc.bom.declined_through }),
           header_comment: doc.comment,
           ...(doc.bom.review_queue_available &&
             doc.saveDescription?.trim() && { save_description: doc.saveDescription.trim() }),
@@ -878,6 +895,11 @@ function Workspace({
                 </button>
               </div>
             )}
+            {canEdit && !awaitingCapture && restartFirstBom && (
+              <p className="bom-message" role="status">
+                The first BOM was declined. {restartMessage}
+              </p>
+            )}
             {doc.bom.native_release?.state === 'changed_after_release' && (
               <p className="bom-message">
                 pc/MRP changed after the verified release. The current pc/MRP BOM is available for
@@ -1139,7 +1161,7 @@ function Workspace({
                       bom={doc.bom}
                       rows={doc.rows}
                       authority={authority}
-                      editable={canEdit && !awaitingCapture && !stale}
+                      editable={mayEditBom && !stale}
                       busy={saving || !!load}
                       owner={owner}
                       onReplace={(line) =>
@@ -1275,11 +1297,7 @@ function Workspace({
                   bom={doc.bom}
                   lines={validLines}
                   dirty={doc.dirty}
-                  editable={
-                    task === 'identities'
-                      ? editable
-                      : canEdit && !awaitingCapture && !saving && !load
-                  }
+                  editable={task === 'identities' ? editable : mayEditBom && !saving && !load}
                   selected={detail}
                   headerComment={doc.comment}
                   nativeComments={sourceNativeComments && shownNativeComments}
@@ -1295,7 +1313,7 @@ function Workspace({
                     expectedRevision,
                     nativeComments,
                   ) => {
-                    if (!canEdit || !doc || awaitingCapture || saving || saveTask.current) return;
+                    if (!mayEditBom || !doc || saving || saveTask.current) return;
                     const task = new AbortController();
                     saveTask.current = task;
                     setSaving(true);
@@ -1310,6 +1328,7 @@ function Workspace({
                         throw new Error(
                           'Release verified. Wait for the next pc/MRP capture before merging.',
                         );
+                      if (needsFirstBomRestart(current)) throw new Error(restartMessage);
                       if (
                         current.source_fingerprint !== sourceFingerprint ||
                         (current.draft?.revision ?? 0) !== expectedRevision

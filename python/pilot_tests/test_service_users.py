@@ -320,6 +320,51 @@ def test_schema5_install_and_replay(service_database, service_cluster, monkeypat
         assert c.execute("SELECT count(*) AS n FROM companion_service.suggestions").fetchone()["n"] == 0
 
 
+def test_suggestion_outcome_upgrade_preserves_review_history_and_replays_once(service_cluster, monkeypatch):  # noqa: F811
+    from book_builder.service import personal_schema
+    from pilot_tests.test_service_enrollment import INSTANCE, UUID, Baseline, baseline
+
+    with monkeypatch.context() as old:
+        old.setattr(personal_schema, "PERSONAL_SQL", personal_schema.PREVIOUS_PERSONAL_SQL)
+        old.setattr(personal_schema, "PERSONAL_DIGEST", personal_schema.PREVIOUS_PERSONAL_DIGEST)
+        prior = enrollment.create_service_database(
+            service_cluster.conninfo,
+            bootstrap_token=service_cluster.bootstrap_token,
+            instance_id=uuid4(),
+            source_instance=UUID(INSTANCE),
+            administrator_sid=ADMIN.sid,
+            runtime_password="fixture-password" * 4,
+            baseline=Baseline(source_id="prior", capture_sha256="a" * 64, values=baseline()),
+        )
+    with prior.connect() as c:
+        verify_users_extension(c)
+        assert not personal_schema.supports_outcomes(c)
+        identity = c.execute(
+            "INSERT INTO companion_service.suggestions (actor_sid,command_id,submitted_by,message) "
+            "VALUES (%s,%s,'Example','An existing suggestion') RETURNING suggestion_id",
+            (ADMIN.sid, uuid4()),
+        ).fetchone()["suggestion_id"]
+        before = c.execute(
+            "INSERT INTO companion_service.suggestion_reviews "
+            "(suggestion_id,actor_sid,command_id,request,state,sender_visible,internal_note) "
+            "VALUES (%s,%s,%s,'{}','resolved',true,'For administrators') RETURNING *",
+            (identity, ADMIN.sid, uuid4()),
+        ).fetchone()
+    for changed in (True, False):
+        assert (
+            install_users_schema(
+                service_cluster.conninfo, bootstrap_token=service_cluster.bootstrap_token, runtime=prior
+            )["installed"]
+            is changed
+        )
+    with prior.connect() as c:
+        verify_users_extension(c)
+        assert personal_schema.supports_outcomes(c)
+        assert c.execute("SELECT * FROM companion_service.suggestion_reviews").fetchall() == [before]
+        with pytest.raises(psycopg.errors.InsufficientPrivilege):
+            c.execute("UPDATE companion_service.suggestion_reviews SET state='complete'")
+
+
 @pytest.mark.skipif(os.name != "nt", reason="Windows host account directory required")
 def test_windows_lookup_resolves_current_person_and_rejects_group_unknown_and_unqualified():
     authority = os.environ.get("USERDOMAIN")

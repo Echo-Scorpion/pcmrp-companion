@@ -13,10 +13,10 @@ def _boxes(data):
     for _ in range(2048):
         if pos == len(data):
             return
-        length, tag = struct.unpack_from(">I4s", data, pos)
+        length, tag = struct.unpack(">I4s", bytes(data[pos : pos + 8]))
         header = 8
         if length == 1:
-            length = struct.unpack_from(">Q", data, pos + 8)[0]
+            length = struct.unpack(">Q", bytes(data[pos + 8 : pos + 16]))[0]
             header = 16
         elif length == 0:
             length = len(data) - pos
@@ -39,9 +39,9 @@ def _mp4(data):
         raise ValueError
     header = dict(movie)[b"mvhd"]
     if header[0] == 1:
-        scale, duration = struct.unpack_from(">IQ", header, 20)
+        scale, duration = struct.unpack(">IQ", bytes(header[20:32]))
     elif header[0] == 0:
-        scale, duration = struct.unpack_from(">II", header, 12)
+        scale, duration = struct.unpack(">II", bytes(header[12:20]))
     else:
         raise ValueError
     if not scale:
@@ -86,12 +86,25 @@ def _webm(data):
     if scale is not None and len(scale) > 8:
         raise ValueError
     nanoseconds = int.from_bytes(scale) if scale is not None else 1_000_000
-    return struct.unpack(">d" if len(duration) == 8 else ">f", duration)[0] * nanoseconds / 1_000_000
+    if len(duration) not in (4, 8):
+        raise ValueError
+    return struct.unpack(">d" if len(duration) == 8 else ">f", bytes(duration))[0] * nanoseconds / 1_000_000
+
+
+def video_duration(mime, view):
+    """Parse length-bounded headers. A document view may skip multi-gigabyte payloads."""
+    try:
+        duration = (_webm if mime == "video/webm" else _mp4)(view)
+        if math.isfinite(duration) and duration > 0:
+            return duration
+    except (ValueError, KeyError, IndexError, struct.error, OverflowError):
+        pass
+    raise ValueError("Invalid or unfinished video")
 
 
 def valid_clip(mime, raw, expected_ms):
     try:
-        duration = (_mp4 if mime == "video/mp4" else _webm)(memoryview(raw))
-        return math.isfinite(duration) and 0 < duration < 60_000 and abs(expected_ms - duration) <= 250
-    except (ValueError, KeyError, IndexError, struct.error):
+        duration = video_duration(mime, memoryview(raw))
+        return duration < 60_000 and abs(expected_ms - duration) <= 250
+    except ValueError:
         return False

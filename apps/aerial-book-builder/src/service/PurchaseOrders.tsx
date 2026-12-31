@@ -56,6 +56,7 @@ type Navigation = {
 };
 type QueueSelection = {
   screen: OrderScreen;
+  historySearch?: string;
   link?: OrderLink;
   awaitingConfirmation?: boolean;
   freightOnly?: boolean;
@@ -371,6 +372,7 @@ function OrderBoard({
           active={active}
           epoch={epoch}
           part={partNumber}
+          historySearch={selection.historySearch}
         />
       ) : (
         <div className="po-layout">
@@ -397,6 +399,19 @@ function OrderBoard({
                   onChange={(event) => go({ search: event.target.value })}
                 />
               </label>
+              {screen === 'all' && (
+                <div className="po-history-link">
+                  <button
+                    type="button"
+                    className="po-link"
+                    disabled={pending}
+                    onClick={() => go({ screen: 'report', historySearch: search.trim() })}
+                  >
+                    <FileSearch size={15} aria-hidden /> Search PO history
+                  </button>
+                  <small>Find older and closed orders in the pc/MRP snapshot.</small>
+                </div>
+              )}
               {screen === 'all' && (queue.page?.supports_freight_review || freightOnly) && (
                 <label className="po-check">
                   <input

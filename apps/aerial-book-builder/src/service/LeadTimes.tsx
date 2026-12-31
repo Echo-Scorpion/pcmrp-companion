@@ -66,9 +66,8 @@ function Method({ scope }: { scope: LeadScope }) {
   if (scope === 'history')
     return (
       <p className="lead-intro">
-        Reference only. These PO dates can show time to the last receipt. The snapshot cannot
-        establish first availability, inspection clearance or a blanket release date. These lines
-        never add another sample.
+        Reference only. Days here run from the PO date to the last receipt. A blanket order may have
+        been released later. These lines never add another sample to the estimate.
       </p>
     );
   return (

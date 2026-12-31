@@ -24,7 +24,7 @@ from book_builder.service.controlled_read import definition
 from book_builder.service.controlled_values import (
     CHUNK_BYTES,
     CONTROLLED_ROUTES,
-    MAX_ORIGINAL,
+    MAX_DOCUMENT,
     ControlledConflict,
     ControlledDocumentApproval,
     ControlledField,
@@ -99,7 +99,7 @@ def test_passive_originals_only_verified_hashes_sizes_and_page_counts():
         with pytest.raises(ControlledConflict):
             validate_original(file_for(data, kind), data[::-1])
     with pytest.raises(ValidationError):
-        ControlledFile(sha256="a" * 64, byte_length=MAX_ORIGINAL + 1, media_type="application/pdf")
+        ControlledFile(sha256="a" * 64, byte_length=MAX_DOCUMENT + 1, media_type="application/pdf")
     with pytest.raises(ControlledConflict):
         validate_original(file_for(sample_image(), "image/jpeg"), sample_image())
     with pytest.raises(ControlledConflict):

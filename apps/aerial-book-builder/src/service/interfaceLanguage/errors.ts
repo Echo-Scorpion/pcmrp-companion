@@ -313,8 +313,8 @@ export const errors = {
   'Prepare a new draft and review it again.': 'Prepare un borrador nuevo y revíselo.',
   'Check the public keywords and contact page before searching.':
     'Compruebe las palabras clave públicas y la página de contacto antes de buscar.',
-  'Describe the part and check the image and source before using it.':
-    'Describa la pieza y compruebe la imagen y su origen antes de usarla.',
+  'Check the image and its source before using it.':
+    'Compruebe la imagen y su origen antes de usarla.',
   'Your Purchasing or Kanban access changed. Check your permissions.':
     'Su acceso a Compras o Kanban cambió. Compruebe sus permisos.',
   'Use a PNG or JPEG up to 120 KB. The original bytes are kept.':

@@ -8,9 +8,9 @@ export const salesStories: GuideStories<typeof salesCaptions> = {
     await registerSalesGuide(page);
     await home(page);
     await film.click(nav(page, 'Sales Orders'));
-    const lookup = page.getByRole('region', { name: 'Open pc/MRP lines' });
+    const lookup = page.getByRole('region', { name: 'Sales order list' });
     await film.show(lookup.getByRole('row').filter({ has: button(page, 'SO-10') }));
-    await film.click(button(page, 'Companion orders'));
+    await film.click(button(page, 'Orders'));
     await film.click(button(page, 'CS-000012'));
     const schedule = page.getByRole('region', { name: 'Delivery schedule' });
     await expect(schedule.getByText('7 to planning', { exact: true })).toBeVisible();
@@ -83,7 +83,7 @@ export const salesStories: GuideStories<typeof salesCaptions> = {
     await registerSalesGuide(page, 'blanket');
     await home(page);
     await film.click(nav(page, 'Sales Orders'));
-    await film.click(button(page, 'Companion orders'));
+    await film.click(button(page, 'Orders'));
     await film.click(button(page, 'CS-000015'));
     const schedule = page.getByRole('region', { name: 'Delivery schedule' });
     await expect(schedule.getByText('Blanket · 40 unreleased', { exact: true })).toBeVisible();
@@ -149,7 +149,7 @@ export const salesStories: GuideStories<typeof salesCaptions> = {
     await registerSalesGuide(page);
     await home(page);
     await film.click(nav(page, 'Sales Orders'));
-    await film.click(button(page, 'Companion orders'));
+    await film.click(button(page, 'Orders'));
     await film.click(button(page, 'CS-000012'));
     await film.click(button(page, 'Place on hold'));
     const hold = page.getByRole('dialog', { name: 'Place on hold' });

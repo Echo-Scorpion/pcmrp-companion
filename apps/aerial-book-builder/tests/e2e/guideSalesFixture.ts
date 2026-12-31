@@ -274,6 +274,27 @@ export function salesGuideFixture(scenario: Scenario = 'standard'): Request {
         items,
       } satisfies SalesPartPage;
     }
+    if (path === '/sales/orders') {
+      const local = [...(training ? [trainingId] : []), ...(draft ? ['13'] : []), '12'].map(
+        (id) => detail(id).order,
+      );
+      const imported = { ...original, status: 'open', due_on: original.required_on, line_count: 1 };
+      const items = [
+        ...(body.origin === 'companion' ? [] : [imported]),
+        ...(body.origin === 'imported' ? [] : local),
+      ].filter(
+        (r) =>
+          (!body.status || r.status === body.status) &&
+          JSON.stringify(r)
+            .toLowerCase()
+            .includes(
+              String(body.query ?? '')
+                .trim()
+                .toLowerCase(),
+            ),
+      );
+      return { ...envelope, generation_id, captured_at: captured, items, total: items.length };
+    }
     if (path === '/sales/list') {
       const ids = ['12'];
       if (draft) ids.unshift('13');

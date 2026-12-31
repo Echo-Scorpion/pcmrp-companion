@@ -10,6 +10,7 @@ from book_builder.bridge_assertions import MANAGED_SID_PREFIX
 
 from . import account_directory, windows_accounts
 from .api_contract import ContextChanged, Revision, ServiceContext, parse_body
+from .company_catalog import CompanyCatalog, company_catalog
 from .personal_language import PersonalLanguageSaved, SavePersonalLanguageBody, save_language
 from .personal_menu import PersonalMenuSaved, PersonalSettings, SavePersonalMenuBody, personal_settings, save_menu
 from .policy_values import Model
@@ -96,6 +97,7 @@ class AccountSearchResponse(Model):
 
 
 class UserAccessResponse(Model):
+    company_catalog: CompanyCatalog | None = Field(default=None, exclude_if=lambda value: value is None)
     instruction_visibility: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
     kanban_visibility: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
     systems: SystemAccess | None = None
@@ -233,6 +235,7 @@ class ServiceUsers:
             if include_systems:
                 access = employee_systems(connection, actor, role)
                 result["systems"] = access
+                result["company_catalog"] = company_catalog(connection)
                 if "kanban" in access.enabled and "kanban" not in access.supervised:
                     from .kanban_access import card_visibility
 

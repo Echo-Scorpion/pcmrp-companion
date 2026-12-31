@@ -15,6 +15,7 @@ from pcmrp.production_planning import (
 from pcmrp.purchase_sizing import PartOrderTerms, purchase_sizing
 from pcmrp.source_dates import bom_line_effective
 
+from .bom_active import ACTIVE_BOMS
 from .bom_compare import moved_keys, raw
 from .bom_editor import source_structure
 from .bom_revision_history import RevisionLabels
@@ -486,8 +487,7 @@ def _editor_lines(graph, connection, command):
     root = command.parent_part_number
     header, native = graph.source(root)
     saved = connection.execute(
-        "SELECT lines FROM companion_service.preliminary_bom_revisions "
-        "WHERE parent_part_number=%s AND source_revision=%s AND revision=%s",
+        f"SELECT lines FROM {ACTIVE_BOMS} WHERE parent_part_number=%s AND source_revision=%s AND revision=%s",
         (root, header["source_revision"], command.editor_revision),
     ).fetchone()
     if not saved:
@@ -513,7 +513,7 @@ def select_graph_versions(graph, connection, command):
     if command.use_child_drafts:
         records = connection.execute(
             "SELECT d.* FROM (SELECT DISTINCT ON(parent_part_number,source_revision) parent_part_number,source_revision,"
-            "source_fingerprint,revision,lines FROM companion_service.preliminary_bom_revisions "
+            f"source_fingerprint,revision,lines FROM {ACTIVE_BOMS} "
             "ORDER BY parent_part_number,source_revision,revision DESC) AS d "
             "LEFT JOIN LATERAL (SELECT status FROM companion_service.bom_workspace_events e "
             "WHERE e.parent_part_number=d.parent_part_number AND e.source_revision=d.source_revision AND e.revision=d.revision "
@@ -549,7 +549,7 @@ def select_graph_versions(graph, connection, command):
         if not master:
             raise StaleDraft(choice.part_number)
         saved = connection.execute(
-            "SELECT lines,source_fingerprint FROM companion_service.preliminary_bom_revisions "
+            f"SELECT lines,source_fingerprint FROM {ACTIVE_BOMS} "
             "WHERE parent_part_number=%s AND source_revision=%s AND revision=%s",
             (choice.part_number, master.get("REV_LEVEL") or "", choice.revision),
         ).fetchone()
@@ -591,7 +591,7 @@ def analysis(reader, connection, state, actor, command, *, material_impact=None)
         workflow = connection.execute(
             "SELECT status,details FROM companion_service.bom_workspace_events "
             "WHERE parent_part_number=%s AND source_revision=%s "
-            "AND revision=COALESCE((SELECT max(revision) FROM companion_service.preliminary_bom_revisions "
+            f"AND revision=COALESCE((SELECT max(revision) FROM {ACTIVE_BOMS} "
             "WHERE parent_part_number=%s AND source_revision=%s),0) "
             "AND action=ANY(%s) ORDER BY saved_at DESC,event_id DESC LIMIT 1",
             (

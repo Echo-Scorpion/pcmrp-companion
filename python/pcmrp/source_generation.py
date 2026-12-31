@@ -204,6 +204,10 @@ def _seal_reviewed_source(destination: Path, review: dict, *, captured_at: str) 
             from .routing_comments import import_routing_comments
 
             import_routing_comments(connection, source / "RTMPLATE.DBF")
+        if "ADDRBOOK.DBF" in names:
+            from .sales_customers import seal_sales_customers
+
+            seal_sales_customers(connection, raw)
         PartOrderTerms.seal(connection, purchases.order_terms)
         seal_purchase_reporting(
             connection, raw, purchases, purchase_rows, purchase_units, suppliers="PARTVEND.DBF" in names

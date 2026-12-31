@@ -333,7 +333,10 @@ try {
     await fill('Revision label *', 'A');
     await fill('Title *', title);
     await fill('Instructions', 'Check the left bracket before assembly.');
-    await fill('Reason for approval *', 'Initial engineering review');
+    const required = forms || !signed;
+    const reason = required ? 'Reason for approval *' : 'Reason for approval (optional)';
+    await expect(field(reason)).toHaveJSProperty('required', required);
+    await fill(reason, 'Initial engineering review');
   }
   async function link(forms) {
     await button(forms ? 'Issue form' : 'Pin revision').click();

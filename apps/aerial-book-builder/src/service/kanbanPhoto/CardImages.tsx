@@ -73,7 +73,7 @@ function Review({
   const [visible, decoded] = useState<boolean>();
   const task = useLeanTask();
   function attach() {
-    if (task.busy || !visible || !checked || !caption.trim()) return;
+    if (task.busy || !visible || !checked) return;
     reading(true);
     void task
       .run(async (signal) => {
@@ -131,7 +131,8 @@ function Review({
         />
       </label>
       <small>
-        {limit - caption.length} {t('characters left. The source will stay with the card.')}
+        {t('Optional. Leave blank to use the photo title.')} {limit - caption.length}{' '}
+        {t('characters left. The source will stay with the card.')}
       </small>
       <label className="lean-check">
         <input
@@ -147,7 +148,7 @@ function Review({
         <button
           className="lean-primary"
           type="button"
-          disabled={task.busy || !visible || !checked || !caption.trim()}
+          disabled={task.busy || !visible || !checked}
           onClick={attach}
         >
           {task.busy ? t('Checking card…') : photo ? t('Replace card photo') : t('Use this photo')}
@@ -346,6 +347,7 @@ export function CardImages(props: Props) {
         </div>
       )}
       <LeanPhotoInput
+        optionalCaption
         photo={credit ? null : photo}
         reading={reading}
         change={(next) => {

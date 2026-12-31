@@ -166,7 +166,8 @@ describe('public Kanban photos', () => {
     ).rejects.toThrow();
   });
   it('records a bounded source and creator without retaining a local filename or thumbnail URL', () => {
-    expect(() => attachPhoto(choice, '', true)).toThrow();
+    expect(creditFor(attachPhoto(choice, '', true))?.caption).toBe(choice.title);
+    expect(() => attachPhoto(choice, '', false)).toThrow();
     expect(() => attachPhoto(choice, 'Steel ring', false)).toThrow();
     expect(() => attachPhoto(choice, 'Steel\u200bring', true)).toThrow();
     expect(creditFor(attachPhoto(choice, 'Steel\u00a0ring', true))?.caption).toBe('Steel ring');

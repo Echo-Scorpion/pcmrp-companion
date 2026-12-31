@@ -1,3 +1,4 @@
+import { DocumentInput } from '../controlledMedia/DocumentInput';
 import { formatUi, issueText } from '../interfaceLanguage/issue';
 import { useUiText } from '../interfaceLanguage';
 import { FileInput, Files, Plus, X } from 'lucide-react';
@@ -208,9 +209,8 @@ function ImportDialog({ draft, readWord, apply, queue, setQueue, close }: Dialog
         </button>
       </header>
 
-      <input
+      <DocumentInput
         ref={picker}
-        type="file"
         multiple
         hidden
         accept=".pdf,.docx,.txt"

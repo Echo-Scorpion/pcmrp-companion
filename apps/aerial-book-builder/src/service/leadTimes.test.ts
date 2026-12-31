@@ -604,6 +604,9 @@ it('keeps historical last receipts out of the estimate and rejects another sourc
   expect(markup).toContain('8 days');
   expect(markup).toContain('Stock unit EA');
   expect(markup).toContain('Usability unverified');
+  expect(markup).toContain('last receipt');
+  expect(markup).toContain('inspection');
+  expect(markup).toContain('Purchased parts');
   expect(markup).not.toContain('Publish');
   await expect(loadLeads(reader, page, signal())).rejects.toThrow(LeadConflict);
 });

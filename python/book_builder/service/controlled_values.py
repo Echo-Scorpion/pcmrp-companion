@@ -11,11 +11,14 @@ from pydantic import AfterValidator, Field, StringConstraints, model_validator
 from .api_contract import Cursor, Digest, Revision, ServiceContext
 from .policy_values import Model
 
-MAX_ORIGINAL = 8 * 1024 * 1024
+MAX_ORIGINAL = 8 * 1024 * 1024  # Historical originals and Skills evidence
+MAX_DOCUMENT = 32 * 1024 * 1024
+MAX_TRANSFER = (1 << 53) - 1  # Exact byte offsets across JavaScript and PostgreSQL
 CHUNK_BYTES = 180 * 1024
 PAGE_SIZE = 30
 ControlledError = Literal[
     "stale_publication",
+    "stale_document_type",
     "duplicate_label",
     "invalid_original",
     "upload_limit",
@@ -30,7 +33,25 @@ ControlledError = Literal[
 ]
 WORD_MIME = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 CertificateType = Literal["application/pdf", "image/png", "image/jpeg"]
-MediaType = CertificateType | Literal["application/vnd.openxmlformats-officedocument.wordprocessingml.document"]
+XLSX_MIME = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+VIDEO_TYPES = ("video/mp4", "video/webm", "video/quicktime")
+TEXT_TYPES = ("text/plain", "text/csv", "text/tab-separated-values", "text/vtt", "application/x-subrip")
+MediaType = (
+    CertificateType
+    | Literal[
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "video/mp4",
+        "video/webm",
+        "video/quicktime",
+        "text/plain",
+        "text/csv",
+        "text/tab-separated-values",
+        "text/vtt",
+        "application/x-subrip",
+    ]
+)
+TransferOffset = Annotated[int, Field(ge=0, lt=MAX_TRANSFER, multiple_of=CHUNK_BYTES)]
 Kind = Literal["drawing", "sop", "checklist", "form"]
 System = Literal["documents", "forms"]
 Stage = Literal["draft", "complete", "correct"]
@@ -207,9 +228,21 @@ Tag = Annotated[Short, Field(max_length=36), AfterValidator(_category)]
 ReviewDate = Annotated[str, AfterValidator(_date)]
 
 
+DocumentTypeId = Literal["drawing", "sop", "checklist"] | Identifier
+
+
+class DocumentType(Model):
+    """An immutable ID and file policy with the label as it was at approval."""
+
+    id: DocumentTypeId
+    name: Annotated[Short, Field(max_length=60)]
+    kind: Literal["drawing", "sop", "checklist"]
+
+
 class ControlledOrganization(Model):
     """Revision metadata only. A folder or tag cannot grant or remove system access."""
 
+    document_type: DocumentType | None = Field(default=None, exclude_if=lambda value: value is None)
     folder: Folder | None = None
     tags: Annotated[tuple[Tag, ...], Field(max_length=12)] = ()
     review_on: ReviewDate | None = None
@@ -227,6 +260,11 @@ class ControlledQuery(ControlledRequest):
     search: Annotated[str, StringConstraints(strip_whitespace=True, max_length=120), AfterValidator(_single_line)] = ""
     scope: ControlledScope = ControlledScope()
     kind: Kind | None = None
+    type_id: DocumentTypeId | None = None
+    media_types: Annotated[tuple[MediaType, ...], Field(max_length=16)] = ()
+    folder_search: Annotated[
+        str, StringConstraints(strip_whitespace=True, max_length=60), AfterValidator(_single_line)
+    ] = ""
     status: Literal["all", "review", "open", "finished", "exception"] = "all"
     offset: Annotated[int, Field(ge=0, le=2147483647)] = 0
     include_summary: bool = False
@@ -278,20 +316,33 @@ class ControlledSelection(ControlledRequest):
 
 class ControlledFile(Model):
     sha256: Digest
-    byte_length: Annotated[int, Field(ge=1, le=MAX_ORIGINAL)]
+    byte_length: Annotated[int, Field(ge=1, le=MAX_TRANSFER)]
     media_type: MediaType
+
+    @model_validator(mode="after")
+    def bounded_parser(self):
+        if self.media_type == WORD_MIME and self.byte_length > MAX_ORIGINAL:
+            raise ValueError("The manual exceeds the Word import limit")
+        if self.media_type not in VIDEO_TYPES and self.byte_length > MAX_DOCUMENT:
+            raise ValueError("The document exceeds the decoder limit")
+        return self
+
+    @property
+    def streamed(self):
+        return self.byte_length > MAX_ORIGINAL or self.media_type in (*VIDEO_TYPES, *TEXT_TYPES, XLSX_MIME)
 
 
 class CertificateFile(ControlledFile):
     """Evidence uses only the original image and PDF formats."""
 
+    byte_length: Annotated[int, Field(ge=1, le=MAX_ORIGINAL)]
     media_type: CertificateType
 
 
 class ControlledUpload(ControlledRequest):
     upload_id: Identifier
     file: ControlledFile
-    offset: Annotated[int, Field(ge=0, lt=MAX_ORIGINAL, multiple_of=CHUNK_BYTES)]
+    offset: TransferOffset
     data_base64: Annotated[str, Field(min_length=4, max_length=CHUNK_BYTES * 4 // 3)]
 
 
@@ -320,6 +371,7 @@ VERSIONED_SOURCES = ("SharePoint", "Vault")
 
 
 class ControlledDocumentApproval(ControlledApproval):
+    reason: Note = ""
     kind: Literal["drawing", "sop", "checklist"]
     source: Origin
     reference: Short | None = Field(default=None, description="Internal source ID, required for SharePoint and Vault.")
@@ -344,6 +396,8 @@ class ControlledFormApproval(ControlledApproval):
 
     @model_validator(mode="after")
     def unique_fields(self):
+        if self.organization and self.organization.document_type:
+            raise ValueError("Only documents have configurable types")
         for items in ([field.key for field in self.fields], [field.label for field in self.fields]):
             if len({item.casefold() for item in items}) != len(items):
                 raise ValueError("Each field needs a distinct name")
@@ -366,6 +420,7 @@ class ControlledPin(ControlledVersion):
 
 class ControlledContentQuery(ControlledVersion):
     sha256: Digest
+    offset: TransferOffset | None = None
 
 
 class ControlledSubmission(ControlledRequest):
@@ -428,8 +483,9 @@ class ControlledPublication(Model):
     label: Label
     title: Short
     kind: Kind
+    document_type: DocumentType | None = Field(default=None, exclude_if=lambda value: value is None)
     scope: ControlledScope
-    reason: Reason
+    reason: Note
     approved: ControlledActor
     withdrawn: ControlledActor | None
     withdrawal_reason: Reason | None
@@ -486,6 +542,10 @@ class ControlledCard(Model):
 
 
 class ControlledSummary(Model):
+    next_code: Code | None = Field(default=None, exclude_if=lambda value: value is None)
+    folder_browse: bool = True
+    allow_blank_reason: bool = False
+    media_uploads: bool = False
     total: int
     counts: dict[str, int]
     folders: tuple[Folder, ...]
@@ -513,6 +573,7 @@ class ControlledDetail(ControlledEnvelope, ControlledItem):
 
 
 class ControlledContent(ControlledEnvelope):
+    offset: TransferOffset | None = Field(default=None, exclude_if=lambda value: value is None)
     file: ControlledFile
     code: Code
     revision: Revision
@@ -522,6 +583,7 @@ class ControlledContent(ControlledEnvelope):
 class ControlledUploadReceipt(ControlledEnvelope):
     upload_id: Identifier
     received: int
+    resume_at: int | None = Field(default=None, exclude_if=lambda value: value is None)
 
 
 class ControlledReceipt(ControlledEnvelope):

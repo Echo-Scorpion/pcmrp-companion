@@ -59,6 +59,7 @@ def store_proposal(db, actor, key, state, proposal):
 
 
 def change_proposal(db, reader, actor, q):
+    from .bom_active import saved_through
     from .bom_workspace import append, check_basis, event, receipt, reject, structure
 
     if q.action == "stage":
@@ -85,7 +86,7 @@ def change_proposal(db, reader, actor, q):
                 dict(
                     parent_part_number=candidate.parent_part_number,
                     source_fingerprint=header["source_fingerprint"],
-                    expected_revision=candidate.expected_revision + 1,
+                    expected_revision=saved_through(db, candidate.parent_part_number, header["source_revision"]) + 1,
                     lines=[raw(row) for row in before],
                     unit_confirmations={
                         row["line_id"]: dict(

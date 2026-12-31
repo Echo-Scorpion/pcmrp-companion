@@ -37,7 +37,8 @@ function EcnLink({ row, later, onOpen }: { row: ChangeSetParent; later?: boolean
       </details>
     );
   const canOpen =
-    ['submitted', 'approved', 'verified'].includes(status) || (!later && row.verified_at);
+    ['submitted', 'approved', 'verified', 'declined'].includes(status) ||
+    (!later && row.verified_at);
   if (!id || !onOpen || !revision || !canOpen)
     return (
       <>

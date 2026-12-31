@@ -1,3 +1,4 @@
+import { DocumentInput } from '../controlledMedia/DocumentInput';
 import { issueText } from '../interfaceLanguage/issue';
 import { useUiText } from '../interfaceLanguage';
 import { useState } from 'react';
@@ -58,23 +59,20 @@ export default function CoverTools({ draft, change, readWord }: Props) {
         </div>
         {readWord && (
           <>
-            <label>
-              {t('Import Word cover text')}
-              <input
-                type="file"
-                accept=".docx"
-                disabled={task.busy}
-                onChange={(event) => {
-                  const file = event.target.files?.[0];
-                  event.target.value = '';
-                  if (file) {
-                    set(undefined);
-                    warn('');
-                    void task.run(async (signal) => fromWord(await readWord(file, signal)), review);
-                  }
-                }}
-              />
-            </label>
+            <DocumentInput
+              label={t('Import Word cover text')}
+              accept=".docx"
+              disabled={task.busy}
+              onChange={(event) => {
+                const file = event.target.files?.[0];
+                event.target.value = '';
+                if (file) {
+                  set(undefined);
+                  warn('');
+                  void task.run(async (signal) => fromWord(await readWord(file, signal)), review);
+                }
+              }}
+            />
             <small>
               {t(
                 'Use one to seven heading and note pairs in two table columns or alternating paragraphs. Only text is imported. The original layout and pictures stay in Word.',

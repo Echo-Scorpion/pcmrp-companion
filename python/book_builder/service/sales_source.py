@@ -179,7 +179,8 @@ class SalesCatalog:
 class SalesLookup:
     """At most one detached catalog. Reads are authorized before acquisition and checked again on return."""
 
-    def __init__(self, publications):
+    def __init__(self, publications, build=SalesCatalog):
+        self._build = build
         self._sources = publications
         self._lock = Lock()
         self._current = None
@@ -191,5 +192,5 @@ class SalesLookup:
             if not self._current or self._current[0] != generation_id:
                 generation = self._sources.retained(generation_id).generation
                 with generation.open_reader() as (reader, _):
-                    self._current = (generation_id, generation.captured_at, SalesCatalog(reader))
+                    self._current = (generation_id, generation.captured_at, self._build(reader))
             return self._current[1:]

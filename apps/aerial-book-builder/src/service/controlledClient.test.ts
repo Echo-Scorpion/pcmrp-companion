@@ -404,3 +404,72 @@ it.each(['SharePoint', 'Vault'] as const)(
     });
   },
 );
+
+it('resumes a video at an acknowledged boundary, keeps bytes out of JSON and verifies streamed content', async () => {
+  const size = 180 * 1024;
+  const bytes = new Uint8Array(8 * 1024 * 1024 + 1);
+  bytes.set([0, 0, 0, 20, 102, 116, 121, 112]);
+  bytes[bytes.length - 1] = 42;
+  const selected = new File([bytes], 'private workshop.mp4', { type: 'video/mp4' });
+  const whole = vi
+    .spyOn(selected, 'arrayBuffer')
+    .mockRejectedValue(new Error('Unexpected full read'));
+  const docs = controlledClient('documents', context, vi.fn());
+  const intake = await prepareIntake(selected);
+  expect(whole).not.toHaveBeenCalled();
+  expect(intake.file.byte_length).toBe(bytes.length);
+  const offsets: number[] = [];
+  let corrupt = false;
+  call.mockImplementation(async (_method, params) => {
+    const raw = String(params?.body);
+    expect(raw).not.toContain('workshop');
+    expect(raw.length).toBeLessThan(256 * 1024);
+    const { offset, upload_id, data_base64 } = JSON.parse(raw);
+    const part = bytes.slice(offset, offset + size);
+    if (params?.path === '/documents/upload') {
+      offsets.push(offset);
+      expect(Buffer.from(data_base64, 'base64').equals(Buffer.from(part))).toBe(true);
+      return reply({
+        ...envelope,
+        upload_id,
+        received: offset + part.length,
+        resume_at: offset ? bytes.length : 45 * size,
+      });
+    }
+    expect(params?.path).toBe('/documents/content');
+    if (corrupt && offset === 0) part[15] = 39;
+    return reply({ ...receipt, file: intake.file, offset, data_base64: encodeChunk(part) });
+  });
+  const progress = vi.fn();
+  await docs.stageFile(intake, signal, progress);
+  expect(offsets).toEqual([0, 45 * size]);
+  expect(progress).toHaveBeenLastCalledWith(100);
+  const details = {
+    publication: { code: receipt.code, revision: receipt.revision },
+    definition: { file: intake.file },
+  } as ControlledDetail;
+  const video = await docs.original(details, signal);
+  expect(video.blob?.size).toBe(bytes.length);
+  expect(await video.blob?.slice(-1).text()).toBe('*');
+  expect(video.encoded).toBe('');
+  corrupt = true;
+  await expect(docs.original(details, signal)).rejects.toThrow('verification');
+}, 30000);
+
+it('stops a cancelled video before transferring any more chunks', async () => {
+  const control = new AbortController();
+  const file = new File(
+    [new Uint8Array([0x1a, 0x45, 0xdf, 0xa3]), new Uint8Array(380000)],
+    'fixture.webm',
+  );
+  const intake = await prepareIntake(file);
+  const docs = controlledClient('documents', context, vi.fn());
+  call.mockImplementation(async (_method, params) => {
+    const { upload_id } = JSON.parse(String(params?.body));
+    return reply({ ...envelope, upload_id, received: 180 * 1024 });
+  });
+  await expect(docs.stageFile(intake, control.signal, () => control.abort())).rejects.toMatchObject(
+    { name: 'AbortError' },
+  );
+  expect(call).toHaveBeenCalledTimes(1);
+});

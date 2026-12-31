@@ -1,3 +1,4 @@
+import { DocumentInput } from './controlledMedia/DocumentInput';
 import { useUiText } from './interfaceLanguage';
 import { photoData } from './leanPhoto';
 import { useSessionWork, useWorkConfirmation } from './sessionWork';
@@ -343,42 +344,43 @@ export function LeanPhotoInput({
   change,
   reading,
   original = false,
+  optionalCaption = false,
   labels,
 }: {
   photo?: LeanPhoto | null;
   change: (value: LeanPhoto | null) => void;
   reading: (busy: boolean) => void;
   original?: boolean;
+  optionalCaption?: boolean;
   labels?: { checkPhoto: string; caption: string; remove: string };
 }) {
   const t = useUiText();
   const task = useLeanTask();
   return (
     <div className="lean-photo-field">
-      <label>
-        <span>
-          <ImagePlus size={16} />{' '}
-          {labels?.checkPhoto ?? (original ? t('Original evidence image') : t('Photo'))}
-        </span>
-        <input
-          type="file"
-          accept="image/jpeg,image/png"
-          disabled={task.busy}
-          onChange={(e) => {
-            const file = e.target.files?.[0];
-            e.target.value = '';
-            if (file) {
-              reading(true);
-              void task
-                .run(
-                  () => photoData(file, original),
-                  (value) => change({ ...value, alt: '' }),
-                )
-                .finally(() => reading(false));
-            }
-          }}
-        />
-      </label>
+      <DocumentInput
+        label={
+          <span>
+            <ImagePlus size={16} />{' '}
+            {labels?.checkPhoto ?? (original ? t('Original evidence image') : t('Photo'))}
+          </span>
+        }
+        accept="image/jpeg,image/png"
+        disabled={task.busy}
+        onChange={(e) => {
+          const file = e.target.files?.[0];
+          e.target.value = '';
+          if (file) {
+            reading(true);
+            void task
+              .run(
+                () => photoData(file, original),
+                (value) => change({ ...value, alt: '' }),
+              )
+              .finally(() => reading(false));
+          }
+        }}
+      />
       {task.busy && <span role="status">{t('Reading photo…')}</span>}
       <LeanProblem message={task.error} />
       {photo && (
@@ -387,12 +389,15 @@ export function LeanPhotoInput({
           <label>
             {labels?.caption ?? t('Image description')}
             <input
-              required
+              required={!optionalCaption}
               maxLength={96}
               value={photo.alt}
               onChange={(e) => change({ ...photo, alt: e.target.value })}
             />
           </label>
+          {optionalCaption && (
+            <small>{t('Optional. A blank description uses the part description or number.')}</small>
+          )}
           <button type="button" onClick={() => change(null)}>
             {labels?.remove ?? t('Remove photo')}
           </button>

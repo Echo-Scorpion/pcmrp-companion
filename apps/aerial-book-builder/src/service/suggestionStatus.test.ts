@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { MySuggestionsResponse } from './generated/types.gen';
-import { validHistory } from './suggestionStatus';
+import { reviewLabels, validHistory } from './suggestionStatus';
 
 const timestamp = '2026-12-20T14:00:00Z';
 const event = { state: 'reviewing' as const, updated_at: timestamp, reply: 'We are checking.' };
@@ -21,6 +21,20 @@ const page: MySuggestionsResponse = {
 };
 
 describe('private suggestion history', () => {
+  it('distinguishes work, delivery and declining a suggestion from legacy review states', () => {
+    expect(reviewLabels).toMatchObject({
+      in_progress: 'In progress',
+      complete: 'Complete',
+      not_doing: 'Not doing',
+      resolved: 'Resolved',
+    });
+    for (const state of ['in_progress', 'complete', 'not_doing'] as const) {
+      expect(
+        validHistory({ ...page, suggestions: [{ ...idea, history: [{ ...event, state }] }] }),
+      ).toBe(true);
+    }
+  });
+
   it('accepts only sender fields on a suggestion or status', () => {
     expect(validHistory(page)).toBe(true);
     for (const field of ['actor_sid', 'submitted_by', 'internal_note', 'linked_to', 'request']) {

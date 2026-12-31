@@ -2657,6 +2657,49 @@
         "title": "ApproveDrawing",
         "type": "object"
       },
+      "ApproveEcns": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "const": "approve_ecns",
+            "title": "Action",
+            "type": "string"
+          },
+          "approvals": {
+            "items": {
+              "discriminator": {
+                "mapping": {
+                  "approve": "#/components/schemas/BatchBom",
+                  "approve_copy": "#/components/schemas/BatchCopy",
+                  "approve_part": "#/components/schemas/BatchPart"
+                },
+                "propertyName": "action"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/BatchBom"
+                },
+                {
+                  "$ref": "#/components/schemas/BatchPart"
+                },
+                {
+                  "$ref": "#/components/schemas/BatchCopy"
+                }
+              ]
+            },
+            "maxItems": 200,
+            "minItems": 1,
+            "title": "Approvals",
+            "type": "array"
+          }
+        },
+        "required": [
+          "action",
+          "approvals"
+        ],
+        "title": "ApproveEcns",
+        "type": "object"
+      },
       "ApprovedLead": {
         "additionalProperties": false,
         "properties": {
@@ -3124,6 +3167,180 @@
           "count"
         ],
         "title": "AuthorFeedbackPreview",
+        "type": "object"
+      },
+      "BatchBom": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "const": "approve",
+            "title": "Action",
+            "type": "string"
+          },
+          "effective_date": {
+            "format": "date",
+            "title": "Effective Date",
+            "type": "string"
+          },
+          "expected_revision": {
+            "maximum": 2147483646,
+            "minimum": 0,
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "parent_part_number": {
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Parent Part Number",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Reason",
+            "type": "string"
+          },
+          "reviewed_declines": {
+            "anyOf": [
+              {
+                "items": {
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Reviewed Declines"
+          },
+          "serial_scope": {
+            "default": "",
+            "maxLength": 256,
+            "title": "Serial Scope",
+            "type": "string"
+          },
+          "source_fingerprint": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Source Fingerprint",
+            "type": "string"
+          },
+          "source_revision": {
+            "maxLength": 256,
+            "title": "Source Revision",
+            "type": "string"
+          },
+          "submission_id": {
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "title": "Submission Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "parent_part_number",
+          "source_revision",
+          "action",
+          "expected_revision",
+          "source_fingerprint",
+          "reason",
+          "effective_date",
+          "submission_id"
+        ],
+        "title": "BatchBom",
+        "type": "object"
+      },
+      "BatchCopy": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "const": "approve_copy",
+            "title": "Action",
+            "type": "string"
+          },
+          "content_hash": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Content Hash",
+            "type": "string"
+          },
+          "expected_revision": {
+            "maximum": 2147483646,
+            "minimum": 0,
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "proposal_id": {
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "title": "Proposal Id",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Reason",
+            "type": "string"
+          },
+          "submission_id": {
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "title": "Submission Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "proposal_id",
+          "expected_revision",
+          "content_hash",
+          "submission_id",
+          "reason"
+        ],
+        "title": "BatchCopy",
+        "type": "object"
+      },
+      "BatchPart": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "const": "approve_part",
+            "title": "Action",
+            "type": "string"
+          },
+          "expected_revision": {
+            "maximum": 2147483646,
+            "minimum": 0,
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "part_number": {
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Part Number",
+            "type": "string"
+          },
+          "proposal_id": {
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "title": "Proposal Id",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "part_number",
+          "expected_revision",
+          "reason",
+          "proposal_id"
+        ],
+        "title": "BatchPart",
         "type": "object"
       },
       "BinderEntry": {
@@ -4181,17 +4398,25 @@
             "type": "string"
           },
           "status": {
-            "enum": [
-              "source",
-              "preliminary",
-              "submitted",
-              "approved",
-              "verified",
-              "retired",
-              "requested"
+            "anyOf": [
+              {
+                "enum": [
+                  "source",
+                  "preliminary",
+                  "submitted",
+                  "approved",
+                  "verified",
+                  "retired",
+                  "requested"
+                ],
+                "type": "string"
+              },
+              {
+                "const": "declined",
+                "type": "string"
+              }
             ],
-            "title": "Status",
-            "type": "string"
+            "title": "Status"
           }
         },
         "required": [
@@ -4466,6 +4691,34 @@
             "title": "Action",
             "type": "string"
           },
+          "approval_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Approval Ids"
+          },
+          "declined_through": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Declined Through"
+          },
           "number_offer": {
             "anyOf": [
               {
@@ -4507,6 +4760,23 @@
             ],
             "default": null,
             "title": "Proposal Id"
+          },
+          "queued_boms": {
+            "anyOf": [
+              {
+                "items": {
+                  "maxLength": 256,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Queued Boms"
           },
           "revision": {
             "anyOf": [
@@ -4826,6 +5096,21 @@
             },
             "title": "Corrections",
             "type": "array"
+          },
+          "decline_reviews": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/DeclineReview"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Decline Reviews"
           },
           "direct_release_available": {
             "default": false,
@@ -7756,6 +8041,53 @@
         "title": "CardsResponse",
         "type": "object"
       },
+      "CatalogChange": {
+        "discriminator": {
+          "mapping": {
+            "document_types": "#/components/schemas/DocumentTypeChange",
+            "tags": "#/components/schemas/TagChange",
+            "workstations": "#/components/schemas/WorkstationChange"
+          },
+          "propertyName": "catalog"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/TagChange"
+          },
+          {
+            "$ref": "#/components/schemas/DocumentTypeChange"
+          },
+          {
+            "$ref": "#/components/schemas/WorkstationChange"
+          }
+        ],
+        "title": "CatalogChange"
+      },
+      "CatalogReceipt": {
+        "additionalProperties": false,
+        "properties": {
+          "context": {
+            "$ref": "#/components/schemas/ServiceContext"
+          },
+          "contract": {
+            "const": "companion-v1",
+            "title": "Contract",
+            "type": "string"
+          },
+          "revision": {
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "title": "Revision",
+            "type": "string"
+          }
+        },
+        "required": [
+          "contract",
+          "context",
+          "revision"
+        ],
+        "title": "CatalogReceipt",
+        "type": "object"
+      },
       "CatalogReference": {
         "additionalProperties": false,
         "properties": {
@@ -8591,6 +8923,41 @@
         "title": "Commitment",
         "type": "object"
       },
+      "CompanyCatalog": {
+        "additionalProperties": false,
+        "properties": {
+          "document_types": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DocumentTypeSettings"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "tags": {
+            "$ref": "#/components/schemas/TagSettings"
+          },
+          "workstations": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WorkstationSettings"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "tags"
+        ],
+        "title": "CompanyCatalog",
+        "type": "object"
+      },
       "CompanyPolicyQuery": {
         "additionalProperties": false,
         "properties": {},
@@ -9385,6 +9752,21 @@
           "file": {
             "$ref": "#/components/schemas/ControlledFile"
           },
+          "offset": {
+            "anyOf": [
+              {
+                "exclusiveMaximum": 9007199254740991,
+                "minimum": 0,
+                "multipleOf": 184320,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Offset"
+          },
           "revision": {
             "pattern": "^[1-9][0-9]{0,18}$",
             "title": "Revision",
@@ -9412,6 +9794,21 @@
           },
           "expected_context": {
             "$ref": "#/components/schemas/ServiceContext"
+          },
+          "offset": {
+            "anyOf": [
+              {
+                "exclusiveMaximum": 9007199254740991,
+                "minimum": 0,
+                "multipleOf": 184320,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Offset"
           },
           "revision": {
             "pattern": "^[1-9][0-9]{0,18}$",
@@ -9650,8 +10047,8 @@
             "default": null
           },
           "reason": {
+            "default": "",
             "maxLength": 1000,
-            "minLength": 1,
             "title": "Reason",
             "type": "string"
           },
@@ -9744,7 +10141,6 @@
           "label",
           "title",
           "scope",
-          "reason",
           "confirmed",
           "kind",
           "source",
@@ -9922,7 +10318,7 @@
         "additionalProperties": false,
         "properties": {
           "byte_length": {
-            "maximum": 8388608,
+            "maximum": 9007199254740991,
             "minimum": 1,
             "title": "Byte Length",
             "type": "integer"
@@ -9938,7 +10334,18 @@
                 "type": "string"
               },
               {
-                "const": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                "enum": [
+                  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                  "video/mp4",
+                  "video/webm",
+                  "video/quicktime",
+                  "text/plain",
+                  "text/csv",
+                  "text/tab-separated-values",
+                  "text/vtt",
+                  "application/x-subrip"
+                ],
                 "type": "string"
               }
             ],
@@ -10151,6 +10558,17 @@
         "additionalProperties": false,
         "description": "Revision metadata only. A folder or tag cannot grant or remove system access.",
         "properties": {
+          "document_type": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DocumentType"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
           "folder": {
             "anyOf": [
               {
@@ -10288,6 +10706,17 @@
             "title": "Code",
             "type": "string"
           },
+          "document_type": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DocumentType"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
           "kind": {
             "enum": [
               "drawing",
@@ -10317,7 +10746,6 @@
           },
           "reason": {
             "maxLength": 1000,
-            "minLength": 1,
             "title": "Reason",
             "type": "string"
           },
@@ -10455,6 +10883,12 @@
             "description": "An empty string selects unfiled records.",
             "title": "Folder"
           },
+          "folder_search": {
+            "default": "",
+            "maxLength": 60,
+            "title": "Folder Search",
+            "type": "string"
+          },
           "for_export": {
             "default": false,
             "title": "For Export",
@@ -10482,6 +10916,39 @@
             ],
             "default": null,
             "title": "Kind"
+          },
+          "media_types": {
+            "default": [],
+            "items": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "application/pdf",
+                    "image/png",
+                    "image/jpeg"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "enum": [
+                    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    "video/mp4",
+                    "video/webm",
+                    "video/quicktime",
+                    "text/plain",
+                    "text/csv",
+                    "text/tab-separated-values",
+                    "text/vtt",
+                    "application/x-subrip"
+                  ],
+                  "type": "string"
+                }
+              ]
+            },
+            "maxItems": 16,
+            "title": "Media Types",
+            "type": "array"
           },
           "offset": {
             "default": 0,
@@ -10614,6 +11081,27 @@
             ],
             "default": null,
             "title": "Tag"
+          },
+          "type_id": {
+            "anyOf": [
+              {
+                "enum": [
+                  "drawing",
+                  "sop",
+                  "checklist"
+                ],
+                "type": "string"
+              },
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Type Id"
           },
           "view": {
             "default": "catalog",
@@ -10942,12 +11430,22 @@
       "ControlledSummary": {
         "additionalProperties": false,
         "properties": {
+          "allow_blank_reason": {
+            "default": false,
+            "title": "Allow Blank Reason",
+            "type": "boolean"
+          },
           "counts": {
             "additionalProperties": {
               "type": "integer"
             },
             "title": "Counts",
             "type": "object"
+          },
+          "folder_browse": {
+            "default": true,
+            "title": "Folder Browse",
+            "type": "boolean"
           },
           "folders": {
             "items": {
@@ -10958,6 +11456,11 @@
             "title": "Folders",
             "type": "array"
           },
+          "media_uploads": {
+            "default": false,
+            "title": "Media Uploads",
+            "type": "boolean"
+          },
           "more_folders": {
             "title": "More Folders",
             "type": "boolean"
@@ -10965,6 +11468,19 @@
           "more_tags": {
             "title": "More Tags",
             "type": "boolean"
+          },
+          "next_code": {
+            "anyOf": [
+              {
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,39}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Next Code"
           },
           "snapshot": {
             "title": "Snapshot",
@@ -11012,7 +11528,7 @@
             "$ref": "#/components/schemas/ControlledFile"
           },
           "offset": {
-            "exclusiveMaximum": 8388608,
+            "exclusiveMaximum": 9007199254740991,
             "minimum": 0,
             "multipleOf": 184320,
             "title": "Offset",
@@ -11048,6 +11564,18 @@
           "received": {
             "title": "Received",
             "type": "integer"
+          },
+          "resume_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Resume At"
           },
           "upload_id": {
             "format": "uuid",
@@ -12588,6 +13116,129 @@
           "proposal_id"
         ],
         "title": "DecideSubstitute",
+        "type": "object"
+      },
+      "DeclineBom": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "const": "decline_bom",
+            "title": "Action",
+            "type": "string"
+          },
+          "expected_revision": {
+            "maximum": 2147483646,
+            "minimum": 1,
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "parent_part_number": {
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Parent Part Number",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Reason",
+            "type": "string"
+          },
+          "source_fingerprint": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Source Fingerprint",
+            "type": "string"
+          },
+          "source_revision": {
+            "maxLength": 256,
+            "title": "Source Revision",
+            "type": "string"
+          },
+          "submission_id": {
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "title": "Submission Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "parent_part_number",
+          "source_revision",
+          "action",
+          "expected_revision",
+          "submission_id",
+          "source_fingerprint",
+          "reason"
+        ],
+        "title": "DeclineBom",
+        "type": "object"
+      },
+      "DeclinePart": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "const": "decline_part",
+            "title": "Action",
+            "type": "string"
+          },
+          "expected_revision": {
+            "maximum": 2147483646,
+            "minimum": 1,
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "part_number": {
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Part Number",
+            "type": "string"
+          },
+          "proposal_id": {
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "title": "Proposal Id",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "part_number",
+          "expected_revision",
+          "proposal_id",
+          "reason"
+        ],
+        "title": "DeclinePart",
+        "type": "object"
+      },
+      "DeclineReview": {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "revision": {
+            "title": "Revision",
+            "type": "integer"
+          },
+          "submission_id": {
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "title": "Submission Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "submission_id",
+          "revision",
+          "reason"
+        ],
+        "title": "DeclineReview",
         "type": "object"
       },
       "DeleteTypeBody": {
@@ -15454,6 +16105,111 @@
         "title": "DispatchTiming",
         "type": "object"
       },
+      "DocumentType": {
+        "additionalProperties": false,
+        "description": "An immutable ID and file policy with the label as it was at approval.",
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "enum": [
+                  "drawing",
+                  "sop",
+                  "checklist"
+                ],
+                "type": "string"
+              },
+              {
+                "format": "uuid",
+                "type": "string"
+              }
+            ],
+            "title": "Id"
+          },
+          "kind": {
+            "enum": [
+              "drawing",
+              "sop",
+              "checklist"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 60,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "kind"
+        ],
+        "title": "DocumentType",
+        "type": "object"
+      },
+      "DocumentTypeChange": {
+        "additionalProperties": false,
+        "properties": {
+          "catalog": {
+            "const": "document_types",
+            "title": "Catalog",
+            "type": "string"
+          },
+          "choices": {
+            "items": {
+              "$ref": "#/components/schemas/DocumentType"
+            },
+            "maxItems": 100,
+            "minItems": 3,
+            "title": "Choices",
+            "type": "array"
+          },
+          "expected_context": {
+            "$ref": "#/components/schemas/ServiceContext"
+          },
+          "expected_revision": {
+            "pattern": "^(0|[1-9][0-9]{0,18})$",
+            "title": "Expected Revision",
+            "type": "string"
+          }
+        },
+        "required": [
+          "choices",
+          "catalog",
+          "expected_context",
+          "expected_revision"
+        ],
+        "title": "DocumentTypeChange",
+        "type": "object"
+      },
+      "DocumentTypeSettings": {
+        "additionalProperties": false,
+        "properties": {
+          "choices": {
+            "items": {
+              "$ref": "#/components/schemas/DocumentType"
+            },
+            "maxItems": 100,
+            "minItems": 3,
+            "title": "Choices",
+            "type": "array"
+          },
+          "revision": {
+            "pattern": "^(0|[1-9][0-9]{0,18})$",
+            "title": "Revision",
+            "type": "string"
+          }
+        },
+        "required": [
+          "choices",
+          "revision"
+        ],
+        "title": "DocumentTypeSettings",
+        "type": "object"
+      },
       "DrawingBasis": {
         "additionalProperties": false,
         "properties": {
@@ -15957,6 +16713,27 @@
         "title": "DuplicateBom",
         "type": "object"
       },
+      "EcnActivity": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "const": "ecn_activity",
+            "title": "Action",
+            "type": "string"
+          },
+          "activity": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Activity",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "activity"
+        ],
+        "title": "EcnActivity",
+        "type": "object"
+      },
       "EcnCorrection": {
         "additionalProperties": false,
         "properties": {
@@ -16176,6 +16953,42 @@
             "title": "Corrections",
             "type": "array"
           },
+          "decline_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Decline Reason"
+          },
+          "declined_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Declined At"
+          },
+          "declined_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Declined By"
+          },
           "dependencies": {
             "default": [],
             "items": {
@@ -16269,7 +17082,8 @@
                 "enum": [
                   "submitted",
                   "approved",
-                  "verified"
+                  "verified",
+                  "declined"
                 ],
                 "type": "string"
               },
@@ -16337,8 +17151,26 @@
             "title": "Action",
             "type": "string"
           },
+          "activity": {
+            "anyOf": [
+              {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Activity"
+          },
           "approved_count": {
             "title": "Approved Count",
+            "type": "integer"
+          },
+          "declined_count": {
+            "default": 0,
+            "title": "Declined Count",
             "type": "integer"
           },
           "observed_at": {
@@ -16363,6 +17195,16 @@
           "submitted_count": {
             "title": "Submitted Count",
             "type": "integer"
+          },
+          "supports_batch": {
+            "default": false,
+            "title": "Supports Batch",
+            "type": "boolean"
+          },
+          "supports_decline": {
+            "default": false,
+            "title": "Supports Decline",
+            "type": "boolean"
           },
           "total": {
             "title": "Total",
@@ -16588,6 +17430,18 @@
       "EngineeringBom": {
         "additionalProperties": false,
         "properties": {
+          "declined_through": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Declined Through"
+          },
           "description": {
             "title": "Description",
             "type": "string"
@@ -16914,6 +17768,7 @@
               "stale_menu",
               "stale_language",
               "invalid_suggestion_link",
+              "outcome_unavailable",
               "approval_route_changed",
               "approval_route_expired",
               "approval_separation",
@@ -17029,7 +17884,12 @@
               "sales_limit",
               "sales_no_change",
               "sales_report_changed",
+              "customer_duplicate",
+              "customer_stale",
+              "customer_invalid",
+              "customer_unavailable",
               "stale_publication",
+              "stale_document_type",
               "duplicate_label",
               "invalid_original",
               "upload_limit",
@@ -17129,6 +17989,8 @@
               "pick_limit",
               "pick_unverified",
               "stale_systems",
+              "stale_catalog",
+              "unlisted_tag",
               "stale_lead",
               "no_lead_sample",
               "agent_changed",
@@ -17149,6 +18011,7 @@
               "part_review_changed",
               "part_review_required",
               "ecn_correction_open",
+              "ecn_decline_review",
               "ecn_correction_changed",
               "invalid_ecn_correction",
               "bom_warnings_unconfirmed",
@@ -18773,6 +19636,67 @@
           "choices"
         ],
         "title": "ImportReview",
+        "type": "object"
+      },
+      "ImportedSalesOrder": {
+        "additionalProperties": false,
+        "properties": {
+          "customer": {
+            "title": "Customer",
+            "type": "string"
+          },
+          "customer_po": {
+            "title": "Customer Po",
+            "type": "string"
+          },
+          "due_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due On"
+          },
+          "line_count": {
+            "title": "Line Count",
+            "type": "integer"
+          },
+          "order_number": {
+            "title": "Order Number",
+            "type": "string"
+          },
+          "ordered_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ordered On"
+          },
+          "status": {
+            "const": "open",
+            "default": "open",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "order_number",
+          "ordered_on",
+          "customer",
+          "customer_po",
+          "line_count",
+          "due_on"
+        ],
+        "title": "ImportedSalesOrder",
         "type": "object"
       },
       "IndividualBomNode": {
@@ -21933,6 +22857,17 @@
             "title": "Restricted Tags",
             "type": "array"
           },
+          "tag_settings": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TagSettings"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
           "version": {
             "pattern": "^(0|[1-9][0-9]{0,18})$",
             "title": "Version",
@@ -25058,6 +25993,19 @@
             "default": null,
             "title": "Previous Id"
           },
+          "procedure": {
+            "anyOf": [
+              {
+                "const": true,
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Procedure"
+          },
           "reason": {
             "maxLength": 2000,
             "minLength": 1,
@@ -27286,6 +28234,19 @@
             "title": "Operation",
             "type": "string"
           },
+          "procedure": {
+            "anyOf": [
+              {
+                "const": true,
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Procedure"
+          },
           "recorded_at": {
             "title": "Recorded At",
             "type": "string"
@@ -28830,6 +29791,42 @@
             "title": "Corrections",
             "type": "array"
           },
+          "decline_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Decline Reason"
+          },
+          "declined_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Declined At"
+          },
+          "declined_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Declined By"
+          },
           "mode": {
             "enum": [
               "create",
@@ -28940,7 +29937,10 @@
                 "type": "string"
               },
               {
-                "const": "returned",
+                "enum": [
+                  "returned",
+                  "declined"
+                ],
                 "type": "string"
               }
             ],
@@ -34182,6 +35182,11 @@
             ],
             "default": null
           },
+          "allow_blank_approval": {
+            "default": false,
+            "title": "Allow Blank Approval",
+            "type": "boolean"
+          },
           "approval_plan": {
             "anyOf": [
               {
@@ -34553,10 +35558,19 @@
             "$ref": "#/components/schemas/ServiceContext"
           },
           "note": {
-            "maxLength": 1200,
-            "minLength": 1,
-            "title": "Note",
-            "type": "string"
+            "anyOf": [
+              {
+                "maxLength": 1200,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "const": "",
+                "type": "string"
+              }
+            ],
+            "default": "",
+            "title": "Note"
           },
           "procedure_id": {
             "pattern": "^[A-Z0-9][A-Z0-9._-]{0,30}$",
@@ -34596,8 +35610,7 @@
           "procedure_id",
           "revision",
           "decision",
-          "reviewed_languages",
-          "note"
+          "reviewed_languages"
         ],
         "title": "ProcedureReview",
         "type": "object"
@@ -34801,6 +35814,59 @@
           "expected"
         ],
         "title": "ProcedureStep",
+        "type": "object"
+      },
+      "ProcedureSuggestion": {
+        "additionalProperties": false,
+        "properties": {
+          "part_number": {
+            "anyOf": [
+              {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Part Number"
+          },
+          "source": {
+            "enum": [
+              "routing",
+              "procedure"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "station": {
+            "anyOf": [
+              {
+                "maxLength": 96,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Station"
+          },
+          "value": {
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "value"
+        ],
+        "title": "ProcedureSuggestion",
         "type": "object"
       },
       "ProcedureSummary": {
@@ -35497,6 +36563,23 @@
             "title": "Steps Only",
             "type": "boolean"
           },
+          "suggest": {
+            "anyOf": [
+              {
+                "enum": [
+                  "station",
+                  "operation",
+                  "folder"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Suggest"
+          },
           "tag": {
             "anyOf": [
               {
@@ -35675,6 +36758,21 @@
             ],
             "default": null,
             "title": "Sites"
+          },
+          "suggestions": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ProcedureSuggestion"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Suggestions"
           }
         },
         "required": [
@@ -37088,6 +38186,18 @@
             ],
             "default": null,
             "title": "Freight"
+          },
+          "inventory_description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Inventory Description"
           },
           "item_number": {
             "title": "Item Number",
@@ -41457,6 +42567,21 @@
         "title": "ReadDrawingReview",
         "type": "object"
       },
+      "ReadEcnActivity": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "const": "ecn_activity",
+            "title": "Action",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "title": "ReadEcnActivity",
+        "type": "object"
+      },
       "ReadEcnQueue": {
         "additionalProperties": false,
         "properties": {
@@ -41534,7 +42659,8 @@
             "enum": [
               "submitted",
               "approved",
-              "verified"
+              "verified",
+              "declined"
             ],
             "title": "Stage",
             "type": "string"
@@ -46084,6 +47210,22 @@
             "title": "Reason",
             "type": "string"
           },
+          "reviewed_declines": {
+            "anyOf": [
+              {
+                "items": {
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Reviewed Declines"
+          },
           "serial_scope": {
             "default": "",
             "maxLength": 256,
@@ -46132,7 +47274,8 @@
           "action": {
             "enum": [
               "approve_copy",
-              "return_copy"
+              "return_copy",
+              "decline_copy"
             ],
             "title": "Action",
             "type": "string"
@@ -46191,10 +47334,18 @@
             "type": "string"
           },
           "note": {
-            "maxLength": 1200,
-            "minLength": 1,
-            "title": "Note",
-            "type": "string"
+            "anyOf": [
+              {
+                "maxLength": 1200,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "const": "",
+                "type": "string"
+              }
+            ],
+            "title": "Note"
           },
           "reviewed_at": {
             "title": "Reviewed At",
@@ -46366,6 +47517,21 @@
             },
             "title": "Corrections",
             "type": "array"
+          },
+          "decline_reviews": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/DeclineReview"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Decline Reviews"
           },
           "direct_release_available": {
             "default": false,
@@ -46659,6 +47825,9 @@
               "received",
               "reviewing",
               "resolved",
+              "in_progress",
+              "complete",
+              "not_doing",
               "linked"
             ],
             "title": "State",
@@ -47120,6 +48289,442 @@
           "revision"
         ],
         "title": "SalesCopy",
+        "type": "object"
+      },
+      "SalesCustomerAddress": {
+        "additionalProperties": false,
+        "properties": {
+          "address": {
+            "maxLength": 1024,
+            "minLength": 1,
+            "title": "Address",
+            "type": "string"
+          },
+          "label": {
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Label",
+            "type": "string"
+          },
+          "purpose": {
+            "enum": [
+              "main",
+              "billing",
+              "shipping",
+              "both"
+            ],
+            "title": "Purpose",
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "purpose",
+          "address"
+        ],
+        "title": "SalesCustomerAddress",
+        "type": "object"
+      },
+      "SalesCustomerContact": {
+        "additionalProperties": false,
+        "properties": {
+          "email": {
+            "maxLength": 256,
+            "title": "Email",
+            "type": "string"
+          },
+          "fax": {
+            "maxLength": 256,
+            "title": "Fax",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "phone": {
+            "maxLength": 256,
+            "title": "Phone",
+            "type": "string"
+          },
+          "role": {
+            "maxLength": 256,
+            "title": "Role",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "role",
+          "email",
+          "phone",
+          "fax"
+        ],
+        "title": "SalesCustomerContact",
+        "type": "object"
+      },
+      "SalesCustomerHeader": {
+        "additionalProperties": false,
+        "properties": {
+          "account_number": {
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Account Number",
+            "type": "string"
+          },
+          "customer": {
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Customer",
+            "type": "string"
+          },
+          "ship_via": {
+            "maxLength": 256,
+            "title": "Ship Via",
+            "type": "string"
+          },
+          "terms": {
+            "maxLength": 256,
+            "title": "Terms",
+            "type": "string"
+          }
+        },
+        "required": [
+          "account_number",
+          "customer",
+          "terms",
+          "ship_via"
+        ],
+        "title": "SalesCustomerHeader",
+        "type": "object"
+      },
+      "SalesCustomerPage": {
+        "additionalProperties": false,
+        "properties": {
+          "captured_at": {
+            "title": "Captured At",
+            "type": "string"
+          },
+          "context": {
+            "$ref": "#/components/schemas/ServiceContext"
+          },
+          "contract": {
+            "const": "companion-v1",
+            "title": "Contract",
+            "type": "string"
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SalesCustomerProfile"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "generation_id": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Generation Id",
+            "type": "string"
+          },
+          "import_available": {
+            "title": "Import Available",
+            "type": "boolean"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SalesCustomerSummary"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_account": {
+            "title": "Next Account",
+            "type": "string"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "contract",
+          "context",
+          "generation_id",
+          "captured_at",
+          "import_available",
+          "total",
+          "next_account",
+          "items",
+          "detail"
+        ],
+        "title": "SalesCustomerPage",
+        "type": "object"
+      },
+      "SalesCustomerProfile": {
+        "additionalProperties": false,
+        "properties": {
+          "account_number": {
+            "title": "Account Number",
+            "type": "string"
+          },
+          "address_count": {
+            "title": "Address Count",
+            "type": "integer"
+          },
+          "addresses": {
+            "items": {
+              "$ref": "#/components/schemas/SalesCustomerAddress"
+            },
+            "title": "Addresses",
+            "type": "array"
+          },
+          "changed_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Changed At"
+          },
+          "changed_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Changed By"
+          },
+          "contact_count": {
+            "title": "Contact Count",
+            "type": "integer"
+          },
+          "contacts": {
+            "items": {
+              "$ref": "#/components/schemas/SalesCustomerContact"
+            },
+            "title": "Contacts",
+            "type": "array"
+          },
+          "customer": {
+            "title": "Customer",
+            "type": "string"
+          },
+          "customer_id": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Customer Id",
+            "type": "string"
+          },
+          "main_address": {
+            "title": "Main Address",
+            "type": "string"
+          },
+          "origin": {
+            "enum": [
+              "imported",
+              "companion"
+            ],
+            "title": "Origin",
+            "type": "string"
+          },
+          "primary_contact": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SalesCustomerContact"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "revision": {
+            "anyOf": [
+              {
+                "const": "0",
+                "type": "string"
+              },
+              {
+                "pattern": "^[1-9][0-9]{0,18}$",
+                "type": "string"
+              }
+            ],
+            "title": "Revision"
+          },
+          "ship_via": {
+            "title": "Ship Via",
+            "type": "string"
+          },
+          "terms": {
+            "title": "Terms",
+            "type": "string"
+          },
+          "warning": {
+            "title": "Warning",
+            "type": "string"
+          }
+        },
+        "required": [
+          "customer_id",
+          "revision",
+          "origin",
+          "account_number",
+          "customer",
+          "warning",
+          "address_count",
+          "contact_count",
+          "terms",
+          "ship_via",
+          "main_address",
+          "primary_contact",
+          "contacts",
+          "addresses",
+          "changed_at",
+          "changed_by"
+        ],
+        "title": "SalesCustomerProfile",
+        "type": "object"
+      },
+      "SalesCustomerQuery": {
+        "additionalProperties": false,
+        "properties": {
+          "customer_id": {
+            "anyOf": [
+              {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Customer Id"
+          },
+          "limit": {
+            "default": 40,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "maximum": 1000000,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "query": {
+            "default": "",
+            "maxLength": 256,
+            "title": "Query",
+            "type": "string"
+          }
+        },
+        "title": "SalesCustomerQuery",
+        "type": "object"
+      },
+      "SalesCustomerReceipt": {
+        "additionalProperties": false,
+        "properties": {
+          "context": {
+            "$ref": "#/components/schemas/ServiceContext"
+          },
+          "contract": {
+            "const": "companion-v1",
+            "title": "Contract",
+            "type": "string"
+          },
+          "customer_id": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Customer Id",
+            "type": "string"
+          },
+          "revision": {
+            "pattern": "^[1-9][0-9]{0,18}$",
+            "title": "Revision",
+            "type": "string"
+          }
+        },
+        "required": [
+          "contract",
+          "context",
+          "customer_id",
+          "revision"
+        ],
+        "title": "SalesCustomerReceipt",
+        "type": "object"
+      },
+      "SalesCustomerSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "account_number": {
+            "title": "Account Number",
+            "type": "string"
+          },
+          "address_count": {
+            "title": "Address Count",
+            "type": "integer"
+          },
+          "contact_count": {
+            "title": "Contact Count",
+            "type": "integer"
+          },
+          "customer": {
+            "title": "Customer",
+            "type": "string"
+          },
+          "customer_id": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Customer Id",
+            "type": "string"
+          },
+          "origin": {
+            "enum": [
+              "imported",
+              "companion"
+            ],
+            "title": "Origin",
+            "type": "string"
+          },
+          "revision": {
+            "anyOf": [
+              {
+                "const": "0",
+                "type": "string"
+              },
+              {
+                "pattern": "^[1-9][0-9]{0,18}$",
+                "type": "string"
+              }
+            ],
+            "title": "Revision"
+          },
+          "warning": {
+            "title": "Warning",
+            "type": "string"
+          }
+        },
+        "required": [
+          "customer_id",
+          "revision",
+          "origin",
+          "account_number",
+          "customer",
+          "warning",
+          "address_count",
+          "contact_count"
+        ],
+        "title": "SalesCustomerSummary",
         "type": "object"
       },
       "SalesDelivery": {
@@ -48176,6 +49781,112 @@
         "title": "SalesReceipt",
         "type": "object"
       },
+      "SalesRegisterPage": {
+        "additionalProperties": false,
+        "properties": {
+          "captured_at": {
+            "title": "Captured At",
+            "type": "string"
+          },
+          "context": {
+            "$ref": "#/components/schemas/ServiceContext"
+          },
+          "contract": {
+            "const": "companion-v1",
+            "title": "Contract",
+            "type": "string"
+          },
+          "generation_id": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Generation Id",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/SalesSummary"
+                },
+                {
+                  "$ref": "#/components/schemas/ImportedSalesOrder"
+                }
+              ]
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "contract",
+          "context",
+          "generation_id",
+          "captured_at",
+          "total",
+          "items"
+        ],
+        "title": "SalesRegisterPage",
+        "type": "object"
+      },
+      "SalesRegisterQuery": {
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "default": 40,
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "maximum": 1000000,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "origin": {
+            "default": "all",
+            "enum": [
+              "all",
+              "companion",
+              "imported"
+            ],
+            "title": "Origin",
+            "type": "string"
+          },
+          "query": {
+            "default": "",
+            "maxLength": 256,
+            "title": "Query",
+            "type": "string"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "enum": [
+                  "draft",
+                  "open",
+                  "held",
+                  "fulfilled",
+                  "cancelled"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          }
+        },
+        "title": "SalesRegisterQuery",
+        "type": "object"
+      },
       "SalesReportGroup": {
         "additionalProperties": false,
         "properties": {
@@ -48898,6 +50609,20 @@
             "title": "Copy Origins",
             "type": "array"
           },
+          "declined_through": {
+            "anyOf": [
+              {
+                "maximum": 2147483646,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Declined Through"
+          },
           "expected_context": {
             "$ref": "#/components/schemas/ServiceContext"
           },
@@ -49510,6 +51235,81 @@
           "lines"
         ],
         "title": "SavePurchaseDraft",
+        "type": "object"
+      },
+      "SaveSalesCustomer": {
+        "additionalProperties": false,
+        "properties": {
+          "addresses": {
+            "items": {
+              "$ref": "#/components/schemas/SalesCustomerAddress"
+            },
+            "maxItems": 50,
+            "title": "Addresses",
+            "type": "array"
+          },
+          "contacts": {
+            "items": {
+              "$ref": "#/components/schemas/SalesCustomerContact"
+            },
+            "maxItems": 50,
+            "title": "Contacts",
+            "type": "array"
+          },
+          "customer_id": {
+            "anyOf": [
+              {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customer Id"
+          },
+          "expected_context": {
+            "$ref": "#/components/schemas/ServiceContext"
+          },
+          "expected_generation": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Expected Generation",
+            "type": "string"
+          },
+          "expected_revision": {
+            "anyOf": [
+              {
+                "const": "0",
+                "type": "string"
+              },
+              {
+                "pattern": "^[1-9][0-9]{0,18}$",
+                "type": "string"
+              }
+            ],
+            "title": "Expected Revision"
+          },
+          "header": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SalesCustomerHeader"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "header",
+          "contacts",
+          "addresses",
+          "expected_context",
+          "expected_generation",
+          "customer_id",
+          "expected_revision"
+        ],
+        "title": "SaveSalesCustomer",
         "type": "object"
       },
       "SaveSkillTarget": {
@@ -64115,6 +65915,19 @@
             "default": null,
             "title": "Mobile Url"
           },
+          "next_code": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Z0-9][A-Z0-9._-]{0,30}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Next Code"
+          },
           "people": {
             "items": {
               "$ref": "#/components/schemas/SopPerson"
@@ -64159,6 +65972,17 @@
             ],
             "default": null,
             "title": "Sites"
+          },
+          "tag_settings": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TagSettings"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
           }
         },
         "required": [
@@ -66649,7 +68473,10 @@
             "enum": [
               "received",
               "reviewing",
-              "resolved"
+              "resolved",
+              "in_progress",
+              "complete",
+              "not_doing"
             ],
             "title": "State",
             "type": "string"
@@ -66699,7 +68526,10 @@
             "enum": [
               "received",
               "reviewing",
-              "resolved"
+              "resolved",
+              "in_progress",
+              "complete",
+              "not_doing"
             ],
             "title": "State",
             "type": "string"
@@ -66748,6 +68578,11 @@
             "maxItems": 50,
             "title": "Suggestions",
             "type": "array"
+          },
+          "supports_outcomes": {
+            "default": false,
+            "title": "Supports Outcomes",
+            "type": "boolean"
           }
         },
         "required": [
@@ -67687,6 +69522,78 @@
           "settings"
         ],
         "title": "SystemsResponse",
+        "type": "object"
+      },
+      "TagChange": {
+        "additionalProperties": false,
+        "properties": {
+          "allow_new": {
+            "title": "Allow New",
+            "type": "boolean"
+          },
+          "catalog": {
+            "const": "tags",
+            "title": "Catalog",
+            "type": "string"
+          },
+          "choices": {
+            "items": {
+              "maxLength": 28,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 500,
+            "title": "Choices",
+            "type": "array"
+          },
+          "expected_context": {
+            "$ref": "#/components/schemas/ServiceContext"
+          },
+          "expected_revision": {
+            "pattern": "^(0|[1-9][0-9]{0,18})$",
+            "title": "Expected Revision",
+            "type": "string"
+          }
+        },
+        "required": [
+          "choices",
+          "allow_new",
+          "catalog",
+          "expected_context",
+          "expected_revision"
+        ],
+        "title": "TagChange",
+        "type": "object"
+      },
+      "TagSettings": {
+        "additionalProperties": false,
+        "properties": {
+          "allow_new": {
+            "title": "Allow New",
+            "type": "boolean"
+          },
+          "choices": {
+            "items": {
+              "maxLength": 28,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 500,
+            "title": "Choices",
+            "type": "array"
+          },
+          "revision": {
+            "pattern": "^(0|[1-9][0-9]{0,18})$",
+            "title": "Revision",
+            "type": "string"
+          }
+        },
+        "required": [
+          "choices",
+          "allow_new",
+          "revision"
+        ],
+        "title": "TagSettings",
         "type": "object"
       },
       "TaskAlertChange": {
@@ -70913,6 +72820,17 @@
       "UserAccessResponse": {
         "additionalProperties": false,
         "properties": {
+          "company_catalog": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CompanyCatalog"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
           "context": {
             "$ref": "#/components/schemas/ServiceContext"
           },
@@ -72271,10 +74189,14 @@
                 "approve": "#/components/schemas/ReviewBom",
                 "approve_copy": "#/components/schemas/ReviewCopy",
                 "approve_drawing": "#/components/schemas/ApproveDrawing",
+                "approve_ecns": "#/components/schemas/ApproveEcns",
                 "approve_part": "#/components/schemas/ReviewPart",
                 "approve_substitute": "#/components/schemas/DecideSubstitute",
                 "clone": "#/components/schemas/CloneBomBranch",
                 "create_bom": "#/components/schemas/CreateBom",
+                "decline_bom": "#/components/schemas/DeclineBom",
+                "decline_copy": "#/components/schemas/ReviewCopy",
+                "decline_part": "#/components/schemas/DeclinePart",
                 "decline_substitute": "#/components/schemas/DecideSubstitute",
                 "describe_design": "#/components/schemas/DescribeDesign",
                 "discard_copy": "#/components/schemas/DiscardCopy",
@@ -72348,10 +74270,19 @@
                 "$ref": "#/components/schemas/ReturnBom"
               },
               {
+                "$ref": "#/components/schemas/DeclineBom"
+              },
+              {
+                "$ref": "#/components/schemas/DeclinePart"
+              },
+              {
                 "$ref": "#/components/schemas/ResolveCorrection"
               },
               {
                 "$ref": "#/components/schemas/ReviewBom"
+              },
+              {
+                "$ref": "#/components/schemas/ApproveEcns"
               },
               {
                 "$ref": "#/components/schemas/ManageBomIdentity"
@@ -72467,6 +74398,7 @@
                 "discover": "#/components/schemas/DiscoverBoms",
                 "drawing_copies": "#/components/schemas/ReadDrawingCopies",
                 "drawing_review": "#/components/schemas/ReadDrawingReview",
+                "ecn_activity": "#/components/schemas/ReadEcnActivity",
                 "ecn_queue": "#/components/schemas/ReadEcnQueue",
                 "history": "#/components/schemas/ReadBomHistory",
                 "import_preview": "#/components/schemas/PreviewBomImport",
@@ -72514,6 +74446,9 @@
               },
               {
                 "$ref": "#/components/schemas/ReadEcnQueue"
+              },
+              {
+                "$ref": "#/components/schemas/ReadEcnActivity"
               },
               {
                 "$ref": "#/components/schemas/ReadBomHistory"
@@ -72611,6 +74546,7 @@
                 "discover": "#/components/schemas/BomCatalogPage",
                 "drawing_copies": "#/components/schemas/DrawingCopiesResult",
                 "drawing_review": "#/components/schemas/DrawingReviewResult",
+                "ecn_activity": "#/components/schemas/EcnActivity",
                 "ecn_queue": "#/components/schemas/EcnQueuePage",
                 "history": "#/components/schemas/BomHistoryPage",
                 "import_preview": "#/components/schemas/BomImportPreview",
@@ -72658,6 +74594,9 @@
               },
               {
                 "$ref": "#/components/schemas/EcnQueuePage"
+              },
+              {
+                "$ref": "#/components/schemas/EcnActivity"
               },
               {
                 "$ref": "#/components/schemas/BomHistoryPage"
@@ -72787,6 +74726,68 @@
           "result"
         ],
         "title": "WorkspaceWriteResponse",
+        "type": "object"
+      },
+      "WorkstationChange": {
+        "additionalProperties": false,
+        "properties": {
+          "catalog": {
+            "const": "workstations",
+            "title": "Catalog",
+            "type": "string"
+          },
+          "choices": {
+            "items": {
+              "maxLength": 96,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 500,
+            "title": "Choices",
+            "type": "array"
+          },
+          "expected_context": {
+            "$ref": "#/components/schemas/ServiceContext"
+          },
+          "expected_revision": {
+            "pattern": "^(0|[1-9][0-9]{0,18})$",
+            "title": "Expected Revision",
+            "type": "string"
+          }
+        },
+        "required": [
+          "choices",
+          "catalog",
+          "expected_context",
+          "expected_revision"
+        ],
+        "title": "WorkstationChange",
+        "type": "object"
+      },
+      "WorkstationSettings": {
+        "additionalProperties": false,
+        "properties": {
+          "choices": {
+            "items": {
+              "maxLength": 96,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 500,
+            "title": "Choices",
+            "type": "array"
+          },
+          "revision": {
+            "pattern": "^(0|[1-9][0-9]{0,18})$",
+            "title": "Revision",
+            "type": "string"
+          }
+        },
+        "required": [
+          "choices",
+          "revision"
+        ],
+        "title": "WorkstationSettings",
         "type": "object"
       }
     }
@@ -85849,6 +87850,64 @@
         }
       }
     },
+    "/sales/customers": {
+      "post": {
+        "operationId": "searchSalesCustomers",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-PCMRP-Contract",
+            "required": true,
+            "schema": {
+              "const": "companion-v1",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SalesCustomerQuery"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SalesCustomerPage"
+                }
+              }
+            },
+            "description": "SalesCustomerPage"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "ErrorResponse"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "ErrorResponse"
+          }
+        }
+      }
+    },
     "/sales/detail": {
       "post": {
         "operationId": "getCompanionSale",
@@ -85945,6 +88004,64 @@
         }
       }
     },
+    "/sales/orders": {
+      "post": {
+        "operationId": "searchSalesOrders",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-PCMRP-Contract",
+            "required": true,
+            "schema": {
+              "const": "companion-v1",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SalesRegisterQuery"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SalesRegisterPage"
+                }
+              }
+            },
+            "description": "SalesRegisterPage"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "ErrorResponse"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "ErrorResponse"
+          }
+        }
+      }
+    },
     "/sales/parts": {
       "post": {
         "operationId": "searchSalesParts",
@@ -86027,6 +88144,73 @@
               }
             },
             "description": "SalesReportPage"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "ErrorResponse"
+          }
+        }
+      }
+    },
+    "/sales/save-customer": {
+      "post": {
+        "operationId": "saveSalesCustomer",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-PCMRP-Contract",
+            "required": true,
+            "schema": {
+              "const": "companion-v1",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-PCMRP-Command-Id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveSalesCustomer"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SalesCustomerReceipt"
+                }
+              }
+            },
+            "description": "SalesCustomerReceipt"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "ErrorResponse"
           },
           "default": {
             "content": {
@@ -86652,6 +88836,73 @@
               }
             },
             "description": "UserAccessResponse"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "ErrorResponse"
+          }
+        }
+      }
+    },
+    "/users/configure-catalog": {
+      "post": {
+        "operationId": "configureCompanyCatalog",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-PCMRP-Contract",
+            "required": true,
+            "schema": {
+              "const": "companion-v1",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-PCMRP-Command-Id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CatalogChange"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogReceipt"
+                }
+              }
+            },
+            "description": "CatalogReceipt"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "ErrorResponse"
           },
           "default": {
             "content": {

@@ -7,6 +7,8 @@ verified and the matching master is present in the published inventory.
 
 from dataclasses import dataclass
 
+from .bom_active import ACTIVE_DESIGN_EVENT
+
 
 @dataclass(frozen=True)
 class Component:
@@ -35,8 +37,9 @@ def _bom_requests(db, numbers):
     created = db.execute(
         "SELECT parent_part_number, bool_or(action='verify') AS verified, "
         "bool_or(action='create_first_bom') AS existing "
-        "FROM companion_service.bom_workspace_events WHERE parent_part_number=ANY(%s) "
+        "FROM companion_service.bom_workspace_events e WHERE parent_part_number=ANY(%s) "
         "AND action IN ('verify','create_bom','duplicate','create_first_bom') "
+        f"AND {ACTIVE_DESIGN_EVENT} "
         "GROUP BY parent_part_number HAVING bool_or(action<>'verify')",
         (numbers,),
     )

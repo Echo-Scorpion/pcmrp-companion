@@ -174,6 +174,10 @@ test('Purchasing explains a quantity from its source orders, contributing assemb
   await expect(
     shelf.getByRole('row', { name: /Stock deficit for WELD-BASE/ }).getByRole('cell'),
   ).toHaveText(['No date', '3']);
+  await expect(shelf.getByRole('row', { name: /Stock deficit for WELD-BASE/ })).toContainText(
+    'WELD-BASE started below zero',
+  );
+  await expect(shelf).toContainText('components needed to rebuild it');
   const supply = dialog.getByRole('table', { name: 'Stock and purchase orders' });
   const po = supply.getByRole('row', { name: /PO 009701 · line 003/ });
   await expect(po.getByRole('cell')).toHaveText(['Reserved for SO 005201', '2026-10-09', '3']);
@@ -262,6 +266,7 @@ test('Purchasing explains a negative shelf balance and rejects evidence from a d
   await why.click();
   const dialog = page.getByRole('dialog', { name: 'Why this quantity?' });
   await expect(dialog).toContainText(/Inventory deficit/i);
+  await expect(dialog).toContainText('Eligible stock started below zero');
   await expect(dialog).toContainText(/[−-]2/);
   await expect(dialog).toContainText('Make 2 EA');
   await page.keyboard.press('Escape');

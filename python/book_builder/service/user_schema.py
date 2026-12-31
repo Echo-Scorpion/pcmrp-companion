@@ -19,6 +19,8 @@ from .agent_access_schema import create_agent_extension, install_agent_shop, ver
 from .bom_access import create_bom_access, verify_bom_access
 from .bom_schema import create_bom_extension, verify_bom_extension
 from .bom_workflow_schema import create_workspace, verify_workspace
+from .company_catalog_schema import install_company_catalog, verify_company_catalog
+from .controlled_media_schema import install_media, verify_media
 from .controlled_schema import create_controlled_extension, install_word_intake, verify_controlled_extension
 from .database import EnrollmentMismatch, ServiceRuntimeDatabase, schema_digest
 from .dispatch_schema import create_dispatch_extension, verify_dispatch_extension
@@ -33,7 +35,12 @@ from .managed_account_schema import create_managed_schema, verify_managed_schema
 from .observed_lead_schema import create_observed_leads, verify_observed_leads
 from .order_schema import create_orders_extension, verify_orders_extension
 from .personal_language import install_language, verify_language
-from .personal_schema import create_personal_settings, has_personal_settings, verify_personal_settings
+from .personal_schema import (
+    create_personal_settings,
+    has_personal_settings,
+    install_suggestion_outcomes,
+    verify_personal_settings,
+)
 from .picking_schema import create_picking_extension, verify_picking_extension
 from .plan_review_schema import create_review_extension, verify_review_extension
 from .private_mail_schema import install_private_mail, verify_private_mail
@@ -42,6 +49,7 @@ from .purchase_preparation_schema import create_preparation_extension, verify_pr
 from .purchase_schema import create_purchase_extension, verify_purchase_extension
 from .quote_schema import create_quote_extension, index_quote_receipts, install_quote_review, verify_quote_extension
 from .recount_schema import install_recounts, verify_recounts
+from .sales_directory_schema import install_directory, verify_directory
 from .sales_schema import create_sales_extension, verify_sales_extension
 from .schedule_schema import create_schedule_extension, verify_schedule_extension
 from .skills_board_schema import install_boards, verify_boards
@@ -142,7 +150,9 @@ def _create_user_registry(connection, runtime_role):
 def create_users_extension(connection, runtime_role):
     _create_user_registry(connection, runtime_role)
     create_systems_extension(connection, runtime_role)
+    install_company_catalog(connection, runtime_role)
     create_controlled_extension(connection, runtime_role)
+    install_media(connection, runtime_role)
     create_agent_extension(connection, runtime_role)
     create_suggestions_extension(connection, runtime_role)
     create_personal_settings(connection, runtime_role)
@@ -161,6 +171,7 @@ def create_users_extension(connection, runtime_role):
     install_lot_trace(connection, runtime_role)
     create_dispatch_extension(connection, runtime_role)
     create_sales_extension(connection, runtime_role)
+    install_directory(connection, runtime_role)
     create_lean_extension(connection, runtime_role)
     create_sop_extension(connection, runtime_role)
     install_sop_rules(connection, runtime_role)
@@ -214,7 +225,9 @@ def verify_users_extension(connection):
     if not rights["valid"]:
         raise EnrollmentMismatch("Windows user runtime permissions differ")
     verify_systems_extension(connection)
+    verify_company_catalog(connection)
     verify_controlled_extension(connection)
+    verify_media(connection)
     verify_agent_extension(connection)
     verify_suggestions_extension(connection)
     # A previous database remains usable until its owner installs the additive extension.
@@ -233,6 +246,7 @@ def verify_users_extension(connection):
     verify_review_extension(connection)
     verify_dispatch_extension(connection)
     verify_sales_extension(connection)
+    verify_directory(connection)
     verify_lean_extension(connection)
     verify_sop_extension(connection)
     verify_sop_rules(connection)
@@ -316,12 +330,14 @@ def install_users_schema(
             ]
             if not systems:
                 create_systems_extension(connection, runtime_role)
+            added_company_catalog = install_company_catalog(connection, runtime_role)
             controlled = connection.execute(
                 "SELECT to_regclass('companion_service.controlled_schema') AS name"
             ).fetchone()["name"]
             if not controlled:
                 create_controlled_extension(connection, runtime_role)
             added_word = install_word_intake(connection)
+            added_media = install_media(connection, runtime_role)
             agents = connection.execute(
                 "SELECT to_regclass('companion_service.agent_access_schema') AS name"
             ).fetchone()["name"]
@@ -336,6 +352,7 @@ def install_users_schema(
             personal = has_personal_settings(connection)
             if not personal:
                 create_personal_settings(connection, runtime_role)
+            added_outcomes = install_suggestion_outcomes(connection)
             workflows = connection.execute(
                 "SELECT to_regclass('companion_service.part_type_workflow_schema') AS name"
             ).fetchone()["name"]
@@ -404,6 +421,7 @@ def install_users_schema(
             ]
             if not sales:
                 create_sales_extension(connection, runtime_role)
+            added_directory = install_directory(connection, runtime_role)
             lean = connection.execute("SELECT to_regclass('companion_service.lean_schema') AS name").fetchone()["name"]
             if not lean:
                 create_lean_extension(connection, runtime_role)
@@ -475,12 +493,15 @@ def install_users_schema(
             (
                 exists,
                 systems,
+                not added_company_catalog,
                 controlled,
                 not added_word,
+                not added_media,
                 agents,
                 not added_agent_tools,
                 suggestions,
                 personal,
+                not added_outcomes,
                 workflows,
                 quotes,
                 bom,
@@ -496,6 +517,7 @@ def install_users_schema(
                 not added_trace,
                 dispatch,
                 sales,
+                not added_directory,
                 lean,
                 sop,
                 not added_sop_rules,

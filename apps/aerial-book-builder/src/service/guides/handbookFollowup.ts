@@ -18,7 +18,7 @@ export const followup: Chapter[] = [
     steps: [
       [
         'Find the step',
-        'In **Production → Procedures**, open the bracket instruction. Choose **Create revision** and find the step that tells the operator which edge to use.',
+        'In **Engineering → Procedures**, open the bracket instruction. Choose **Create revision** and find the step that tells the operator which edge to use.',
       ],
       [
         'Check the drawing',
@@ -104,7 +104,7 @@ export const followup: Chapter[] = [
     steps: [
       [
         'Open the current approval',
-        'In **Production → Procedures**, open the current approved instruction from the library. Choose **Print preview**. Under **Copies to print**, choose one language for one procedure. Leave job, operation and serial details out of this station copy.',
+        'In **Engineering → Procedures**, open the current approved instruction from the library. Choose **Print preview**. Under **Copies to print**, choose one language for one procedure. Leave job, operation and serial details out of this station copy.',
       ],
       [
         'Name its destination',
@@ -147,7 +147,7 @@ export const followup: Chapter[] = [
     steps: [
       [
         'Find the revision',
-        'In **Production → Procedures**, open the draft awaiting review or the current approval. Under **Supervisor review**, check the ID and revision, then choose **Check who is affected**.',
+        'In **Engineering → Procedures**, open the draft awaiting review or the current approval. Under **Supervisor review**, check the ID and revision, then choose **Check who is affected**.',
       ],
       [
         'Find instructions that refer to it',
@@ -195,7 +195,7 @@ export const followup: Chapter[] = [
     steps: [
       [
         'Open the company rules',
-        'As an administrator with Procedures supervision, choose **Production → Procedures → Access and approval**. Check the current rules first. For a reviewer on just one draft, choose the reviewer on that draft instead.',
+        'As an administrator with Procedures supervision, choose **Engineering → Procedures → Access and approval**. Check the current rules first. For a reviewer on just one draft, choose the reviewer on that draft instead.',
       ],
       [
         'Choose the readers',
@@ -241,7 +241,7 @@ export const followup: Chapter[] = [
     steps: [
       [
         'Start step 2',
-        'Open the draft in **Production → Procedures**. On the original language tab, choose **Use a layout**. Set **Layout** to **Inspection**. Change **Detail heading 1** to **Gauge**. Check the proposed step number and choose **Add 1 step**.',
+        'Open the draft in **Engineering → Procedures**. On the original language tab, choose **Use a layout**. Set **Layout** to **Inspection**. Change **Detail heading 1** to **Gauge**. Check the proposed step number and choose **Add 1 step**.',
       ],
       [
         'Write the check',
@@ -327,7 +327,7 @@ export const followup: Chapter[] = [
     steps: [
       [
         'Pick the recording',
-        'In **Production → Procedures**, open the draft in its original language. Choose **Steps from video**. Under **Local demonstration**, choose an authorized MP4 or WebM up to 256 MiB.',
+        'In **Engineering → Procedures**, open the draft in its original language. Choose **Steps from video**. Under **Local demonstration**, choose an authorized MP4 or WebM up to 256 MiB.',
       ],
       [
         'Look for useful pictures',
@@ -627,7 +627,7 @@ export const followup: Chapter[] = [
     steps: [
       [
         'Start with an empty step',
-        'In **Production → Procedures**, open an English draft. On the original language tab, choose **Writing assistant**. If you see a comparison of the current step, choose **Start from notes**.',
+        'In **Engineering → Procedures**, open an English draft. On the original language tab, choose **Writing assistant**. If you see a comparison of the current step, choose **Start from notes**.',
       ],
       [
         'Type the first action',
@@ -712,7 +712,7 @@ export const followup: Chapter[] = [
     steps: [
       [
         'Choose a colleague',
-        'Open the Bay 4 draft in **Production → Procedures**. Choose **Share a draft** and select Jules. A colleague must already be a Procedures supervisor.',
+        'Open the Bay 4 draft in **Engineering → Procedures**. Choose **Share a draft** and select Jules. A colleague must already be a Procedures supervisor.',
       ],
       [
         'Leave a useful note',

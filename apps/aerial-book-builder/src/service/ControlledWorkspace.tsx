@@ -1,3 +1,4 @@
+import { usePageBack } from './documentFiling/workspaceBack';
 import { Activity, useContext, useState, type ReactNode } from 'react';
 import { CircleHelp, ClipboardCheck, Files, Plus, RefreshCw } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
@@ -89,7 +90,8 @@ function Desk(props: DeskProps) {
   }
   function browse(next: WorkQuery, selection?: Selection) {
     if (!leave()) return;
-    if (!next.code) setTrail([]);
+    if (next.view !== query.view)
+      setTrail((history) => [...history.slice(-15), { query, selection: selected }]);
     load(next, selection);
   }
   function drill(current: WorkSelection, next: WorkQuery, selection?: Selection) {
@@ -142,6 +144,20 @@ function Desk(props: DeskProps) {
       },
     };
   }
+  usePageBack(
+    system,
+    props.active &&
+      !props.library &&
+      !pending &&
+      basis === undefined &&
+      (batch || trail.length > 0),
+    () => {
+      if (batchLocked) return;
+      if (batch) {
+        if (leave()) setBatch(false);
+      } else goBack();
+    },
+  );
   const workspace = (
     <div className="cd-workspace">
       <PageHeader
@@ -265,7 +281,12 @@ function Desk(props: DeskProps) {
           />
         </div>
       ) : basis !== undefined ? (
-        <div className="cd-scroll" onChangeCapture={() => setDirty(true)}>
+        <div
+          className="cd-scroll"
+          onChangeCapture={(event) => {
+            if (!(event.target as HTMLElement).closest('[data-browse-only]')) setDirty(true);
+          }}
+        >
           <ControlledEditor
             {...props}
             basis={basis ?? undefined}

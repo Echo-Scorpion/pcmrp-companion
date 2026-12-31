@@ -138,6 +138,11 @@ function ActivityTable({
               ) : (
                 line.part_number || '—'
               )}
+              {line.inventory_description && (
+                <small className="po-inventory-description">
+                  Inventory · {line.inventory_description}
+                </small>
+              )}
             </td>
             <td>
               {displayDate(line.due_date)}
@@ -191,17 +196,21 @@ export function BuyerReport({
   active,
   epoch,
   part,
+  historySearch,
 }: {
   buyer: BuyerIdentity;
+  historySearch?: string;
   active: boolean;
   epoch: number;
   part?: string;
 }) {
   const [delivery, setDelivery] = useState(false);
-  const [scope, setScope] = useState<Scope>(part ? 'history' : 'open');
+  const [scope, setScope] = useState<Scope>(
+    part || historySearch !== undefined ? 'history' : 'open',
+  );
   const [exact, setExact] = useState(part);
   const [supplier, setSupplier] = useState<string>();
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState(historySearch ?? '');
   const filter = useBuyerFilter(search);
   const query = useMemo<BuyerReportQuery>(
     () => ({ scope, part_number: exact, supplier_id: supplier, search: filter, limit: 100 }),
@@ -324,6 +333,13 @@ export function BuyerReport({
           </nav>
           <small>{snapshot}</small>
         </div>
+        {scope === 'history' && page?.captured && (
+          <p className="po-history-note">
+            History includes open, received, closed and excluded lines in the current snapshot,
+            newest orders first. Descriptions come from inventory at the time of the snapshot.
+            Orders outside the snapshot are unavailable here.
+          </p>
+        )}
         {problem && !page?.captured && <p role="alert">{problem}</p>}
         {page && !page.captured ? (
           <p className="po-message" role="status">

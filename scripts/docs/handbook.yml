@@ -63,6 +63,7 @@ nav:
       - Failure and recovery: python/tests/failure_modes/README.md
       - Source checks: docs/open-source/source-checks.md
       - Edit the handbook: docs/open-source/documentation.md
+      - Production planning proposal: docs/analysis/2026-12-30-production-planning.md
       - Lesson catalog: docs/analysis/2026-12-25-courses.md
       - Workflow register: docs/analysis/2026-12-25-gembadocs-parity.md
   - Interfaces:

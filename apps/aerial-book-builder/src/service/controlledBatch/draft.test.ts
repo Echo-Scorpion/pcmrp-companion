@@ -63,6 +63,7 @@ it('applies only supplied shared fields and requires the exact version when the 
     source_version: '008',
     organization: { tags: ['Left', 'Right'] },
   });
+  expect(draftProblem({ ...ready, reason: '   ' }, false)).toBeUndefined();
   expect(draftProblem({ ...ready, reason: '...' }, false)).toMatch(/reason/i);
   expect(draftProblem({ ...ready, label: 'A?' }, false)).toMatch(/label/i);
   expect(draftProblem({ ...ready, title: 'C:\\private\\copy' }, false)).toMatch(/path/i);
@@ -70,4 +71,16 @@ it('applies only supplied shared fields and requires the exact version when the 
   const scope = { part: '002', operation: 'Weld', occurrence: 'ROOT/12', bom_revision: 'A' };
   expect(draftProblem({ ...ready, scope }, false)).toMatch(/permission/);
   expect(draftProblem({ ...ready, scope }, true)).toBeUndefined();
+});
+
+it('keeps the selected document type and clears a custom type when a built-in type is applied', () => {
+  const type = { id: 'document-type', name: 'Part prints', kind: 'drawing' as const };
+  const local = applyShared(draftFor('DW-26-A.pdf'), { kind: type.kind, documentType: type });
+  expect(publication(local).organization?.document_type).toEqual(type);
+  expect(publication(applyShared(local, { tags: 'Laser' })).organization?.document_type).toEqual(
+    type,
+  );
+  expect(
+    publication(applyShared(local, { kind: 'sop' })).organization?.document_type,
+  ).toBeUndefined();
 });

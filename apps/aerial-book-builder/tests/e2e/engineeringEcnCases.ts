@@ -198,7 +198,17 @@ for (const scenario of ['overlap', 'occupied', 'uncertain'] as const) {
 }
 type Scenario = 'verified' | 'other_operation' | 'other_proposal';
 
-async function ecnService(page: Page, scenario: Scenario) {
+async function ecnService(
+  page: Page,
+  scenario: Scenario,
+  live?: 'approve' | 'stale' | 'lost' | 'paged' | 'decline' | 'recheck',
+) {
+  let sequence = 1;
+  let earlierDeclined = live === 'recheck';
+  let reviewedSequence = 0;
+  let queueResponse: Promise<boolean> | undefined;
+  const declined = new Map<string, string>();
+  let paused = false;
   const commands: WorkspaceCommand['command'][] = [];
   const queries: ReadEcnQueue[] = [];
   let writes = 0,
@@ -235,6 +245,8 @@ async function ecnService(page: Page, scenario: Scenario) {
     status: 'submitted',
     proposal_id: bomId,
     description: 'Fixture mount BOM',
+    effective_date: '2026-12-09',
+    serial_scope: '',
     reason: 'Shop instruction',
     submitted_at: when,
     submitted_by: 'Shop engineer',
@@ -248,11 +260,15 @@ async function ecnService(page: Page, scenario: Scenario) {
     reason: 'Earlier mount release',
     verified_at: when,
   };
-  await fixture(page, 3, undefined, (path, body) => {
+  await fixture(page, 3, undefined, async (path, body) => {
     if (path.endsWith('/workspace')) {
       const { query: q } = JSON.parse(body) as WorkspaceQuery;
+      if (q.action === 'ecn_activity' && paused) return lost;
+      if (q.action === 'ecn_activity')
+        return reply({ action: q.action, activity: String(sequence).padStart(64, '0') });
       if (q.action === 'ecn_queue') {
         queries.push(q);
+        if (queueResponse && !(await queueResponse)) return lost;
         const part: EcnQueueItem = {
           kind: 'part',
           part_number: draft.part_number,
@@ -268,20 +284,57 @@ async function ecnService(page: Page, scenario: Scenario) {
           submitted_by: 'Engineer',
           verified_at: draft.verified_at,
         };
-        const all = [part, bom, historic].filter(
-          (r) => q.kind === 'all' || !q.kind || r.kind === q.kind,
-        );
+        if (live === 'paged') {
+          if (q.offset === 80) sequence = 2;
+          const others = Array.from({ length: 81 }, (_, i) => ({
+            ...part,
+            part_number: 'TEST-' + (1000 + i),
+            proposal_id: 'dddddddd-1111-4111-8111-' + String(i + 1).padStart(12, '0'),
+          }));
+          const all = sequence === 1 ? [part, ...others] : others;
+          const start = q.offset ?? 0;
+          return reply({
+            action: q.action,
+            total: all.length,
+            supports_batch: true,
+            activity: String(sequence).padStart(64, '0'),
+            rows: all.slice(start, start + (q.limit ?? 80)),
+            submitted_count: all.length,
+            approved_count: sequence - 1,
+            verified_count: 0,
+          });
+        }
+        const all = [part, bom, historic]
+          .map(
+            (item): EcnQueueItem =>
+              declined.has(item.proposal_id)
+                ? {
+                    ...item,
+                    status: 'declined',
+                    declined_by: 'Alex Reviewer',
+                    declined_at: when,
+                    decline_reason: declined.get(item.proposal_id),
+                  }
+                : item,
+          )
+          .filter((r) => q.kind === 'all' || !q.kind || r.kind === q.kind);
         const matches = all.filter((r) => r.status === q.stage);
         return reply({
           action: q.action,
           total: matches.length,
+          ...(live && { supports_batch: true, activity: String(sequence).padStart(64, '0') }),
           rows: matches,
+          ...(live === 'decline' && {
+            supports_decline: true,
+            declined_count: all.filter((r) => r.status === 'declined').length,
+          }),
           submitted_count: all.filter((r) => r.status === 'submitted').length,
           approved_count: all.filter((r) => r.status === 'approved').length,
           verified_count: all.filter((r) => r.status === 'verified').length,
         });
       }
       if (q.action === 'review_detail') {
+        reviewedSequence = sequence;
         const entry: ReviewQueueEntry = {
           parent_part_number: bom.part_number,
           source_revision: bom.source_revision,
@@ -310,7 +363,17 @@ async function ecnService(page: Page, scenario: Scenario) {
           after_part_type: 'CNC Plasma',
           after_description: bom.description,
           source_changed: false,
-          direct_release_available: true,
+          direct_release_available: !earlierDeclined,
+          ...(earlierDeclined && {
+            decline_reviews: [
+              {
+                revision: 3,
+                submission_id: anotherId,
+                reason: 'Keep the original hardware',
+              },
+              { revision: 2, submission_id: historic.proposal_id, reason: 'Check the hole pitch' },
+            ],
+          }),
           comparison: { action: 'compare', rows: [], before_comment: '', after_comment: '' },
         });
       }
@@ -349,6 +412,42 @@ async function ecnService(page: Page, scenario: Scenario) {
     if (!path.endsWith('/command')) return;
     const { command: c } = JSON.parse(body) as WorkspaceCommand;
     commands.push(c);
+    if (earlierDeclined && c.action === 'approve') {
+      bom.status = 'approved';
+      sequence++;
+      return reply({
+        action: 'approve',
+        status: 'approved',
+        revision: bom.revision,
+        parents: [bom.part_number],
+      });
+    }
+    if (c.action === 'decline_bom' || c.action === 'decline_part') {
+      const id = c.action === 'decline_bom' ? c.submission_id : c.proposal_id;
+      declined.set(id, c.reason);
+      sequence++;
+      return reply({
+        action: c.action,
+        parents: [c.action === 'decline_bom' ? c.parent_part_number : c.part_number],
+        revision: c.expected_revision,
+        proposal_id: id,
+        status: 'declined',
+      });
+    }
+    if (c.action === 'approve_ecns') {
+      if (live === 'lost') return lost;
+      draft = { ...draft, status: 'approved' };
+      sequence++;
+      if (live === 'stale') return { status: 409, data: { error: 'invalid_bom_transition' } };
+      bom.status = 'approved';
+      return reply({
+        action: c.action,
+        parents: ['00045', 'FAB-001'],
+        status: 'approved',
+        approval_ids: [partId, bomId],
+        queued_boms: ['FAB-001'],
+      });
+    }
     expect(c).toMatchObject({
       part_number: draft.part_number,
       proposal_id: partId,
@@ -372,7 +471,34 @@ async function ecnService(page: Page, scenario: Scenario) {
   });
   await openEditor(page);
   await openServiceWorkflow(page, 'ECNs');
-  return { commands, queries, reads: () => confirmationReads };
+  return {
+    commands,
+    queries,
+    reads: () => confirmationReads,
+    pauseUpdates: (pause: boolean) => {
+      paused = pause;
+    },
+    declineEarlier: () => {
+      earlierDeclined = true;
+      sequence++;
+    },
+    unrelatedActivity: () => ++sequence,
+    reviewedSequence: () => reviewedSequence,
+    delayQueue: () => {
+      let release!: (ok: boolean) => void;
+      queueResponse = new Promise<boolean>((resolve) => {
+        release = resolve;
+      });
+      return (ok: boolean) => {
+        queueResponse = undefined;
+        release(ok);
+      };
+    },
+    elsewhere: () => {
+      draft = { ...draft, status: 'approved' };
+      sequence++;
+    },
+  };
 }
 
 test('ECN waiting shows role and age then opens the blocking proposal without submitting the parent @unattended', async ({
@@ -690,7 +816,9 @@ for (const scenario of ['verified', 'other_operation', 'other_proposal'] as cons
     if (scenario === 'verified') {
       await expect(page.getByText('Part ECN released and verified in pc/MRP.')).toBeVisible();
       await page.getByRole('button', { name: /^Released/ }).click();
-      await expect(page.getByRole('article').getByText('Verified in pc/MRP', { exact: true })).toBeVisible();
+      await expect(
+        page.getByRole('article').getByText('Verified in pc/MRP', { exact: true }),
+      ).toBeVisible();
       await expect(page.getByRole('article').getByRole('status')).toContainText(
         'No matching planning capture has been confirmed yet',
       );
@@ -708,3 +836,313 @@ for (const scenario of ['verified', 'other_operation', 'other_proposal'] as cons
     expect(commands.map((c) => c.action)).toEqual(['approve_part', 'release_part']);
   });
 }
+
+test('Live ECNs drop a decision made elsewhere without switching the open approval @unattended', async ({
+  page,
+}) => {
+  const { commands, elsewhere } = await ecnService(page, 'verified', 'approve');
+  const select = page.getByRole('checkbox', { name: /Select part 00045/ });
+  await select.check();
+  await expect(page.getByRole('article').getByText('Move plates to welding')).toBeVisible();
+  await expect(page.getByRole('button', { name: /Decline ECN|^Declined/ })).toHaveCount(0);
+  elsewhere();
+  await expect(select).toHaveCount(0, { timeout: 10000 });
+  await expect(page.getByText(/no longer awaiting approval/)).toBeVisible();
+  await expect(page.getByRole('article')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /Review selected/ })).toBeDisabled();
+  await expect(page.getByRole('checkbox', { name: /Select BOM FAB-001/ })).toBeVisible();
+  expect(commands).toEqual([]);
+});
+
+for (const outcome of ['approve', 'stale', 'lost'] as const) {
+  test(`ECN batch reviews the exact selected changes and handles ${outcome} @unattended`, async ({
+    page,
+  }) => {
+    const { commands } = await ecnService(page, 'verified', outcome);
+    await page.getByRole('button', { name: 'Select loaded' }).click();
+    const open = page.getByRole('button', { name: 'Review selected (2)' });
+    await open.click();
+    const dialog = page.getByRole('dialog', { name: 'Review selected ECNs' });
+    await expect(dialog.getByText('Move plates to welding')).toBeVisible();
+    await expect(dialog.getByText('Shop instruction')).toBeVisible();
+    await expect(dialog.getByText(/automatic delivery/)).toBeVisible();
+    await dialog.getByText('Show proposed changes').first().click();
+    await expect(dialog.getByText(/stock unit changes how/)).toBeVisible();
+    await dialog.getByRole('button', { name: 'Cancel' }).click();
+    expect(commands).toEqual([]);
+    await open.click();
+    const confirm = dialog.getByRole('button', { name: 'Approve 2 ECNs' });
+    await expect(confirm).toBeEnabled();
+    if (outcome === 'approve')
+      await page.screenshot({ path: test.info().outputPath('ecn-batch.png') });
+    await confirm.click();
+    if (outcome === 'approve') {
+      await expect(
+        page.getByText('Approved 2 ECNs. Requested automatic delivery for FAB-001.'),
+      ).toBeVisible();
+      await expect(page.getByText('No changes awaiting approval.')).toBeVisible();
+    } else if (outcome === 'stale') {
+      await expect(page.getByText(/No ECNs were approved by this request/)).toBeVisible();
+      await expect(page.getByRole('checkbox', { name: /Select part 00045/ })).toHaveCount(0);
+    } else {
+      await expect(page.getByText(/Approval could not be confirmed/)).toBeVisible();
+    }
+    expect(commands).toHaveLength(1);
+    expect(commands[0]).toMatchObject({
+      action: 'approve_ecns',
+      approvals: [
+        { action: 'approve_part', part_number: '00045', proposal_id: partId, expected_revision: 3 },
+        {
+          action: 'approve',
+          parent_part_number: 'FAB-001',
+          source_revision: 'B',
+          expected_revision: 4,
+          submission_id: bomId,
+          effective_date: '2026-12-09',
+          source_fingerprint: digest,
+        },
+      ],
+    });
+  });
+}
+
+test('Live ECNs block stale decisions and restore review when the queue reconnects @unattended', async ({
+  page,
+}) => {
+  const { commands, pauseUpdates } = await ecnService(page, 'verified', 'approve');
+  const select = page.getByRole('checkbox', { name: /Select part 00045/ });
+  await select.check();
+  const open = page.getByRole('button', { name: 'Review selected (1)' });
+  await open.click();
+  const dialog = page.getByRole('dialog', { name: 'Review selected ECNs' });
+  await expect(dialog.getByRole('button', { name: 'Approve 1 ECN' })).toBeEnabled();
+  pauseUpdates(true);
+  await expect(page.getByText(/Live updates paused/)).toBeVisible();
+  await expect(dialog).toHaveCount(0);
+  await expect(open).toBeDisabled();
+  pauseUpdates(false);
+  await expect(open).toBeEnabled();
+  await page.getByRole('combobox', { name: 'ECN record type' }).selectOption('bom');
+  await expect(page.getByRole('button', { name: 'Review selected (0)' })).toBeDisabled();
+  expect(commands).toEqual([]);
+});
+
+test('Live ECNs replace the loaded prefix if another reviewer acts between pages @unattended', async ({
+  page,
+}) => {
+  const { queries, commands } = await ecnService(page, 'verified', 'paged');
+  const selected = page.getByRole('checkbox', { name: /Select part 00045/ });
+  await selected.check();
+  await page.getByRole('checkbox', { name: /Select part TEST-1078/ }).scrollIntoViewIfNeeded();
+  await expect(page.getByRole('checkbox', { name: /Select part TEST-1080/ })).toHaveCount(1);
+  await expect(selected).toHaveCount(0);
+  await expect(page.getByRole('checkbox', { name: /Select part TEST/ })).toHaveCount(81);
+  await expect(page.getByRole('button', { name: 'Review selected (0)' })).toBeDisabled();
+  expect(queries.map((q) => q.offset)).toEqual(expect.arrayContaining([0, 80]));
+  expect(commands).toEqual([]);
+});
+
+test('Decline ECNs closes only the reviewed revision and keeps the decision history @unattended', async ({
+  page,
+}) => {
+  const { commands } = await ecnService(page, 'verified', 'decline');
+  const selection = page.getByRole('article', { name: 'Selected proposal' });
+  const decline = selection.getByRole('button', { name: 'Decline ECN' });
+  await decline.click({ timeout: 10000 });
+  const dialog = page.getByRole('dialog', { name: 'Decline ECN' });
+  const confirm = dialog.getByRole('button', { name: 'Confirm decline' });
+  const reason = dialog.getByLabel('Reason for declining');
+  await reason.fill('   ');
+  await expect(confirm).toBeDisabled();
+  await dialog.getByRole('button', { name: 'Cancel', exact: true }).click();
+  await expect(dialog).toBeHidden();
+  expect(commands).toEqual([]);
+  await decline.click();
+  await reason.fill('  Keep the existing stock unit  ');
+  await page.screenshot({ path: test.info().outputPath('decline-ecn.png') });
+  await confirm.click();
+  await expect(page.getByText(/00045 declined/)).toBeVisible();
+  await expect(page.getByRole('checkbox', { name: /Select part 00045/ })).toHaveCount(0);
+  await page.getByRole('button', { name: /FAB-001.*Fixture mount BOM/ }).click();
+  await decline.click();
+  await reason.fill('Keep the approved mount');
+  await confirm.click();
+  await expect(page.getByText(/No changes awaiting approval/)).toBeVisible();
+  expect(commands).toEqual([
+    {
+      action: 'decline_part',
+      part_number: '00045',
+      proposal_id: partId,
+      expected_revision: 3,
+      reason: 'Keep the existing stock unit',
+    },
+    {
+      action: 'decline_bom',
+      parent_part_number: 'FAB-001',
+      source_revision: 'B',
+      submission_id: bomId,
+      expected_revision: 4,
+      source_fingerprint: digest,
+      reason: 'Keep the approved mount',
+    },
+  ]);
+  await page.getByRole('button', { name: 'Declined 2' }).click();
+  await expect(selection.getByText('Alex Reviewer')).toBeVisible();
+  await expect(selection.getByText('Keep the existing stock unit')).toBeVisible();
+  await expect(selection.getByText('Move plates to welding')).toBeVisible();
+  await page.getByRole('button', { name: /FAB-001.*Fixture mount BOM/ }).click();
+  await expect(selection.getByText('Keep the approved mount')).toBeVisible();
+  await expect(selection.getByText('Shop instruction')).toBeVisible();
+  await expect(selection.getByRole('button')).toHaveCount(0);
+  await page.screenshot({ path: test.info().outputPath('declined-history.png') });
+  await page.getByRole('button', { name: /Released 1/ }).click();
+  await expect(selection.getByText('Earlier mount release')).toBeVisible();
+});
+
+test('Live ECNs show a new decline on the selected BOM without changing the selection @unattended', async ({
+  page,
+}) => {
+  const { commands, declineEarlier, delayQueue, queries } = await ecnService(
+    page,
+    'verified',
+    'approve',
+  );
+  await page.getByRole('button', { name: /FAB-001.*Fixture mount BOM/ }).click();
+  const article = page.getByRole('article', { name: 'Selected proposal' });
+  await expect(article.getByRole('button', { name: /^Approve/ })).toBeEnabled();
+  const reason = article.getByText('Keep the original hardware');
+  await expect(reason).toHaveCount(0);
+  const before = queries.length;
+  const resume = delayQueue();
+  declineEarlier();
+  try {
+    await expect.poll(() => queries.length, { timeout: 10000 }).toBeGreaterThan(before);
+    await expect(article).toHaveAttribute('inert', '', { timeout: 3000 });
+  } finally {
+    resume(true);
+  }
+  await expect(reason).toBeVisible({ timeout: 10000 });
+  await expect(article).not.toHaveAttribute('inert');
+  await expect(article.getByRole('button', { name: 'Approve revision' })).toBeDisabled();
+  expect(commands).toEqual([]);
+});
+
+test('Live ECNs hold an open batch while the replacement queue is delayed or fails @unattended', async ({
+  page,
+}) => {
+  const { commands, declineEarlier, delayQueue, queries, pauseUpdates } = await ecnService(
+    page,
+    'verified',
+    'approve',
+  );
+  await page.getByRole('button', { name: 'Select loaded' }).click();
+  const open = page.getByRole('button', { name: 'Review selected (2)' });
+  await open.click();
+  const dialog = page.getByRole('dialog', { name: 'Review selected ECNs' });
+  const approve = dialog.getByRole('button', { name: 'Approve 2 ECNs' });
+  await expect(approve).toBeEnabled();
+  const before = queries.length;
+  const resume = delayQueue();
+  declineEarlier();
+  try {
+    await expect.poll(() => queries.length, { timeout: 10000 }).toBeGreaterThan(before);
+    await expect(approve).toBeDisabled({ timeout: 3000 });
+  } finally {
+    pauseUpdates(true);
+    resume(false);
+  }
+  await expect(dialog).toHaveCount(0);
+  await expect(page.getByText(/Live updates paused/)).toBeVisible();
+  await expect(open).toBeDisabled();
+  pauseUpdates(false);
+  await expect(open).toBeEnabled();
+  await open.click();
+  await expect(dialog.getByText(/Open the individual ECN/)).toBeVisible();
+  await expect(approve).toBeDisabled();
+  expect(commands).toEqual([]);
+});
+
+test('Live ECNs keep a stale list blocked when a filter leaves the same queue on screen @unattended', async ({
+  page,
+}) => {
+  const { commands, declineEarlier, delayQueue, queries } = await ecnService(
+    page,
+    'verified',
+    'approve',
+  );
+  await page.getByRole('combobox', { name: 'ECN record type' }).selectOption('bom');
+  const article = page.getByRole('article', { name: 'Selected proposal' });
+  const select = page.getByRole('button', { name: 'Select loaded' });
+  await expect(article.getByRole('button', { name: /^Approve/ })).toBeEnabled();
+  const before = queries.length;
+  const resume = delayQueue();
+  declineEarlier();
+  try {
+    await expect.poll(() => queries.length, { timeout: 10000 }).toBeGreaterThan(before);
+    await expect(select).toBeDisabled();
+    await page.getByRole('button', { name: /Awaiting approval/ }).click();
+    await expect(select).toBeDisabled({ timeout: 3000 });
+    await page.getByRole('searchbox', { name: 'Search proposed changes' }).fill(' ');
+    await expect(select).toBeDisabled({ timeout: 3000 });
+    await expect(article).toHaveAttribute('inert', '');
+  } finally {
+    resume(true);
+  }
+  await expect(article.getByText('Keep the original hardware')).toBeVisible();
+  await expect(select).toBeEnabled();
+  expect(commands).toEqual([]);
+});
+
+test('Live ECNs recheck an open batch when an earlier BOM is declined @unattended', async ({
+  page,
+}) => {
+  const { commands, declineEarlier, unrelatedActivity, reviewedSequence } = await ecnService(
+    page,
+    'verified',
+    'approve',
+  );
+  await page.getByRole('button', { name: 'Select loaded' }).click();
+  await page.getByRole('button', { name: 'Review selected (2)' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Review selected ECNs' });
+  const approve = dialog.getByRole('button', { name: 'Approve 2 ECNs' });
+  await expect(approve).toBeEnabled();
+  await dialog.getByText('Show proposed changes').first().click();
+  const marker = unrelatedActivity();
+  await expect.poll(reviewedSequence, { timeout: 10000 }).toBe(marker);
+  await expect(approve).toBeEnabled();
+  await expect(dialog.getByText(/stock unit changes how/)).toBeVisible();
+  declineEarlier();
+  await expect(dialog.getByText(/Open the individual ECN/)).toBeVisible({ timeout: 10000 });
+  await expect(approve).toBeDisabled();
+  expect(commands).toEqual([]);
+});
+
+test('Earlier decline requires individual review of the newer BOM before approval @unattended', async ({
+  page,
+}) => {
+  const { commands } = await ecnService(page, 'verified', 'recheck');
+  await page.getByRole('button', { name: /FAB-001.*Fixture mount BOM/ }).click();
+  const article = page.getByRole('article', { name: 'Selected proposal' });
+  const accept = article.getByRole('button', { name: 'Approve revision' });
+  await expect(article.getByText('Keep the original hardware')).toBeVisible();
+  await expect(accept).toBeDisabled();
+  await page.getByRole('checkbox', { name: /Select BOM FAB-001/ }).check();
+  await page.getByRole('button', { name: 'Review selected (1)' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Review selected ECNs' });
+  await expect(dialog.getByText(/Open the individual ECN/)).toBeVisible();
+  await dialog.getByRole('button', { name: 'Cancel' }).click();
+  expect(commands).toEqual([]);
+  const checks = article.getByRole('checkbox', { name: /I reviewed the declined edits/ });
+  await checks.first().check();
+  await expect(accept).toBeDisabled();
+  await checks.last().check();
+  await accept.click();
+  await expect(page.getByRole('checkbox', { name: /Select BOM FAB-001/ })).toHaveCount(0);
+  expect(commands).toHaveLength(1);
+  expect(commands[0]).toMatchObject({
+    action: 'approve',
+    submission_id: bomId,
+    expected_revision: 4,
+    reviewed_declines: [anotherId, 'eeeeeeee-5555-4555-8555-555555555555'],
+  });
+});

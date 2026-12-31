@@ -135,6 +135,7 @@ export async function checkOtherPanel(page: Page) {
   await expect(selected).toBeVisible();
   await expect(page.getByRole('row').filter({ hasText: 'FAB-001' })).toHaveCount(0);
   const mounted = await search.elementHandle();
+  if (!mounted) throw new Error('Inventory search was missing before switching panels.');
   await openServiceWorkflow(page, 'Work Orders');
   const retry = page.getByRole('button', { name: 'Try again', exact: true });
   await expect(retry).toBeVisible();

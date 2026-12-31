@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { ArrowLeft, Check, ChevronRight, UserPlus } from 'lucide-react';
 import { sameContext } from '../lib/remoteProtocol';
 import { listServiceUsers, saveServiceUser } from './client';
@@ -19,6 +19,8 @@ import {
 } from './userAccess';
 import { AccessPreview } from './AccessPreview';
 import { WindowsAccountPicker } from './WindowsAccountPicker';
+import { EmployeeRequirementsList } from './accountProfile/EmployeeRequirementsList';
+import { employeeRequirements } from './accountProfile/employeeRequirements';
 import { InviteUsers } from './accountProfile/InviteUsers';
 import { PermissionChecks, ApprovalLimit } from './accountProfile/PermissionChecks';
 import { useUiText } from './interfaceLanguage';
@@ -488,17 +490,19 @@ function UserForm({
     (/^[A-Z]{3}$/u.test(currency) &&
       /^(0|[1-9][0-9]{0,13})(\.[0-9]{1,2})?$/u.test(amount) &&
       /[1-9]/u.test(amount));
-  const changed = resetting
-    ? temporaryPassword.length >= 15
-    : managed
-      ? /^[a-z0-9][a-z0-9._-]{0,63}$/i.test(account.trim()) &&
-        !!displayName.trim() &&
-        temporaryPassword.length >= 15
-      : user
-        ? changeLimit ||
-          enabled !== user.enabled ||
-          permissions.some((key) => grants[key] !== user.permissions[key])
-        : isQualifiedAccount(account);
+  const requirementsId = useId();
+  const requirements = employeeRequirements({
+    ...(managed && { name: displayName, username: account }),
+    ...((managed || resetting) && { temporaryLength: Array.from(temporaryPassword).length }),
+    ...(!user && !managed && { windows: isQualifiedAccount(account) }),
+    validLimit,
+  });
+  const changed =
+    user && !resetting
+      ? changeLimit ||
+        enabled !== user.enabled ||
+        permissions.some((key) => grants[key] !== user.permissions[key])
+      : requirements.length === 0;
   const edited =
     changed ||
     resetting ||
@@ -711,12 +715,14 @@ function UserForm({
             validLimit={validLimit}
           />
         )}
+        <EmployeeRequirementsList id={requirementsId} reasons={requirements} />
         <div className="settings-form-actions">
           <button type="button" className="settings-button" disabled={busy} onClick={onCancel}>
             Cancel
           </button>
           <button
             className="settings-button workspace-primary"
+            aria-describedby={requirements.length ? requirementsId : undefined}
             disabled={busy || !changed || !validLimit}
           >
             {busy

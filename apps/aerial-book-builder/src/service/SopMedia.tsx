@@ -1,3 +1,4 @@
+import { DocumentInput } from './controlledMedia/DocumentInput';
 import { formatUi } from './interfaceLanguage/issue';
 import { useUiText } from './interfaceLanguage';
 import { instructionLabels } from './instructionLabels';
@@ -168,21 +169,21 @@ export function FilePicker({
           read(Array.from(e.dataTransfer.files));
       }}
     >
-      <label>
-        <span>
-          <ImagePlus size={17} /> {batch ? t('Create steps from files') : t('Add photos or videos')}
-        </span>
-        <input
-          type="file"
-          multiple
-          accept="image/jpeg,image/png,video/mp4,video/webm"
-          disabled={!limit || task.busy}
-          onChange={(e) => {
-            read(Array.from(e.target.files ?? []));
-            e.target.value = '';
-          }}
-        />
-      </label>
+      <DocumentInput
+        label={
+          <span>
+            <ImagePlus size={17} />{' '}
+            {batch ? t('Create steps from files') : t('Add photos or videos')}
+          </span>
+        }
+        multiple
+        accept="image/jpeg,image/png,video/mp4,video/webm"
+        disabled={!limit || task.busy}
+        onChange={(e) => {
+          read(Array.from(e.target.files ?? []));
+          e.target.value = '';
+        }}
+      />
       <small>
         {batch
           ? t('One step per file, in selection order. Add the instructions after import.')

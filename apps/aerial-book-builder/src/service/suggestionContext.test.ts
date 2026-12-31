@@ -13,6 +13,37 @@ describe('suggestion context', () => {
     expect(suggestionContext('constructor' as 'inventory', '2.7.4')).toBe('');
   });
 
+  it('allows a prior area, role and task but no record values, URLs or other labels', () => {
+    expect(
+      suggestionContext('settings', '2.7.4', false, {
+        previous: 'books',
+        role: 'Operator',
+        section: 'users',
+        work: 'draft',
+        task: 'edit',
+      }),
+    ).toBe(
+      'Settings, Users · Companion 2.7.4 · Operator · From Book Builder · Draft open · Creating or editing',
+    );
+    const unsafe = 'private account #123' as never;
+    expect(
+      suggestionContext('books', undefined, false, {
+        previous: unsafe,
+        role: unsafe,
+        section: unsafe,
+        work: unsafe,
+        task: unsafe,
+      }),
+    ).toBe('Book Builder');
+    expect(
+      suggestionContext('settings', undefined, false, {
+        previous: 'settings',
+        section: 'constructor' as never,
+        task: '__proto__' as never,
+      }),
+    ).toBe('Settings');
+  });
+
   it('counts the preview only when opted in and always requires a message', () => {
     const context = 'Book Builder · Companion 2.7.4';
     expect(suggestionText('  Suggestion  ', '')).toEqual({

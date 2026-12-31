@@ -133,7 +133,8 @@ def _drafts(db):
 def _supplier_key(db, number):
     row = db.execute(
         """SELECT details->>'supplier_match' AS key FROM companion_service.bom_workspace_events
-           WHERE action='part_ecn_save' AND parent_part_number=%s ORDER BY revision DESC LIMIT 1""",
+           WHERE action IN ('part_ecn_save','part_ecn_decline') AND parent_part_number=%s
+           ORDER BY revision DESC,saved_at DESC,event_id DESC LIMIT 1""",
         (number,),
     ).fetchone()
     return row["key"] if row else None

@@ -1,0 +1,91 @@
+.shared-tag-field {
+  display: grid;
+  gap: 0.35rem;
+  align-self: start;
+  min-width: 0;
+}
+.shared-tag-field label {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+.shared-tag-field small,
+.shared-tag-settings p,
+.shared-tag-settings small {
+  color: var(--workspace-muted);
+  font-size: 0.87rem;
+  line-height: 1.55;
+}
+.shared-tag-settings {
+  max-width: 48rem;
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem var(--workspace-gutter);
+  color: var(--workspace-text);
+}
+.shared-tag-settings h2 {
+  font-size: 1.25rem;
+  font-weight: 650;
+}
+.shared-tag-settings .shared-tag-toggle,
+.shared-tag-tools,
+.shared-tag-chips {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.shared-tag-toggle {
+  font-weight: 600;
+}
+.shared-tag-toggle input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--color-sky);
+}
+.shared-tag-settings fieldset {
+  min-width: 0;
+  padding: 1.15rem;
+  border: 1px solid var(--workspace-edge);
+  border-radius: var(--workspace-radius);
+  display: grid;
+  gap: 0.75rem;
+}
+.shared-tag-tools label {
+  display: grid;
+  gap: 0.25rem;
+  flex: 1;
+  min-width: min(14rem, 100%);
+  font-size: 0.87rem;
+}
+.shared-tag-tools {
+  align-items: end;
+}
+.shared-tag-tools input,
+.shared-tag-field select {
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.5rem 0.7rem;
+  background: var(--workspace-field);
+  color: var(--workspace-text);
+  border-radius: var(--workspace-radius);
+  border: 1px solid var(--workspace-input-edge);
+}
+.shared-tag-chips button {
+  padding: 0.36rem 0.63rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--workspace-edge);
+  font-size: 0.9rem;
+  background: var(--workspace-selected);
+  color: var(--workspace-text);
+  overflow-wrap: anywhere;
+}
+.shared-tag-chips button:hover {
+  border-color: var(--color-sky);
+}
+.shared-tag-settings [role='alert'] {
+  color: var(--color-amber, var(--workspace-text));
+}
+.shared-tag-settings [role='status'] {
+  color: var(--color-sky);
+}

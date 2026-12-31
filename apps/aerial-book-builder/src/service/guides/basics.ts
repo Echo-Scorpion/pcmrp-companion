@@ -145,7 +145,7 @@ export const basics: Guide[] = [
       ],
       [
         'Describe what happened',
-        'Name the screen and the steps you took. Include the result you expected and what actually happened. Leave passwords and confidential customer details out.',
+        'Describe your steps, what you expected and what happened. Leave passwords and private details out. Review the preview. Clear **Include screen details** to omit it. Administrators still see your account and submission time.',
       ],
       [
         'Send and check',
@@ -194,7 +194,7 @@ export const settings: Guide[] = [
     title: 'Set up a new employee with a temporary password',
     summary: 'Create access in Settings, then have the employee run the company installer.',
     terms:
-      'invite create account user setup.exe new computer workstation onboarding install password login employee name',
+      'invite create account user setup.exe new computer workstation onboarding install password login employee name create employee button disabled missing requirements',
     steps: [
       [
         'Open the user list',
@@ -202,7 +202,7 @@ export const settings: Guide[] = [
       ],
       [
         'Choose the sign-in method',
-        'Choose **Companion username and password**. Enter the employee’s name and unique username. Choose **Generate password** or enter a temporary password.',
+        'Choose **Companion username and password**. Enter the employee’s name and unique username. Choose **Generate password** or enter at least 15 characters. If **Create employee** is disabled, check **Before you continue** above the button. The list updates as you correct each field.',
       ],
       [
         'Check the permissions',

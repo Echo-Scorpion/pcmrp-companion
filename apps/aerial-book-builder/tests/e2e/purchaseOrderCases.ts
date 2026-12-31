@@ -15,7 +15,12 @@ import type {
   SavePurchaseDraft,
 } from '../../src/service/generated/types.gen';
 import { openServiceWorkflow } from './serviceNavigation';
-import { inspectionOrder, recordedOrder } from '../fixtures/receiverEvidence';
+import {
+  activityLine,
+  activityPage,
+  inspectionOrder,
+  recordedOrder,
+} from '../fixtures/receiverEvidence';
 import { mockQuoteService } from './supplierQuoteCases';
 import { planningRows } from './purchasingMrpCases';
 import { purchaseReadinessCases, type ReadinessReply } from './purchaseReadinessCases';
@@ -2300,5 +2305,50 @@ test(
     await page.getByRole('button', { name: 'Update confirmation' }).click();
     await expect(dialog.getByLabel('Promised date for COMP')).toHaveValue('2027-02-09');
     await expect(save).toBeDisabled();
+  },
+);
+
+test(
+  'Orders carries a PO number into captured history and shows the part description @unattended',
+  { annotation: { type: 'purchasing-enabled' } },
+  async ({ page }) => {
+    const queries: BuyerReportQuery[] = [];
+    const service = await mockPurchaseOrders(page, {
+      report(query) {
+        queries.push(query);
+        if (query.scope !== 'history' || query.search !== '000087') return activityPage(0);
+        return {
+          ...activityPage(1),
+          open_count: 0,
+          items: [
+            {
+              ...activityLine(87),
+              status: 'closed',
+              stock_open: '0',
+              inventory_description: 'Left lift bracket',
+            },
+          ],
+        };
+      },
+    });
+    await page.goto('/');
+    await openServiceWorkflow(page, 'Purchase orders');
+    await page.getByRole('searchbox', { name: 'Find purchase orders' }).fill('000087');
+    await page.getByRole('button', { name: 'Search PO history' }).click();
+    await expect(page.getByRole('searchbox', { name: 'Search buyer report' })).toHaveValue(
+      '000087',
+    );
+    await expect(page.getByRole('button', { name: 'History', exact: true })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    const row = page
+      .getByRole('table', { name: 'pc/MRP purchase activity' })
+      .getByRole('row', { name: /000087.*PL-000087/ });
+    await expect(row).toContainText('Left lift bracket');
+    await expect(row).toContainText('Closed');
+    expect(queries.at(-1)).toMatchObject({ scope: 'history', search: '000087' });
+    await page.screenshot({ path: test.info().outputPath('buyer-history.png') });
+    expect(service.writes).toHaveLength(0);
   },
 );

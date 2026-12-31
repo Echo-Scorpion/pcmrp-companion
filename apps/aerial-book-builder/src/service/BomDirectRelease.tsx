@@ -1,3 +1,4 @@
+import { CheckDeclinedRevision } from './DeclineEcn';
 import { RecoveryHelp } from './guides/PageHelp';
 import { useEffect, useRef, useState } from 'react';
 import { EngineeringScope } from './ActionScopeNote';
@@ -37,6 +38,8 @@ export function BomDirectRelease({
   onBusyChange: (busy: boolean) => void;
 }) {
   const { entry, direct_release_target: target, direct_release_available: available } = detail;
+  const [checkedDeclines, setCheckedDeclines] = useState<string[]>([]);
+  const reviews = detail.decline_reviews ?? [];
   const [approvedHere, setApprovedHere] = useState(false);
   const pending = entry.status === 'submitted' && !approvedHere;
   const canSend = available && entry.release_due;
@@ -54,6 +57,7 @@ export function BomDirectRelease({
     [onBusyChange],
   );
   const blocked =
+    (pending && reviews.some((r) => !checkedDeclines.includes(r.submission_id))) ||
     outcome === 'invalid' ||
     outcome === 'unavailable' ||
     outcome === 'stale' ||
@@ -98,6 +102,7 @@ export function BomDirectRelease({
             action: 'approve',
             ...scope,
             reason: 'Approved proposed change',
+            ...(reviews.length > 0 && { reviewed_declines: reviews.map((r) => r.submission_id) }),
           },
           controller.signal,
         );
@@ -212,6 +217,22 @@ export function BomDirectRelease({
   }
   return (
     <div className="bom-direct-release">
+      {pending &&
+        reviews.map((review) => (
+          <CheckDeclinedRevision
+            key={review.submission_id}
+            review={review}
+            checked={checkedDeclines.includes(review.submission_id)}
+            onCheck={(checked) =>
+              setCheckedDeclines((ids) =>
+                checked
+                  ? [...ids, review.submission_id]
+                  : ids.filter((id) => id !== review.submission_id),
+              )
+            }
+            disabled={busy}
+          />
+        ))}
       {outcome !== 'verified' && (
         <EngineeringScope
           context={authority.context}

@@ -340,7 +340,8 @@ def _render(connection, query, info):
         document.add_paragraph(f"{labels['author']} · {info.get('author_name') or labels['unnamed']}")
     for reviewer in info["reviews"]:
         document.add_paragraph(
-            f"{labels['signed']} · {reviewer.reviewer_name or labels['unnamed']} · {reviewer.reviewed_at} · {reviewer.note}"
+            f"{labels['signed']} · {reviewer.reviewer_name or labels['unnamed']} · {reviewer.reviewed_at}"
+            + (" · " + reviewer.note if reviewer.note else "")
         )
     document.add_picture(_code(info["grid"]), width=Inches(1))
     document.add_paragraph("SOP/" + content.procedure_id + " · " + labels["scan"], style="Caption")

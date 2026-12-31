@@ -287,6 +287,17 @@ class InventoryView:
                 result = buyer_report(
                     self._source.snapshot.conn, params, self._business_date, delivery_index=self._delivery_index
                 )
+                if result["items"]:
+                    # Read the bounded page in one batch, from the same snapshot as the PO.
+                    # Never infer historical line text from today's inventory description.
+                    parts = self._source.get_parts_batch(
+                        [line["part_number"] for line in result["items"] if line["part_number"]]
+                    )
+                    for line in result["items"]:
+                        key = normalize_part_number(line["part_number"] or "")
+                        description = (parts.get(key, {}).get("DESCRIPT") or "").strip()
+                        if description:
+                            line["inventory_description"] = description
                 if result["captured"] and params["scope"] != "performance":
                     capture = self._planning.capture()
                     result.update(planning_snapshot=capture.snapshot_id, planning_day=capture.as_of_date)

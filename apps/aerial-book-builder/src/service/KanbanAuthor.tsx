@@ -1,3 +1,4 @@
+import { DocumentInput } from './controlledMedia/DocumentInput';
 import { useUiText, type UiKey } from './interfaceLanguage';
 import { useId, useRef, useState } from 'react';
 import { Save } from 'lucide-react';
@@ -15,6 +16,7 @@ import {
   bulkCards,
   bulkHeaders,
   cardProblem,
+  withCardPhotoLabel,
   duplicateCard,
   headings,
   normalizedSupplier,
@@ -165,7 +167,7 @@ export function CardEditor({
         kanban.save(
           owner,
           {
-            rows: [{ expected_version: base, card: value }],
+            rows: [{ expected_version: base, card: withCardPhotoLabel(value) }],
             expected_policy: access.revision,
             note: note.trim() || null,
           },
@@ -695,26 +697,23 @@ export function BulkCards({ owner, close, saved }: Props) {
             'Use all columns through Source. Keep empty cells, including the second bin on single-bin cards. Use text for IDs such as 007. Start new cards with the site labels and a refill QR. Add photos and contact details on the card.',
           )}
         </p>
-        <label>
-          {t('Read a Cards sheet (.xlsx, .csv or .tsv)')}
-          <input
-            type="file"
-            accept=".xlsx,.csv,.tsv,.txt"
-            disabled={reader.busy || task.busy}
-            onChange={(event) => {
-              const file = event.target.files?.[0];
-              event.target.value = '';
-              if (!file) return;
-              void reader.run(
-                () => importCards(file),
-                (value) => {
-                  change((prev) => ({ ...prev, text: value }));
-                  task.clearError();
-                },
-              );
-            }}
-          />
-        </label>
+        <DocumentInput
+          label={t('Read a Cards sheet (.xlsx, .csv or .tsv)')}
+          accept=".xlsx,.csv,.tsv,.txt"
+          disabled={reader.busy || task.busy}
+          onChange={(event) => {
+            const file = event.target.files?.[0];
+            event.target.value = '';
+            if (!file) return;
+            void reader.run(
+              () => importCards(file),
+              (value) => {
+                change((prev) => ({ ...prev, text: value }));
+                task.clearError();
+              },
+            );
+          }}
+        />
         {reader.busy && <p role="status">{t('Reading the file…')}</p>}
         <LeanProblem message={reader.error} />
         <label>
