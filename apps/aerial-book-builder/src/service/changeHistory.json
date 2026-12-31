@@ -7,6 +7,10 @@
     {
       "area": "Engineering",
       "text": "Review every decline carried into a newer BOM and reopen the source if a copied revision has since been declined."
+    },
+    {
+      "area": "Engineering",
+      "text": "If the first BOM for an inventory part was declined, choose New BOM to review the change to Assembly again."
     }
   ],
   "releases": [

@@ -454,11 +454,13 @@ def test_new_design_keeps_its_identity_across_interleaved_declines(workspace, en
     assert [r["submission_id"] for r in reviews] == [second["submission_id"], first["submission_id"]]
 
 
-def test_fresh_bom_does_not_carry_a_declined_part_type(workspace, engineering, policies):
-    publish(policies, quantity=2)
+@pytest.mark.parametrize("kind", ["P", "A"])
+def test_fresh_bom_does_not_carry_a_declined_part_type(workspace, engineering, policies, kind):
     number = "LEAF"
+    publish(policies, quantity=2, assemblies=("SUB", number) if kind == "A" else ("SUB",))
     current = result(workspace("part_detail", part_number=number))
     master = current["current"]
+    assert master["part_kind"] == kind
     assert master["part_type"] != "FAB"
     create = dict(
         new_part_number=number,
@@ -476,10 +478,20 @@ def test_fresh_bom_does_not_carry_a_declined_part_type(workspace, engineering, p
     restored = detail(engineering, number)
     assert restored["draft"] is None and restored["declined_through"] == 2
     fresh = change(restored, lines=[component("COMP", 3)], declined_through=2)
+    if kind == "P":
+        # Saving directly must not authorize a conversion or strand an unreleasable draft.
+        assert engineering("save", fresh) == (409, {"error": "invalid_bom_transition"})
+        assert detail(engineering, number)["draft"] is None
+        assert result(workspace("part_detail", part_number=number))["current"] == master
+        restart = {key: value for key, value in create.items() if key != "part_type"}
+        assert result(workspace("create_bom", write=True, **restart))["revision"] == 3
+        fresh = change(detail(engineering, number), lines=[component("COMP", 3)])
     assert engineering("save", fresh)[0] == 200
-    assert submit_latest(workspace, engineering, number)["expected_revision"] == 3
-    review = result(workspace("review_detail", **base, revision=3))
+    version = 4 if kind == "P" else 3
+    assert submit_latest(workspace, engineering, number)["expected_revision"] == version
+    review = result(workspace("review_detail", **base, revision=version))
     assert not review.get("after_part_type")
+    assert review.get("after_part_kind") == ("A" if kind == "P" else None)
 
 
 def test_another_submitted_revision_must_review_its_own_edits(workspace, engineering, policies):

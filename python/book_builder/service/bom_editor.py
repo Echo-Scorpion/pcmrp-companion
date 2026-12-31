@@ -439,6 +439,17 @@ class ServiceBomEditor:
         )
         if (lifecycle and lifecycle["status"] == "retired") or (status and status["status"] == "retired"):
             return 409, {"error": "invalid_bom_transition"}
+        # A declined first BOM no longer authorizes the change from Part to
+        # Assembly. New BOM records a fresh decision before appending its draft.
+        if (
+            closed
+            and not previous
+            and not source_lines
+            and header["part_kind"] == "P"
+            and not header.get("new_design")
+            and not last_event(connection, parent, header["source_revision"], high + 1, ("create_first_bom",))
+        ):
+            return 409, {"error": "invalid_bom_transition"}
         old = {
             line["line_id"]: line["part_number"] for line in (previous["lines"] if previous else header["source_lines"])
         }

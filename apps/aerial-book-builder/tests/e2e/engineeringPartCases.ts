@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { fixture, openEditor } from './engineeringBomCases';
+import { catalog, fixture, openEditor } from './engineeringBomCases';
 import { openServiceWorkflow } from './serviceNavigation';
 import type {
   PartEcn,
@@ -93,6 +93,67 @@ test('New BOM finds an existing inventory item, preserves its master fields and 
       existing_source_fingerprint: digest,
     },
   ]);
+});
+
+test('A declined first BOM needs a new Part to Assembly decision before editing @unattended', async ({
+  page,
+}) => {
+  const part = 'FAB-009';
+  const { doc, saves } = await fixture(page, 3, undefined, (path, body) => {
+    if (path.endsWith('/workspace')) {
+      const { query } = JSON.parse(body) as WorkspaceQuery;
+      if (query.action === 'part_detail' && query.part_number === part)
+        return reply({
+          action: query.action,
+          part_number: part,
+          current: {
+            description: doc(part).description,
+            unit: 'FT',
+            part_kind: 'P',
+            part_type: '',
+          },
+          source_fingerprint: 'd'.repeat(64),
+          has_bom: false,
+          has_bom_draft: false,
+          draft: null,
+        });
+    }
+    if (!path.endsWith('/command')) return;
+    const { command } = JSON.parse(body) as WorkspaceCommand;
+    if (command.action !== 'create_bom' || command.new_part_number !== part) return;
+    const bom = doc(part);
+    delete bom.declined_through;
+    bom.draft = {
+      revision: 3,
+      revision_label: '0.3',
+      source_fingerprint: bom.source_fingerprint,
+      saved_at: '2026-12-09T14:00:00Z',
+      actor_sid: context.actor_sid,
+      header_comment: '',
+      lines: [],
+    };
+    return reply({ action: command.action, status: 'preliminary', parents: [part], revision: 3 });
+  });
+  doc(part).declined_through = 2;
+  await openEditor(page);
+  await page.getByRole('combobox', { name: 'Show', exact: true }).selectOption('inventory');
+  await catalog(page, part);
+  const add = page.getByRole('textbox', { name: 'Add a component', exact: true });
+  const notice = page.getByText(/review the change from Part to Assembly/);
+  await expect(add).toBeDisabled({ timeout: 5000 });
+  await expect(notice).toBeVisible();
+  await page.getByRole('button', { name: 'Find BOMs', exact: true }).click();
+  await page.getByRole('button', { name: 'New BOM', exact: true }).click();
+  const dialog = page.getByRole('dialog', { name: 'New BOM', exact: true });
+  await dialog.getByRole('radio', { name: 'Existing inventory item' }).check();
+  await dialog.getByLabel('Existing part number').fill(part);
+  await expect(dialog.getByText(/changes the item to Assembly/)).toBeVisible();
+  await dialog.getByRole('button', { name: 'Create preliminary BOM' }).click();
+  await expect(dialog).toHaveCount(0);
+  await expect(add).toBeEnabled({ timeout: 5000 });
+  await expect(notice).toHaveCount(0);
+  expect(doc(part).draft?.revision).toBe(3);
+  expect(saves).toEqual([]);
 });
 
 export async function emptyBomExample(page: Page) {
