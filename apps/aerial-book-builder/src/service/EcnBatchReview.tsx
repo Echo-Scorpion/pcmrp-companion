@@ -43,6 +43,7 @@ function Changes({ decision }: { decision: Decision }) {
 
 export function EcnBatchReview({
   activity,
+  refreshing,
   rows,
   authority,
   assignTypes,
@@ -51,6 +52,7 @@ export function EcnBatchReview({
   onFinish,
 }: {
   activity: string;
+  refreshing: boolean;
   rows: EcnQueueItem[];
   authority: BatchAuthority;
   assignTypes: boolean;
@@ -99,7 +101,7 @@ export function EcnBatchReview({
     });
     return () => controller.abort();
   }, [rows, authority, assignTypes, problem, activity]);
-  const current = checkedActivity === activity;
+  const current = !refreshing && checkedActivity === activity;
   const ready = current && !!rows.length && !problem && !error && review.length === rows.length;
   function close() {
     if (!task.current) onClose();

@@ -419,6 +419,8 @@ function ReviewWorkspace({
   const acceptPage = useEffectEvent(
     (data: EcnQueuePage, oldPage: EcnQueuePage | undefined, isLegacy: boolean) => {
       if (oldPage && oldPage !== page) return;
+      // Only a confirmed page or an unchanged activity marker can release the hold.
+      // Reselecting a stage or typing whitespace can leave the same page on screen.
       setStale('');
       setFailure(null);
       setLegacy(isLegacy);
@@ -497,10 +499,13 @@ function ReviewWorkspace({
       try {
         if (page.activity) {
           const marker = await readBomWorkspace(authority, { action: 'ecn_activity' }, signal);
+          if (signal.aborted) return;
           if (marker.activity === page.activity) {
-            if (!signal.aborted) setStale('');
+            setStale('');
             return;
           }
+          // The saved proposals may have changed even before the replacement page arrives.
+          setStale('The queue changed. Rechecking the latest ECNs…');
         }
         const { data, isLegacy } = await loadQueue(
           authority,
@@ -667,7 +672,6 @@ function ReviewWorkspace({
     };
   }, [active, busy, authority, proposal, detailKey]);
   function refresh() {
-    setStale('');
     setReviewing(undefined);
     check([]);
     setOffset(0);
@@ -675,7 +679,6 @@ function ReviewWorkspace({
   }
   function selectStage(next: Stage) {
     check([]);
-    setStale('');
     setLink(undefined);
     setStage(next);
     setOffset(0);
@@ -787,7 +790,6 @@ function ReviewWorkspace({
                   setLink(undefined);
                   setQuery(e.target.value);
                   check([]);
-                  setStale('');
                   setOffset(0);
                   setSelected(undefined);
                 }}
@@ -833,6 +835,7 @@ function ReviewWorkspace({
           {selectable && reviewing && (
             <EcnBatchReview
               activity={page?.activity ?? ''}
+              refreshing={!!stale}
               rows={reviewing}
               authority={authority}
               assignTypes={hasPermission(owner, access, 'assign_part_types')}

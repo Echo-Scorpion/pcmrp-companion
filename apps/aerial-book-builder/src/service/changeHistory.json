@@ -2,7 +2,7 @@
   "pending": [
     {
       "area": "Engineering",
-      "text": "The selected BOM refreshes when another reviewer declines an earlier revision, so you can review the reason before approving."
+      "text": "When another reviewer changes an ECN, approval pauses while the selected BOM or batch refreshes."
     },
     {
       "area": "Engineering",

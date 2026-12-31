@@ -21,6 +21,8 @@ Upgrade affected desktops before using new suggestion outcomes or storing origin
 
 Before upgrading, [rehearse the direct upgrade and recovery](docs/open-source/releases.md#trials-and-promotion) from the installed version with disposable data. Verify a restorable backup and plan how to reconcile work saved after it. An earlier service that checks the old personal settings schema can reject the new schema even after its executable is restored. Rehearse restoring the matching pre-upgrade data and reopening saved work with the previous service and desktop.
 
+Check which BOM revisions are active after recovery. In a rehearsal with fictional data, the 0.1.58 service reopened a draft that 0.1.72 had declined, even though the restored database still contained the decision. Keep engineering writes paused until the active revisions, decision history and work saved after backup agree.
+
 ### Source examples and maintenance
 
 - Run [order 100](docs/open-source/getting-started.md) against the planning engine, vary the receipt date and compare the result with the [illustrated walkthrough](docs/open-source/planning.md).

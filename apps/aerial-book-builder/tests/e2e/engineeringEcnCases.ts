@@ -206,6 +206,7 @@ async function ecnService(
   let sequence = 1;
   let earlierDeclined = live === 'recheck';
   let reviewedSequence = 0;
+  let queueResponse: Promise<boolean> | undefined;
   const declined = new Map<string, string>();
   let paused = false;
   const commands: WorkspaceCommand['command'][] = [];
@@ -259,7 +260,7 @@ async function ecnService(
     reason: 'Earlier mount release',
     verified_at: when,
   };
-  await fixture(page, 3, undefined, (path, body) => {
+  await fixture(page, 3, undefined, async (path, body) => {
     if (path.endsWith('/workspace')) {
       const { query: q } = JSON.parse(body) as WorkspaceQuery;
       if (q.action === 'ecn_activity' && paused) return lost;
@@ -267,6 +268,7 @@ async function ecnService(
         return reply({ action: q.action, activity: String(sequence).padStart(64, '0') });
       if (q.action === 'ecn_queue') {
         queries.push(q);
+        if (queueResponse && !(await queueResponse)) return lost;
         const part: EcnQueueItem = {
           kind: 'part',
           part_number: draft.part_number,
@@ -482,6 +484,16 @@ async function ecnService(
     },
     unrelatedActivity: () => ++sequence,
     reviewedSequence: () => reviewedSequence,
+    delayQueue: () => {
+      let release!: (ok: boolean) => void;
+      queueResponse = new Promise<boolean>((resolve) => {
+        release = resolve;
+      });
+      return (ok: boolean) => {
+        queueResponse = undefined;
+        release(ok);
+      };
+    },
     elsewhere: () => {
       draft = { ...draft, status: 'approved' };
       sequence++;
@@ -990,15 +1002,94 @@ test('Decline ECNs closes only the reviewed revision and keeps the decision hist
 test('Live ECNs show a new decline on the selected BOM without changing the selection @unattended', async ({
   page,
 }) => {
-  const { commands, declineEarlier } = await ecnService(page, 'verified', 'approve');
+  const { commands, declineEarlier, delayQueue, queries } = await ecnService(
+    page,
+    'verified',
+    'approve',
+  );
   await page.getByRole('button', { name: /FAB-001.*Fixture mount BOM/ }).click();
   const article = page.getByRole('article', { name: 'Selected proposal' });
   await expect(article.getByRole('button', { name: /^Approve/ })).toBeEnabled();
   const reason = article.getByText('Keep the original hardware');
   await expect(reason).toHaveCount(0);
+  const before = queries.length;
+  const resume = delayQueue();
   declineEarlier();
+  try {
+    await expect.poll(() => queries.length, { timeout: 10000 }).toBeGreaterThan(before);
+    await expect(article).toHaveAttribute('inert', '', { timeout: 3000 });
+  } finally {
+    resume(true);
+  }
   await expect(reason).toBeVisible({ timeout: 10000 });
+  await expect(article).not.toHaveAttribute('inert');
   await expect(article.getByRole('button', { name: 'Approve revision' })).toBeDisabled();
+  expect(commands).toEqual([]);
+});
+
+test('Live ECNs hold an open batch while the replacement queue is delayed or fails @unattended', async ({
+  page,
+}) => {
+  const { commands, declineEarlier, delayQueue, queries, pauseUpdates } = await ecnService(
+    page,
+    'verified',
+    'approve',
+  );
+  await page.getByRole('button', { name: 'Select loaded' }).click();
+  const open = page.getByRole('button', { name: 'Review selected (2)' });
+  await open.click();
+  const dialog = page.getByRole('dialog', { name: 'Review selected ECNs' });
+  const approve = dialog.getByRole('button', { name: 'Approve 2 ECNs' });
+  await expect(approve).toBeEnabled();
+  const before = queries.length;
+  const resume = delayQueue();
+  declineEarlier();
+  try {
+    await expect.poll(() => queries.length, { timeout: 10000 }).toBeGreaterThan(before);
+    await expect(approve).toBeDisabled({ timeout: 3000 });
+  } finally {
+    pauseUpdates(true);
+    resume(false);
+  }
+  await expect(dialog).toHaveCount(0);
+  await expect(page.getByText(/Live updates paused/)).toBeVisible();
+  await expect(open).toBeDisabled();
+  pauseUpdates(false);
+  await expect(open).toBeEnabled();
+  await open.click();
+  await expect(dialog.getByText(/Open the individual ECN/)).toBeVisible();
+  await expect(approve).toBeDisabled();
+  expect(commands).toEqual([]);
+});
+
+test('Live ECNs keep a stale list blocked when a filter leaves the same queue on screen @unattended', async ({
+  page,
+}) => {
+  const { commands, declineEarlier, delayQueue, queries } = await ecnService(
+    page,
+    'verified',
+    'approve',
+  );
+  await page.getByRole('combobox', { name: 'ECN record type' }).selectOption('bom');
+  const article = page.getByRole('article', { name: 'Selected proposal' });
+  const select = page.getByRole('button', { name: 'Select loaded' });
+  await expect(article.getByRole('button', { name: /^Approve/ })).toBeEnabled();
+  const before = queries.length;
+  const resume = delayQueue();
+  declineEarlier();
+  try {
+    await expect.poll(() => queries.length, { timeout: 10000 }).toBeGreaterThan(before);
+    await expect(select).toBeDisabled();
+    await page.getByRole('button', { name: /Awaiting approval/ }).click();
+    await expect(select).toBeDisabled({ timeout: 3000 });
+    await page.getByRole('searchbox', { name: 'Search proposed changes' }).fill(' ');
+    await expect(select).toBeDisabled({ timeout: 3000 });
+    await expect(article).toHaveAttribute('inert', '');
+  } finally {
+    resume(true);
+  }
+  await expect(article.getByText('Keep the original hardware')).toBeVisible();
+  await expect(select).toBeEnabled();
   expect(commands).toEqual([]);
 });
 
