@@ -1,6 +1,6 @@
 """Terminal ECN decisions. No proposal is modified and no delivery can be requested."""
 
-from .bom_active import ACTIVE_BOMS
+from .bom_active import REVISION_LINEAGE
 from .bom_direct_release import parent_lock
 from .bom_revision_history import RevisionLabels, actor_display_name
 from .bom_workspace import REVIEW, event, is_superseded, last_event, receipt, reject, revision
@@ -144,29 +144,33 @@ def reviews_after_decline(db, saved):
     """
     if not saved:
         return []
+    # Reconstruct only this branch. A newer edit can inherit a decline through
+    # a parent that closed later. A fresh edit from restored source cannot.
     return db.execute(
-        f"""SELECT d.revision,d.details->>'reason' AS reason,d.details->>'submission_id' AS submission_id
-            FROM companion_service.bom_workspace_events d
-           WHERE d.parent_part_number=%s AND d.source_revision=%s AND d.revision<%s AND d.action='decline_bom'
-             AND EXISTS (
-                 SELECT 1 FROM {ACTIVE_BOMS}
-                  WHERE parent_part_number=d.parent_part_number AND source_revision=d.source_revision
-                    AND revision>d.revision AND revision<=%s AND saved_at<=d.saved_at
+        f"""WITH RECURSIVE candidates AS (
+                SELECT revision,saved_at,event_id,details
+                  FROM companion_service.bom_workspace_events
+                 WHERE parent_part_number=%(part)s AND source_revision=%(series)s
+                   AND revision<%(revision)s AND action='decline_bom'
+            ), {REVISION_LINEAGE}
+          SELECT d.revision,d.details->>'reason' AS reason,d.details->>'submission_id' AS submission_id
+            FROM candidates d
+           WHERE EXISTS (
+                 SELECT 1 FROM lineage WHERE revision>d.revision AND saved_at<=d.saved_at
              )
              AND NOT EXISTS (
                  SELECT 1 FROM companion_service.bom_workspace_events ack
-                  WHERE ack.parent_part_number=d.parent_part_number AND ack.source_revision=d.source_revision
-                    AND ack.revision>d.revision AND ack.revision<=%s
+                   JOIN lineage reviewed ON reviewed.revision=ack.revision
+                  WHERE ack.parent_part_number=%(part)s AND ack.source_revision=%(series)s
+                    AND ack.revision>d.revision
                     AND ack.saved_at>d.saved_at AND ack.action IN ('submit','approve')
                     AND ack.details->'reviewed_declines' ? (d.details->>'submission_id')
                     AND NOT EXISTS (
-                        SELECT 1 FROM companion_service.preliminary_bom_revisions next_save
-                         WHERE next_save.parent_part_number=d.parent_part_number
-                           AND next_save.source_revision=d.source_revision
-                           AND next_save.revision>ack.revision AND next_save.revision<=%s
+                        SELECT 1 FROM lineage next_save
+                         WHERE next_save.revision>ack.revision
                            AND next_save.saved_at<=ack.saved_at
                     )
              )
            ORDER BY d.saved_at DESC,d.event_id DESC""",
-        (saved["parent_part_number"], saved["source_revision"], *([saved["revision"]] * 4)),
+        {"part": saved["parent_part_number"], "series": saved["source_revision"], "revision": saved["revision"]},
     ).fetchall()

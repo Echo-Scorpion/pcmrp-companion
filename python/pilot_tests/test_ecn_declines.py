@@ -352,6 +352,136 @@ def test_independent_declines_are_all_visible_before_the_next_decision(workspace
     assert not result(workspace("history", **base)).get("decline_reviews")
 
 
+def test_save_between_declines_keeps_both_reviews(workspace, engineering, policies):
+    publish(policies, quantity=2.75, assemblies=("ROOT",))
+    first = bom(workspace, engineering)
+    edit = change(detail(engineering, "ROOT"))
+    edit["lines"][1]["reference"] = "Independent second edit"
+    assert engineering("save", edit)[0] == 200
+    second = submit_latest(workspace, engineering, "ROOT")
+    result(workspace(write=True, **decline_bom(first)))
+    third = change(detail(engineering, "ROOT"), header_comment="Keep both changes")
+    assert engineering("save", third)[0] == 200
+    result(workspace(write=True, **decline_bom(second)))
+
+    draft = detail(engineering, "ROOT")["draft"]
+    assert draft["revision"] == 3 and draft["lines"][0]["quantity"] == 7
+    assert draft["lines"][1]["reference"] == "Independent second edit"
+    submit = {k: v for k, v in first.items() if k != "submission_id"} | dict(action="submit", expected_revision=3)
+    refs = [second["submission_id"], first["submission_id"]]
+    assert workspace(write=True, **submit, reviewed_declines=refs[:1]) == (409, {"error": "ecn_decline_review"})
+    base = dict(parent_part_number="ROOT", source_revision=first["source_revision"])
+    reviews = result(workspace("history", **base))["decline_reviews"]
+    assert [row["submission_id"] for row in reviews] == refs
+    result(workspace(write=True, **submit, reviewed_declines=refs))
+    assert not result(workspace("history", **base)).get("decline_reviews")
+
+
+def test_fresh_save_after_both_declines_does_not_inherit_closed_work(workspace, engineering, policies):
+    publish(policies, quantity=2.75, assemblies=("ROOT",))
+    first = bom(workspace, engineering)
+    assert engineering("save", change(detail(engineering, "ROOT"), header_comment="Second edit"))[0] == 200
+    second = submit_latest(workspace, engineering, "ROOT")
+    for proposal in (first, second):
+        result(workspace(write=True, **decline_bom(proposal)))
+    restored = detail(engineering, "ROOT")
+    assert restored["draft"] is None and restored["declined_through"] == 2
+    fresh = change(restored, declined_through=2, header_comment="Start again from source")
+    assert engineering("save", fresh)[0] == 200
+    assert submit_latest(workspace, engineering, "ROOT")["expected_revision"] == 3
+
+
+@pytest.mark.parametrize("closed", [False, True])
+def test_copy_rechecks_preliminary_source_when_destination_is_saved(workspace, engineering, policies, closed):
+    publish(policies, quantity=2.75)
+    submission = bom(workspace, engineering)
+    source = detail(engineering, "ROOT")
+    target = detail(engineering, "UTLN-TEST")
+    original = source["draft"]["lines"][0]
+    copied = component(original["part_number"], original["quantity"])
+    origin = dict(
+        source_part_number="ROOT",
+        source_revision=source["source_revision"],
+        source_fingerprint=source["source_fingerprint"],
+        preliminary_revision=source["draft"]["revision"],
+        selected_line_ids=[original["line_id"]],
+        target_line_ids=[copied["line_id"]],
+        mode="replace",
+    )
+    request = change(target, lines=[copied], copy_origins=[origin])
+    if closed:
+        result(workspace(write=True, **decline_bom(submission)))
+        assert detail(engineering, "ROOT")["draft"] is None
+        assert engineering("save", request) == (409, {"error": "stale_bom"})
+        assert detail(engineering, "UTLN-TEST")["draft"] == target["draft"]
+    else:
+        assert engineering("save", request)[0] == 200
+        assert detail(engineering, "UTLN-TEST")["draft"]["lines"][0]["quantity"] == 7
+
+
+@pytest.mark.parametrize("duplicate", [False, True])
+def test_new_design_keeps_its_identity_across_interleaved_declines(workspace, engineering, policies, duplicate):
+    publish(policies, quantity=2.75)
+    number = "MOUNT-TRIAL"
+    fields = dict(new_part_number=number, description="New mount")
+    if duplicate:
+        parent = detail(engineering, "ROOT")
+        clone = dict(
+            parent_part_number="ROOT",
+            source_revision=parent["source_revision"],
+            expected_revision=0,
+            source_fingerprint=parent["source_fingerprint"],
+        )
+        result(workspace("duplicate", write=True, **fields, **clone))
+    else:
+        result(workspace("create_bom", write=True, unit="EA", **fields))
+        assert engineering("save", change(detail(engineering, number), lines=[component("COMP")]))[0] == 200
+
+    original = detail(engineering, number)
+    first = submit_latest(workspace, engineering, number)
+    assert engineering("save", change(original, header_comment="Next proposal"))[0] == 200
+    second = submit_latest(workspace, engineering, number)
+    result(workspace(write=True, **decline_bom(first)))
+    third = change(detail(engineering, number), header_comment="Work in progress")
+    assert engineering("save", third)[0] == 200
+    result(workspace(write=True, **decline_bom(second)))
+
+    reopened = detail(engineering, number)
+    assert reopened["source_fingerprint"] == original["source_fingerprint"]
+    assert reopened["description"] == fields["description"]
+    assert reopened["draft"]["header_comment"] == "Work in progress"
+    reviews = result(workspace("history", parent_part_number=number, source_revision=""))["decline_reviews"]
+    assert [r["submission_id"] for r in reviews] == [second["submission_id"], first["submission_id"]]
+
+
+def test_fresh_bom_does_not_carry_a_declined_part_type(workspace, engineering, policies):
+    publish(policies, quantity=2)
+    number = "LEAF"
+    current = result(workspace("part_detail", part_number=number))
+    master = current["current"]
+    assert master["part_type"] != "FAB"
+    create = dict(
+        new_part_number=number,
+        description=master["description"],
+        unit=master["unit"],
+        part_type="FAB",
+        existing_source_fingerprint=current["source_fingerprint"],
+    )
+    result(workspace("create_bom", write=True, **create))
+    assert engineering("save", change(detail(engineering, number), lines=[component("COMP")]))[0] == 200
+    proposal = submit_latest(workspace, engineering, number)
+    base = dict(parent_part_number=number, source_revision=proposal["source_revision"])
+    assert result(workspace("review_detail", **base, revision=2))["after_part_type"] == "FAB"
+    result(workspace(write=True, **decline_bom(proposal)))
+    restored = detail(engineering, number)
+    assert restored["draft"] is None and restored["declined_through"] == 2
+    fresh = change(restored, lines=[component("COMP", 3)], declined_through=2)
+    assert engineering("save", fresh)[0] == 200
+    assert submit_latest(workspace, engineering, number)["expected_revision"] == 3
+    review = result(workspace("review_detail", **base, revision=3))
+    assert not review.get("after_part_type")
+
+
 def test_another_submitted_revision_must_review_its_own_edits(workspace, engineering, policies):
     publish(policies, quantity=2.75, assemblies=("ROOT",))
     first = bom(workspace, engineering)

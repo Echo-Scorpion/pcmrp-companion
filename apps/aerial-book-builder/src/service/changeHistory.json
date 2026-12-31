@@ -1,5 +1,14 @@
 {
-  "pending": [],
+  "pending": [
+    {
+      "area": "Engineering",
+      "text": "The selected BOM refreshes when another reviewer declines an earlier revision, so you can review the reason before approving."
+    },
+    {
+      "area": "Engineering",
+      "text": "Review every decline carried into a newer BOM and reopen the source if a copied revision has since been declined."
+    }
+  ],
   "releases": [
     {
       "version": "0.1.72",

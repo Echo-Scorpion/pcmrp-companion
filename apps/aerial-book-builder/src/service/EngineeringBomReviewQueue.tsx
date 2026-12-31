@@ -260,7 +260,11 @@ function ReviewWorkspace({
     [offset, setOffset] = useState(0),
     [epoch, setEpoch] = useState(0);
   const [list, setList] = useState<{ key: string; data: EcnQueuePage } | null>(null);
-  const [detail, setDetail] = useState<{ key: string; data: ReviewQueueDetail } | null>(null);
+  const [detail, setDetail] = useState<{
+    key: string;
+    data: ReviewQueueDetail;
+    activity?: EcnQueuePage['activity'];
+  } | null>(null);
   const [failure, setFailure] = useState<{
     key: string;
     message: string;
@@ -384,6 +388,11 @@ function ReviewWorkspace({
     ? JSON.stringify([listKey, identity(chosen), chosen.status, chosen.proposal_id])
     : '';
   const proposal = detail?.key === detailKey ? detail.data : undefined;
+  // A decline on an earlier revision changes the required review without changing
+  // this proposal's identity. Keep the selected row and any unfinished review notes.
+  const reviewActivity =
+    chosen?.kind === 'bom' && chosen.status === 'submitted' ? page?.activity : undefined;
+  const waitingForReview = !!proposal && detail?.activity !== reviewActivity;
   const listError = failure?.key === listKey ? failure : undefined;
   const detailError = detailFailure?.key === detailKey ? detailFailure.message : '';
   const listEnd = useRef<HTMLDivElement>(null);
@@ -563,7 +572,7 @@ function ReviewWorkspace({
             throw new Error(
               'This ECN has changed. Refresh the queue to review its current status.',
             );
-          setDetail({ key: detailKey, data });
+          setDetail({ key: detailKey, data, activity: reviewActivity });
           setDetailFailure(null);
         }
       })
@@ -571,7 +580,17 @@ function ReviewWorkspace({
         if (!controller.signal.aborted) setDetailFailure({ key: detailKey, message: errorText(e) });
       });
     return () => controller.abort();
-  }, [active, authority, detailKey, parent, series, version, chosen?.proposal_id, stage]);
+  }, [
+    active,
+    authority,
+    detailKey,
+    parent,
+    series,
+    version,
+    chosen?.proposal_id,
+    stage,
+    reviewActivity,
+  ]);
   useEffect(() => {
     const delivery = proposal?.routine_delivery;
     const entry = proposal?.entry;
@@ -813,6 +832,7 @@ function ReviewWorkspace({
           )}
           {selectable && reviewing && (
             <EcnBatchReview
+              activity={page?.activity ?? ''}
               rows={reviewing}
               authority={authority}
               assignTypes={hasPermission(owner, access, 'assign_part_types')}
@@ -1119,7 +1139,7 @@ function ReviewWorkspace({
                       <EcnCorrections rows={chosen.corrections} />
                     </>
                   )}
-                  {parent && !proposal && !detailError && (
+                  {parent && (!proposal || waitingForReview) && !detailError && (
                     <p role="status">Reading saved proposal…</p>
                   )}
                   {proposal && (
@@ -1182,7 +1202,7 @@ function ReviewWorkspace({
                   )}
                 </div>
                 {proposal && allowed && (
-                  <div className="brq-decision">
+                  <div className="brq-decision" inert={waitingForReview || !!detailError}>
                     {proposal.corrections?.some((r) => r.open) ? (
                       <p>Resolve every open correction before approval.</p>
                     ) : (

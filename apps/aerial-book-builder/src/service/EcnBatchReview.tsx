@@ -42,6 +42,7 @@ function Changes({ decision }: { decision: Decision }) {
 }
 
 export function EcnBatchReview({
+  activity,
   rows,
   authority,
   assignTypes,
@@ -49,6 +50,7 @@ export function EcnBatchReview({
   onBusy,
   onFinish,
 }: {
+  activity: string;
   rows: EcnQueueItem[];
   authority: BatchAuthority;
   assignTypes: boolean;
@@ -60,6 +62,7 @@ export function EcnBatchReview({
   const task = useRef<AbortController | null>(null);
   const [saving, setSaving] = useState(false);
   const [review, setReview] = useState<Decision[]>([]);
+  const [checkedActivity, setCheckedActivity] = useState<string>();
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState('');
   const problem = selectionProblem(rows);
@@ -86,6 +89,8 @@ export function EcnBatchReview({
         setProgress(next.length);
       }
       setReview(next);
+      setCheckedActivity(activity);
+      setError('');
     }
     void load().catch((e) => {
       if (signal.aborted || e instanceof WorkspaceAccessChanged) return;
@@ -93,8 +98,9 @@ export function EcnBatchReview({
       setError(e instanceof Error ? e.message : 'The selected proposals could not be checked.');
     });
     return () => controller.abort();
-  }, [rows, authority, assignTypes, problem]);
-  const ready = !!rows.length && !problem && !error && review.length === rows.length;
+  }, [rows, authority, assignTypes, problem, activity]);
+  const current = checkedActivity === activity;
+  const ready = current && !!rows.length && !problem && !error && review.length === rows.length;
   function close() {
     if (!task.current) onClose();
   }
@@ -147,9 +153,12 @@ export function EcnBatchReview({
         </p>
       </header>
       <div className="brq-selection">
+        {!current && review.length > 0 && !problem && !error && (
+          <p role="status">Rechecking the selected ECNs…</p>
+        )}
         {problem || error ? (
           <p role="alert">{problem || error}</p>
-        ) : !ready ? (
+        ) : !review.length ? (
           <p role="status">
             Checking {progress} of {rows.length} ECNs…
           </p>

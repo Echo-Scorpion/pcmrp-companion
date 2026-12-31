@@ -204,6 +204,8 @@ async function ecnService(
   live?: 'approve' | 'stale' | 'lost' | 'paged' | 'decline' | 'recheck',
 ) {
   let sequence = 1;
+  let earlierDeclined = live === 'recheck';
+  let reviewedSequence = 0;
   const declined = new Map<string, string>();
   let paused = false;
   const commands: WorkspaceCommand['command'][] = [];
@@ -330,6 +332,7 @@ async function ecnService(
         });
       }
       if (q.action === 'review_detail') {
+        reviewedSequence = sequence;
         const entry: ReviewQueueEntry = {
           parent_part_number: bom.part_number,
           source_revision: bom.source_revision,
@@ -358,8 +361,8 @@ async function ecnService(
           after_part_type: 'CNC Plasma',
           after_description: bom.description,
           source_changed: false,
-          direct_release_available: live !== 'recheck',
-          ...(live === 'recheck' && {
+          direct_release_available: !earlierDeclined,
+          ...(earlierDeclined && {
             decline_reviews: [
               {
                 revision: 3,
@@ -407,7 +410,7 @@ async function ecnService(
     if (!path.endsWith('/command')) return;
     const { command: c } = JSON.parse(body) as WorkspaceCommand;
     commands.push(c);
-    if (live === 'recheck' && c.action === 'approve') {
+    if (earlierDeclined && c.action === 'approve') {
       bom.status = 'approved';
       sequence++;
       return reply({
@@ -473,6 +476,12 @@ async function ecnService(
     pauseUpdates: (pause: boolean) => {
       paused = pause;
     },
+    declineEarlier: () => {
+      earlierDeclined = true;
+      sequence++;
+    },
+    unrelatedActivity: () => ++sequence,
+    reviewedSequence: () => reviewedSequence,
     elsewhere: () => {
       draft = { ...draft, status: 'approved' };
       sequence++;
@@ -976,6 +985,45 @@ test('Decline ECNs closes only the reviewed revision and keeps the decision hist
   await page.screenshot({ path: test.info().outputPath('declined-history.png') });
   await page.getByRole('button', { name: /Released 1/ }).click();
   await expect(selection.getByText('Earlier mount release')).toBeVisible();
+});
+
+test('Live ECNs show a new decline on the selected BOM without changing the selection @unattended', async ({
+  page,
+}) => {
+  const { commands, declineEarlier } = await ecnService(page, 'verified', 'approve');
+  await page.getByRole('button', { name: /FAB-001.*Fixture mount BOM/ }).click();
+  const article = page.getByRole('article', { name: 'Selected proposal' });
+  await expect(article.getByRole('button', { name: /^Approve/ })).toBeEnabled();
+  const reason = article.getByText('Keep the original hardware');
+  await expect(reason).toHaveCount(0);
+  declineEarlier();
+  await expect(reason).toBeVisible({ timeout: 10000 });
+  await expect(article.getByRole('button', { name: 'Approve revision' })).toBeDisabled();
+  expect(commands).toEqual([]);
+});
+
+test('Live ECNs recheck an open batch when an earlier BOM is declined @unattended', async ({
+  page,
+}) => {
+  const { commands, declineEarlier, unrelatedActivity, reviewedSequence } = await ecnService(
+    page,
+    'verified',
+    'approve',
+  );
+  await page.getByRole('button', { name: 'Select loaded' }).click();
+  await page.getByRole('button', { name: 'Review selected (2)' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Review selected ECNs' });
+  const approve = dialog.getByRole('button', { name: 'Approve 2 ECNs' });
+  await expect(approve).toBeEnabled();
+  await dialog.getByText('Show proposed changes').first().click();
+  const marker = unrelatedActivity();
+  await expect.poll(reviewedSequence, { timeout: 10000 }).toBe(marker);
+  await expect(approve).toBeEnabled();
+  await expect(dialog.getByText(/stock unit changes how/)).toBeVisible();
+  declineEarlier();
+  await expect(dialog.getByText(/Open the individual ECN/)).toBeVisible({ timeout: 10000 });
+  await expect(approve).toBeDisabled();
+  expect(commands).toEqual([]);
 });
 
 test('Earlier decline requires individual review of the newer BOM before approval @unattended', async ({

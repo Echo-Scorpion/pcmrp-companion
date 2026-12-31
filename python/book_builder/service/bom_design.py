@@ -5,7 +5,7 @@ from collections import ChainMap
 
 from pydantic import Field
 
-from .bom_active import ACTIVE_BOMS, ACTIVE_DESIGN_EVENT, saved_through
+from .bom_active import ACTIVE_BOMS, ACTIVE_DESIGN_EVENT, REVISION_LINEAGE, saved_through
 from .bom_compare import raw
 from .bom_editor import _digest
 from .bom_items import proposal_lines
@@ -350,11 +350,18 @@ def first_bom_intent(db, number, series, version):
     if not version:
         return None
     row = db.execute(
-        "SELECT e.details FROM companion_service.bom_workspace_events e WHERE e.parent_part_number=%s "
-        "AND e.source_revision=%s AND e.action='create_first_bom' AND e.revision<=%s AND NOT EXISTS ("
-        "SELECT 1 FROM companion_service.bom_workspace_events v WHERE v.parent_part_number=e.parent_part_number "
-        "AND v.source_revision=e.source_revision AND v.action='verify' AND v.revision<%s) "
-        "ORDER BY e.revision DESC LIMIT 1",
-        (number, series, version, version),
+        f"""WITH RECURSIVE candidates AS (
+               SELECT revision,details FROM companion_service.bom_workspace_events
+                WHERE parent_part_number=%(part)s AND source_revision=%(series)s
+                  AND action='create_first_bom' AND revision<=%(revision)s
+                  AND NOT EXISTS (
+                      SELECT 1 FROM companion_service.bom_workspace_events v
+                       WHERE v.parent_part_number=%(part)s AND v.source_revision=%(series)s
+                         AND v.action='verify' AND v.revision<%(revision)s
+                  )
+           ), {REVISION_LINEAGE}
+           SELECT details FROM candidates JOIN lineage USING (revision)
+            ORDER BY revision DESC LIMIT 1""",
+        {"part": number, "series": series, "revision": version},
     ).fetchone()
     return row["details"] if row else None

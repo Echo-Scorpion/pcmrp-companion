@@ -502,8 +502,16 @@ class ServiceBomEditor:
             if origin.source_part_number == parent:
                 return 400, {"error": "invalid_bom_component"}
             if origin.preliminary_revision:
+                # A reviewer can decline the source while the copy form is open.
+                # Keep that decision serialized with validation and the destination save.
+                if not parent_lock(connection, origin.source_part_number):
+                    return 409, {"error": "stale_bom"}
                 original = revision(
-                    connection, origin.source_part_number, origin.source_revision, origin.preliminary_revision
+                    connection,
+                    origin.source_part_number,
+                    origin.source_revision,
+                    origin.preliminary_revision,
+                    active_only=True,
                 )
                 if not original or original["source_fingerprint"] != origin.source_fingerprint:
                     return 409, {"error": "stale_bom"}

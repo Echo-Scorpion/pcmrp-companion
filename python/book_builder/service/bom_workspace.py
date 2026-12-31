@@ -10,7 +10,7 @@ from psycopg.types.json import Jsonb
 from pcmrp.search import SearchQuery
 
 from .api_contract import ContextChanged, parse_body
-from .bom_active import ACTIVE_BOMS
+from .bom_active import ACTIVE_BOMS, REVIEW
 from .bom_compare import differences, merge_sources, raw
 from .bom_editor import ServiceBomEditor, _digest, _display_lines, source_structure
 from .bom_items import approved_lines, proposal_lines
@@ -77,7 +77,6 @@ def last_event(db, number, series, version, actions):
     ).fetchone()
 
 
-REVIEW = ("submit", "approve", "verify", "retire_bom", "recall_bom", "return_bom", "decline_bom")
 IDENTITY = ("request_part", "retire_part", "recall_part")
 
 
