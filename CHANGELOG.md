@@ -4,6 +4,11 @@ This history follows public source tags. The [desktop’s What’s new file](app
 
 ## Unreleased
 
+### Release recovery
+
+- Keep a restored database paired with a compatible service so a declined BOM stays closed. Protect changes made after the backup and verify decisions before resuming work.
+- Separate a single-computer rehearsal from the connected client checks required during an approved rollout.
+
 ### Companion 0.1.62 through 0.1.72
 
 - Find BOM components, arrange Excel columns and trace shortages back to purchase history and lead times.
