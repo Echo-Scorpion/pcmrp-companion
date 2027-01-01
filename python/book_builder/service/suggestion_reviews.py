@@ -27,6 +27,8 @@ ReviewText = Annotated[
     str, StringConstraints(strip_whitespace=True, min_length=1, max_length=800), AfterValidator(_plain_text)
 ]
 ReviewState = Literal["received", "reviewing", "resolved", "in_progress", "complete", "not_doing"]
+# Earlier inboxes and sender histories discard the entire page on an unknown state.
+OUTCOME_TO_LEGACY = {"in_progress": "reviewing", "complete": "resolved", "not_doing": "resolved"}
 
 
 class SuggestionReview(Model):
@@ -43,6 +45,8 @@ class ReviewSuggestionBody(Model):
     expected_context: ServiceContext
     suggestion_id: Revision
     expected_revision: Revision | None
+    # Keep stored commands replayable when the original request had no state guard.
+    expected_state: ReviewState | None = Field(default=None, exclude_if=lambda state: state is None)
     state: Literal[ReviewState, "linked"]
     linked_to: Revision | None = None
     internal_note: ReviewText | None = None
@@ -63,6 +67,7 @@ class ReviewSuggestionResponse(Model):
 
 class MySuggestionsQuery(Model):
     expected_context: ServiceContext
+    include_outcomes: bool = False
     before_id: Revision | None = None
     limit: Annotated[int, Field(ge=1, le=25)] = 10
 
@@ -112,6 +117,8 @@ def _mine(connection, actor, query):
         (list(histories),),
     )
     for event in events:
+        if not query.include_outcomes:
+            event["state"] = OUTCOME_TO_LEGACY.get(event["state"], event["state"])
         histories[event.pop("id")].append(SuggestionStatus(**event))
     items = tuple(
         MySuggestion(
@@ -185,6 +192,13 @@ def _record(connection, actor, key, command):
         return None, "not_found"
     if current.revision != command.expected_revision:
         return None, "stale_suggestion"
+    # Legacy editors echo the displayed status even for a note-only change.
+    # Require the actual outcome before replacing it with a legacy status or a link.
+    if command.expected_state is not None:
+        if command.expected_state != current.state:
+            return None, "stale_suggestion"
+    elif current.state in OUTCOME_TO_LEGACY and command.state not in OUTCOME_TO_LEGACY:
+        return None, "stale_suggestion"
     state = command.state
     if target:
         parent = rows.get(command.linked_to)
@@ -221,7 +235,7 @@ def review_suggestion(store, actor, context, request):
         authorize(connection, actor, write=True)
         if not has_personal_settings(connection):
             return 503, {"error": "unavailable"}
-        if command.state in ("in_progress", "complete", "not_doing") and not supports_outcomes(connection):
+        if command.state in OUTCOME_TO_LEGACY and not supports_outcomes(connection):
             return 409, {"error": "outcome_unavailable"}
         revision, error = _record(connection, actor, UUID(request.command_id), command)
     if error:

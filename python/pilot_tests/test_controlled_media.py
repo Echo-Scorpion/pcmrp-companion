@@ -14,7 +14,7 @@ from pydantic import ValidationError
 from book_builder.service.api_contract import DocumentNotFound
 from book_builder.service.controlled_values import CHUNK_BYTES, CertificateFile, ControlledFile, ControlledUpload
 from book_builder.service.store import Forbidden
-from pilot_tests.test_controlled_domain import CONTEXT
+from pilot_tests.test_controlled_domain import CONTEXT, sample_pdf
 from pilot_tests.test_controlled_service import TEMPLATE, crew, upload  # noqa: F401
 from pilot_tests.test_inventory_admission import admitted, signing_key  # noqa: F401
 from pilot_tests.test_inventory_api import operations  # noqa: F401
@@ -70,6 +70,29 @@ def piece(raw, mime, *, upload_id=None, offset=0):
         "offset": offset,
         "data_base64": base64.b64encode(raw[offset : offset + CHUNK_BYTES]).decode(),
     }
+
+
+def test_whole_file_reads_stay_pinned_beside_segmented_content(crew):  # noqa: F811
+    request, switch, _ = crew
+    switch("documents")
+    raw = sample_pdf()
+    first = upload(request, raw)
+    assert request("/documents/approve", **first)[0] == 200
+    video = movie(CHUNK_BYTES + 37)
+    second = upload(request, video, "video/mp4") | {"label": "B", "expected_revision": "1"}
+    assert request("/documents/approve", **second)[0] == 200
+    original = {"code": "WELD", "revision": "1", "sha256": first["sha256"]}
+    current = {"code": "WELD", "revision": "2", "sha256": second["sha256"]}
+    # A client without offsets must never mistake a partial file for the whole original.
+    with pytest.raises(DocumentNotFound):
+        request("/documents/content", **current)
+    status, chunk = request("/documents/content", **current, offset=0)
+    assert status == 200 and base64.b64decode(chunk["data_base64"]) == video[:CHUNK_BYTES]
+    status, whole = request("/documents/content", **original)
+    assert status == 200 and base64.b64decode(whole["data_base64"]) == raw
+    switch("documents", mode="off", members=[])
+    with pytest.raises(Forbidden):
+        request("/documents/content", **original)
 
 
 def test_long_video_uses_chunked_readback_replays_and_stays_pinned(crew, operations):  # noqa: F811

@@ -3,7 +3,7 @@ import { RefreshCw } from 'lucide-react';
 import { sameContext } from '../lib/remoteProtocol';
 import { listMySuggestions } from './client';
 import type { MySuggestionsResponse, ServiceContext } from './generated/types.gen';
-import { reviewLabels, reviewTime, validHistory } from './suggestionStatus';
+import { readSuggestionPage, reviewLabels, reviewTime, validHistory } from './suggestionStatus';
 
 export function MySuggestions({
   context: { actor_sid, instance_id },
@@ -28,11 +28,16 @@ export function MySuggestions({
       const context = { actor_sid, instance_id };
       const before = pages.at(-1);
       try {
-        const { data, response } = await listMySuggestions({
-          body: { expected_context: context, before_id: before ?? null, limit: 10 },
-          headers: { 'X-PCMRP-Contract': 'companion-v1' },
-          signal: controller.signal,
-        });
+        const { reply } = await readSuggestionPage(
+          (options) =>
+            listMySuggestions({
+              body: { expected_context: context, before_id: before ?? null, limit: 10, ...options },
+              headers: { 'X-PCMRP-Contract': 'companion-v1' },
+              signal: controller.signal,
+            }),
+          controller.signal,
+        );
+        const { data, response } = reply;
         if (controller.signal.aborted) return;
         if (
           [401, 403, 409].includes(response?.status ?? 0) ||

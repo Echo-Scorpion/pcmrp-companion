@@ -11,6 +11,7 @@ export function SuggestionReviewEditor({
   context,
   identity,
   review,
+  guarded,
   supportsOutcomes,
   onCancel,
   onSaved,
@@ -19,6 +20,7 @@ export function SuggestionReviewEditor({
   context: ServiceContext;
   identity: string;
   review: SuggestionReview;
+  guarded: boolean;
   supportsOutcomes: boolean;
   onCancel: () => void;
   onSaved: () => void;
@@ -56,6 +58,7 @@ export function SuggestionReviewEditor({
         expected_context: context,
         suggestion_id: identity,
         expected_revision: review.revision,
+        ...(guarded && { expected_state: review.state }),
         state,
         linked_to: linking ? target : null,
         internal_note: note.trim() || null,

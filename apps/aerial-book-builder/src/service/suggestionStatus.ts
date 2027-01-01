@@ -1,9 +1,23 @@
-import { counter } from '../lib/remoteProtocol';
+import { counter, record } from '../lib/remoteProtocol';
 import type {
   MySuggestionsResponse,
   SuggestionReview,
+  SuggestionsQuery,
   SuggestionStatus,
 } from './generated/types.gen';
+
+// Older services reject unknown request fields. Only retry the read, never a review.
+export async function readSuggestionPage<T extends { response?: Response; error?: unknown }>(
+  read: (options: Pick<SuggestionsQuery, 'include_outcomes'>) => Promise<T>,
+  signal: AbortSignal,
+) {
+  const reply = await read({ include_outcomes: true });
+  if (reply.response?.status === 400 && record(reply.error) && reply.error.error === 'invalid') {
+    signal.throwIfAborted();
+    return { reply: await read({}), guarded: false };
+  }
+  return { reply, guarded: true };
+}
 
 export const reviewLabels = {
   received: 'Received',

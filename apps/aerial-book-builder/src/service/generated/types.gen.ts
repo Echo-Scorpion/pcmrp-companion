@@ -13177,6 +13177,10 @@ export type MySuggestionsQuery = {
     before_id?: string | null;
     expected_context: ServiceContext;
     /**
+     * Include Outcomes
+     */
+    include_outcomes?: boolean;
+    /**
      * Limit
      */
     limit?: number;
@@ -22534,6 +22538,10 @@ export type ReviewSuggestionBody = {
      * Expected Revision
      */
     expected_revision: string | null;
+    /**
+     * Expected State
+     */
+    expected_state?: 'received' | 'reviewing' | 'resolved' | 'in_progress' | 'complete' | 'not_doing' | null;
     /**
      * Internal Note
      */
@@ -32359,6 +32367,10 @@ export type SuggestionsQuery = {
      * Before Id
      */
     before_id?: string | null;
+    /**
+     * Include Outcomes
+     */
+    include_outcomes?: boolean;
     /**
      * Limit
      */

@@ -7,6 +7,10 @@
       "title": "Keep engineering decisions intact during review and recovery",
       "changes": [
         {
+          "area": "Suggestions",
+          "text": "Open the inbox on an older desktop without losing a decision made on a newer one."
+        },
+        {
           "area": "Engineering",
           "text": "When another reviewer changes an ECN, approval pauses while the selected BOM or batch refreshes."
         },
