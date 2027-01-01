@@ -13,8 +13,11 @@ Assert-PilotPath $Library
 if((Get-Item -LiteralPath $Library).PSIsContainer){throw 'Expected one reviewed gateway DLL'}
 $contractPath=Join-Path $PSScriptRoot '../../contracts/service/openapi.json'
 Assert-PilotPath ([IO.Path]::GetFullPath($contractPath))
+# The offline API description now includes the complete Engineering and Documents
+# surfaces. Bound the file before reading it and keep the per-request limits intact.
+if((Get-Item -LiteralPath $contractPath).Length -gt 4MB){throw 'Service contract exceeds its verification bound'}
 $contractBytes=[IO.File]::ReadAllBytes($contractPath)
-if($contractBytes.Length -gt 2097152){throw 'Service contract exceeds its verification bound'}
+if($contractBytes.Length -gt 4MB){throw 'Service contract exceeds its verification bound'}
 $contract=([Text.UTF8Encoding]::new($false,$true).GetString($contractBytes)) | ConvertFrom-Json
 if($contract.info.version -cne 'companion-v1'){throw 'Unexpected service contract version'}
 $digest=[Security.Cryptography.SHA256]::Create()
@@ -51,7 +54,7 @@ try{
                 contentType=$(if($post){'application/json'}else{''});command=$(if($commands.Count){$command}else{''});accept=$true}
         }
     })
-    if($cases.Count -lt 1 -or $cases.Count -gt 128){throw 'Service route inventory exceeds its verification bound'}
+    if($cases.Count -lt 1 -or $cases.Count -gt 512){throw 'Service route inventory exceeds its verification bound'}
     $cases+=@(
         @{method='POST';path='/unreviewed';body='{}';contentType='application/json';command='';accept=$false},
         @{method='GET';path='/inventory/assemblies';body='';contentType='';command='';accept=$false},

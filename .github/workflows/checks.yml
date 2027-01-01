@@ -165,3 +165,4 @@ jobs:
         run: >-
           uv run --locked --project python --extra pilot --extra dev --group dev python -m pytest -q
           scripts/service/test_management_recovery.py scripts/service/test_management_receipt_pages.py
+          scripts/service/test_recovery_pair.py

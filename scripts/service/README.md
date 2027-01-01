@@ -18,6 +18,8 @@ The [service entry point](service/Program.cs) selects the Companion profile in t
 
 The Python application uses [its uv lockfile](../../python/uv.lock). The service packaging inputs have separate [runtime](requirements.lock) and [build](requirements-build.lock) locks. A passing test in the development environment does not establish that a frozen worker contains all required modules.
 
+Use the [offline inventory check](GatewayContractInventory.Tests.ps1) with the reviewed Framework gateway DLL and its independent SHA-256. It checks each operation against the current API description and verifies that unsupported requests still fail. Its size limits apply to the complete offline description. They do not change request limits.
+
 ## Test receipt dates and recovery selection
 
 Start in the repository root. The [queue test](ManagementBackupQueue.Tests.ps1) parses the selection functions and conditions from the scheduler. It supplies a simulated worker and temporary receipts. It checks pending order, completed receipts, the local capture day and the 15-minute delivery threshold.
@@ -39,6 +41,18 @@ uv run --locked --project python --extra pilot --extra dev --group dev python -m
 ```
 
 The [selection tests](test_management_recovery.py) use fictional backup metadata. They exercise coverage by write-ahead log segments and application layers, including duplicate or incomplete input. The [page tests](test_management_receipt_pages.py) read generated files in a temporary directory. Neither performs a backup, upload or restore. A restore rehearsal requires its own authorized environment and independently checked results.
+
+## Recover the service and data together
+
+An earlier reader can reopen a declined revision even when the backup restores every row. Never point an earlier service at an upgraded database to check whether it works.
+
+1. Pause writes. Record the reviewed source and destination manifest hashes independently. Verify the matching backup, files, database, permissions and source generation before migration. Keep both original and restored copies private.
+2. With the service stopped, use [read_image](recovery_pair.py) on dedicated connections to record the original and the verified migrated state. Check the expected schema changes and preserved business values independently before admitting work. Keep the fence in place until that comparison passes.
+3. At recovery, stop writers again and capture the latest state. Restore into a separate isolated location, verify the physical backup, logs and external files, then capture the restored state before starting a reader.
+4. Pass the four images to `select_reader`. Match its result to the actual, independently verified package before startup. An unchanged business state permits the original package with the matching original image. After later changes, use the compatible service with the verified later image. A missing observation, unexpected change or exception holds the switch. Keep the original data and every later write for reconciliation.
+5. Reopen saved work on the selected version. Verify which revisions are active, the approval queue, declined decisions and reasons, command retries, access, settings and original document bytes. A mismatch keeps writes and distribution paused.
+
+The selector compares application tables and identities. It cannot prove a stopped writer, validate a migration, read external files or grant authorization. The existing [backup selector](management_recovery.py) determines which archive chain can be replayed. Test the two decisions with `python -m pytest -q scripts/service/test_recovery_pair.py scripts/service/test_management_recovery.py`.
 
 ## Prepare Windows fixtures
 

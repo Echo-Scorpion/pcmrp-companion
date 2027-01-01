@@ -1,19 +1,25 @@
 {
-  "pending": [
-    {
-      "area": "Engineering",
-      "text": "When another reviewer changes an ECN, approval pauses while the selected BOM or batch refreshes."
-    },
-    {
-      "area": "Engineering",
-      "text": "Review every decline carried into a newer BOM and reopen the source if a copied revision has since been declined."
-    },
-    {
-      "area": "Engineering",
-      "text": "If the first BOM for an inventory part was declined, choose New BOM to review the change to Assembly again."
-    }
-  ],
+  "pending": [],
   "releases": [
+    {
+      "version": "0.1.73",
+      "date": "2026-12-31",
+      "title": "Keep engineering decisions intact during review and recovery",
+      "changes": [
+        {
+          "area": "Engineering",
+          "text": "When another reviewer changes an ECN, approval pauses while the selected BOM or batch refreshes."
+        },
+        {
+          "area": "Engineering",
+          "text": "Review every decline carried into a newer BOM and reopen the source if a copied revision has since been declined."
+        },
+        {
+          "area": "Engineering",
+          "text": "If the first BOM for an inventory part was declined, choose New BOM to review the change to Assembly again."
+        }
+      ]
+    },
     {
       "version": "0.1.72",
       "date": "2026-12-30",
@@ -723,14 +729,8 @@
           "area": "My Work",
           "text": "Assign operations to employees and record time and progress."
         },
-        {
-          "area": "Pick Lists",
-          "text": "Stage, issue and return materials from the same list."
-        },
-        {
-          "area": "Kanban",
-          "text": "Print bin cards and track refill requests."
-        },
+        { "area": "Pick Lists", "text": "Stage, issue and return materials from the same list." },
+        { "area": "Kanban", "text": "Print bin cards and track refill requests." },
         {
           "area": "Planning",
           "text": "Compare schedules, material needs and work center capacity before adopting a plan."
@@ -767,10 +767,7 @@
           "area": "Inventory",
           "text": "Save searches and follow stock and demand by area and date."
         },
-        {
-          "area": "Inventory",
-          "text": "Request a recount without adjusting stock."
-        },
+        { "area": "Inventory", "text": "Request a recount without adjusting stock." },
         {
           "area": "Pricing",
           "text": "Compare supplier price breaks and whole packs at the quantity you need."
@@ -803,14 +800,8 @@
           "area": "Vault",
           "text": "Compare a file you can see in Vault with its approved Companion revision."
         },
-        {
-          "area": "Procedures",
-          "text": "Publish work instructions for each operation."
-        },
-        {
-          "area": "Skills",
-          "text": "Review training, qualifications and upcoming renewals."
-        },
+        { "area": "Procedures", "text": "Publish work instructions for each operation." },
+        { "area": "Skills", "text": "Review training, qualifications and upcoming renewals." },
         {
           "area": "Agent connections",
           "text": "Review access for read-only lookups. Each connection needs explicit authorization."
@@ -830,10 +821,7 @@
           "area": "Vault",
           "text": "In the private preview, sign in with Autodesk without opening Vault Explorer. Inspect file properties, linked items and Where used."
         },
-        {
-          "area": "Settings",
-          "text": "Choose Use Top Menus under Navigation for your sign-in."
-        }
+        { "area": "Settings", "text": "Choose Use Top Menus under Navigation for your sign-in." }
       ],
       "edition": "Private preview"
     },
@@ -891,10 +879,7 @@
           "area": "ECNs",
           "text": "Track delivery of approved existing BOMs to an enabled company."
         },
-        {
-          "area": "BOM Editor",
-          "text": "Change the part type directly in the editor."
-        }
+        { "area": "BOM Editor", "text": "Change the part type directly in the editor." }
       ]
     },
     {
@@ -1418,10 +1403,7 @@
       "date": "2026-11-19",
       "title": "Faster component lists",
       "changes": [
-        {
-          "area": "Work Orders",
-          "text": "Browse components before print preparation finishes."
-        },
+        { "area": "Work Orders", "text": "Browse components before print preparation finishes." },
         {
           "area": "Drawings",
           "text": "Find a drawing even when the pasted number includes the PDF extension."
@@ -1466,10 +1448,7 @@
           "area": "Settings",
           "text": "Manage shared part types and choose workstation printing preferences."
         },
-        {
-          "area": "Inventory",
-          "text": "Assign an existing type from Inventory or a Book."
-        }
+        { "area": "Inventory", "text": "Assign an existing type from Inventory or a Book." }
       ],
       "edition": "Internal trial"
     },
