@@ -39,6 +39,7 @@ def test_personal_contract_forbids_target_overrides_and_private_fields():
     base = {"suggestion_id": "1", "expected_revision": None, "expected_context": actor}
     valid = ReviewSuggestionBody(**base, state="linked", linked_to="2", internal_note=" Note ")
     assert valid.internal_note == "Note"
+    assert "expected_state" not in valid.model_dump(mode="json")
     for invalid in (
         {"state": "linked"},
         {"state": "linked", "linked_to": "1"},
@@ -78,6 +79,51 @@ def suggestions(users, operations):  # noqa: F811
     return submit, mine, review
 
 
+def test_earlier_desktops_can_read_new_outcomes_without_replacing_them(suggestions, users):  # noqa: F811
+    submit, mine, review = suggestions
+    send, _, _ = users
+    original = submit(OTHER, "Show the current drawing")
+    duplicate = submit(MANAGER, "Show the latest drawing")
+    assert review(duplicate, "linked", linked_to=original)[0] == 200
+    revision = None
+    for outcome, legacy in (("in_progress", "reviewing"), ("complete", "resolved"), ("not_doing", "resolved")):
+        saved = review(original, outcome, revision=revision, internal_note="Internal", reply="Thank you")
+        assert saved[0] == 200
+        revision = saved[1]["revision"]
+        # Both earlier readers reject a whole page on encountering a single unrecognized status.
+        page = send("/suggestions/list", body={"before_id": None, "limit": 25})[1]
+        assert set(page) == {"contract", "context", "suggestions", "next_before_id"}
+        assert [row["review"]["state"] for row in page["suggestions"]] == [legacy, legacy]
+        assert page["suggestions"][1]["review"]["revision"] == revision
+        for sid in (OTHER, MANAGER):
+            history = mine(sid, before_id=None, limit=10)["suggestions"][0]["history"]
+            assert history[0]["state"] == legacy
+            assert history[0]["reply"] == ("Thank you" if sid == OTHER else None)
+            assert all(set(event) == {"state", "updated_at", "reply"} for event in history)
+        # An older note editor sends its displayed status back with every save.
+        assert review(original, legacy, revision=revision, internal_note="Changed") == (
+            409,
+            {"error": "stale_suggestion"},
+        )
+        linked_revision = page["suggestions"][0]["review"]["revision"]
+        assert review(duplicate, "linked", linked_to=original, revision=linked_revision)[0] == 409
+        assert send("/suggestions/list")[1] == page
+    assert [item["state"] for item in mine(OTHER)["suggestions"][0]["history"]] == [
+        "resolved",
+        "resolved",
+        "reviewing",
+    ]
+    assert review(original, "reviewing", revision=revision, expected_state="complete")[0] == 409
+    fields = dict(revision=revision, expected_state="not_doing", key=str(uuid4()))
+    reopened = review(original, "reviewing", **fields)
+    assert reopened[0] == 200 and review(original, "reviewing", **fields) == reopened
+    assert review(original, "reviewing", **(fields | {"expected_state": "complete"})) == (
+        409,
+        {"error": "changed_command"},
+    )
+    assert mine(MANAGER)["suggestions"][0]["history"][0]["state"] == "reviewing"
+
+
 def test_suggestion_outcomes_remain_distinct_and_propagate_only_the_state(suggestions, users):  # noqa: F811
     submit, mine, review = suggestions
     send, _, _ = users
@@ -93,14 +139,14 @@ def test_suggestion_outcomes_remain_distinct_and_propagate_only_the_state(sugges
         assert review(first, state, **fields) == saved
         assert review(first, "received", revision=revision) == (409, {"error": "stale_suggestion"})
         revision = saved[1]["revision"]
-        inbox = send("/suggestions/list")[1]
+        inbox = send("/suggestions/list", body={"include_outcomes": True})[1]
         assert inbox["supports_outcomes"] is True
         assert [item["review"]["state"] for item in inbox["suggestions"]] == [state, state]
         for sender in (OTHER, MANAGER):
-            event = mine(sender)["suggestions"][0]["history"][0]
+            event = mine(sender, include_outcomes=True)["suggestions"][0]["history"][0]
             assert event["state"] == state and event["reply"] is None
             assert set(event) == {"state", "updated_at", "reply"}
-    assert [event["state"] for event in mine(OTHER)["suggestions"][0]["history"]] == [
+    assert [event["state"] for event in mine(OTHER, include_outcomes=True)["suggestions"][0]["history"]] == [
         "not_doing",
         "complete",
         "in_progress",
@@ -117,7 +163,7 @@ def test_earlier_inbox_keeps_original_reviews_until_the_owner_upgrades(suggestio
     submit, mine, review = suggestions
     send, _, _ = users
     identity = submit(OTHER, "Draft")
-    assert send("/suggestions/list")[1]["supports_outcomes"] is False
+    assert send("/suggestions/list", body={"include_outcomes": True})[1]["supports_outcomes"] is False
     status, error = review(identity, "not_doing")
     assert status == 409 and ErrorResponse(**error).error == "outcome_unavailable"
     assert mine(OTHER)["suggestions"][0]["history"] == []

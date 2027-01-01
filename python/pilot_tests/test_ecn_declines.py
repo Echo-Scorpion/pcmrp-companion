@@ -63,6 +63,8 @@ def test_decline_exact_bom_restores_source_and_preserves_history(workspace, engi
     )
     assert workspace(write=True, **command)[0] == 409
     assert workspace(write=True, **approval)[0] == 409
+    previous = {k: v for k, v in approval.items() if k != "submission_id"}
+    assert workspace(write=True, **previous)[0] == 409
     assert batch(workspace, [approval])[0] == 409
     assert result(workspace("ecn_queue"))["total"] == 0
     assert result(workspace("ecn_activity"))["activity"] != before["activity"]
@@ -294,6 +296,8 @@ def test_later_work_is_kept_and_requires_acknowledging_the_decline(workspace, en
     assert review["reason"] == WHY and review["submission_id"] == first["submission_id"]
     assert workspace(write=True, **decision) == (409, {"error": "ecn_decline_review"})
     if also_submitted:
+        previous = {k: v for k, v in decision.items() if k != "submission_id"}
+        assert workspace(write=True, **previous) == (409, {"error": "ecn_decline_review"})
         assert result(workspace("review_detail", revision=2, **base))["decline_reviews"] == [review]
         assert batch(workspace, [decision])[0] == 409
     assert workspace(write=True, reviewed_declines=[str(uuid4())], **decision)[0] == 409

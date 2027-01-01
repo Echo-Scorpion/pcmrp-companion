@@ -11,6 +11,7 @@ from .personal_schema import has_personal_settings, supports_outcomes
 from .policy_values import Model
 from .store import ServiceStore, authorize
 from .suggestion_reviews import (
+    OUTCOME_TO_LEGACY,
     REVIEW_ROUTES,
     SuggestionMessage,
     SuggestionReview,
@@ -33,6 +34,7 @@ class SubmitSuggestionResponse(Model):
 
 
 class SuggestionsQuery(Model):
+    include_outcomes: bool = False
     before_id: Revision | None = None
     limit: Annotated[int, Field(ge=1, le=50)] = 25
 
@@ -101,11 +103,14 @@ class ServiceSuggestions:
             ).fetchall()
             items = rows[: query.limit]
             personal = has_personal_settings(connection)
-            outcomes = personal and supports_outcomes(connection)
+            outcomes = query.include_outcomes and personal and supports_outcomes(connection)
             if items and personal:
                 reviews = admin_reviews(connection, [int(row["suggestion_id"]) for row in items])
                 for item in items:
-                    item["review"] = reviews[item["suggestion_id"]]
+                    review = reviews[item["suggestion_id"]]
+                    if not query.include_outcomes and review.state in OUTCOME_TO_LEGACY:
+                        review = review.model_copy(update={"state": OUTCOME_TO_LEGACY[review.state]})
+                    item["review"] = review
         page = tuple(EmployeeSuggestion(**row) for row in items)
         return page, page[-1].suggestion_id if len(rows) > query.limit else None, outcomes
 
@@ -122,10 +127,10 @@ class ServiceSuggestions:
             identity = self._submit(actor, UUID(request.command_id), command.message)
             if identity is None:
                 return 409, {"error": "changed_command"}
-            result = SubmitSuggestionResponse(**envelope, suggestion_id=identity)
-        else:
-            rows, before, outcomes = self._list(actor, parse_body(request.body, SuggestionsQuery))
-            result = SuggestionsListResponse(
-                **envelope, suggestions=rows, next_before_id=before, supports_outcomes=outcomes
-            )
-        return 200, result.model_dump(mode="json")
+            return 200, SubmitSuggestionResponse(**envelope, suggestion_id=identity).model_dump(mode="json")
+        query = parse_body(request.body, SuggestionsQuery)
+        rows, before, outcomes = self._list(actor, query)
+        result = SuggestionsListResponse(
+            **envelope, suggestions=rows, next_before_id=before, supports_outcomes=outcomes
+        )
+        return 200, result.model_dump(mode="json", exclude=None if query.include_outcomes else {"supports_outcomes"})

@@ -27329,6 +27329,11 @@
           "expected_context": {
             "$ref": "#/components/schemas/ServiceContext"
           },
+          "include_outcomes": {
+            "default": false,
+            "title": "Include Outcomes",
+            "type": "boolean"
+          },
           "limit": {
             "default": 10,
             "maximum": 25,
@@ -47778,6 +47783,26 @@
               }
             ],
             "title": "Expected Revision"
+          },
+          "expected_state": {
+            "anyOf": [
+              {
+                "enum": [
+                  "received",
+                  "reviewing",
+                  "resolved",
+                  "in_progress",
+                  "complete",
+                  "not_doing"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Expected State"
           },
           "internal_note": {
             "anyOf": [
@@ -68609,6 +68634,11 @@
             ],
             "default": null,
             "title": "Before Id"
+          },
+          "include_outcomes": {
+            "default": false,
+            "title": "Include Outcomes",
+            "type": "boolean"
           },
           "limit": {
             "default": 25,

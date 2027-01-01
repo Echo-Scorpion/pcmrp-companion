@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight, Copy, RefreshCw } from 'lucide-react';
 import { counter, sameContext } from '../lib/remoteProtocol';
 import { listServiceSuggestions } from './client';
 import { SuggestionReviewEditor } from './SuggestionReviewEditor';
-import { reviewLabels, validReview } from './suggestionStatus';
+import { readSuggestionPage, reviewLabels, validReview } from './suggestionStatus';
 import type {
   EmployeeSuggestion,
   ServiceContext,
@@ -45,7 +45,7 @@ export function SuggestionsInbox({
   submissionRevision: number;
 }) {
   const { actor_sid, instance_id } = context;
-  const [page, setPage] = useState<SuggestionsListResponse | null>(null);
+  const [page, setPage] = useState<(SuggestionsListResponse & { guarded: boolean }) | null>(null);
   const [history, setHistory] = useState<string[]>(firstPage);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
@@ -67,11 +67,16 @@ export function SuggestionsInbox({
       setManualCopy('');
       const before = nextHistory.at(-1);
       try {
-        const { data, response } = await listServiceSuggestions({
-          headers: { 'X-PCMRP-Contract': 'companion-v1' },
-          body: { before_id: before ?? null, limit: pageSize },
-          signal: controller.signal,
-        });
+        const { reply, guarded } = await readSuggestionPage(
+          (options) =>
+            listServiceSuggestions({
+              headers: { 'X-PCMRP-Contract': 'companion-v1' },
+              body: { before_id: before ?? null, limit: pageSize, ...options },
+              signal: controller.signal,
+            }),
+          controller.signal,
+        );
+        const { data, response } = reply;
         if (controller.signal.aborted) return;
         if (
           response?.status === 401 ||
@@ -90,7 +95,7 @@ export function SuggestionsInbox({
         )
           throw new Error();
         setHistory(nextHistory);
-        setPage(data);
+        setPage({ ...data, guarded });
       } catch {
         if (!controller.signal.aborted)
           setError('Could not load suggestions. Check the connection and try again.');
@@ -222,6 +227,7 @@ export function SuggestionsInbox({
                       context={context}
                       identity={row.suggestion_id}
                       review={row.review}
+                      guarded={page.guarded}
                       supportsOutcomes={page?.supports_outcomes === true}
                       onCancel={() => setEditing('')}
                       onSaved={() => {
